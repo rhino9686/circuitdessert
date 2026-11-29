@@ -2157,4 +2157,88 @@ export const SYMBOLS = {
       { numbers: { 'dfn3x3-14': '15' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names are from the datasheet's pin table and pinout (TSOT23-6, top view), Rev 1.0. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. Layout and pin types are ours. No footprint is linked: this site has not compared this package drawing with any footprint here.
+  "SY21034": {
+    fpFilter: "TSOT-23-6*",
+    half: 5.08,
+    description: "0.6 A asynchronous buck converter, 4.5-100 V input, constant off-time peak current control at about 200 kHz, adjustable output from a 0.6 V reference, TSOT23-6",
+    keywords: "buck converter step-down high voltage 100V asynchronous SY21034 TSOT23-6",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=3651&type=product&ftype=note",
+    pins: [
+      { number: "5", name: "IN", type: "power_in", side: "left", pos: 2.54 },
+      { number: "4", name: "EN", type: "input", side: "left", pos: 0 },
+      { number: "3", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "1", name: "BS", type: "passive", side: "right", pos: 2.54 },
+      { number: "6", name: "LX", type: "passive", side: "right", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (TSOT23-6, top view), Rev 1.0. EN/PWM is one pin, enable and PWM dimming input. OVP is the over-voltage sense input. LX is passive because it is a switching node. Layout and pin types are ours. No footprint is linked: this site has not compared this package drawing with any footprint here.
+  "SY22101A": {
+    fpFilter: "TSOT-23-6*",
+    half: 5.08,
+    description: "Boost LED driver, 2.5-5.5 V input, drives an LED string up to about 37 V, current set by one resistor (0.2 V / R1), 1 MHz, 1 A switch, PWM dimming, TSOT23-6",
+    keywords: "led driver boost white led backlight pwm dimming SY22101A TSOT23-6",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=4754&type=product&ftype=note",
+    pins: [
+      { number: "6", name: "IN", type: "power_in", side: "left", pos: 2.54 },
+      { number: "4", name: "EN/PWM", type: "input", side: "left", pos: 0 },
+      { number: "3", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "1", name: "LX", type: "passive", side: "right", pos: 2.54 },
+      { number: "5", name: "OVP", type: "input", side: "right", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (SO8, top view), Rev 1.0. ISET is a 2.21 V source and FSET takes a capacitor, so both are passive; VLOW and HCLP take the clamp voltages from resistor dividers. DIMI is the dimming input and DIMO the PWM output. Layout and pin types are ours. No footprint is linked: this site has no SO8 package page that has been compared with this datasheet's drawing.
+  "SY5867Z": {
+    fpFilter: "SOIC-8*",
+    half: 5.08,
+    description: "Dimming interface converter: 0/1-10 V, resistor or PWM input on DIMI to a reversed PWM on DIMO, set clamps and frequency, 12-55 V supply, SO8",
+    keywords: "dimming converter 0-10v led driver pwm interface SY5867Z SO8",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6161&type=product&ftype=note",
+    pins: [
+      { number: "5", name: "DIMI", type: "input", side: "left", pos: 2.54 },
+      { number: "3", name: "VLOW", type: "input", side: "left", pos: 0 },
+      { number: "7", name: "HCLP", type: "input", side: "left", pos: -2.54 },
+      { number: "6", name: "DIMO", type: "output", side: "right", pos: 2.54 },
+      { number: "2", name: "ISET", type: "passive", side: "right", pos: 0 },
+      { number: "4", name: "FSET", type: "passive", side: "right", pos: -2.54 },
+      { number: "8", name: "VIN", type: "power_in", side: "top", pos: 0 },
+      { number: "1", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // One symbol serves the whole SQ82535 family (1.25 to 5 V options): the pin table is the same for every voltage. Pin numbers and names are from the datasheet's pin table and pinout (SOP8, top view), Rev 1.0. Pin 1 is "Do not connect" and pins 7 and 8 have no internal connection; all three are passive. TRIM/NR is the output trim and noise-reduction pin. TEMP is the temperature output. Layout and pin types are ours. No footprint is linked: this site has not compared this package drawing with any footprint here.
+  "SQ82535": {
+    fpFilter: "SOIC-8*",
+    half: 5.08,
+    description: "Series voltage reference, 1.25 to 5 V options, +/-0.025% initial accuracy, 3 ppm/degC maximum drift, 3-16 V input, trim and temperature pins, SOP8",
+    keywords: "voltage reference precision series low noise temperature output SQ82535 SOP8",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6203&type=product&ftype=note",
+    pins: [
+      { number: "2", name: "VIN", type: "power_in", side: "left", pos: 2.54 },
+      { number: "5", name: "TRIM/NR", type: "passive", side: "left", pos: 0 },
+      { number: "1", name: "DNC", type: "passive", side: "left", pos: -2.54 },
+      { number: "6", name: "VOUT", type: "power_out", side: "right", pos: 2.54 },
+      { number: "3", name: "TEMP", type: "output", side: "right", pos: 0 },
+      { number: "7", name: "NC", type: "passive", side: "right", pos: -2.54 },
+      { number: "8", name: "NC", type: "passive", side: "top", pos: 0 },
+      { number: "4", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the pin table and pinout (SOT563, top view) of the SY81153C1/SY81153B datasheet, which the SY81153C page does not cite; they are the same as the SY81153's (DFN1.6x1.6-6) and the SY81154U's, minus the DFN's exposed pad. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor. LX is passive because it is a switching node. Layout and pin types are ours. No footprint is linked: this site has no SOT563 package page.
+  "SY81153C": {
+    fpFilter: "SOT-563*",
+    half: 5.08,
+    description: "4-18 V input, 3 A synchronous buck converter, 1.2 MHz constant on-time, adjustable output from a 0.6 V reference, SOT563",
+    keywords: "buck converter synchronous step-down regulator 3A SY81153C SY81153C1 SY81153B SOT563",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6048&type=product&ftype=note",
+    pins: [
+      { number: "1", name: "IN", type: "power_in", side: "left", pos: 2.54 },
+      { number: "5", name: "EN", type: "input", side: "left", pos: 0 },
+      { number: "6", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "4", name: "BS", type: "passive", side: "right", pos: 2.54 },
+      { number: "2", name: "LX", type: "passive", side: "right", pos: 0 },
+      { number: "3", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
 };
