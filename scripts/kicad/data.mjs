@@ -1856,6 +1856,24 @@ export const SYMBOLS = {
       { number: "7", name: "NC", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
+  // The packages number the pins differently (SOT-23 code N: REF 1, CATHODE 2, ANODE 3; code N1: CATHODE 1, REF 2, ANODE 3; SOT-89 and TO-92: REF 1, ANODE 2, CATHODE 3), so the file holds a symbol for each. The two SOT-89 tab options number the pins the same way. Pin numbers and names are from the datasheet's pin assignments (top view); layout and pin types are ours. No footprint is linked: this site has no footprint for these packages.
+  "AP431S": {
+    variants: {
+      "sot23-n": { name: "SOT23-N", fpFilter: "SOT-23*" },
+      "sot23-n1": { name: "SOT23-N1", fpFilter: "SOT-23*" },
+      "sot89": { name: "SOT89", fpFilter: "SOT-89*" },
+      "to92": { name: "TO92", fpFilter: "TO-92*" },
+    },
+    half: 5.08,
+    description: "Low cathode current adjustable precision shunt regulator, 2.5 V or 2.495 V reference, 100 uA max minimum cathode current, up to 36 V and 100 mA, SOT-23, SOT-89, TO-92",
+    keywords: "shunt regulator adjustable 431 precision reference AP431S",
+    datasheet: "https://www.diodes.com/part/view/AP431S",
+    pins: [
+      { numbers: { "sot23-n": "2", "sot23-n1": "1", "sot89": "3", "to92": "3" }, name: "CATHODE", type: "passive", side: "top", pos: 0 },
+      { numbers: { "sot23-n": "1", "sot23-n1": "2", "sot89": "1", "to92": "1" }, name: "REF", type: "input", side: "left", pos: 0 },
+      { numbers: { "sot23-n": "3", "sot23-n1": "3", "sot89": "2", "to92": "2" }, name: "ANODE", type: "passive", side: "bottom", pos: 0 },
+    ],
+  },
   // Pin numbers and names are from the datasheet's pin table and pinout (DIP7, top view): pins 6 and 7 are both DRAIN. COMP goes directly to an optocoupler; CONT detects the input voltage (brown-in) or is left floating. DRAIN is passive because it is the high-voltage switch node. Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
   "SQ38576A": {
     fpFilter: "DIP-7*",

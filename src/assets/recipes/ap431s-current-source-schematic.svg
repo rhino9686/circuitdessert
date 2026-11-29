@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15 720 285" role="img" aria-labelledby="ap431s-current-source-t ap431s-current-source-d">
+<title id="ap431s-current-source-t">AP431S current source</title>
+<desc id="ap431s-current-source-d">Current source or current limit circuit of the AP431S, redrawn from the datasheet with no values, since the datasheet gives none, and with the transistor drawn upright. The input VIN feeds the collector of an NPN transistor, with a resistor R1 from VIN to the transistor's base. The emitter goes to a sense resistor R2, whose other end is the output IOUT. The AP431S has its REF pin on the emitter, its anode on IOUT and its cathode on the base, so it holds the voltage across R2 at VREF. The output current is IOUT = VREF / R2 + IKA.</desc>
+<circle class="sch-w" cx="56" cy="60" r="3.5"/>
+<text class="sch-net" x="46" y="64" text-anchor="end">VIN</text>
+<path class="sch-w" d="M60 60 L300 60"/>
+<circle class="sch-dot" cx="150" cy="60" r="3"/>
+<path class="sch-w" d="M150 60 L150 145 L144 147.5 L156 152.5 L144 157.5 L156 162.5 L144 167.5 L156 172.5 L150 175 L150 260"/>
+<text class="sch-ref" x="134" y="158" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M290 96 L290 124"/>
+<path class="sch-w" d="M270 110 L290 110"/>
+<path class="sch-w" d="M300 60 L300 94 L290 104"/>
+<path class="sch-w" d="M300 160 L300 126 L290 116"/>
+<path class="sch-dot" d="M298 124 L291.64 121.88 L295.88 117.64 Z"/>
+<text class="sch-val" x="316" y="114" text-anchor="start">NPN</text>
+<path class="sch-w" d="M270 110 L270 260"/>
+<circle class="sch-dot" cx="270" cy="260" r="3"/>
+<path class="sch-w" d="M300 160 L370 160"/>
+<circle class="sch-dot" cx="370" cy="160" r="3"/>
+<path class="sch-w" d="M370 160 L420 160 L422.5 154 L427.5 166 L432.5 154 L437.5 166 L442.5 154 L447.5 166 L450 160 L500 160"/>
+<text class="sch-ref" x="435" y="129" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<circle class="sch-dot" cx="500" cy="160" r="3"/>
+<path class="sch-w" d="M500 160 L600 160"/>
+<circle class="sch-w" cx="604" cy="160" r="3.5"/>
+<text class="sch-net" x="614" y="164" text-anchor="start">IOUT</text>
+<path class="sch-w" d="M500 160 L500 202"/>
+<path class="sch-w" d="M500 218 L500 260"/>
+<path class="sch-w" d="M492 202 L508 202 L500 218 Z"/>
+<path class="sch-w" d="M492 222 L492 218 L508 218 L508 214"/>
+<circle class="sch-dot" cx="500" cy="260" r="3"/>
+<text class="sch-ref" x="516" y="214" text-anchor="start">AP431S</text>
+<path class="sch-w" d="M370 160 L370 222 L492 222"/>
+<path class="sch-w" d="M150 260 L500 260"/>
+</svg>

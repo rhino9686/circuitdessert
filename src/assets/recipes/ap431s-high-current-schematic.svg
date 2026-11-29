@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15 720 285" role="img" aria-labelledby="ap431s-high-current-t ap431s-high-current-d">
+<title id="ap431s-high-current-t">AP431S high current shunt regulator</title>
+<desc id="ap431s-high-current-d">High current shunt regulator of the AP431S, redrawn from the datasheet with no values, since the datasheet gives none. The input VIN feeds the output VOUT through a series resistor R1. A PNP transistor has its emitter on VOUT and its collector grounded, and carries the shunt current. Its base is on the AP431S cathode, with a resistor R4 from VOUT to the base. A divider R2 from VOUT to the REF pin and R3 from REF to the AP431S anode and ground sets the output, VOUT = (1 + R2 / R3) × VREF.</desc>
+<circle class="sch-w" cx="56" cy="60" r="3.5"/>
+<text class="sch-net" x="46" y="64" text-anchor="end">VIN</text>
+<path class="sch-w" d="M60 60 L100 60"/>
+<path class="sch-w" d="M100 60 L125 60 L127.5 54 L132.5 66 L137.5 54 L142.5 66 L147.5 54 L152.5 66 L155 60 L180 60"/>
+<text class="sch-ref" x="140" y="29" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M180 60 L520 60"/>
+<circle class="sch-w" cx="524" cy="60" r="3.5"/>
+<text class="sch-net" x="534" y="64" text-anchor="start">VOUT</text>
+<circle class="sch-dot" cx="230" cy="60" r="3"/>
+<circle class="sch-dot" cx="330" cy="60" r="3"/>
+<circle class="sch-dot" cx="430" cy="60" r="3"/>
+<path class="sch-w" d="M330 240 L330 208"/>
+<path class="sch-w" d="M330 192 L330 160"/>
+<path class="sch-w" d="M322 208 L338 208 L330 192 Z"/>
+<path class="sch-w" d="M322 188 L322 192 L338 192 L338 196"/>
+<text class="sch-ref" x="314" y="215" text-anchor="end">AP431S</text>
+<path class="sch-w" d="M330 60 L330 80 L324 82.5 L336 87.5 L324 92.5 L336 97.5 L324 102.5 L336 107.5 L330 110 L330 130"/>
+<text class="sch-ref" x="346" y="93" text-anchor="start">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<circle class="sch-dot" cx="330" cy="130" r="3"/>
+<path class="sch-w" d="M330 130 L330 160"/>
+<path class="sch-w" d="M230 60 L230 109 L224 111.5 L236 116.5 L224 121.5 L236 126.5 L224 131.5 L236 136.5 L230 139 L230 188"/>
+<text class="sch-ref" x="214" y="122" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<circle class="sch-dot" cx="230" cy="188" r="3"/>
+<path class="sch-w" d="M230 188 L230 199 L224 201.5 L236 206.5 L224 211.5 L236 216.5 L224 221.5 L236 226.5 L230 229 L230 240"/>
+<text class="sch-ref" x="214" y="212" text-anchor="end">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-w" d="M230 188 L322 188"/>
+<path class="sch-w" d="M330 130 L400 130"/>
+<path class="sch-w" d="M420 116 L420 144"/>
+<path class="sch-w" d="M400 130 L420 130"/>
+<path class="sch-w" d="M430 60 L430 114 L420 124"/>
+<path class="sch-w" d="M430 200 L430 146 L420 136"/>
+<path class="sch-dot" d="M422 122 L424.12 115.64 L428.36 119.88 Z"/>
+<text class="sch-val" x="446" y="134" text-anchor="start">PNP</text>
+<path class="sch-w" d="M430 200 L430 240"/>
+<path class="sch-w" d="M230 240 L430 240"/>
+<circle class="sch-dot" cx="330" cy="240" r="3"/>
+<circle class="sch-dot" cx="430" cy="240" r="3"/>
+<path class="sch-w" d="M430 240 L430 248"/>
+<path class="sch-w" d="M419 248 L441 248"/>
+<path class="sch-w" d="M423 253 L437 253"/>
+<path class="sch-w" d="M427 258 L433 258"/>
+<text class="sch-val" x="500" y="200" text-anchor="start">VOUT = (1 + R2 / R3) × VREF</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15 720 275" role="img" aria-labelledby="ap431s-shunt-t ap431s-shunt-d">
+<title id="ap431s-shunt-t">AP431S shunt regulator circuit</title>
+<desc id="ap431s-shunt-d">Shunt regulator circuit of the AP431S, redrawn from the datasheet's Typical Applications Circuit with no values, since the datasheet gives none. The input VIN feeds the output VOUT through a series resistor R3. The AP431S cathode is on VOUT and its anode is grounded. A divider R1 from VOUT to the REF pin and R2 from REF to ground sets the output, VOUT = (1 + R1 / R2) × VREF.</desc>
+<circle class="sch-w" cx="56" cy="60" r="3.5"/>
+<text class="sch-net" x="46" y="64" text-anchor="end">VIN</text>
+<path class="sch-w" d="M60 60 L130 60"/>
+<path class="sch-w" d="M130 60 L150 60 L152.5 54 L157.5 66 L162.5 54 L167.5 66 L172.5 54 L177.5 66 L180 60 L200 60"/>
+<text class="sch-ref" x="165" y="29" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-w" d="M200 60 L560 60"/>
+<circle class="sch-w" cx="564" cy="60" r="3.5"/>
+<text class="sch-net" x="574" y="64" text-anchor="start">VOUT</text>
+<circle class="sch-dot" cx="340" cy="60" r="3"/>
+<circle class="sch-dot" cx="430" cy="60" r="3"/>
+<path class="sch-w" d="M340 230 L340 198"/>
+<path class="sch-w" d="M340 182 L340 150"/>
+<path class="sch-w" d="M332 198 L348 198 L340 182 Z"/>
+<path class="sch-w" d="M332 178 L332 182 L348 182 L348 186"/>
+<path class="sch-w" d="M340 60 L340 150"/>
+<text class="sch-ref" x="324" y="112" text-anchor="end">AP431S</text>
+<path class="sch-w" d="M348 186 L430 186"/>
+<circle class="sch-dot" cx="430" cy="186" r="3"/>
+<path class="sch-w" d="M430 60 L430 108 L424 110.5 L436 115.5 L424 120.5 L436 125.5 L424 130.5 L436 135.5 L430 138 L430 186"/>
+<text class="sch-ref" x="446" y="121" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M430 186 L430 193 L424 195.5 L436 200.5 L424 205.5 L436 210.5 L424 215.5 L436 220.5 L430 223 L430 230"/>
+<text class="sch-ref" x="446" y="206" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<path class="sch-w" d="M430 230 L340 230"/>
+<circle class="sch-dot" cx="340" cy="230" r="3"/>
+<path class="sch-w" d="M340 230 L340 238"/>
+<path class="sch-w" d="M329 238 L351 238"/>
+<path class="sch-w" d="M333 243 L347 243"/>
+<path class="sch-w" d="M337 248 L343 248"/>
+<text class="sch-val" x="470" y="250" text-anchor="start">VOUT = (1 + R1 / R2) × VREF</text>
+</svg>

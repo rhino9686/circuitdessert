@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15 720 335" role="img" aria-labelledby="ap431s-5v-1a-t ap431s-5v-1a-d">
+<title id="ap431s-5v-1a-t">AP431S precision 5 V 1 A regulator</title>
+<desc id="ap431s-5v-1a-d">Precision 5 V 1 A regulator of the AP431S, redrawn from the datasheet with the values printed in it. An AZ1117 adjustable regulator takes VIN on its input and delivers VOUT, 5 V at 1 A, on its output. A resistor R1 of 8.2 kilohms runs from VIN to the AZ1117 adjust pin. The AP431S has its cathode on the adjust pin and its anode grounded. A divider of two 250 ohm resistors, R2 from VOUT to the REF pin and R3 from REF to ground, sets the output.</desc>
+<rect class="sch-ic" x="250" y="70" width="130" height="70" rx="3"/>
+<path class="sch-w" d="M238 100 L250 100"/>
+<text class="sch-pin" x="258" y="104" text-anchor="start">IN</text>
+<path class="sch-w" d="M380 100 L392 100"/>
+<text class="sch-pin" x="372" y="104" text-anchor="end">OUT</text>
+<path class="sch-w" d="M315 140 L315 152"/>
+<text class="sch-pin" x="315" y="132" text-anchor="middle">ADJ</text>
+<text class="sch-ictitle" x="315" y="109" text-anchor="middle">AZ1117</text>
+<circle class="sch-w" cx="56" cy="100" r="3.5"/>
+<text class="sch-net" x="46" y="104" text-anchor="end">VIN</text>
+<path class="sch-w" d="M60 100 L238 100"/>
+<circle class="sch-dot" cx="170" cy="100" r="3"/>
+<path class="sch-w" d="M170 100 L170 135 L164 137.5 L176 142.5 L164 147.5 L176 152.5 L164 157.5 L176 162.5 L170 165 L170 200"/>
+<text class="sch-ref" x="154" y="148" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="154" y="161" text-anchor="end">8.2 kΩ</text>
+<path class="sch-w" d="M170 200 L315 200"/>
+<circle class="sch-dot" cx="315" cy="200" r="3"/>
+<path class="sch-w" d="M315 152 L315 200"/>
+<path class="sch-w" d="M315 300 L315 258"/>
+<path class="sch-w" d="M315 242 L315 200"/>
+<path class="sch-w" d="M307 258 L323 258 L315 242 Z"/>
+<path class="sch-w" d="M307 238 L307 242 L323 242 L323 246"/>
+<text class="sch-ref" x="299" y="258" text-anchor="end">AP431S</text>
+<path class="sch-w" d="M392 100 L560 100"/>
+<circle class="sch-w" cx="564" cy="100" r="3.5"/>
+<text class="sch-net" x="574" y="104" text-anchor="start">VOUT</text>
+<circle class="sch-dot" cx="440" cy="100" r="3"/>
+<path class="sch-w" d="M323 246 L440 246"/>
+<circle class="sch-dot" cx="440" cy="246" r="3"/>
+<path class="sch-w" d="M440 100 L440 158 L434 160.5 L446 165.5 L434 170.5 L446 175.5 L434 180.5 L446 185.5 L440 188 L440 246"/>
+<text class="sch-ref" x="456" y="158" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="456" y="171" text-anchor="start">250 Ω</text>
+<path class="sch-w" d="M440 246 L440 258 L434 260.5 L446 265.5 L434 270.5 L446 275.5 L434 280.5 L446 285.5 L440 288 L440 300"/>
+<text class="sch-ref" x="456" y="270" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="456" y="283" text-anchor="start">250 Ω</text>
+<path class="sch-w" d="M440 300 L315 300"/>
+<circle class="sch-dot" cx="315" cy="300" r="3"/>
+<path class="sch-w" d="M315 300 L315 308"/>
+<path class="sch-w" d="M304 308 L326 308"/>
+<path class="sch-w" d="M308 313 L322 313"/>
+<path class="sch-w" d="M312 318 L318 318"/>
+<text class="sch-val" x="470" y="86" text-anchor="start">5 V, 1 A</text>
+</svg>

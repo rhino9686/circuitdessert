@@ -18,6 +18,7 @@ import { adcApplication, esp32s3SpiWiringSa59401 } from './designs-sa59401.mjs';
 import { sa8985xApplication, esp32s3SpiWiringSa8985x } from './designs-sa89853.mjs';
 import { seriesRefApplication, seriesRefTrim } from './designs-sq82535.mjs';
 import { shuntRefApplication } from './designs-sq82550.mjs';
+import { ap431sShuntRegulator, ap431sHighCurrentShunt, ap431sCurrentSource, ap431sPrecision5V, ap431sPwmConverter } from './designs-ap431s.mjs';
 import { lowIqBuckStb } from './designs-sy20011.mjs';
 import { highVoltageAsyncBuck } from './designs-sy21034.mjs';
 import { boostLedDriver } from './designs-sy22101a.mjs';
@@ -100,6 +101,11 @@ const designs = {
   'sq82535-schematic.svg': seriesRefApplication({ id: 'sq82535', part: 'SQ82535' }),
   'sq82535-trim.svg': seriesRefTrim({ id: 'sq82535-trim', part: 'SQ82535' }),
   'sq82550-schematic.svg': shuntRefApplication({ id: 'sq82550', part: 'SQ82550' }),
+  'ap431s-shunt-schematic.svg': ap431sShuntRegulator({ id: 'ap431s-shunt', part: 'AP431S' }),
+  'ap431s-high-current-schematic.svg': ap431sHighCurrentShunt({ id: 'ap431s-high-current', part: 'AP431S' }),
+  'ap431s-current-source-schematic.svg': ap431sCurrentSource({ id: 'ap431s-current-source', part: 'AP431S' }),
+  'ap431s-5v-1a-schematic.svg': ap431sPrecision5V({ id: 'ap431s-5v-1a', part: 'AP431S' }),
+  'ap431s-pwm-schematic.svg': ap431sPwmConverter({ id: 'ap431s-pwm', part: 'AP431S' }),
   'sy20011-schematic.svg': lowIqBuckStb({ id: 'sy20011', part: 'SY20011' }),
   'sy21034-schematic.svg': highVoltageAsyncBuck({ id: 'sy21034', part: 'SY21034' }),
   'sy22101a-schematic.svg': boostLedDriver({ id: 'sy22101a', part: 'SY22101A' }),

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15 760 385" role="img" aria-labelledby="ap431s-pwm-t ap431s-pwm-d">
+<title id="ap431s-pwm-t">AP431S PWM converter with reference</title>
+<desc id="ap431s-pwm-d">PWM converter feedback circuit of the AP431S, redrawn from the datasheet. The AP431S Q1 is the error amplifier on the isolated secondary side, with a divider R4 from VOUT and a variable resistor R3 to ground setting its REF pin. A resistor R5 in series with a capacitor C2 joins its REF pin to its cathode. The cathode drives the LED of a PS521 optocoupler U2, which is fed from VOUT through a resistor the datasheet does not label. On the primary side the optocoupler's phototransistor pulls the VFB pin of the PWM controller toward ground through a 680 ohm resistor R2, and a capacitor C1 in parallel with a resistor R1 joins the controller's COMP and VFB pins.</desc>
+<path class="sch-w" d="M600 60 L700 60"/>
+<circle class="sch-dot" cx="600" cy="60" r="3"/>
+<circle class="sch-dot" cx="650" cy="60" r="3"/>
+<circle class="sch-w" cx="704" cy="60" r="3.5"/>
+<text class="sch-net" x="714" y="64" text-anchor="start">VOUT</text>
+<path class="sch-w" d="M500 260 L500 213"/>
+<path class="sch-w" d="M500 197 L500 150"/>
+<path class="sch-w" d="M492 213 L508 213 L500 197 Z"/>
+<path class="sch-w" d="M492 193 L492 197 L508 197 L508 201"/>
+<text class="sch-ref" x="484" y="210" text-anchor="end">Q1 AP431S</text>
+<path class="sch-w" d="M508 201 L600 201"/>
+<circle class="sch-dot" cx="550" cy="201" r="3"/>
+<circle class="sch-dot" cx="600" cy="201" r="3"/>
+<path class="sch-w" d="M600 60 L600 115.5 L594 118 L606 123 L594 128 L606 133 L594 138 L606 143 L600 145.5 L600 201"/>
+<text class="sch-ref" x="616" y="128" text-anchor="start">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<path class="sch-w" d="M600 201 L600 225.5 L594 228 L606 233 L594 238 L606 243 L594 248 L606 253 L600 255.5 L600 280"/>
+<text class="sch-ref" x="616" y="238" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-w" d="M588 252 L612 228"/>
+<path class="sch-w" d="M605 228 L612 228 L612 235"/>
+<path class="sch-w" d="M600 280 L600 288"/>
+<path class="sch-w" d="M589 288 L611 288"/>
+<path class="sch-w" d="M593 293 L607 293"/>
+<path class="sch-w" d="M597 298 L603 298"/>
+<path class="sch-w" d="M500 260 L500 272"/>
+<path class="sch-w" d="M500 260 L500 268"/>
+<path class="sch-w" d="M489 268 L511 268"/>
+<path class="sch-w" d="M493 273 L507 273"/>
+<path class="sch-w" d="M497 278 L503 278"/>
+<path class="sch-w" d="M550 201 L550 190.5 L544 188 L556 183 L544 178 L556 173 L544 168 L556 163 L550 160.5 L550 150"/>
+<text class="sch-ref" x="566" y="173" text-anchor="start">R<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<path class="sch-w" d="M550 150 L550 129"/>
+<path class="sch-w" d="M550 100 L550 121"/>
+<path class="sch-w" d="M539 129 L561 129"/>
+<path class="sch-w" d="M539 121 L561 121"/>
+<text class="sch-ref" x="566" y="123" text-anchor="start">C<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<path class="sch-w" d="M550 100 L500 100"/>
+<circle class="sch-dot" cx="500" cy="100" r="3"/>
+<path class="sch-w" d="M500 100 L500 150"/>
+<path class="sch-w" d="M500 100 L450 100 L450 170 L422 170"/>
+<rect class="sch-ic" x="300" y="150" width="110" height="130" rx="3"/>
+<path class="sch-w" d="M288 180 L300 180"/>
+<text class="sch-pin" x="308" y="184" text-anchor="start"></text>
+<path class="sch-w" d="M288 250 L300 250"/>
+<text class="sch-pin" x="308" y="254" text-anchor="start"></text>
+<path class="sch-w" d="M410 170 L422 170"/>
+<text class="sch-pin" x="402" y="174" text-anchor="end"></text>
+<path class="sch-w" d="M410 260 L422 260"/>
+<text class="sch-pin" x="402" y="264" text-anchor="end"></text>
+<text class="sch-pin" x="294" y="174" text-anchor="middle">4</text>
+<text class="sch-pin" x="294" y="244" text-anchor="middle">3</text>
+<text class="sch-pin" x="428" y="164" text-anchor="middle">2</text>
+<text class="sch-pin" x="428" y="254" text-anchor="middle">1</text>
+<text class="sch-ref" x="355" y="142" text-anchor="middle">U2 PS521</text>
+<path class="sch-w" d="M410 260 L388 260 L388 230"/>
+<path class="sch-w" d="M388 230 L388 218"/>
+<path class="sch-w" d="M388 202 L388 190"/>
+<path class="sch-w" d="M380 218 L396 218 L388 202 Z"/>
+<path class="sch-w" d="M380 202 L396 202"/>
+<path class="sch-w" d="M377 213 L367 205"/>
+<path class="sch-w" d="M367 210 L367 205 L372 205"/>
+<path class="sch-w" d="M377 205 L367 197"/>
+<path class="sch-w" d="M367 202 L367 197 L372 197"/>
+<path class="sch-w" d="M388 190 L388 170 L410 170"/>
+<path class="sch-w" d="M335 201 L335 229"/>
+<path class="sch-w" d="M345 180 L345 199 L335 209"/>
+<path class="sch-w" d="M345 250 L345 231 L335 221"/>
+<path class="sch-dot" d="M343 229 L336.64 226.88 L340.88 222.64 Z"/>
+<path class="sch-w" d="M300 180 L345 180"/>
+<path class="sch-w" d="M300 250 L345 250"/>
+<circle class="sch-dot" cx="650" cy="60" r="3"/>
+<path class="sch-w" d="M650 60 L650 175 L644 177.5 L656 182.5 L644 187.5 L656 192.5 L644 197.5 L656 202.5 L650 205 L650 320"/>
+<path class="sch-w" d="M650 320 L440 320 L440 260 L422 260"/>
+<path class="sch-w" d="M288 250 L270 250 L270 300"/>
+<path class="sch-w" d="M270 300 L270 310 L264 312.5 L276 317.5 L264 322.5 L276 327.5 L264 332.5 L276 337.5 L270 340 L270 350"/>
+<text class="sch-ref" x="254" y="323" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="254" y="336" text-anchor="end">680 Ω</text>
+<path class="sch-w" d="M270 350 L270 358"/>
+<path class="sch-w" d="M259 358 L281 358"/>
+<path class="sch-w" d="M263 363 L277 363"/>
+<path class="sch-w" d="M267 368 L273 368"/>
+<path class="sch-w" d="M288 180 L230 180"/>
+<circle class="sch-dot" cx="230" cy="180" r="3"/>
+<rect class="sch-ic" x="40" y="200" width="100" height="80" rx="3"/>
+<path class="sch-w" d="M140 220 L152 220"/>
+<text class="sch-pin" x="132" y="224" text-anchor="end">COMP</text>
+<path class="sch-w" d="M140 260 L152 260"/>
+<text class="sch-pin" x="132" y="264" text-anchor="end">VFB</text>
+<text class="sch-ictitle" x="90" y="244" text-anchor="middle">PWM</text>
+<path class="sch-w" d="M152 260 L230 260 L230 70"/>
+<path class="sch-w" d="M152 220 L170 220 L170 70"/>
+<circle class="sch-dot" cx="170" cy="140" r="3"/>
+<circle class="sch-dot" cx="230" cy="140" r="3"/>
+<path class="sch-w" d="M170 70 L196 70"/>
+<path class="sch-w" d="M230 70 L204 70"/>
+<path class="sch-w" d="M196 59 L196 81"/>
+<path class="sch-w" d="M204 59 L204 81"/>
+<text class="sch-ref" x="200" y="39" text-anchor="middle">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M170 140 L185 140 L187.5 134 L192.5 146 L197.5 134 L202.5 146 L207.5 134 L212.5 146 L215 140 L230 140"/>
+<text class="sch-ref" x="200" y="109" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+</svg>
