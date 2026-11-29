@@ -1,10 +1,10 @@
-// Drawing for the Silergy SY50307 GaN flyback controller: Figure 13 ("25W PD Charger Typical Application Circuit") of the datasheet.
+// Drawing for the Silergy SY22837 (also named SY50307) GaN flyback controller: Figure 13 ("25W PD Charger Typical Application Circuit") of the datasheet.
 // Designators are the datasheet's. Simplifications, stated in the page caption: the fuse FR1, input choke L1, Y capacitor CY1, the output load switch QS1,
 // the protocol IC US2 and the small RC parts in the secondary feedback network are not drawn; the R8/R9 pair is drawn as one resistor; the output
 // feedback is reduced to the optocoupler LED, its series resistor, the TLV431 and its divider. Winding polarity dots are not drawn.
 import { Sheet, refMarkup } from './lib.mjs';
 
-export function gaNFlyback({ id, part = 'SY50307' }) {
+export function gaNFlyback({ id, part = 'SY22837' }) {
   const s = new Sheet(1400, 700, {
     id,
     top: 20,

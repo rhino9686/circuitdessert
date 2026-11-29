@@ -33,7 +33,7 @@ import { esp32s3I2cWiring } from './designs-sy7t6xx.mjs';
 import { loadSwitchApplication } from './designs-sy6813c.mjs';
 import { flybackSsr } from './designs-sy23565.mjs';
 import { powerMux } from './designs-sy6862f.mjs';
-import { gaNFlyback } from './designs-sy50307.mjs';
+import { gaNFlyback } from './designs-sy22837.mjs';
 import { ssrFlybackDip7 } from './designs-sq38576.mjs';
 import { ssrFlyback24w } from './designs-sy50328.mjs';
 import { srLowSide } from './designs-sy52542.mjs';
@@ -304,7 +304,7 @@ const designs = {
     cin1: '47 µF', cin2: '10 µF', couts: ['10 µF'], cbs: '0.1 µF', cff: '47 pF', l: '2.2 µH', rh: '100 kΩ', rl: '22.1 kΩ', renh: '10 kΩ', renl: '1 MΩ',
   }),
   'sy6862f-schematic.svg': powerMux({ id: 'sy6862f', part: 'SY6862F' }),
-  'sy50307-schematic.svg': gaNFlyback({ id: 'sy50307', part: 'SY50307' }),
+  'sy22837-schematic.svg': gaNFlyback({ id: 'sy22837', part: 'SY22837' }),
   'sq38576a-schematic.svg': ssrFlybackDip7({ id: 'sq38576a', part: 'SQ38576A' }),
   'sq38576b-schematic.svg': ssrFlybackDip7({ id: 'sq38576b', part: 'SQ38576B' }),
   'sy50328-schematic.svg': ssrFlyback24w({ id: 'sy50328', part: 'SY50328/9' }),
