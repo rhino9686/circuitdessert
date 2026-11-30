@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 820 320" role="img" aria-labelledby="tps746-t tps746-d">
+<title id="tps746-t">TPS746 typical application circuit</title>
+<desc id="tps746-d">Typical application of the TPS746 adjustable LDO with power good, redrawn from Figure 50 of the datasheet. VIN feeds the IN pin, with an input capacitor CIN (2.2 µF) to ground. The enable pin EN is driven by a separate signal VEN. The OUT pin is the output VOUT, with an output capacitor COUT (2.2 µF) to ground. R1 runs from VOUT to the FB pin and R2 from FB to ground; they set VOUT = 0.55 V times (1 + R1 / R2). The open-drain PG pin has a pull-up resistor RPG to VOUT and is brought out as VPG. The GND pin goes to ground. The figure gives no resistor values.</desc>
+<rect class="sch-ic" x="250" y="100" width="150" height="200" rx="3"/>
+<path class="sch-w" d="M238 140 L250 140"/>
+<text class="sch-pin" x="258" y="144" text-anchor="start">IN</text>
+<path class="sch-w" d="M238 270 L250 270"/>
+<text class="sch-pin" x="258" y="274" text-anchor="start">EN</text>
+<path class="sch-w" d="M400 140 L412 140"/>
+<text class="sch-pin" x="392" y="144" text-anchor="end">OUT</text>
+<path class="sch-w" d="M400 190 L412 190"/>
+<text class="sch-pin" x="392" y="194" text-anchor="end">FB</text>
+<path class="sch-w" d="M400 270 L412 270"/>
+<text class="sch-pin" x="392" y="274" text-anchor="end">PG</text>
+<path class="sch-w" d="M325 300 L325 312"/>
+<text class="sch-pin" x="325" y="292" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="325" y="204" text-anchor="middle">TPS746</text>
+<path class="sch-flag" d="M50 140 L42 132 L4 132 L4 148 L42 148 Z"/>
+<text class="sch-net" x="23" y="144" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M50 140 L238 140"/>
+<circle class="sch-dot" cx="140" cy="140" r="3"/>
+<path class="sch-w" d="M140 140 L140 176"/>
+<path class="sch-w" d="M140 220 L140 184"/>
+<path class="sch-w" d="M129 176 L151 176"/>
+<path class="sch-w" d="M129 184 L151 184"/>
+<path class="sch-w" d="M140 220 L140 228"/>
+<path class="sch-w" d="M129 228 L151 228"/>
+<path class="sch-w" d="M133 233 L147 233"/>
+<path class="sch-w" d="M137 238 L143 238"/>
+<text class="sch-ref" x="124" y="178" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="124" y="191" text-anchor="end">2.2 µF</text>
+<path class="sch-flag" d="M50 270 L42 262 L4 262 L4 278 L42 278 Z"/>
+<text class="sch-net" x="23" y="274" text-anchor="middle">VEN</text>
+<path class="sch-w" d="M50 270 L238 270"/>
+<path class="sch-w" d="M412 140 L760 140"/>
+<path class="sch-flag" d="M760 140 L768 132 L806 132 L806 148 L768 148 Z"/>
+<text class="sch-net" x="787" y="144" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="490" cy="140" r="3"/>
+<path class="sch-w" d="M490 140 L490 150 L484 152.5 L496 157.5 L484 162.5 L496 167.5 L484 172.5 L496 177.5 L490 180 L490 190"/>
+<text class="sch-ref" x="506" y="163" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M412 190 L490 190"/>
+<circle class="sch-dot" cx="490" cy="190" r="3"/>
+<path class="sch-w" d="M490 190 L490 197.5 L484 200 L496 205 L484 210 L496 215 L484 220 L496 225 L490 227.5 L490 235"/>
+<path class="sch-w" d="M490 235 L490 243"/>
+<path class="sch-w" d="M479 243 L501 243"/>
+<path class="sch-w" d="M483 248 L497 248"/>
+<path class="sch-w" d="M487 253 L493 253"/>
+<text class="sch-ref" x="506" y="210" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<circle class="sch-dot" cx="590" cy="140" r="3"/>
+<path class="sch-w" d="M590 140 L590 190 L584 192.5 L596 197.5 L584 202.5 L596 207.5 L584 212.5 L596 217.5 L590 220 L590 270"/>
+<text class="sch-ref" x="606" y="203" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<circle class="sch-dot" cx="680" cy="140" r="3"/>
+<path class="sch-w" d="M680 140 L680 176"/>
+<path class="sch-w" d="M680 220 L680 184"/>
+<path class="sch-w" d="M669 176 L691 176"/>
+<path class="sch-w" d="M669 184 L691 184"/>
+<path class="sch-w" d="M680 220 L680 228"/>
+<path class="sch-w" d="M669 228 L691 228"/>
+<path class="sch-w" d="M673 233 L687 233"/>
+<path class="sch-w" d="M677 238 L683 238"/>
+<text class="sch-ref" x="696" y="178" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="696" y="191" text-anchor="start">2.2 µF</text>
+<path class="sch-w" d="M412 270 L760 270"/>
+<circle class="sch-dot" cx="590" cy="270" r="3"/>
+<path class="sch-flag" d="M760 270 L768 262 L806 262 L806 278 L768 278 Z"/>
+<text class="sch-net" x="787" y="274" text-anchor="middle">VPG</text>
+<path class="sch-w" d="M325 312 L325 320"/>
+<path class="sch-w" d="M325 320 L325 328"/>
+<path class="sch-w" d="M314 328 L336 328"/>
+<path class="sch-w" d="M318 333 L332 333"/>
+<path class="sch-w" d="M322 338 L328 338"/>
+</svg>

@@ -39,6 +39,9 @@ import { ssrFlyback24w } from './designs-sy50328.mjs';
 import { srLowSide } from './designs-sy52542.mjs';
 import { pdInterface } from './designs-sy23435.mjs';
 import { supplyPoweredSenseAmp } from './designs-sq52104.mjs';
+import { ldoAdjustablePg } from './designs-tps746.mjs';
+import { buckTps62850 } from './designs-tps62850.mjs';
+import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
 import { ssdPmicApplication } from './designs-sy70202k.mjs';
@@ -335,6 +338,15 @@ const designs = {
     cin1: '47 µF', cin2: '10 µF', cin3: '0.1 µF', couts: ['22 µF', '22 µF', '22 µF'], cbs: '0.1 µF', cvcc: '2.2 µF', cff: '220 pF', rff: '1 kΩ',
     l: '4.7 µH', rh: '100 kΩ', rl: '13.7 kΩ', renh: '10 kΩ', renl: '1 MΩ', rpg: '100 kΩ',
   }),
+  'tps746-schematic.svg': ldoAdjustablePg({ id: 'tps746', part: 'TPS746' }),
+  'tps628501-q1-schematic.svg': buckTps62850({ id: 'tps628501-q1', part: 'TPS62850x-Q1' }),
+  'ads1118-schematic.svg': thermocoupleTwoChannel({ id: 'ads1118', part: 'ADS1118' }),
+  'ina216-schematic.svg': supplyPoweredSenseAmp({
+    id: 'ina216', part: 'INA216', gain: '25, 50, 100 or 200 V/V', rsense: '', rref: 'RSHUNT', cbypass: null, outNote: '',
+    desc: 'Typical application of the INA216 current-shunt monitor, redrawn from Figure 18 of the datasheet. A shunt resistor RSHUNT sits in the high-side current path, between the supply (1.8 V to 5.5 V, which is also the common-mode voltage) and the load. ' +
+      'The supply side of the shunt goes to the IN+ pin and the load side to the IN- pin. The part has no separate supply pin: IN+ also powers it. The GND pin is grounded, and the OUT pin gives the shunt voltage times the gain (25, 50, 100 or 200 V/V by version), referred to ground. The figure gives no component values and draws no bypass capacitor.',
+  }),
+  'ina230-schematic.svg': powerMonitor1Ch({ id: 'ina230', part: 'INA230', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

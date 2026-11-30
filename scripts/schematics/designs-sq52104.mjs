@@ -3,12 +3,12 @@
 // the positive sense input and the supply, so the 1.8-5.5 V rail being monitored powers it. Designators and values follow its BOM list.
 import { Sheet } from './lib.mjs';
 
-export function supplyPoweredSenseAmp({ id, part, gain = '200 V/V', rsense = '10 mΩ', cbypass = '100 nF', vin = '1.8–5.5 V' }) {
+export function supplyPoweredSenseAmp({ id, part, gain = '200 V/V', rsense = '10 mΩ', cbypass = '100 nF', vin = '1.8–5.5 V', desc, outNote = 'to the ADC', rref = 'RSENSE' }) {
   const s = new Sheet(700, 290, {
     top: 40,
     id,
     title: `${part} reference circuit`,
-    desc:
+    desc: desc ??
       `Application schematic of the ${part} current-sense amplifier (gain ${gain}), redrawn from the datasheet. ` +
       `A ${rsense} sense resistor RSENSE sits in the high-side current path, between the supply (${vin}) and the load. ` +
       `The supply side of RSENSE goes to the IN+ pin and the load side to the IN- pin. ` +
@@ -30,14 +30,14 @@ export function supplyPoweredSenseAmp({ id, part, gain = '200 V/V', rsense = '10
   const rs = 170;
   s.port(60, yPlus, 'IN+', 'in').wire([60, yPlus], [lx, yPlus]).text(66, yPlus - 14, `${vin} supply`, { cls: 'sch-net', anchor: 'start' });
   s.port(60, yMinus, 'IN−', 'in').wire([60, yMinus], [lx, yMinus]).text(66, yMinus + 22, 'to the load', { cls: 'sch-net', anchor: 'start' });
-  s.dot(rs, yPlus).dot(rs, yMinus).resistor(rs, yPlus, rs, yMinus).label(rs, 175, 'RSENSE', rsense, 'right');
+  s.dot(rs, yPlus).dot(rs, yMinus).resistor(rs, yPlus, rs, yMinus).label(rs, 175, rref, rsense, 'right');
 
   // ---- bypass capacitor from the IN+ node to ground, drawn above the line as in the datasheet
   const cx = 240;
-  s.dot(cx, yPlus).capacitor(cx, yPlus, cx, 96).groundUp(cx, 96).label(cx, 100, 'CBYPASS', cbypass, 'left');
+  if (cbypass) s.dot(cx, yPlus).capacitor(cx, yPlus, cx, 96).groundUp(cx, 96).label(cx, 100, 'CBYPASS', cbypass, 'left');
 
   // ---- output and ground
-  s.wire([rx, yPlus], [560, yPlus]).port(560, yPlus, 'OUT', 'out').text(560 + 52, yPlus - 14, 'to the ADC', { cls: 'sch-net', anchor: 'end' });
+  s.wire([rx, yPlus], [560, yPlus]).port(560, yPlus, 'OUT', 'out').text(560 + 52, yPlus - 14, outNote, { cls: 'sch-net', anchor: 'end' });
   s.wire([rx, yMinus], [520, yMinus]).ground(520, yMinus);
   return s;
 }

@@ -110,7 +110,7 @@ export function illustrationQuad(pk) {
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">leads ${rng(pk.leadWidth)} wide, ${rng(pk.leadLength)} long</text>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">exposed pad ${rng(pk.epSquare)} square</text>`);
   // panel B: footprint
-  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (our pads)</text>`);
+  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (${pk.padsFromDatasheet ? 'recommended pads' : 'our pads'})</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -b)}" y="${Y(-b)}" width="${n(b * 2 * S)}" height="${n(b * 2 * S)}" rx="4"/>`);
   for (const q of pads) {
     o.push(`<rect class="pk-pad" x="${X(bx, q.x - q.w / 2)}" y="${Y(q.y - q.h / 2)}" width="${n(q.w * S)}" height="${n(q.h * S)}" rx="${n(Math.min(q.w, q.h) * S * 0.25)}"/>`);
