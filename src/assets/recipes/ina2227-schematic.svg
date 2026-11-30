@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 1000 490" role="img" aria-labelledby="ina2227-t ina2227-d">
+<title id="ina2227-t">INA2227 typical application circuit</title>
+<desc id="ina2227-d">Typical application of the INA2227 dual-channel I2C power monitor, redrawn from Figure 8-3 of the datasheet. Channel 1 senses on the high side: the channel 1 bus voltage goes to the VBUS1 pin and to IN+1, a shunt resistor lies between IN+1 and IN-1, and Load 1 hangs from IN-1 to ground. Channel 2 senses on the low side: the channel 2 bus voltage goes to Load 2 and to the VBUS2 pin, the load's ground side goes to IN+2, and a shunt resistor lies between IN+2 and IN-2, which is grounded. The supply (1.7 to 5.5 V) feeds VS, which has a 0.1 microfarad bypass capacitor CBYPASS to ground, and EN is tied to VS. SDA, SCL and ALERT each have a pull-up resistor to VS, and A0 and A1 are brought out as open terminals for strapping. GND goes to ground. The two DNC balls are not drawn, and the figure gives no values for the shunts or the pull-ups.</desc>
+<rect class="sch-ic" x="300" y="170" width="260" height="250" rx="3"/>
+<path class="sch-w" d="M288 230 L300 230"/>
+<text class="sch-pin" x="308" y="234" text-anchor="start">VBUS2</text>
+<path class="sch-w" d="M288 290 L300 290"/>
+<text class="sch-pin" x="308" y="294" text-anchor="start">IN+2</text>
+<path class="sch-w" d="M288 350 L300 350"/>
+<text class="sch-pin" x="308" y="354" text-anchor="start">IN−2</text>
+<path class="sch-w" d="M560 230 L572 230"/>
+<text class="sch-pin" x="552" y="234" text-anchor="end">SDA</text>
+<path class="sch-w" d="M560 270 L572 270"/>
+<text class="sch-pin" x="552" y="274" text-anchor="end">SCL</text>
+<path class="sch-w" d="M560 310 L572 310"/>
+<text class="sch-pin" x="552" y="314" text-anchor="end">ALERT</text>
+<path class="sch-w" d="M560 350 L572 350"/>
+<text class="sch-pin" x="552" y="354" text-anchor="end">A0</text>
+<path class="sch-w" d="M560 390 L572 390"/>
+<text class="sch-pin" x="552" y="394" text-anchor="end">A1</text>
+<path class="sch-w" d="M340 158 L340 170"/>
+<text class="sch-pin" x="340" y="186" text-anchor="middle">VBUS1</text>
+<path class="sch-w" d="M390 158 L390 170"/>
+<text class="sch-pin" x="390" y="186" text-anchor="middle">IN+1</text>
+<path class="sch-w" d="M440 158 L440 170"/>
+<text class="sch-pin" x="440" y="186" text-anchor="middle">IN−1</text>
+<path class="sch-w" d="M490 158 L490 170"/>
+<text class="sch-pin" x="490" y="186" text-anchor="middle">EN</text>
+<path class="sch-w" d="M540 158 L540 170"/>
+<text class="sch-pin" x="540" y="186" text-anchor="middle">VS</text>
+<path class="sch-w" d="M430 420 L430 432"/>
+<text class="sch-pin" x="430" y="412" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="430" y="299" text-anchor="middle">INA2227</text>
+<path class="sch-flag" d="M100 90 L92 82 L54 82 L54 98 L92 98 Z"/>
+<text class="sch-net" x="73" y="94" text-anchor="middle">Ch1 VBUS</text>
+<path class="sch-w" d="M100 90 L390 90"/>
+<circle class="sch-dot" cx="340" cy="90" r="3"/>
+<path class="sch-w" d="M340 90 L340 158"/>
+<circle class="sch-dot" cx="390" cy="90" r="3"/>
+<path class="sch-w" d="M390 90 L390 158"/>
+<path class="sch-w" d="M390 90 L400 90 L402.5 84 L407.5 96 L412.5 84 L417.5 96 L422.5 84 L427.5 96 L430 90 L440 90"/>
+<text class="sch-ref" x="431" y="66" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SHUNT1</tspan></text>
+<circle class="sch-dot" cx="440" cy="90" r="3"/>
+<path class="sch-w" d="M440 90 L440 158"/>
+<path class="sch-w" d="M440 90 L500 90"/>
+<rect class="sch-ic" x="500" y="72" width="80" height="36" rx="3"/>
+<text class="sch-ref" x="540" y="94" text-anchor="middle">Load 1</text>
+<path class="sch-w" d="M580 90 L620 90 L620 108"/>
+<path class="sch-w" d="M620 108 L620 116"/>
+<path class="sch-w" d="M609 116 L631 116"/>
+<path class="sch-w" d="M613 121 L627 121"/>
+<path class="sch-w" d="M617 126 L623 126"/>
+<path class="sch-flag" d="M100 190 L92 182 L54 182 L54 198 L92 198 Z"/>
+<text class="sch-net" x="73" y="194" text-anchor="middle">Ch2 VBUS</text>
+<path class="sch-w" d="M100 190 L250 190"/>
+<circle class="sch-dot" cx="170" cy="190" r="3"/>
+<path class="sch-w" d="M170 190 L170 215"/>
+<path class="sch-w" d="M250 190 L250 230 L288 230"/>
+<rect class="sch-ic" x="140" y="215" width="60" height="40" rx="3"/>
+<text class="sch-ref" x="170" y="239" text-anchor="middle">Load 2</text>
+<path class="sch-w" d="M170 255 L170 290"/>
+<circle class="sch-dot" cx="170" cy="290" r="3"/>
+<path class="sch-w" d="M170 290 L288 290"/>
+<path class="sch-w" d="M170 290 L170 295"/>
+<path class="sch-w" d="M170 295 L170 305 L164 307.5 L176 312.5 L164 317.5 L176 322.5 L164 327.5 L176 332.5 L170 335 L170 345"/>
+<text class="sch-ref" x="186" y="318" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SHUNT2</tspan></text>
+<path class="sch-w" d="M170 345 L170 350"/>
+<circle class="sch-dot" cx="170" cy="350" r="3"/>
+<path class="sch-w" d="M170 350 L288 350"/>
+<path class="sch-w" d="M170 350 L170 385"/>
+<path class="sch-w" d="M170 385 L170 393"/>
+<path class="sch-w" d="M159 393 L181 393"/>
+<path class="sch-w" d="M163 398 L177 398"/>
+<path class="sch-w" d="M167 403 L173 403"/>
+<path class="sch-w" d="M490 158 L490 140"/>
+<path class="sch-w" d="M540 158 L540 140"/>
+<path class="sch-w" d="M490 140 L860 140"/>
+<circle class="sch-dot" cx="540" cy="140" r="3"/>
+<circle class="sch-dot" cx="490" cy="140" r="3"/>
+<circle class="sch-dot" cx="620" cy="140" r="3"/>
+<path class="sch-w" d="M620 140 L620 124"/>
+<path class="sch-w" d="M620 100 L620 116"/>
+<path class="sch-w" d="M609 124 L631 124"/>
+<path class="sch-w" d="M609 116 L631 116"/>
+<path class="sch-w" d="M620 100 L620 108"/>
+<path class="sch-w" d="M609 108 L631 108"/>
+<path class="sch-w" d="M613 113 L627 113"/>
+<path class="sch-w" d="M617 118 L623 118"/>
+<text class="sch-ref" x="636" y="118" text-anchor="start">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="636" y="131" text-anchor="start">0.1 µF</text>
+<path class="sch-flag" d="M860 140 L868 132 L906 132 L906 148 L868 148 Z"/>
+<text class="sch-net" x="887" y="144" text-anchor="middle">VS 1.7–5.5 V</text>
+<path class="sch-w" d="M572 230 L745 230 A5 5 0 0 1 755 230 L815 230 A5 5 0 0 1 825 230 L900 230"/>
+<path class="sch-w" d="M572 270 L815 270 A5 5 0 0 1 825 270 L900 270"/>
+<path class="sch-w" d="M572 310 L900 310"/>
+<circle class="sch-dot" cx="680" cy="140" r="3"/>
+<path class="sch-w" d="M680 140 L680 160"/>
+<path class="sch-w" d="M680 160 L680 167.5 L674 170 L686 175 L674 180 L686 185 L674 190 L686 195 L680 197.5 L680 205"/>
+<path class="sch-w" d="M680 205 L680 230"/>
+<circle class="sch-dot" cx="680" cy="230" r="3"/>
+<circle class="sch-dot" cx="750" cy="140" r="3"/>
+<path class="sch-w" d="M750 140 L750 160"/>
+<path class="sch-w" d="M750 160 L750 167.5 L744 170 L756 175 L744 180 L756 185 L744 190 L756 195 L750 197.5 L750 205"/>
+<path class="sch-w" d="M750 205 L750 270"/>
+<circle class="sch-dot" cx="750" cy="270" r="3"/>
+<circle class="sch-dot" cx="820" cy="140" r="3"/>
+<path class="sch-w" d="M820 140 L820 160"/>
+<path class="sch-w" d="M820 160 L820 167.5 L814 170 L826 175 L814 180 L826 185 L814 190 L826 195 L820 197.5 L820 205"/>
+<path class="sch-w" d="M820 205 L820 310"/>
+<circle class="sch-dot" cx="820" cy="310" r="3"/>
+<text class="sch-ref" x="696" y="183" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SDA</tspan></text>
+<text class="sch-ref" x="766" y="183" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SCL</tspan></text>
+<text class="sch-ref" x="836" y="183" text-anchor="start">R<tspan class="sch-sub" dy="2.5">ALERT</tspan></text>
+<path class="sch-flag" d="M900 230 L908 222 L946 222 L946 238 L908 238 Z"/>
+<text class="sch-net" x="927" y="234" text-anchor="middle">SDA</text>
+<path class="sch-flag" d="M900 270 L908 262 L946 262 L946 278 L908 278 Z"/>
+<text class="sch-net" x="927" y="274" text-anchor="middle">SCL</text>
+<path class="sch-flag" d="M900 310 L908 302 L946 302 L946 318 L908 318 Z"/>
+<text class="sch-net" x="927" y="314" text-anchor="middle">ALERT</text>
+<path class="sch-w" d="M572 350 L900 350"/>
+<path class="sch-flag" d="M900 350 L908 342 L946 342 L946 358 L908 358 Z"/>
+<text class="sch-net" x="927" y="354" text-anchor="middle">A0</text>
+<path class="sch-w" d="M572 390 L900 390"/>
+<path class="sch-flag" d="M900 390 L908 382 L946 382 L946 398 L908 398 Z"/>
+<text class="sch-net" x="927" y="394" text-anchor="middle">A1</text>
+<path class="sch-w" d="M430 432 L430 470"/>
+<path class="sch-w" d="M430 470 L430 478"/>
+<path class="sch-w" d="M419 478 L441 478"/>
+<path class="sch-w" d="M423 483 L437 483"/>
+<path class="sch-w" d="M427 488 L433 488"/>
+</svg>

@@ -44,6 +44,7 @@ import { buckTps62850 } from './designs-tps62850.mjs';
 import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
 import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator, loadSwitchBasic } from './designs-ti-batch3.mjs';
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
+import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
 import { powerMonitorAccum } from './designs-sy24657.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
@@ -369,6 +370,9 @@ const designs = {
   'ina231-schematic.svg': powerMonitor1Ch({ id: 'ina231', part: 'INA231', figs: 'Figure 9-3', cbypass: '0.1 µF', busPin: 'BUS', busRange: '0–28 V', ncNote: 'NC (balls B2 and C2) are left floating, as the pin table says' }),
   'tps22915c-schematic.svg': loadSwitchBasic({ id: 'tps22915c', part: 'TPS22915C' }),
   'lm4050-n-q1-schematic.svg': shuntRegulator({ id: 'lm4050-n-q1', part: 'LM4050-N-Q1', fig: 'Figure 8-1', cout: true }),
+  'ina2227-schematic.svg': dualMonitorYbj({ id: 'ina2227', part: 'INA2227' }),
+  'ina3221-schematic.svg': tripleMonitorRgv({ id: 'ina3221', part: 'INA3221' }),
+  'ads1018-schematic.svg': thermocoupleTwoChannel({ id: 'ads1018', part: 'ADS1018' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
