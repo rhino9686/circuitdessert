@@ -194,7 +194,7 @@ function illustration(pk) {
   o.push(`<circle class="pk-dot" cx="${X(ax, -bw + 0.3)}" cy="${Y(-bl + 0.3)}" r="9"/>`);
   o.push(`<text class="pk-n" x="${n(ax + (-bw + 0.3) * S + Math.max(0.2 * S, 14))}" y="${n(cy + (-bl + 0.3) * S + 5)}">pin 1</text>`);
   // length dimension (along the body) on the left
-  const dx = ax - (span + 0.62) * S;
+  const dx = il.dimX ?? ax - (span + 0.62) * S; // dimX: fixed x for the rotated length label when the leads push it off the drawing
   o.push(`<path class="pk-dim" d="M${n(dx)} ${Y(-bl)}V${Y(bl)}M${n(dx - 5)} ${Y(-bl)}h10M${n(dx - 5)} ${Y(bl)}h10"/>`);
   o.push(`<text class="pk-n" transform="translate(${n(dx - 8)} ${cy}) rotate(-90)" text-anchor="middle">${rng(pk.body.length)}</text>`);
   // width and lead span below
@@ -348,7 +348,7 @@ function illustrationDualNoLead(pk) {
     o.push(`<text class="pk-t" x="${X(ax, side * (bw + 0.12))}" y="${n(cy + p.y * S + 4.5)}" text-anchor="${side < 0 ? 'end' : 'start'}">${p.num}</text>`);
   }
   o.push(`<circle class="pk-dot" cx="${X(ax, -bw + 0.3)}" cy="${Y(-bl + 0.3)}" r="7"/>`);
-  const dx = ax - (bw + 0.7) * S;
+  const dx = pk.illustration?.dimX ?? ax - (bw + 0.7) * S;
   o.push(`<path class="pk-dim" d="M${n(dx)} ${Y(-bl)}V${Y(bl)}M${n(dx - 5)} ${Y(-bl)}h10M${n(dx - 5)} ${Y(bl)}h10"/>`);
   o.push(`<text class="pk-n" transform="translate(${n(dx - 8)} ${cy}) rotate(-90)" text-anchor="middle">${rng(pk.body.length)}</text>`);
   const by = cy + (bl + 0.3) * S;

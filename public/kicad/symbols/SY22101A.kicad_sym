@@ -2,7 +2,7 @@
   (symbol "SY22101A" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY22101A" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:TSOT-23-6" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=4754&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "Boost LED driver, 2.5-5.5 V input, drives an LED string up to about 37 V, current set by one resistor (0.2 V / R1), 1 MHz, 1 A switch, PWM dimming, TSOT23-6" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "led driver boost white led backlight pwm dimming SY22101A TSOT23-6" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))

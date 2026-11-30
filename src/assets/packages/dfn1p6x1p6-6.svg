@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="DFN1.6×1.6-6 package contacts and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-lead{fill:var(--cd-muted)}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dim{stroke:var(--cd-muted);stroke-width:1.2;fill:none}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package contacts, seen from above</text>
+<rect class="pk-body" x="85" y="90" width="160" height="160" rx="4"/>
+<polygon class="pk-lead" points="147.5,120 182.5,120 182.5,220 147.5,220"/>
+<rect class="pk-lead" x="85" y="109" width="30" height="22"/>
+<text class="pk-t" x="73" y="124.5" text-anchor="end">1</text>
+<rect class="pk-lead" x="85" y="159" width="30" height="22"/>
+<text class="pk-t" x="73" y="174.5" text-anchor="end">2</text>
+<rect class="pk-lead" x="85" y="209" width="30" height="22"/>
+<text class="pk-t" x="73" y="224.5" text-anchor="end">3</text>
+<rect class="pk-lead" x="215" y="209" width="30" height="22"/>
+<text class="pk-t" x="257" y="224.5" text-anchor="start">4</text>
+<rect class="pk-lead" x="215" y="159" width="30" height="22"/>
+<text class="pk-t" x="257" y="174.5" text-anchor="start">5</text>
+<rect class="pk-lead" x="215" y="109" width="30" height="22"/>
+<text class="pk-t" x="257" y="124.5" text-anchor="start">6</text>
+<circle class="pk-dot" cx="115" cy="120" r="7"/>
+<path class="pk-dim" d="M24 90V250M19 90h10M19 250h10"/>
+<text class="pk-n" transform="translate(16 170) rotate(-90)" text-anchor="middle">1.50–1.70</text>
+<path class="pk-dim" d="M85 280H245M85 275v10M245 275v10"/>
+<text class="pk-n" x="165" y="298" text-anchor="middle">body 1.50–1.70</text>
+<text class="pk-n" x="165" y="316" text-anchor="middle">contacts 0.25–0.35 long, 0.17–0.27 wide</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (land pattern)</text>
+<rect class="pk-out" x="360" y="90" width="160" height="160" rx="4"/>
+<polygon class="pk-pad" points="422.5,120 457.5,120 457.5,220 422.5,220"/>
+<text class="pk-t" x="440" y="174.5" text-anchor="middle" style="fill:var(--cd-on-accent)">7</text>
+<rect class="pk-pad" x="325" y="105" width="70" height="30" rx="7.5"/>
+<text class="pk-t" x="313" y="124.5" text-anchor="end">1</text>
+<rect class="pk-pad" x="325" y="155" width="70" height="30" rx="7.5"/>
+<text class="pk-t" x="313" y="174.5" text-anchor="end">2</text>
+<rect class="pk-pad" x="325" y="205" width="70" height="30" rx="7.5"/>
+<text class="pk-t" x="313" y="224.5" text-anchor="end">3</text>
+<rect class="pk-pad" x="485" y="205" width="70" height="30" rx="7.5"/>
+<text class="pk-t" x="567" y="224.5" text-anchor="start">4</text>
+<rect class="pk-pad" x="485" y="155" width="70" height="30" rx="7.5"/>
+<text class="pk-t" x="567" y="174.5" text-anchor="start">5</text>
+<rect class="pk-pad" x="485" y="105" width="70" height="30" rx="7.5"/>
+<text class="pk-t" x="567" y="124.5" text-anchor="start">6</text>
+<path class="pk-dim" d="M360 250H520M360 245v10M520 245v10"/>
+<text class="pk-n" x="440" y="268" text-anchor="middle">1.60 between pad rows</text>
+<text class="pk-n" x="440" y="286" text-anchor="middle">pads 0.70 × 0.30, pitch 0.50</text>
+<text class="pk-n" x="440" y="304" text-anchor="middle">exposed pad 1.00 × 0.35</text>
+</svg>

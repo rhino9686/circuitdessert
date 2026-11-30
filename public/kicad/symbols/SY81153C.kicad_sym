@@ -2,7 +2,7 @@
   (symbol "SY81153C" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY81153C" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:SOT-563" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=6048&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "4-18 V input, 3 A synchronous buck converter, 1.2 MHz constant on-time, adjustable output from a 0.6 V reference, SOT563" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "buck converter synchronous step-down regulator 3A SY81153C SY81153C1 SY81153B SOT563" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))

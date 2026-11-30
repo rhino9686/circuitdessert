@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 356" role="img" aria-label="SOT563 package top view and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-lead{fill:var(--cd-muted)}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dim{stroke:var(--cd-muted);stroke-width:1.2;fill:none}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 14px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="99" y="72" width="132" height="176" rx="4"/>
+<rect class="pk-lead" x="77" y="92.9" width="22" height="24.2"/>
+<rect class="pk-lead" x="231" y="92.9" width="22" height="24.2"/>
+<text class="pk-t" x="63.8" y="110" text-anchor="end">1</text>
+<text class="pk-t" x="266.2" y="110">6</text>
+<rect class="pk-lead" x="77" y="147.9" width="22" height="24.2"/>
+<rect class="pk-lead" x="231" y="147.9" width="22" height="24.2"/>
+<text class="pk-t" x="63.8" y="165" text-anchor="end">2</text>
+<text class="pk-t" x="266.2" y="165">5</text>
+<rect class="pk-lead" x="77" y="202.9" width="22" height="24.2"/>
+<rect class="pk-lead" x="231" y="202.9" width="22" height="24.2"/>
+<text class="pk-t" x="63.8" y="220" text-anchor="end">3</text>
+<text class="pk-t" x="266.2" y="220">4</text>
+<circle class="pk-dot" cx="132" cy="105" r="9"/>
+<text class="pk-n" x="154" y="110">pin 1</text>
+<path class="pk-dim" d="M24 72V248M19 72h10M19 248h10"/>
+<text class="pk-n" transform="translate(16 160) rotate(-90)" text-anchor="middle">1.50–1.70</text>
+<path class="pk-dim" d="M99 281H231M99 276v10M231 276v10"/>
+<text class="pk-n" x="165" y="299" text-anchor="middle">body 1.10–1.30</text>
+<text class="pk-n" x="165" y="317" text-anchor="middle">lead tip to tip 1.50–1.70</text>
+<text class="pk-n" x="165" y="335" text-anchor="middle">lead width 0.17–0.27</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="374" y="72" width="132" height="176" rx="4"/>
+<rect class="pk-pad" x="319" y="88.5" width="77" height="33" rx="8.25"/>
+<text class="pk-t" x="357.5" y="110" text-anchor="middle" style="fill:var(--cd-on-accent)">1</text>
+<rect class="pk-pad" x="319" y="143.5" width="77" height="33" rx="8.25"/>
+<text class="pk-t" x="357.5" y="165" text-anchor="middle" style="fill:var(--cd-on-accent)">2</text>
+<rect class="pk-pad" x="319" y="198.5" width="77" height="33" rx="8.25"/>
+<text class="pk-t" x="357.5" y="220" text-anchor="middle" style="fill:var(--cd-on-accent)">3</text>
+<rect class="pk-pad" x="484" y="198.5" width="77" height="33" rx="8.25"/>
+<text class="pk-t" x="522.5" y="220" text-anchor="middle" style="fill:var(--cd-on-accent)">4</text>
+<rect class="pk-pad" x="484" y="143.5" width="77" height="33" rx="8.25"/>
+<text class="pk-t" x="522.5" y="165" text-anchor="middle" style="fill:var(--cd-on-accent)">5</text>
+<rect class="pk-pad" x="484" y="88.5" width="77" height="33" rx="8.25"/>
+<text class="pk-t" x="522.5" y="110" text-anchor="middle" style="fill:var(--cd-on-accent)">6</text>
+<path class="pk-dim" d="M357.5 283.2H522.5M357.5 278.2v10M522.5 278.2v10"/>
+<text class="pk-n" x="440" y="301.2" text-anchor="middle">1.50 between pad centres</text>
+<path class="pk-dim" d="M440 160V215M435 160h10M435 215h10"/>
+<text class="pk-n" x="448" y="191.5">0.50</text>
+<text class="pk-n" x="440" y="319.2" text-anchor="middle">pads 0.70 × 0.30 mm</text>
+</svg>

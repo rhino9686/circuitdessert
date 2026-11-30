@@ -2,11 +2,11 @@
   (symbol "SQ52201QDQ" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 16.51 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SQ52201QDQ" (id 1) (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:QFN-16_3x3mm_P0.5mm_EP1.65x1.65mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=6487&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "Bus voltage and current monitor with I2C and alert output, 2.7-5.5 V supply, QFN3x3-16" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "current monitor power monitor i2c shunt SQ52201 QFN3x3-16" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "QFN*3x3*16*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "QFN-16_3x3mm_P0.5mm_EP1.65x1.65mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SQ52201QDQ_0_1"
       (rectangle (start -10.16 12.7) (end 10.16 -12.7) (stroke (width 0.254) (type default)) (fill (type background)))
     )

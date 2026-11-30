@@ -5,7 +5,7 @@ export const LIB = 'circuitdessert'; // KiCad library nickname used in symbol Fo
 
 // Two-row gull-wing packages with `pinsPerSide` pins per side (3 by default: the SOT23-6 family) and an optional exposed pad.
 // KiCad orientation: pin 1 top left, pins 1..n down the left side, n+1..2n up the right side. x is across the body, y along it.
-// `illustration` (optional) sets the drawing's scale in px per mm, panel centre y, right panel centre x and width.
+// `illustration` (optional) sets the drawing's scale in px per mm, panel centre y, right panel centre x, width and dimX (fixed x of the rotated length label).
 export const PACKAGES = {
   'sot23-6': {
     name: 'SOT23-6',
@@ -410,6 +410,115 @@ export const PACKAGES = {
     pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
     courtyardMargin: 0.25,
     illustration: { scale: 100, captionB: ['pads ⌀0.23, mask opening up to ⌀0.33 (all ours)', 'paste 0.25 square, R0.05 (ours)', 'non-solder-mask-defined pads'] },
+  },
+  // TSOT23-6 from the SY21034 datasheet (Silergy Rev 1.0, page 14). Pin 1 at the bottom left of the datasheet's top view, pins 1-3 along the bottom: the footprint is that view turned 90 degrees clockwise, so pin 1 is
+  // top left, pins 1-3 down the left side and 4-6 up the right (KiCad orientation).
+  'tsot23-6': {
+    name: 'TSOT23-6',
+    file: 'TSOT-23-6',
+    descr: 'TSOT23-6 (Silergy), 0.95 mm pitch, 1.0 mm maximum height; pad layout from the SY21034 datasheet (Rev 1.0, page 14)',
+    tags: 'TSOT23-6 TSOT-23-6 SOT-23-6 SY21034',
+    source: { part: 'SY21034', revision: 'Rev 1.0', page: 14 },
+    pitch: 0.95,
+    // Recommended pad layout (reference only), page 14: the 2.40 dimension runs between the pad-row centre lines; each pad is 1.00 long (across the body) by 0.60 wide at 0.95 pitch (1.90 between the outer pads' centres).
+    rowCentres: 2.4,
+    pad: { long: 1.0, wide: 0.6 },
+    // Package outline, page 14. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows; the lead span is the printed 2.70-3.00 across the rows.
+    body: { length: { min: 2.8, max: 3.1 }, width: { min: 1.5, max: 1.7 }, height: { max: 1.0 } },
+    leadSpan: { min: 2.7, max: 3.0 },
+    leadWidth: { min: 0.3, max: 0.5 },
+    footLength: { min: 0.3, max: 0.6 },
+    courtyardMargin: 0.25,
+  },
+  // SOT563 from the SY81153C outline screenshot (Silergy; the document is not identified, see the page). Pin 1 at the top left of the top view, pins 1-3 down the left side and 4-6 up the right: no turning.
+  'sot563': {
+    name: 'SOT563',
+    file: 'SOT-563',
+    descr: 'SOT563 (Silergy), 0.5 mm pitch, 1.6 x 1.2 mm body; pad layout from the SY81153C package outline drawing (document and page not identified)',
+    tags: 'SOT563 SOT-563 SY81153C',
+    source: { part: 'SY81153C', revision: 'not identified', page: 13 },
+    pitch: 0.5,
+    // Recommended PCB layout (reference only): 2.20 overall across the two pad rows (outer edges), each pad 0.70 long (across the body) by 0.30 wide at 0.50 pitch. Rows are 2.20 - 0.70 = 1.50 apart centre to centre (ours).
+    rowCentres: 1.5,
+    pad: { long: 0.7, wide: 0.3 },
+    // Package outline. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows; 1.50-1.70 across is the lead tip to lead tip span, 1.10-1.30 the body.
+    body: { length: { min: 1.5, max: 1.7 }, width: { min: 1.1, max: 1.3 }, height: { min: 0.52, max: 0.6 } },
+    leadSpan: { min: 1.5, max: 1.7 },
+    leadWidth: { min: 0.17, max: 0.27 },
+    footLength: { min: 0.2, max: 0.4 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, dimX: 24 },
+  },
+  // DFN1.6x1.6-6 from the SY81152 outline screenshot (Silergy). Pin 1 at the bottom left of the top view, pins 1-3 along the bottom, so the footprint is that view turned 90 degrees clockwise: pin 1 top left, 1-3 down the left, 4-6 up the right.
+  // The exposed pad is numbered after the last lead (ours; the symbol's EP pin is 7).
+  'dfn1p6x1p6-6': {
+    kind: 'dual-nolead',
+    name: 'DFN1.6×1.6-6',
+    file: 'DFN-6_1.6x1.6mm_P0.5mm_EP1.0x0.35mm',
+    descr: 'DFN1.6x1.6-6 (Silergy), 0.5 mm pitch, 1.6 x 1.6 mm body, 1.0 x 0.35 mm exposed pad; land pattern from the SY81152 package outline and PCB layout drawing',
+    tags: 'DFN1.6x1.6-6 DFN-6 SY81152 SY81153',
+    source: { part: 'SY81152', revision: 'Rev 1.0 (May 2026)', page: 13 },
+    pitch: 0.5,
+    pinsPerSide: 3,
+    // Recommended PCB layout (reference only): rows 1.60 apart centre to centre (the dimension's extension lines run to the pad centres), pads 0.70 long (across the body) by 0.30 wide at 0.50 pitch,
+    // exposed pad 1.00 along the rows by 0.35 across.
+    rowCentres: 1.6,
+    pad: { long: 0.7, wide: 0.3 },
+    padRadius: 0.075, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 1.5, max: 1.7 }, width: { min: 1.5, max: 1.7 }, height: { min: 0.5, max: 0.6 } },
+    leadWidth: { min: 0.17, max: 0.27 },
+    leadLength: { min: 0.25, max: 0.35 },
+    // Exposed pad: a plain rectangle on the land pattern. The package's own pad is 0.95-1.05 by 0.30-0.40 with one cut corner, drawn as a plain rectangle at the midpoints (ours).
+    thermal: { num: '7', along: 1.0, across: 0.35, centre: 1.0, finger: 0.35, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.0, across: 0.35 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, dimX: 24 },
+  },
+  // SOT-23 (3 leads) from the SQ82550 datasheet (Silergy Rev 1.0, page 15). The datasheet has the outline but no land pattern: the pads are ours, the same size and row spacing as the SOT23-6 page.
+  // KiCad orientation: pin 1 top left, pin 2 bottom left, pin 3 at the middle of the right side. In the datasheet's top view pin 1 is at the bottom left, pin 2 at the bottom right and pin 3 at the top middle, so the footprint is
+  // that view turned 90 degrees clockwise. The six-slot scheme keeps slots 1 and 3 on the left (pins 1 and 2) and slot 5 on the right (pin 3).
+  'sot23': {
+    name: 'SOT-23',
+    file: 'SOT-23-3',
+    descr: 'SOT-23 (3 leads), 0.95 mm pitch, 1.2 mm maximum height; outline from the SQ82550 datasheet (Rev 1.0, page 15), pads ours',
+    tags: 'SOT-23 SOT23 SOT-23-3 TO-236 SQ82550',
+    source: { part: 'SQ82550', revision: 'Rev 1.0 (February 2, 2024)', page: 15 },
+    pitch: 0.95,
+    missing: ['2', '4', '6'],
+    padNumbers: { '3': '2', '5': '3' },
+    // No land pattern in the datasheet. Pads: 1.00 long by 0.60 wide with the rows 2.40 apart centre to centre, the numbers the SOT23-6 page uses (ours).
+    rowCentres: 2.4,
+    pad: { long: 1.0, wide: 0.6 },
+    // Package outline, page 15. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows; 2.20-2.64 is the lead tip to lead tip span across the rows.
+    body: { length: { min: 2.7, max: 3.1 }, width: { min: 1.15, max: 1.45 }, height: { max: 1.2 } },
+    leadSpan: { min: 2.2, max: 2.64 },
+    leadWidth: { min: 0.28, max: 0.52 },
+    footLength: { min: 0.25, max: 0.6 },
+    courtyardMargin: 0.25,
+  },
+  // QFN3x3-16 from the SQ52201QDQ datasheet (Silergy Rev 1.0, page 19). Four pads per side at 0.50 pitch; pin 1 top left, then counter-clockwise (assumed: the datasheet text does not give the numbering direction),
+  // exposed pad numbered 17 (ours, as on the symbol).
+  'qfn3x3-16': {
+    layout: 'quad',
+    name: 'QFN3×3-16',
+    file: 'QFN-16_3x3mm_P0.5mm_EP1.65x1.65mm',
+    descr: 'QFN3x3-16 (Silergy), 0.5 mm pitch, 3 x 3 mm body, 1.65 x 1.65 mm exposed pad; land pattern from the SQ52201QDQ datasheet (Rev 1.0, page 19), exposed pad chamfer omitted',
+    tags: 'QFN3x3-16 QFN-16 SQ52201QDQ',
+    source: { part: 'SQ52201QDQ', revision: 'Rev 1.0', page: 19 },
+    pitch: 0.5,
+    padsPerSide: 4,
+    // Package outline, page 19. Ranges as printed; the body is square.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.35, max: 0.45 },
+    epSquare: { min: 1.6, max: 1.7 },
+    // Recommended PCB layout (reference only), checked on the rendered page: 3.70 overall, pads 0.80 long by 0.30 wide at 0.50 pitch (so their centres are 1.45 from the middle), exposed pad 1.65 square.
+    pad: { long: 0.8, wide: 0.3, centre: 1.45 },
+    ep: { size: 1.65 },
+    padNote: 'exposed pad chamfer not drawn',
+    courtyardMargin: 0.25,
+    illustration: { scale: 60 },
   },
   'to263-5': {
     layout: 'to-tab',
@@ -2151,9 +2260,9 @@ export const SYMBOLS = {
       { number: "F3", name: "BBGND", type: "power_in", side: "bottom", pos: 5.08 },
     ],
   },
-  // SY81152 has the same pinout and package, so this one symbol serves both. Pin numbers and names are from the datasheet's pin table and pinout (top view). BS is the bootstrap pin, 0.1 uF to LX. The exposed pad is listed as EP, not connected, and is not numbered in the table; 7 is ours. Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // SY81152 has the same pinout and package, so this one symbol serves both. Pin numbers and names are from the datasheet's pin table and pinout (top view). BS is the bootstrap pin, 0.1 uF to LX. The exposed pad is listed as EP, not connected, and is not numbered in the table; 7 is ours. Layout and pin types are ours. The footprint is the DFN1.6x1.6-6 package page's, built from the SY81152's outline and PCB layout; this part's own drawing has not been compared.
   "SY81153": {
-    fpFilter: "DFN1.6x1.6-6*",
+    package: "dfn1p6x1p6-6",
     half: 5.08,
     description: "4.5-18 V input synchronous buck regulator, adjustable output from a 0.6 V reference, DFN1.6x1.6-6",
     keywords: "buck converter synchronous step-down regulator SY81152 SY81153 DFN1.6x1.6-6",
@@ -2229,9 +2338,9 @@ export const SYMBOLS = {
       { number: "B4", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
     ],
   },
-  // Pins 6, 7, 8, 14, 15 and 16 are all NC (no internal connection). The exposed pad can be connected to ground or left floating, and is not numbered in the pin table; 17 is ours. ALERT and SDA are open drain. Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // Pins 6, 7, 8, 14, 15 and 16 are all NC (no internal connection). The exposed pad can be connected to ground or left floating, and is not numbered in the pin table; 17 is ours. ALERT and SDA are open drain. Layout and pin types are ours. The footprint is the QFN3x3-16 package page's, built from this datasheet's recommended PCB layout (page 19); the pin numbering direction is assumed.
   "SQ52201QDQ": {
-    fpFilter: "QFN*3x3*16*",
+    package: "qfn3x3-16",
     body: { halfW: 10.16, halfH: 12.7 },
     description: "Bus voltage and current monitor with I2C and alert output, 2.7-5.5 V supply, QFN3x3-16",
     keywords: "current monitor power monitor i2c shunt SQ52201 QFN3x3-16",
@@ -2256,9 +2365,9 @@ export const SYMBOLS = {
       { number: "16", name: "NC", type: "passive", side: "top", pos: 7.62 },
     ],
   },
-  // One symbol serves all four output-voltage versions, which share a pinout. Pin 3 must be left floating or connected to pin 2. Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // One symbol serves all four output-voltage versions, which share a pinout. Pin 3 must be left floating or connected to pin 2. Layout and pin types are ours. The footprint is the SOT-23 package page's, built from this datasheet's outline (page 15); its pads are ours.
   "SQ82550": {
-    fpFilter: "SOT-23*",
+    package: "sot23",
     half: 5.08,
     description: "Precision shunt voltage reference, SQ82550AOT 5 V, BAOT 4.096 V, CAOT 3.3 V, DAOT 2.5 V, SOT-23",
     keywords: "shunt voltage reference precision SQ82550 SOT-23",
@@ -2286,9 +2395,9 @@ export const SYMBOLS = {
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (SOT563, top view). The pins have the same names and numbers as the SY81153's, which is in a DFN, but this package has no exposed pad. BS is the bootstrap pin, 0.1 uF to LX. Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // Pin numbers and names are from the datasheet's pin table and pinout (SOT563, top view). The pins have the same names and numbers as the SY81153's, which is in a DFN, but this package has no exposed pad. BS is the bootstrap pin, 0.1 uF to LX. Layout and pin types are ours. The footprint is the SOT563 package page's, built from the SY81153C's drawing; this part's own drawing has not been compared.
   "SY81154U": {
-    fpFilter: "SOT-563*",
+    package: "sot563",
     half: 5.08,
     description: "Synchronous buck regulator, adjustable output from a 0.6 V reference, SOT563",
     keywords: "buck converter synchronous step-down regulator SY81154U SOT563",
@@ -2469,9 +2578,9 @@ export const SYMBOLS = {
       { numbers: { 'dfn3x3-14': '15' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (TSOT23-6, top view), Rev 1.0. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. Layout and pin types are ours. No footprint is linked: this site has not compared this package drawing with any footprint here.
+  // Pin numbers and names are from the datasheet's pin table and pinout (TSOT23-6, top view), Rev 1.0. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. Layout and pin types are ours. The footprint is the TSOT23-6 package page's, built from this datasheet's recommended PCB layout (page 14).
   "SY21034": {
-    fpFilter: "TSOT-23-6*",
+    package: "tsot23-6",
     half: 5.08,
     description: "0.6 A asynchronous buck converter, 4.5-100 V input, constant off-time peak current control at about 200 kHz, adjustable output from a 0.6 V reference, TSOT23-6",
     keywords: "buck converter step-down high voltage 100V asynchronous SY21034 TSOT23-6",
@@ -2485,9 +2594,9 @@ export const SYMBOLS = {
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (TSOT23-6, top view), Rev 1.0. EN/PWM is one pin, enable and PWM dimming input. OVP is the over-voltage sense input. LX is passive because it is a switching node. Layout and pin types are ours. No footprint is linked: this site has not compared this package drawing with any footprint here.
+  // Pin numbers and names are from the datasheet's pin table and pinout (TSOT23-6, top view), Rev 1.0. EN/PWM is one pin, enable and PWM dimming input. OVP is the over-voltage sense input. LX is passive because it is a switching node. Layout and pin types are ours. The footprint is the TSOT23-6 package page's, built from the SY21034 datasheet's layout; this datasheet's own drawing has not been compared.
   "SY22101A": {
-    fpFilter: "TSOT-23-6*",
+    package: "tsot23-6",
     half: 5.08,
     description: "Boost LED driver, 2.5-5.5 V input, drives an LED string up to about 37 V, current set by one resistor (0.2 V / R1), 1 MHz, 1 A switch, PWM dimming, TSOT23-6",
     keywords: "led driver boost white led backlight pwm dimming SY22101A TSOT23-6",
@@ -2537,9 +2646,9 @@ export const SYMBOLS = {
       { number: "4", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the pin table and pinout (SOT563, top view) of the SY81153C1/SY81153B datasheet, which the SY81153C page does not cite; they are the same as the SY81153's (DFN1.6x1.6-6) and the SY81154U's, minus the DFN's exposed pad. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor. LX is passive because it is a switching node. Layout and pin types are ours. No footprint is linked: this site has no SOT563 package page.
+  // Pin numbers and names are from the pin table and pinout (SOT563, top view) of the SY81153C1/SY81153B datasheet, which the SY81153C page does not cite; they are the same as the SY81153's (DFN1.6x1.6-6) and the SY81154U's, minus the DFN's exposed pad. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor. LX is passive because it is a switching node. Layout and pin types are ours. The footprint is the SOT563 package page's, built from this part's outline and PCB layout drawing (source document not identified).
   "SY81153C": {
-    fpFilter: "SOT-563*",
+    package: "sot563",
     half: 5.08,
     description: "4-18 V input, 3 A synchronous buck converter, 1.2 MHz constant on-time, adjustable output from a 0.6 V reference, SOT563",
     keywords: "buck converter synchronous step-down regulator 3A SY81153C SY81153C1 SY81153B SOT563",

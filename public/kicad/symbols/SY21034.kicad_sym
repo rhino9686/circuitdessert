@@ -2,7 +2,7 @@
   (symbol "SY21034" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY21034" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:TSOT-23-6" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=3651&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "0.6 A asynchronous buck converter, 4.5-100 V input, constant off-time peak current control at about 200 kHz, adjustable output from a 0.6 V reference, TSOT23-6" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "buck converter step-down high voltage 100V asynchronous SY21034 TSOT23-6" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
