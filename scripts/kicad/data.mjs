@@ -4343,4 +4343,38 @@ export const SYMBOLS = {
       { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from the pin configuration (Figure 4, LinkSwitch-TN2 Rev. Q, page 2): D package (SO-8C) 1 BP/M, 2 FB, 4 D, 5-8 S; pin 3 is absent. Layout and pin types are ours (same layout as LNK562DN).
+  LNK3205D: {
+    package: 'so-8c',
+    half: 7.62,
+    description: 'Off-line switcher for buck, buck-boost and flyback, 725 V MOSFET, 375 mA current limit, 66 kHz, ON/OFF control, auto-restart, self-biased, SO-8C',
+    keywords: 'off-line switcher buck buck-boost flyback linkswitch-tn2 ac-dc non-isolated',
+    datasheet: 'https://www.power.com/design-support/data-sheets/linkswitch-tn2-data-sheet',
+    pins: [
+      { number: '2', name: 'FB', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'BP/M', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'D', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'S', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '6', name: 'S', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'S', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin configuration (Figure 4, LinkSwitch-TN2 Rev. Q, page 2): D package (SO-8C) 1 BP/M, 2 FB, 4 D, 5-8 S; pin 3 is absent. Layout and pin types are ours (same layout as LNK562DN).
+  LNK3202D: {
+    package: 'so-8c',
+    half: 7.62,
+    description: 'Off-line switcher for buck, buck-boost and flyback, 725 V MOSFET, 136 mA current limit, 66 kHz, ON/OFF control, auto-restart, self-biased, SO-8C',
+    keywords: 'off-line switcher buck buck-boost flyback linkswitch-tn2 ac-dc non-isolated',
+    datasheet: 'https://www.power.com/design-support/data-sheets/linkswitch-tn2-data-sheet',
+    pins: [
+      { number: '2', name: 'FB', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'BP/M', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'D', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'S', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '6', name: 'S', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'S', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
 };
