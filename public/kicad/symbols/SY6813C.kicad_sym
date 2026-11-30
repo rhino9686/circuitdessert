@@ -2,11 +2,11 @@
   (symbol "SY6813C" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY6813C" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:CSP-6_1.5x1mm_Layout2x3_P0.5mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=6334&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "3 A load switch, 1.2-5.5 V, 22 mOhm typical on-resistance, slew-rate controlled turn-on, 50 ohm output discharge, CSP1.5x1-6" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "load switch power switch slew rate output discharge SY6813C CSP1.5x1-6" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "WLCSP-6*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "CSP-6_1.5x1mm_Layout2x3_P0.5mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SY6813C_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )

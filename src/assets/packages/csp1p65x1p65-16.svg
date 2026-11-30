@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 365" role="img" aria-label="CSP1.65×1.65-16 package, balls seen from above, and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-lead{fill:var(--cd-muted);fill-opacity:.55}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-mask{fill:none;stroke:var(--cd-faint);stroke-width:1;stroke-dasharray:3 2}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, balls seen from above</text>
+<rect class="pk-body" x="83" y="93" width="164" height="164" rx="4"/>
+<circle class="pk-dot" cx="99" cy="109" r="4"/>
+<circle class="pk-lead" cx="105" cy="115" r="13.25"/>
+<circle class="pk-lead" cx="145" cy="115" r="13.25"/>
+<circle class="pk-lead" cx="185" cy="115" r="13.25"/>
+<circle class="pk-lead" cx="225" cy="115" r="13.25"/>
+<circle class="pk-lead" cx="105" cy="155" r="13.25"/>
+<circle class="pk-lead" cx="145" cy="155" r="13.25"/>
+<circle class="pk-lead" cx="185" cy="155" r="13.25"/>
+<circle class="pk-lead" cx="225" cy="155" r="13.25"/>
+<circle class="pk-lead" cx="105" cy="195" r="13.25"/>
+<circle class="pk-lead" cx="145" cy="195" r="13.25"/>
+<circle class="pk-lead" cx="185" cy="195" r="13.25"/>
+<circle class="pk-lead" cx="225" cy="195" r="13.25"/>
+<circle class="pk-lead" cx="105" cy="235" r="13.25"/>
+<circle class="pk-lead" cx="145" cy="235" r="13.25"/>
+<circle class="pk-lead" cx="185" cy="235" r="13.25"/>
+<circle class="pk-lead" cx="225" cy="235" r="13.25"/>
+<text class="pk-t" x="71" y="120" text-anchor="end">A</text>
+<text class="pk-t" x="71" y="160" text-anchor="end">B</text>
+<text class="pk-t" x="71" y="200" text-anchor="end">C</text>
+<text class="pk-t" x="71" y="240" text-anchor="end">D</text>
+<text class="pk-t" x="105" y="83" text-anchor="middle">1</text>
+<text class="pk-t" x="145" y="83" text-anchor="middle">2</text>
+<text class="pk-t" x="185" y="83" text-anchor="middle">3</text>
+<text class="pk-t" x="225" y="83" text-anchor="middle">4</text>
+<text class="pk-n" x="165" y="285" text-anchor="middle">body 1.600–1.680 × 1.600–1.680</text>
+<text class="pk-n" x="165" y="303" text-anchor="middle">4 × 4 balls, 0.40 pitch</text>
+<text class="pk-n" x="165" y="321" text-anchor="middle">ball ⌀0.23–0.29, height 0.18–0.24</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended land pattern)</text>
+<rect class="pk-out" x="358" y="93" width="164" height="164" rx="4"/>
+<circle class="pk-mask" cx="380" cy="115" r="16.5"/>
+<circle class="pk-pad" cx="380" cy="115" r="11.5"/>
+<circle class="pk-mask" cx="420" cy="115" r="16.5"/>
+<circle class="pk-pad" cx="420" cy="115" r="11.5"/>
+<circle class="pk-mask" cx="460" cy="115" r="16.5"/>
+<circle class="pk-pad" cx="460" cy="115" r="11.5"/>
+<circle class="pk-mask" cx="500" cy="115" r="16.5"/>
+<circle class="pk-pad" cx="500" cy="115" r="11.5"/>
+<circle class="pk-mask" cx="380" cy="155" r="16.5"/>
+<circle class="pk-pad" cx="380" cy="155" r="11.5"/>
+<circle class="pk-mask" cx="420" cy="155" r="16.5"/>
+<circle class="pk-pad" cx="420" cy="155" r="11.5"/>
+<circle class="pk-mask" cx="460" cy="155" r="16.5"/>
+<circle class="pk-pad" cx="460" cy="155" r="11.5"/>
+<circle class="pk-mask" cx="500" cy="155" r="16.5"/>
+<circle class="pk-pad" cx="500" cy="155" r="11.5"/>
+<circle class="pk-mask" cx="380" cy="195" r="16.5"/>
+<circle class="pk-pad" cx="380" cy="195" r="11.5"/>
+<circle class="pk-mask" cx="420" cy="195" r="16.5"/>
+<circle class="pk-pad" cx="420" cy="195" r="11.5"/>
+<circle class="pk-mask" cx="460" cy="195" r="16.5"/>
+<circle class="pk-pad" cx="460" cy="195" r="11.5"/>
+<circle class="pk-mask" cx="500" cy="195" r="16.5"/>
+<circle class="pk-pad" cx="500" cy="195" r="11.5"/>
+<circle class="pk-mask" cx="380" cy="235" r="16.5"/>
+<circle class="pk-pad" cx="380" cy="235" r="11.5"/>
+<circle class="pk-mask" cx="420" cy="235" r="16.5"/>
+<circle class="pk-pad" cx="420" cy="235" r="11.5"/>
+<circle class="pk-mask" cx="460" cy="235" r="16.5"/>
+<circle class="pk-pad" cx="460" cy="235" r="11.5"/>
+<circle class="pk-mask" cx="500" cy="235" r="16.5"/>
+<circle class="pk-pad" cx="500" cy="235" r="11.5"/>
+<circle class="pk-dot" cx="346" cy="81" r="4"/>
+<text class="pk-t" x="346" y="120" text-anchor="end">A</text>
+<text class="pk-t" x="346" y="160" text-anchor="end">B</text>
+<text class="pk-t" x="346" y="200" text-anchor="end">C</text>
+<text class="pk-t" x="346" y="240" text-anchor="end">D</text>
+<text class="pk-t" x="380" y="83" text-anchor="middle">1</text>
+<text class="pk-t" x="420" y="83" text-anchor="middle">2</text>
+<text class="pk-t" x="460" y="83" text-anchor="middle">3</text>
+<text class="pk-t" x="500" y="83" text-anchor="middle">4</text>
+<text class="pk-n" x="440" y="285" text-anchor="middle">pads ⌀0.23, mask opening up to ⌀0.33 (all ours)</text>
+<text class="pk-n" x="440" y="303" text-anchor="middle">paste 0.25 square, R0.05 (ours)</text>
+<text class="pk-n" x="440" y="321" text-anchor="middle">non-solder-mask-defined pads</text>
+</svg>

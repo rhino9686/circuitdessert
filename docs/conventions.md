@@ -106,7 +106,7 @@ How it works (lookups such as pins, versions, register maps and power modes are 
 
 `npm run kicad` (`scripts/kicad/build.mjs`, data in `scripts/kicad/data.mjs`) writes the footprints (`public/kicad/footprints/circuitdessert.pretty/`), the symbols (`public/kicad/symbols/<PART>.kicad_sym`) and the package illustrations (`src/assets/packages/<slug>.svg`). KiCad 7 formats, all committed, and the tree must stay clean after running it. A part's `kicad_symbol: <PART>.kicad_sym` adds a download row (one file per part, which may hold several symbols). A new layout must leave the other packages' output byte-identical.
 
-Supported layouts: two-row gull-wing (`pinsPerSide`, optional `thermalPad`, `missing`, `pad.ratio`); `kind: 'dual-nolead'` (VSON/SON, comb-shaped exposed pad); `layout: 'quad'` in `quad.mjs` (QFN/LFCSP); `layout: 'dip-th'` and `layout: 'sip-th'` in `tht.mjs`. CSP, SOT563, larger LQFPs and ball-grid packages would each need a new layout.
+Supported layouts: two-row gull-wing (`pinsPerSide`, optional `thermalPad`, `missing`, `pad.ratio`); `kind: 'dual-nolead'` (VSON/SON, comb-shaped exposed pad); `layout: 'quad'` in `quad.mjs` (QFN/LFCSP); `layout: 'dip-th'` and `layout: 'sip-th'` in `tht.mjs`; `layout: 'bga'` in `bga.mjs` (DSBGA/WCSP/CSP ball grids; `pad` takes metal, mask margin and paste sizes, and `illustration.captionB` replaces the footprint caption when those are ours); `layout: 'pads'` in `pads.mjs` (an explicit pad list in mm from the top-left of the land-pattern extent, for irregular patterns; a `poly` pad is a custom polygon and a `stacked` pad is copper over another pad's shape). SOT563 and larger LQFPs would each need a new layout.
 
 ### Footprint conventions
 

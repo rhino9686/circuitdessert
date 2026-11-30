@@ -290,6 +290,127 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 80 },
   },
+  // SOT363 (SC-70-6) from the SY24641/SY24642/SY24647 datasheet (Silergy Rev. 1.0). KiCad orientation: pin 1 top left, pins 1-3 down the left side, 4-6 up the right side (the datasheet's drawing is turned 90 degrees).
+  'sot363': {
+    name: 'SOT363',
+    file: 'SOT-363_SC-70-6_P0.65mm',
+    descr: 'SOT363 (SC-70-6), 0.65 mm pitch, pad layout from the SY24642 datasheet (Rev 1.0, page 11)',
+    tags: 'SOT363 SOT-363 SC-70-6 SY24642',
+    source: { part: 'SY24642', revision: 'Rev 1.0', page: 11 },
+    pitch: 0.65,
+    // Recommended PCB layout (reference only), page 11: rows 1.95 apart centre to centre (the dimension runs to the pad centres); each pad is 0.85 long (across the body) by 0.35 wide.
+    rowCentres: 1.95,
+    pad: { long: 0.85, wide: 0.35 },
+    // Package outline, page 11. Ranges as printed; `nom` is the midpoint, used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 2.0, max: 2.2 }, width: { min: 1.15, max: 1.35 }, height: { max: 1.1 } },
+    leadSpan: { min: 2.15, max: 2.45 },
+    leadWidth: { min: 0.15, max: 0.35 },
+    footLength: { min: 0.26, max: 0.46 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, bx: 500, width: 660 },
+  },
+  // DFN2x2-8 from the SY20011 datasheet (Silergy Rev. 1.0). KiCad orientation: pin 1 top left, pins 1-4 down the left side, 5-8 up the right side, so the datasheet's land-pattern view is turned
+  // 90 degrees; the exposed pad is numbered after the last lead (ours), as the pin table has no row for it.
+  'dfn2x2-8': {
+    kind: 'dual-nolead',
+    name: 'DFN2×2-8',
+    file: 'DFN-8_2x2mm_P0.5mm_EP1.7x0.9mm',
+    descr: 'DFN2x2-8 (Silergy), 0.5 mm pitch, 2 x 2 mm body, 1.7 x 0.9 mm exposed pad; land pattern from the SY20011 datasheet (Rev. 1.0, page 13)',
+    tags: 'DFN2x2-8 DFN-8 SY20011',
+    source: { part: 'SY20011', revision: 'Rev. 1.0', page: 13 },
+    pitch: 0.5,
+    pinsPerSide: 4,
+    // Recommended PCB layout (reference only), page 13: 2.40 is the span over the outer edges of the two pad rows (the dimension lines stop at the pad edges), pads 0.50 long (across the body)
+    // by 0.30 wide (along the row) at 0.50 pitch, exposed pad 1.70 along the rows by 0.90 across. Rows 1.90 apart centre to centre = 2.40 less one pad length (ours).
+    rowCentres: 1.9,
+    pad: { long: 0.5, wide: 0.3 },
+    padRadius: 0.075, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, page 13. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.2, max: 0.4 },
+    // Exposed pad: a plain rectangle on the land pattern. The package's own pad is 1.40-1.70 along the rows by 0.60-1.10 across with one cut corner; drawn as a plain rectangle at the midpoints of those ranges (ours).
+    thermal: { num: '9', along: 1.7, across: 0.9, centre: 1.7, finger: 0.9, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.55, across: 0.85 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80 },
+  },
+  // QFN2x3-14 from the SY21219 datasheet (Silergy Rev. 1.0). `layout: 'pads'` (pads.mjs): the recommended land pattern is irregular, so its pads are listed one by one, in mm from the
+  // top-left corner of the 2.7 x 3.7 extent, x right and y down, as the datasheet draws it (a view from above, pin 1 top left): pins 1-4 down the left side (1 and 10 are 1.6 long), 5-7 along the bottom,
+  // 8-11 up the right side and 12-14 back along the top; pins 11 to 14 (all GND) are one merged copper shape. Dimensions printed on the drawing: 2.7, 3.7, 0.4 pitch, 0.2 pad width, 0.8 and 1.6 pad length,
+  // 0.55 finger length, 1.15 and 1.85 for the merged pad, 0.8 from the middle of its right-hand bar to the middle of pin 10; the other positions follow from the 0.4 pitch and from the drawing at 330 px/mm.
+  'qfn2x3-14': {
+    layout: 'pads',
+    name: 'QFN2×3-14',
+    file: 'QFN-14_2x3mm_P0.4mm_SY21219',
+    descr: 'QFN2x3-14 (Silergy), 0.4 mm pitch, 2 x 3 mm body, merged GND pad for pins 11 to 14; land pattern from the SY21219 datasheet (Rev. 1.0, page 18)',
+    tags: 'QFN2x3-14 QFN-14 SY21219',
+    source: { part: 'SY21219', revision: 'Rev. 1.0', page: 18 },
+    extent: { width: 2.7, height: 3.7 },
+    // Package outline, page 18 (top and front views). Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 1.9, max: 2.1 }, length: { min: 2.9, max: 3.1 }, height: { min: 0.65, max: 0.85 } },
+    pads: [
+      { num: '1', rect: [0, 1.35, 1.6, 1.55], lab: 'l' },
+      { num: '2', rect: [0, 1.75, 0.8, 1.95], lab: 'l' },
+      { num: '3', rect: [0, 2.15, 0.8, 2.35], lab: 'l' },
+      { num: '4', rect: [0, 2.55, 0.8, 2.75], lab: 'l' },
+      { num: '5', rect: [0.85, 2.9, 1.05, 3.7], lab: 'b' },
+      { num: '6', rect: [1.25, 2.9, 1.45, 3.7], lab: 'b' },
+      { num: '7', rect: [1.65, 2.9, 1.85, 3.7], lab: 'b' },
+      { num: '8', rect: [1.9, 2.55, 2.7, 2.75], lab: 'r' },
+      { num: '9', rect: [1.9, 2.15, 2.7, 2.35], lab: 'r' },
+      { num: '10', rect: [1.1, 1.75, 2.7, 1.95], lab: 'r' },
+      // pins 11 to 14: one copper shape (pin 11 is its right-hand bar, 12 to 14 the three fingers on the top edge, right to left). Pad 11 is the whole shape; 12 to 14 are stacked on its fingers.
+      { num: '11', poly: [[0.85, 0], [1.05, 0], [1.05, 0.55], [1.25, 0.55], [1.25, 0], [1.45, 0], [1.45, 0.55], [1.65, 0.55], [1.65, 0], [1.85, 0], [1.85, 0.95], [2.7, 0.95], [2.7, 1.15], [0.85, 1.15]], anchor: [2.6, 1.05], lab: 'r' },
+      { num: '12', rect: [1.65, 0, 1.85, 0.55], stacked: true, lab: 't' },
+      { num: '13', rect: [1.25, 0, 1.45, 0.55], stacked: true, lab: 't' },
+      { num: '14', rect: [0.85, 0, 1.05, 0.55], stacked: true, lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 70, captionB: ['pads 0.20 wide at 0.40 pitch; 1 and 10 are 1.6 long', 'pins 11 to 14 are one copper shape', 'extent 2.7 × 3.7'] },
+  },
+  // CSP1.5x1-6 (Silergy WLCSP) from the SY6813C datasheet (Rev. 1.0). `layout: 'bga'`. Ball A1 top left, rows A-C down the page, columns 1-2 left to right.
+  'csp1p5x1-6': {
+    layout: 'bga',
+    name: 'CSP1.5×1-6',
+    file: 'CSP-6_1.5x1mm_Layout2x3_P0.5mm',
+    descr: 'CSP1.5x1-6 (Silergy WLCSP), 0.5 mm pitch, 2 x 3 ball grid, 1.0 x 1.5 mm die; pad diameter from the SY6813C datasheet (Rev. 1.0, page 6), mask and paste openings ours',
+    tags: 'CSP1.5x1-6 WLCSP-6 CSP-6 BGA-6 SY6813C',
+    source: { part: 'SY6813C', revision: 'Rev. 1.0', page: 6 },
+    pitch: 0.5,
+    cols: 2,
+    rows: 3,
+    // Package outline, page 6: width across the two columns, length along the three rows, ranges as printed. Ball diameter 0.300-0.340 and ball height 0.215-0.255 as printed; overall height 0.525-0.635 (body 0.310-0.380).
+    body: { width: { min: 0.95, max: 1.05 }, length: { min: 1.45, max: 1.55 }, height: { min: 0.525, max: 0.635 } },
+    ball: { min: 0.3, max: 0.34 },
+    ballHeight: { min: 0.215, max: 0.255 },
+    // Recommended PCB layout, page 6: pads of 0.350 diameter at 0.500 pitch. The datasheet gives no mask or paste opening: ours are a 0.04 mm mask margin (0.07 mm of mask left between openings)
+    // and a 0.30 square paste aperture with R0.05 corners, the shape used on the DSBGA-30 footprint.
+    pad: { metal: 0.35, maskMargin: 0.04, paste: 0.3, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, captionB: ['pads ⌀0.35 (datasheet)', 'mask opening up to ⌀0.43, paste 0.30 square (ours)', 'non-solder-mask-defined pads'] },
+  },
+  // CSP1.65x1.65-16 (Silergy WLCSP) from the SY87004 datasheet (Rev. 1.0A); the SY87004A drawing is the same. `layout: 'bga'`. Ball A1 top left, rows A-D down the page, columns 1-4 left to right.
+  'csp1p65x1p65-16': {
+    layout: 'bga',
+    name: 'CSP1.65×1.65-16',
+    file: 'CSP-16_1.65x1.65mm_Layout4x4_P0.4mm',
+    descr: 'CSP1.65x1.65-16 (Silergy WLCSP), 0.4 mm pitch, 4 x 4 ball grid, 1.6 mm square die; outline from the SY87004 datasheet (Rev. 1.0A, page 14), pad, mask and paste openings ours',
+    tags: 'CSP1.65x1.65-16 WLCSP-16 CSP-16 BGA-16 SY87004 SY87004A',
+    source: { part: 'SY87004', revision: 'Rev. 1.0A', page: 14 },
+    pitch: 0.4,
+    cols: 4,
+    rows: 4,
+    // Package outline, page 14 (SY87004A page 15): die 1.600-1.680 square, ball diameter 0.235-0.295, ball height 0.180-0.240, overall height 0.500-0.600, as printed.
+    body: { width: { min: 1.6, max: 1.68 }, length: { min: 1.6, max: 1.68 }, height: { min: 0.5, max: 0.6 } },
+    ball: { min: 0.235, max: 0.295 },
+    ballHeight: { min: 0.18, max: 0.24 },
+    // The datasheet has no land pattern (its layout page is a board photo). The pad, mask and paste are ours, the numbers the DSBGA-30 footprint uses for a 0.23-0.27 ball on the same 0.4 pitch (TI's example, BQ25190):
+    // 0.23 copper, 0.05 mask margin (0.07 mm of mask left between openings), 0.25 square paste aperture with R0.05 corners. To be replaced by a community or vendor land pattern when one is available.
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, captionB: ['pads ⌀0.23, mask opening up to ⌀0.33 (all ours)', 'paste 0.25 square, R0.05 (ours)', 'non-solder-mask-defined pads'] },
+  },
   'to263-5': {
     layout: 'to-tab',
     name: 'TO263-5',
@@ -2241,9 +2362,9 @@ export const SYMBOLS = {
       { number: "3", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // One symbol serves SY24641, SY24642 and SY24647: they share one datasheet and one pin table (SOT363, top view), Rev 1.0; change the Value field for the other two. REF is the reference voltage input. CSP goes to the supply side of the shunt and CSN to the load side. Layout and pin types are ours. No footprint is linked: this site has no SOT363 package page.
+  // One symbol serves SY24641, SY24642 and SY24647: they share one datasheet and one pin table (SOT363, top view), Rev 1.0; change the Value field for the other two. REF is the reference voltage input. CSP goes to the supply side of the shunt and CSN to the load side. Layout and pin types are ours. The footprint is the SOT363 package page's, with the same pad numbers.
   "SY24642": {
-    fpFilter: "SOT-363*",
+    package: "sot363",
     half: 5.08,
     description: "High- or low-side current-sense amplifier, fixed gain 100 V/V, -0.3 to 26 V common mode, 3-5.5 V supply, SOT363 (SY24641 and SY24647 have the same pinout)",
     keywords: "current sense amplifier shunt high side low side SY24641 SY24642 SY24647 SOT363",
@@ -2257,9 +2378,9 @@ export const SYMBOLS = {
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the pin table and pinout (DFN2x2-8, top view) of the SY20011 datasheet, Rev 1.0. The pinout labels the exposed pad "Paddle" and the pin table has no row for it, so EP is 9 (ours) and passive. PG is open-drain. OUT is the output sense pin, so it is passive. LX is passive because it is a switching node. SY20011B (its own datasheet) is not compared. Layout and pin types are ours. No footprint is linked: this site has no DFN2x2-8 package page.
+  // Pin numbers and names are from the pin table and pinout (DFN2x2-8, top view) of the SY20011 datasheet, Rev 1.0. The pinout labels the exposed pad "Paddle" and the pin table has no row for it, so EP is 9 (ours) and passive. PG is open-drain. OUT is the output sense pin, so it is passive. LX is passive because it is a switching node. SY20011B (its own datasheet) is not compared. Layout and pin types are ours. The footprint is the DFN2x2-8 package page's, with the same pad numbers.
   "SY20011": {
-    fpFilter: "DFN-8_2x2mm*",
+    package: "dfn2x2-8",
     half: 5.08,
     description: "500 mA synchronous buck converter, 2.5-5.5 V input, 1 MHz constant on-time, 400 nA deep standby, power-good, DFN2x2-8",
     keywords: "buck converter step-down synchronous low quiescent current standby SY20011 DFN2x2-8",
@@ -2276,9 +2397,9 @@ export const SYMBOLS = {
       { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (QFN2x3-14, top view). The table lists no exposed pad; pins 11 to 14 are all GND and pins 4 and 8 are NC, each drawn as its own pin. VCC is the internal 3.3 V LDO output. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. AGND and GND are separate pins. Layout and pin types are ours. No footprint is linked: this site has no QFN2x3-14 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (QFN2x3-14, top view). The table lists no exposed pad; pins 11 to 14 are all GND and pins 4 and 8 are NC, each drawn as its own pin. VCC is the internal 3.3 V LDO output. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. AGND and GND are separate pins. Layout and pin types are ours. The footprint is the QFN2x3-14 package page's, with the same pad numbers (pins 11 to 14 are one merged pad there).
   "SY21219": {
-    fpFilter: "QFN-14_2x3mm*",
+    package: "qfn2x3-14",
     body: { halfW: 7.62, halfH: 7.62 },
     description: "6 A synchronous buck converter, 4.5-30 V input, 500 kHz constant on-time, power-good, internal 3.3 V LDO, QFN2x3-14",
     keywords: "buck converter step-down synchronous 6A constant on-time SY21219 QFN2x3-14",
@@ -2300,9 +2421,9 @@ export const SYMBOLS = {
       { number: "14", name: "GND", type: "power_in", side: "bottom", pos: 5.08 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.5x1-6, top view); the balls are named by row and column (A1 to C2). IN (A2, B2) and OUT (A1, B1) are each two balls on one net; OUT is passive so that the two balls of one net do not trip the ERC. Layout and pin types are ours. No footprint is linked: this site has no CSP1.5x1-6 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.5x1-6, top view); the balls are named by row and column (A1 to C2). IN (A2, B2) and OUT (A1, B1) are each two balls on one net; OUT is passive so that the two balls of one net do not trip the ERC. Layout and pin types are ours. The footprint is the CSP1.5x1-6 package page's, with the same ball names.
   "SY6813C": {
-    fpFilter: "WLCSP-6*",
+    package: "csp1p5x1-6",
     half: 5.08,
     description: "3 A load switch, 1.2-5.5 V, 22 mOhm typical on-resistance, slew-rate controlled turn-on, 50 ohm output discharge, CSP1.5x1-6",
     keywords: "load switch power switch slew rate output discharge SY6813C CSP1.5x1-6",
@@ -2316,9 +2437,9 @@ export const SYMBOLS = {
       { number: "C1", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.65x1.65-16, top view); the balls are named by row and column (A1 to D4). VIN (A2 to A4), VOUT (B2 to B4), LX (C2 to C4) and PGND (D2 to D4) are each three balls on one net; VOUT and LX are passive so that the balls of one net do not trip the ERC. SDA is bidirectional. ADDR sets the I2C slave address and can be pulled high, low or left floating. Layout and pin types are ours. No footprint is linked: this site has no CSP1.65x1.65-16 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.65x1.65-16, top view); the balls are named by row and column (A1 to D4). VIN (A2 to A4), VOUT (B2 to B4), LX (C2 to C4) and PGND (D2 to D4) are each three balls on one net; VOUT and LX are passive so that the balls of one net do not trip the ERC. SDA is bidirectional. ADDR sets the I2C slave address and can be pulled high, low or left floating. Layout and pin types are ours. The footprint is the CSP1.65x1.65-16 package page's, with the same ball names.
   "SY87004": {
-    fpFilter: "WLCSP-16*",
+    package: "csp1p65x1p65-16",
     body: { halfW: 7.62, halfH: 10.16 },
     description: "Boost converter with automatic bypass, 1.9-5.5 V input, 3.4 V default output set over I2C, 6 A bypass, 2.1 MHz, CSP1.65x1.65-16",
     keywords: "boost converter bypass lithium i2c adjustable output SY87004 CSP1.65x1.65-16",
@@ -2435,13 +2556,13 @@ export const SYMBOLS = {
       { number: "3", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.65x1.65-16, top view); the balls are named by row and column (A1 to D4). The pin table is the same as the SY87004's. VIN (A2 to A4), VOUT (B2 to B4), LX (C2 to C4) and PGND (D2 to D4) are each three balls on one net; VOUT and LX are passive so that the balls of one net do not trip the ERC. SDA is bidirectional. ADDR sets the I2C slave address and can be pulled high, low or left floating. Layout and pin types are ours. No footprint is linked: this site has no CSP1.65x1.65-16 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.65x1.65-16, top view); the balls are named by row and column (A1 to D4). The pin table is the same as the SY87004's. VIN (A2 to A4), VOUT (B2 to B4), LX (C2 to C4) and PGND (D2 to D4) are each three balls on one net; VOUT and LX are passive so that the balls of one net do not trip the ERC. SDA is bidirectional. ADDR sets the I2C slave address and can be pulled high, low or left floating. Layout and pin types are ours. The footprint is the CSP1.65x1.65-16 package page's, with the same ball names.
   "SY87004A": {
-    fpFilter: "WLCSP-16*",
+    package: "csp1p65x1p65-16",
     body: { halfW: 7.62, halfH: 10.16 },
     description: "Boost converter with automatic bypass, 1.9-5.5 V input, 2.85-5.5 V output set over I2C, 6 A bypass, 2.2 MHz, CSP1.65x1.65-16",
     keywords: "boost converter bypass lithium i2c adjustable output SY87004A CSP1.65x1.65-16",
-    datasheet: "https://www.silergy.com/productsview/SY87004WUS",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6525&type=product&ftype=note",
     pins: [
       { number: "A2", name: "VIN", type: "power_in", side: "left", pos: 7.62 },
       { number: "A3", name: "VIN", type: "power_in", side: "left", pos: 5.08 },
@@ -2566,7 +2687,7 @@ export const SYMBOLS = {
       { numbers: { "tssop38": "35", "tssop30": "27" }, name: "BDGND", type: "power_in", side: "bottom", pos: 7.62 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (QFN5x5-34, top view). IN (1, 25), BUS (2, 24), LX (3, 23) and GND (4, 22) are two pins each, shorted internally. BUS and LX are passive (half-bridge nodes), and so are BAT, BST, NTC, KEY/FSW, RCOM, IPEAK, ICHG, GA1/ITERM, GA2/VOCOM and the four LED pins, which are driven or set by resistors; VDD is the 3.3 V LDO output. The pinout draws two unnumbered GND pads under the package and the pin table lists none, so the symbol has no pin for them. Layout and pin types are ours. No footprint is linked: this site has no QFN5x5-34 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (QFN5x5-34, top view). IN (1, 25), BUS (2, 24), LX (3, 23) and GND (4, 22) are two pins each, shorted internally. BUS and LX are passive (half-bridge nodes), and so are BAT, BST, NTC, KEY/FSW, RCOM, IPEAK, ICHG, GA1/ITERM, GA2/VOCOM and the four LED pins, which are driven or set by resistors; VDD is the 3.3 V LDO output. The pinout draws two unnumbered GND pads under the package and the pin table lists none, so they are EP pins 35 and 36, ours, passive. Layout and pin types are ours. No footprint is linked: this site has no QFN5x5-34 package page.
   "SY20757": {
     fpFilter: "QFN-34*5x5mm*",
     body: { halfW: 12.7, halfH: 15.24 },
@@ -2608,6 +2729,8 @@ export const SYMBOLS = {
       { number: "4", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
       { number: "13", name: "SGND", type: "power_in", side: "bottom", pos: 0.0 },
       { number: "22", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
+      { number: "35", name: "EP", type: "passive", side: "bottom", pos: 5.08 },
+      { number: "36", name: "EP", type: "passive", side: "bottom", pos: 7.62 },
     ],
   },
   // Pin numbers and names are from the datasheet's pinout (QFN4x5-28, top view); the pin table in the screenshot lists pins 1 to 15 only. VBUS (21 to 25) is five pins and VDD (27, 28) two; VDD is the load switch's drain and VBUS its source, so VBUS is passive. The N/C pins are 2, 5, 6, 12, 13, 16, 17, 20 and 26, nine in all. The pinout says the exposed pad is connected to VDD and gives it no number, so EP is pin 29, ours, passive. OPTO is open-drain. Layout and pin types are ours. No footprint is linked: this site has no QFN4x5-28 package page.

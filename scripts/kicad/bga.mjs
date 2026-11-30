@@ -106,9 +106,13 @@ export function illustrationBga(pk) {
   }
   o.push(`<circle class="pk-dot" cx="${X(bx, -bw - 0.12)}" cy="${Y(-bl - 0.12)}" r="4"/>`); // the silkscreen pin 1 dot
   axes(bx);
-  o.push(`<text class="pk-n" x="${bx}" y="${n(ty)}" text-anchor="middle">pads ⌀${pk.pad.metal.toFixed(2)}, mask opening up to ⌀${(pk.pad.metal + 2 * pk.pad.maskMargin).toFixed(2)}</text>`);
-  o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18)}" text-anchor="middle">paste ${pk.pad.paste.toFixed(2)} square, R${pk.pad.pasteRadius.toFixed(2)} (0.1 mm stencil)</text>`);
-  o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 36)}" text-anchor="middle">non-solder-mask-defined pads</text>`);
+  // `illustration.captionB` replaces the three lines under the footprint (for pads whose mask and paste sizes are ours, not the datasheet's)
+  const capB = pk.illustration?.captionB ?? [
+    `pads ⌀${pk.pad.metal.toFixed(2)}, mask opening up to ⌀${(pk.pad.metal + 2 * pk.pad.maskMargin).toFixed(2)}`,
+    `paste ${pk.pad.paste.toFixed(2)} square, R${pk.pad.pasteRadius.toFixed(2)} (0.1 mm stencil)`,
+    'non-solder-mask-defined pads',
+  ];
+  capB.forEach((c, i) => o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18 * i)}" text-anchor="middle">${c}</text>`));
   o.push('</svg>');
   return o.join('\n') + '\n';
 }

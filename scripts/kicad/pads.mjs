@@ -1,0 +1,114 @@
+// Packages whose land pattern is a list of explicit pads (irregular patterns: merged pads, long pads, comb shapes): pads, footprint and package illustration.
+// Used by build.mjs for packages whose data.mjs entry has layout: 'pads'.
+//
+// Pad coordinates in data.mjs are in mm from the top-left corner of the land pattern's overall extent (`extent`), x to the right and y down,
+// as the datasheet draws it (a view from above, pin 1 top left). The footprint puts the middle of the extent at the origin; the body is centred on it (ours).
+// A pad is `rect: [x0, y0, x1, y1]` or `poly: [[x, y], ...]` with an `anchor: [x, y]` inside it. `stacked: true` marks a numbered pad that lies inside
+// another pad's copper (the pins the datasheet merges into one shape): it has copper and mask but no paste of its own.
+// `lab` (l, r, t or b) says on which side of the pad its number is written in the illustration.
+const n = (v) => String(+v.toFixed(4));
+const mid = (r) => (r.min + r.max) / 2;
+const rng = (r, d = 2) => `${r.min.toFixed(d)}–${r.max.toFixed(d)}`;
+
+export function padListPads(pk) {
+  const cx = pk.extent.width / 2, cy = pk.extent.height / 2;
+  return pk.pads.map((p) => {
+    if (p.poly) {
+      const poly = p.poly.map(([x, y]) => [x - cx, y - cy]);
+      return { num: p.num, poly, ax: p.anchor[0] - cx, ay: p.anchor[1] - cy, lab: p.lab, bbox: bbox(poly) };
+    }
+    const [x0, y0, x1, y1] = p.rect;
+    return { num: p.num, x: (x0 + x1) / 2 - cx, y: (y0 + y1) / 2 - cy, w: x1 - x0, h: y1 - y0, stacked: !!p.stacked, lab: p.lab, bbox: { x0: x0 - cx, y0: y0 - cy, x1: x1 - cx, y1: y1 - cy } };
+  });
+}
+function bbox(pts) {
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+}
+
+export function footprintPads(pk) {
+  const pads = padListPads(pk);
+  const bw = mid(pk.body.width) / 2, bl = mid(pk.body.length) / 2; // half sizes: across (x), along (y)
+  const ex = Math.max(...pads.map((p) => Math.max(Math.abs(p.bbox.x0), Math.abs(p.bbox.x1))));
+  const ey = Math.max(...pads.map((p) => Math.max(Math.abs(p.bbox.y0), Math.abs(p.bbox.y1))));
+  const cx = Math.ceil((Math.max(ex, bw) + pk.courtyardMargin) * 20) / 20;
+  const cy = Math.ceil((Math.max(ey, bl) + pk.courtyardMargin) * 20) / 20;
+  const line = (x1, y1, x2, y2, layer, w) => `  (fp_line (start ${n(x1)} ${n(y1)}) (end ${n(x2)} ${n(y2)}) (stroke (width ${w}) (type solid)) (layer "${layer}"))`;
+  const ch = 0.5; // pin 1 chamfer on the fab outline (ours)
+  const L = [];
+  L.push(`(footprint "${pk.file}" (version 20221018) (generator pcbnew)`);
+  L.push(`  (layer "F.Cu")`);
+  L.push(`  (descr "${pk.descr}")`);
+  L.push(`  (tags "${pk.tags}")`);
+  L.push(`  (attr smd)`);
+  L.push(`  (fp_text reference "REF**" (at 0 ${n(-(cy + 0.7))}) (layer "F.SilkS")\n    (effects (font (size 1 1) (thickness 0.15)))\n  )`);
+  L.push(`  (fp_text value "${pk.file}" (at 0 ${n(cy + 0.7)}) (layer "F.Fab")\n    (effects (font (size 1 1) (thickness 0.15)))\n  )`);
+  L.push(`  (fp_text user "\${REFERENCE}" (at 0 0) (layer "F.Fab")\n    (effects (font (size 0.5 0.5) (thickness 0.075)))\n  )`);
+  // silkscreen: a dot outside the body's pin 1 corner, clear of every pad
+  const dx = -bw - 0.15, dy = -bl - 0.15;
+  L.push(`  (fp_circle (center ${n(dx)} ${n(dy)}) (end ${n(dx + 0.1)} ${n(dy)}) (stroke (width 0.2) (type solid)) (fill solid) (layer "F.SilkS"))`);
+  // fab outline with the pin 1 chamfer
+  const pts = [[-bw, -bl + ch], [-bw + ch, -bl], [bw, -bl], [bw, bl], [-bw, bl]];
+  pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; L.push(line(p[0], p[1], q[0], q[1], 'F.Fab', 0.1)); });
+  // courtyard
+  const c = [[-cx, -cy], [cx, -cy], [cx, cy], [-cx, cy]];
+  c.forEach((p, i) => { const q = c[(i + 1) % 4]; L.push(line(p[0], p[1], q[0], q[1], 'F.CrtYd', 0.05)); });
+  for (const p of pads) {
+    if (p.poly) {
+      const poly = p.poly.map(([x, y]) => `(xy ${n(x - p.ax)} ${n(y - p.ay)})`).join(' ');
+      L.push(`  (pad "${p.num}" smd custom (at ${n(p.ax)} ${n(p.ay)}) (size 0.2 0.2) (layers "F.Cu" "F.Paste" "F.Mask")\n    (options (clearance outline) (anchor rect))\n    (primitives\n      (gr_poly (pts ${poly}) (width 0) (fill yes))\n    )\n  )`);
+    } else {
+      L.push(`  (pad "${p.num}" smd roundrect (at ${n(p.x)} ${n(p.y)}) (size ${n(p.w)} ${n(p.h)}) (layers "F.Cu" ${p.stacked ? '' : '"F.Paste" '}"F.Mask") (roundrect_rratio 0.25))`);
+    }
+  }
+  L.push(')');
+  return L.join('\n') + '\n';
+}
+
+export function illustrationPads(pk) {
+  const S = pk.illustration?.scale ?? 70; // px per mm
+  const pads = padListPads(pk);
+  const bw = mid(pk.body.width) / 2, bl = mid(pk.body.length) / 2;
+  const hh = Math.max(pk.extent.height / 2, bl);
+  const ax = 165, bx = 440, cy = 50 + hh * S + 14; // panel centres
+  const H = Math.ceil(cy + hh * S + 96);
+  const X = (c, v) => n(c + v * S), Y = (v) => n(cy + v * S);
+  const o = [];
+  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 ${H}" role="img" aria-label="${pk.name} package outline and footprint">`);
+  o.push(`<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>`);
+  // panel A: package top view (the contacts are not drawn: see the page)
+  o.push(`<text class="pk-h" x="${ax}" y="24" text-anchor="middle">Package, top view</text>`);
+  o.push(`<rect class="pk-body" x="${X(ax, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
+  o.push(`<circle class="pk-dot" cx="${X(ax, -bw + 0.25)}" cy="${Y(-bl + 0.25)}" r="7"/>`);
+  o.push(`<text class="pk-n" x="${X(ax, -bw + 0.25 + 0.16)}" y="${n(cy + (-bl + 0.25) * S + 5)}">pin 1</text>`);
+  const ty = cy + hh * S + 40; // below the pad numbers written under the lowest pads
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty)}" text-anchor="middle">body ${rng(pk.body.width)} × ${rng(pk.body.length)}</text>`);
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">height ${rng(pk.body.height)}</text>`);
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">contacts not drawn (irregular)</text>`);
+  // panel B: footprint
+  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (recommended pads)</text>`);
+  o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
+  for (const p of pads) {
+    if (p.poly) o.push(`<polygon class="pk-pad" points="${p.poly.map(([x, y]) => `${X(bx, x)},${Y(y)}`).join(' ')}"/>`);
+    else o.push(`<rect class="pk-pad" x="${X(bx, p.x - p.w / 2)}" y="${Y(p.y - p.h / 2)}" width="${n(p.w * S)}" height="${n(p.h * S)}" rx="${n(Math.min(p.w, p.h) * S * 0.25)}"/>`);
+  }
+  for (const p of pads) {
+    const b = p.bbox, gap = 6;
+    const at = { l: [b.x0, (b.y0 + b.y1) / 2, 'end'], r: [b.x1, (b.y0 + b.y1) / 2, 'start'], t: [(b.x0 + b.x1) / 2, b.y0, 'middle'], b: [(b.x0 + b.x1) / 2, b.y1, 'middle'] }[p.lab ?? 'l'];
+    const tx = bx + at[0] * S + (at[2] === 'end' ? -gap : at[2] === 'start' ? gap : 0);
+    const ty2 = cy + at[1] * S + (p.lab === 't' ? -gap : p.lab === 'b' ? gap + 11 : 5);
+    o.push(`<text class="pk-t" x="${n(tx)}" y="${n(ty2)}" text-anchor="${at[2]}">${p.num}</text>`);
+  }
+  o.push(`<circle class="pk-dot" cx="${X(bx, -bw - 0.15)}" cy="${Y(-bl - 0.15)}" r="4"/>`); // the silkscreen pin 1 dot
+  for (const [i, t] of (pk.illustration?.captionB ?? []).entries()) o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18 * i)}" text-anchor="middle">${t}</text>`);
+  o.push('</svg>');
+  return o.join('\n') + '\n';
+}

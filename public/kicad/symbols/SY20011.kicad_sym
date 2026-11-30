@@ -2,11 +2,11 @@
   (symbol "SY20011" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY20011" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:DFN-8_2x2mm_P0.5mm_EP1.7x0.9mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=3128&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "500 mA synchronous buck converter, 2.5-5.5 V input, 1 MHz constant on-time, 400 nA deep standby, power-good, DFN2x2-8" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "buck converter step-down synchronous low quiescent current standby SY20011 DFN2x2-8" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "DFN-8_2x2mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "DFN-8_2x2mm_P0.5mm_EP1.7x0.9mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SY20011_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
