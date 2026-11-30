@@ -1197,6 +1197,28 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 80 },
   },
+  // SO8E as drawn in the SA21340PFCP datasheet (Silergy Rev1.0, outline and layout on PDF page 10, "Reference Only"). The same pads as the 'so8e' entry (TI DDA0008B: rows 5.4 apart,
+  // 1.55 x 0.6 pads at 1.27 pitch) but a different exposed pad (3.81 along the pad rows by 2.29 across, against TI's 3.40 by 2.71), so it has its own page.
+  'so8e-sa21340pfcp': {
+    name: 'SO8E', // the symbol is named <PART>_<name>: SA21340PFCP_SO8E
+    file: 'SO8E_SA21340PFCP',
+    descr: 'SO8E, 8 pins and exposed pad, 1.27 mm pitch; pad layout from the SA21340PFCP datasheet (Silergy Rev1.0, PDF page 10, reference only)',
+    tags: 'SO8E SOIC-8 exposed pad SA21340PFCP',
+    source: { part: 'SA21340PFCP', revision: 'Rev1.0', page: 10 },
+    pinsPerSide: 4,
+    pitch: 1.27,
+    // Recommended PCB layout, PDF page 10: rows 5.40 apart centre to centre, eight pads 1.55 long (across the body) by 0.60 wide, exposed pad 3.81 by 2.29.
+    rowCentres: 5.4,
+    pad: { long: 1.55, wide: 0.6 },
+    thermalPad: { num: '9', across: 2.29, along: 3.81, radius: 0.05 },
+    // Package outline, PDF page 10. Ranges as printed; the midpoint is used for drawing only (ours).
+    body: { length: { min: 4.8, max: 5.0 }, width: { min: 3.8, max: 4.0 }, height: { min: 1.3, max: 1.7 } },
+    leadSpan: { min: 5.8, max: 6.2 },
+    leadWidth: { min: 0.3, max: 0.51 },
+    footLength: { min: 0.4, max: 1.27 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -3908,6 +3930,26 @@ export const SYMBOLS = {
       { numbers: { 'so8e': '6', 'wson8-dsg': '6' }, name: 'OUT1', type: 'output', side: 'right', pos: 2.54 },
       { numbers: { 'so8e': '8', 'wson8-dsg': '8' }, name: 'OUT2', type: 'output', side: 'right', pos: 0 },
       { numbers: { 'so8e': '1', 'wson8-dsg': '1' }, name: 'IPROPI', type: 'output', side: 'right', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (DS_SA21340PFCP Rev1.0, page 2). The pin table lists the exposed pad without a number ("/"), so EP is 9 (ours, as on the other SO8E
+  // parts). /RESET is open drain, active low. NC pins 3 and 5 are passive. Layout and pin types are ours.
+  SA21340PFCP: {
+    package: 'so8e-sa21340pfcp',
+    half: 7.62,
+    description: 'Automotive 300 mA LDO, fixed 3.3 V, 4-36 V input, 15 uA quiescent current, enable, open-drain reset with programmable timeout, SO8E',
+    keywords: 'ldo linear regulator automotive reset timeout SA21340P',
+    datasheet: 'https://www.silergy.com/productsview/SA21340PFCP',
+    pins: [
+      { number: '7', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '6', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '8', name: 'TO', type: 'passive', side: 'left', pos: -5.08 },
+      { number: '2', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: '1', name: '~{RESET}', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '3', name: 'NC', type: 'passive', side: 'top', pos: -2.54 },
+      { number: '5', name: 'NC', type: 'passive', side: 'top', pos: 2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
 };
