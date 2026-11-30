@@ -1348,6 +1348,27 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 50 },
   },
+  // Power Integrations SO-8C (D package, drawing D07C) from the LNK362-364 datasheet (Rev. I, 12/21; outline and "Reference Solder Pad Dimensions" on PDF page 16). Seven leads: the DRAIN
+  // pin is pin 4, pin 3 is absent (`missing`), and 5 to 8 are SOURCE. Pads 2.00 mm long by 0.60 wide on a 1.27 mm pitch, 4.90 mm between the pad centre lines (read on the rendered page).
+  // The footprint orientation is KiCad's (pin 1 top left, 1-4 down the left side, 5-8 up the right side); the datasheet draws pin 1 at the bottom left.
+  'so-8c': {
+    name: 'SO-8C',
+    file: 'SO-8C_PI_D07C',
+    descr: 'SO-8C (Power Integrations D07C, JEDEC MS-012), 1.27 mm pitch, 4.9 x 3.9 mm body, seven leads (pin 3 absent); reference solder pads from the LNK362-364 datasheet (Rev. I, PDF page 16)',
+    tags: 'SO-8C SO-8 SOIC-8 D07C LinkSwitch-XT LNK362 LNK364',
+    source: { part: 'LNK362DN', revision: 'Rev. I (12/21)', page: 16 },
+    pinsPerSide: 4,
+    pitch: 1.27,
+    missing: ['3'],
+    rowCentres: 4.9,
+    pad: { long: 2.0, wide: 0.6 },
+    // Package outline, PDF page 16: body 4.90 and 3.90 BSC, 6.00 BSC across the leads, 1.35-1.75 high, leads 0.31-0.51 wide.
+    body: { length: { min: 4.9, max: 4.9 }, width: { min: 3.9, max: 3.9 }, height: { min: 1.35, max: 1.75 } },
+    leadSpan: { min: 6.0, max: 6.0 },
+    leadWidth: { min: 0.31, max: 0.51 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -4269,6 +4290,40 @@ export const SYMBOLS = {
       { numbers: { 'x2qfn10-rug': '9', 'vssop-10': '9' }, name: 'DOUT/~{DRDY}', type: 'output', side: 'right', pos: -5.08 },
       { numbers: { 'x2qfn10-rug': '8', 'vssop-10': '8' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
       { numbers: { 'x2qfn10-rug': '3', 'vssop-10': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin configuration (Figure 3, LNK362-364 Rev. I, page 2): D package (SO-8C) 1 BP, 2 FB, 4 D, 5-8 S; pin 3 is absent. Layout and pin types are ours.
+  LNK362DN: {
+    package: 'so-8c',
+    half: 7.62,
+    description: 'Off-line flyback switcher, 700 V MOSFET, 140 mA current limit, 132 kHz, ON/OFF control, auto-restart, no bias winding, SO-8C',
+    keywords: 'off-line switcher flyback linkswitch-xt ac-dc clampless',
+    datasheet: 'https://www.power.com/design-support/data-sheets/linkswitch-xt-data-sheet',
+    pins: [
+      { number: '2', name: 'FB', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'BP', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'D', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'S', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '6', name: 'S', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'S', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin configuration (Figure 3, LNK362-364 Rev. I, page 2): D package (SO-8C) 1 BP, 2 FB, 4 D, 5-8 S; pin 3 is absent. Layout and pin types are ours.
+  LNK364DN: {
+    package: 'so-8c',
+    half: 7.62,
+    description: 'Off-line flyback switcher, 700 V MOSFET, 250 mA current limit, 132 kHz, ON/OFF control, auto-restart, no bias winding, SO-8C',
+    keywords: 'off-line switcher flyback linkswitch-xt ac-dc',
+    datasheet: 'https://www.power.com/design-support/data-sheets/linkswitch-xt-data-sheet',
+    pins: [
+      { number: '2', name: 'FB', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'BP', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'D', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'S', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '6', name: 'S', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'S', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
 };
