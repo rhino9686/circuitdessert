@@ -476,6 +476,7 @@ export const PACKAGES = {
     illustration: { scale: 100, dimX: 24 },
   },
   // SOT-23 (3 leads) from the SQ82550 datasheet (Silergy Rev 1.0, page 15). The datasheet has the outline but no land pattern: the pads are ours, the same size and row spacing as the SOT23-6 page.
+  // The SA89550 datasheet (Silergy Rev 1.0, page 19) draws the same outline with the same printed numbers (compared on a rendered page), so it shares this footprint.
   // KiCad orientation: pin 1 top left, pin 2 bottom left, pin 3 at the middle of the right side. In the datasheet's top view pin 1 is at the bottom left, pin 2 at the bottom right and pin 3 at the top middle, so the footprint is
   // that view turned 90 degrees clockwise. The six-slot scheme keeps slots 1 and 3 on the left (pins 1 and 2) and slot 5 on the right (pin 3).
   'sot23': {
@@ -2932,6 +2933,19 @@ export const SYMBOLS = {
       { number: "1", name: "NC", type: "passive", side: "bottom", pos: -2.54 },
       { number: "12", name: "GND", type: "power_in", side: "bottom", pos: 0 },
       { number: "6", name: "NC", type: "passive", side: "bottom", pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (SOT-23, top view), the same as the SQ82550's. One symbol serves all six output-voltage versions, which share a pinout. Pin 3 must be left floating or connected to pin 2. Layout and pin types are ours. The footprint is the SOT-23 package page's (the outline on page 19 has the same numbers as the SQ82550's page 15); its pads are ours.
+  "SA89550": {
+    package: "sot23",
+    half: 5.08,
+    description: "Automotive precision shunt voltage reference, SA89550AOT 5 V, BAOT 4.096 V, CAOT 3.3 V, DAOT 2.5 V, EAOT 2.048 V, FAOT 3.0 V, SOT-23",
+    keywords: "shunt voltage reference precision automotive AEC-Q100 SA89550 SOT-23",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=5301&type=product&ftype=note",
+    pins: [
+      { number: "1", name: "CATHODE", type: "passive", side: "left", pos: 2.54 },
+      { number: "2", name: "ANODE", type: "passive", side: "left", pos: -2.54 },
+      { number: "3", name: "NC", type: "passive", side: "right", pos: 0 },
     ],
   },
   // Pin numbers and names are from the datasheet's pinout (top view, TSSOP38 for the SA89853 and TSSOP30 for the SA89851); the pin table in the screenshots goes only to pin 10, the pinouts carry every name. The two packages number the pins differently, so the file holds a symbol for each (SA89853_TSSOP38, SA89853_TSSOP30); change the Value field to SA89851 for the TSSOP30 one. GPIO2 and GPIO3 are printed so in the pinout; the pin table gives them the alternate functions Range and PD_N. The AGND pins (three on the TSSOP30, five on the TSSOP38) and the two VA pins are each one net. Layout and pin types are ours. No footprint is linked: this site has no TSSOP30 or TSSOP38 package page.

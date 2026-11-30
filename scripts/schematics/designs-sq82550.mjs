@@ -1,5 +1,6 @@
 // Drawing for the Silergy SQ82550 shunt voltage reference: the "Application Schematic" (page 14 of the datasheet),
 // with the values from its bill of materials. C2 and R1 are marked DNC (not fitted) there and here.
+// The SA89550 datasheet (page 18) has the same schematic and bill of materials, so it uses this function with part: 'SA89550'.
 import { Sheet } from './lib.mjs';
 
 function terminal(s, x, y, text, side = 'right') {

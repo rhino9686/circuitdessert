@@ -104,6 +104,7 @@ const designs = {
   'sq82535-schematic.svg': seriesRefApplication({ id: 'sq82535', part: 'SQ82535' }),
   'sq82535-trim.svg': seriesRefTrim({ id: 'sq82535-trim', part: 'SQ82535' }),
   'sq82550-schematic.svg': shuntRefApplication({ id: 'sq82550', part: 'SQ82550' }),
+  'sa89550-schematic.svg': shuntRefApplication({ id: 'sa89550', part: 'SA89550' }),
   'ap431s-shunt-schematic.svg': ap431sShuntRegulator({ id: 'ap431s-shunt', part: 'AP431S' }),
   'ap431s-high-current-schematic.svg': ap431sHighCurrentShunt({ id: 'ap431s-high-current', part: 'AP431S' }),
   'ap431s-current-source-schematic.svg': ap431sCurrentSource({ id: 'ap431s-current-source', part: 'AP431S' }),
