@@ -45,6 +45,7 @@ import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
 import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator, loadSwitchBasic } from './designs-ti-batch3.mjs';
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
+import { powerMonitorAccum } from './designs-sy24657.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
 import { ssdPmicApplication } from './designs-sy70202k.mjs';
 import { ssdPmic70201 } from './designs-sy70201.mjs';
@@ -296,6 +297,7 @@ const designs = {
   'top264-271-fig25-schematic.svg': adapter65w({ id: 'top264-271-fig25' }),
   'top264-271-fig26-schematic.svg': openFrame30w({ id: 'top264-271-fig26' }),
   'sy24642-schematic.svg': currentSenseAmp({ id: 'sy24642', part: 'SY24642' }),
+  'sy24657-schematic.svg': powerMonitorAccum({ id: 'sy24657', part: 'SY24657/B' }),
   'sa59131-schematic.svg': midSupplySenseAmp({ id: 'sa59131', part: 'SA59131' }),
   'sy7t6xx-esp32s3-i2c-wiring.svg': esp32s3I2cWiring({ id: 'sy7t6xx-esp32s3-i2c', part: 'SY7T6xx' }),
   'sy23505b-schematic.svg': pfcLlc({ id: 'sy23505b', part: 'SY23505B' }),
@@ -364,6 +366,7 @@ const designs = {
   }),
   'sa21340pfcp-schematic.svg': ldoResetTimeout({ id: 'sa21340pfcp', part: 'SA21340PFCP' }),
   'ina226-schematic.svg': powerMonitor1Ch({ id: 'ina226', part: 'INA226', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
+  'ina231-schematic.svg': powerMonitor1Ch({ id: 'ina231', part: 'INA231', figs: 'Figure 9-3', cbypass: '0.1 µF', busPin: 'BUS', busRange: '0–28 V', ncNote: 'NC (balls B2 and C2) are left floating, as the pin table says' }),
   'tps22915c-schematic.svg': loadSwitchBasic({ id: 'tps22915c', part: 'TPS22915C' }),
   'lm4050-n-q1-schematic.svg': shuntRegulator({ id: 'lm4050-n-q1', part: 'LM4050-N-Q1', fig: 'Figure 8-1', cout: true }),
 };

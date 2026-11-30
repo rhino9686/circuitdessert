@@ -411,6 +411,28 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 100, captionB: ['pads ⌀0.23, mask opening up to ⌀0.33 (all ours)', 'paste 0.25 square, R0.05 (ours)', 'non-solder-mask-defined pads'] },
   },
+  // CSP1.39x1.68-12 (Silergy WLCSP) from the SY24657/B datasheet (Rev 1.0A, page 21). `layout: 'bga'`. Ball A1 top left, rows A-D down the page, columns 1-3 left to right.
+  'csp1p39x1p68-12': {
+    layout: 'bga',
+    name: 'CSP1.39×1.68-12',
+    file: 'CSP-12_1.39x1.68mm_Layout3x4_P0.4mm',
+    descr: 'CSP1.39x1.68-12 (Silergy WLCSP), 0.4 mm pitch, 3 x 4 ball grid, 1.39 x 1.68 mm die; pad diameter from the SY24657/B datasheet (Rev 1.0A, page 21), mask and paste openings ours',
+    tags: 'CSP1.39x1.68-12 WLCSP-12 CSP-12 BGA-12 SY24657 SY24657B',
+    source: { part: 'SY24657', revision: 'Rev 1.0A', page: 21 },
+    pitch: 0.4,
+    cols: 3,
+    rows: 4,
+    // Package outline, page 21: die 1.360-1.420 across the three columns and 1.650-1.710 along the four rows, ball diameter 0.226-0.243 and ball height 0.125-0.175, as printed.
+    // The printed 0.400 is the maximum overall height (back of the die to the tip of the ball); the datasheet gives no minimum and no die thickness.
+    body: { width: { min: 1.36, max: 1.42 }, length: { min: 1.65, max: 1.71 }, height: { max: 0.4 } },
+    ball: { min: 0.226, max: 0.243 },
+    ballHeight: { min: 0.125, max: 0.175 },
+    // Recommended PCB layout, page 21 (reference only): pads of 0.230 diameter at 0.400 pitch. The datasheet gives no mask or paste opening: ours are a 0.05 mm mask margin (0.07 mm of mask left between openings)
+    // and a 0.25 square paste aperture with R0.05 corners, the numbers used on the CSP1.65x1.65-16 and DSBGA-30 footprints for the same pitch.
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, ballDigits: 3, captionB: ['pads ⌀0.23 (datasheet)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
   // TSOT23-6 from the SY21034 datasheet (Silergy Rev 1.0, page 14). Pin 1 at the bottom left of the datasheet's top view, pins 1-3 along the bottom: the footprint is that view turned 90 degrees clockwise, so pin 1 is
   // top left, pins 1-3 down the left side and 4-6 up the right (KiCad orientation).
   'tsot23-6': {
@@ -992,6 +1014,49 @@ export const PACKAGES = {
     pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
     courtyardMargin: 0.25,
     illustration: { scale: 160 },
+  },
+  // TI YFD0012 (DSBGA-12, WCSP, 0.4 mm max height) from the INA231 datasheet (SBOS644D, outline PDF page 34, land pattern page 35, stencil page 36). 3 columns by 4 rows at 0.4 mm. Ball A1 top left in the outline's top view,
+  // rows A-D down the page, columns 1-3 left to right (the pin-configuration figure draws the same arrangement). `layout: 'bga'`. The YFF0012 ('dsbga-12-yff') has the same ball grid and die size, 0.23 pads, and is 0.625 mm high with bigger balls.
+  'dsbga-12-yfd': {
+    layout: 'bga',
+    name: 'DSBGA-12 (YFD)',
+    file: 'DSBGA-12_1.39x1.65mm_Layout3x4_P0.4mm_YFD0012',
+    descr: 'DSBGA-12 (TI YFD0012, WCSP 12, 0.4 mm max height), 0.4 mm pitch, 3 x 4 ball grid, 1.39 x 1.65 mm die; land pattern from the INA231 datasheet (SBOS644D, PDF pages 34-36)',
+    tags: 'DSBGA-12 WCSP-12 YFD0012 YFD BGA-12 INA231',
+    source: { part: 'INA231', revision: 'SBOS644D', page: 35 },
+    pitch: 0.4,
+    cols: 3,
+    rows: 4,
+    // Package outline, PDF page 34: E (across the three columns) 1.358-1.418 and D (along the four rows) 1.614-1.675, ball diameter 0.226-0.243, ball height 0.125-0.175, 0.4 maximum overall height, as printed.
+    body: { width: { min: 1.358, max: 1.418 }, length: { min: 1.614, max: 1.675 }, height: { max: 0.4 } },
+    ball: { min: 0.226, max: 0.243 },
+    ballHeight: { min: 0.125, max: 0.175 },
+    // Example board layout, page 35: 12 pads of 0.225 diameter, non-solder-mask-defined (preferred) with the mask opening up to 0.05 larger all round. Stencil, page 36: 0.25 square apertures, R0.05, 0.1 mm stencil.
+    pad: { metal: 0.225, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    // captionB: the default caption rounds the 0.225 pad to 0.23
+    illustration: { scale: 100, ballDigits: 3, captionB: ['pads ⌀0.225, mask opening up to ⌀0.325', 'paste 0.25 square, R0.05 (0.1 mm stencil)', 'non-solder-mask-defined pads'] },
+  },
+  // TI YFF0012 (DSBGA-12, WCSP, 0.625 mm max height) from the INA231 datasheet (SBOS644D, outline PDF page 37, land pattern page 38, stencil page 39). The same ball grid and die size as the YFD0012 ('dsbga-12-yfd'), 0.23 pads
+  // instead of 0.225, balls 0.2-0.3 and 0.12-0.30 high, 0.625 mm maximum. Ball A1 top left, rows A-D down the page, columns 1-3 left to right.
+  'dsbga-12-yff': {
+    layout: 'bga',
+    name: 'DSBGA-12 (YFF)',
+    file: 'DSBGA-12_1.39x1.65mm_Layout3x4_P0.4mm_YFF0012',
+    descr: 'DSBGA-12 (TI YFF0012, WCSP 12, 0.625 mm max height), 0.4 mm pitch, 3 x 4 ball grid, 1.39 x 1.65 mm die; land pattern from the INA231 datasheet (SBOS644D, PDF pages 37-39)',
+    tags: 'DSBGA-12 WCSP-12 YFF0012 YFF BGA-12 INA231',
+    source: { part: 'INA231', revision: 'SBOS644D', page: 38 },
+    pitch: 0.4,
+    cols: 3,
+    rows: 4,
+    // Package outline, PDF page 37: E 1.358-1.418 and D 1.614-1.675 as on the YFD0012, ball diameter 0.2-0.3, ball height 0.12-0.30, 0.625 maximum overall height, as printed.
+    body: { width: { min: 1.358, max: 1.418 }, length: { min: 1.614, max: 1.675 }, height: { max: 0.625 } },
+    ball: { min: 0.2, max: 0.3 },
+    ballHeight: { min: 0.12, max: 0.3 },
+    // Example board layout, page 38: 12 pads of 0.23 diameter, non-solder-mask-defined (preferred) with the mask opening up to 0.05 larger all round. Stencil, page 39: 0.25 square apertures, R0.05, 0.1 mm stencil.
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100 },
   },
   // TI RGT0016C (VQFN-16, 3 x 3 mm) from the INA230 datasheet (SBOS601B, outline PDF page 41, land pattern page 42). `layout: 'quad'`, exposed pad 17 (ours: the pin table has no number for it).
   'vqfn16-rgt': {
@@ -3993,6 +4058,29 @@ export const SYMBOLS = {
       { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
     ],
   },
+  // Pin numbers and names from Table 6-1 and the top view, Figure 6-1 (SBOS644D, page 3); the YFD and YFF packages number the balls the same way, so each package gets its own symbol with the same pins. INA231A and INA231B share the pinout.
+  // B2 and C2 are NC in the table, and a footnote says B2 is connected to VS and C2 to GND internally: leave both floating. ALERT and SDA are open drain. Layout and pin types are ours (the same arrangement as the INA226 and INA230).
+  INA231: {
+    packages: ['dsbga-12-yfd', 'dsbga-12-yff'],
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: 'I2C current, voltage and power monitor with alert, 0-28 V bus, 16-bit, 2.7-5.5 V supply, 1.8 V logic, 16 addresses, DSBGA-12; INA231A and INA231B',
+    keywords: 'power monitor current sense shunt i2c smbus alert INA231A INA231B wcsp',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina231.pdf',
+    pins: [
+      { numbers: { 'dsbga-12-yfd': 'D3', 'dsbga-12-yff': 'D3' }, name: 'IN+', type: 'input', side: 'left', pos: 7.62 },
+      { numbers: { 'dsbga-12-yfd': 'D2', 'dsbga-12-yff': 'D2' }, name: 'IN-', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'dsbga-12-yfd': 'D1', 'dsbga-12-yff': 'D1' }, name: 'BUS', type: 'input', side: 'left', pos: 0 },
+      { numbers: { 'dsbga-12-yfd': 'B3', 'dsbga-12-yff': 'B3' }, name: 'A0', type: 'input', side: 'left', pos: -5.08 },
+      { numbers: { 'dsbga-12-yfd': 'C3', 'dsbga-12-yff': 'C3' }, name: 'A1', type: 'input', side: 'left', pos: -7.62 },
+      { numbers: { 'dsbga-12-yfd': 'A2', 'dsbga-12-yff': 'A2' }, name: 'SDA', type: 'bidirectional', side: 'right', pos: 7.62 },
+      { numbers: { 'dsbga-12-yfd': 'A1', 'dsbga-12-yff': 'A1' }, name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { numbers: { 'dsbga-12-yfd': 'A3', 'dsbga-12-yff': 'A3' }, name: 'ALERT', type: 'open_collector', side: 'right', pos: 0 },
+      { numbers: { 'dsbga-12-yfd': 'B2', 'dsbga-12-yff': 'B2' }, name: 'NC', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { 'dsbga-12-yfd': 'C2', 'dsbga-12-yff': 'C2' }, name: 'NC', type: 'passive', side: 'right', pos: -5.08 },
+      { numbers: { 'dsbga-12-yfd': 'B1', 'dsbga-12-yff': 'B1' }, name: 'VS', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'dsbga-12-yfd': 'C1', 'dsbga-12-yff': 'C1' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin numbers and names from Table 5-2 (SLVSCO0F, page 3): A1 VOUT, A2 VIN, B1 GND, B2 ON. Layout and pin types are ours.
   TPS22915C: {
     package: 'dsbga-4-yfp',
@@ -4042,6 +4130,28 @@ export const SYMBOLS = {
       { numbers: { "tssop14": "7" }, name: "V3P3D", type: "power_in", side: "top", pos: 2.54 },
       { numbers: { "tssop14": "1" }, name: "GNDA", type: "power_in", side: "bottom", pos: -2.54 },
       { numbers: { "tssop14": "8" }, name: "GNDD", type: "power_in", side: "bottom", pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.39x1.68-12, top view); the balls are named by row and column (A1 to D3). One symbol serves the SY24657 and the SY24657B, which share a pinout and differ only in the start-up mode. GND is two balls (C1, C2) on one net. NC (B2) must be left floating. The pin table calls the pins "Alert" and "BUS" and the pinout figure "ALERT" and "BUS" (the application schematic calls the bus pin VBUS); the table's "IN–" is written IN-. SDA is bidirectional, ALERT is open drain and SCL is an input. A0 and A1 each go to GND, VS, SDA or SCL to set the I2C address. Layout and pin types are ours. The footprint is the CSP1.39x1.68-12 package page's, with the same ball names.
+  "SY24657": {
+    package: "csp1p39x1p68-12",
+    body: { halfW: 10.16, halfH: 10.16 },
+    description: "36 V bidirectional current, bus-voltage and power monitor with energy accumulator, I2C/SMBus, 16 addresses, programmable alert, 2.7-5.5 V supply, CSP1.39x1.68-12; SY24657 and SY24657B",
+    keywords: "current monitor power monitor energy accumulator i2c smbus shunt SY24657 SY24657B SQ52204 CSP1.39x1.68-12",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6182&type=product&ftype=note",
+    pins: [
+      { number: "D3", name: "IN+", type: "input", side: "left", pos: 5.08 },
+      { number: "D2", name: "IN-", type: "input", side: "left", pos: 2.54 },
+      { number: "D1", name: "BUS", type: "input", side: "left", pos: 0 },
+      { number: "B3", name: "A0", type: "input", side: "right", pos: 7.62 },
+      { number: "C3", name: "A1", type: "input", side: "right", pos: 5.08 },
+      { number: "A1", name: "SCL", type: "input", side: "right", pos: 2.54 },
+      { number: "A2", name: "SDA", type: "bidirectional", side: "right", pos: 0 },
+      { number: "A3", name: "ALERT", type: "open_collector", side: "right", pos: -2.54 },
+      { number: "B1", name: "VS", type: "power_in", side: "top", pos: 0 },
+      { number: "B2", name: "NC", type: "passive", side: "left", pos: -5.08 },
+      { number: "C1", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "C2", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
     ],
   },
 };

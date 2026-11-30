@@ -96,7 +96,8 @@ export function illustrationBga(pk) {
   const ty = cy + bl * S + 28;
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty)}" text-anchor="middle">body ${rng(pk.body.width, 3)} × ${rng(pk.body.length, 3)}</text>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">${pk.cols} × ${pk.rows} balls, ${pk.pitch.toFixed(2)} pitch</text>`);
-  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">ball ⌀${rng(pk.ball)}, height ${rng(pk.ballHeight)}</text>`);
+  const bd = pk.illustration?.ballDigits ?? 2; // `illustration.ballDigits: 3` prints ball diameter and height as the datasheet does when its ranges have three decimals
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">ball ⌀${rng(pk.ball, bd)}, height ${rng(pk.ballHeight, bd)}</text>`);
   // panel B: footprint
   o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (recommended land pattern)</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
