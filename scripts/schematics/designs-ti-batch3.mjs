@@ -120,19 +120,21 @@ export function seriesRefBasic({ id, part = 'REF5025' }) {
 }
 
 // LM4040, Figure 8-2 ("Shunt Regulator", SLOS456Q): VS through RS to the cathode, the load IL from the cathode node to ground, the anode to ground.
-export function shuntRegulator({ id, part = 'LM4040' }) {
-  const s = new Sheet(620, 300, {
+export function shuntRegulator({ id, part = 'LM4040', fig = 'Figure 8-2', cout = null }) {
+  const s = new Sheet(cout ? 700 : 620, 300, {
     top: 30,
     id,
     title: `${part} shunt regulator`,
     desc:
-      `Shunt regulator connection of the ${part}, redrawn from Figure 8-2 of the datasheet. The supply VS feeds a series resistor RS, which carries the reference current IZ plus the load current IL. ` +
-      `The far end of RS is the output VZ: it goes to the CATHODE pin and to the load. The ANODE pin goes to ground. RS = (VS − VZ) ÷ (IL + IZ).`,
+      `Shunt regulator connection of the ${part}, redrawn from ${fig} of the datasheet. The supply VS feeds a series resistor RS, which carries the reference current IZ plus the load current IL. ` +
+      `The far end of RS is the output VZ: it goes to the CATHODE pin and to the load${cout ? ', with an output capacitor COUT to ground' : ''}. The ANODE pin goes to ground. RS = (VS − VZ) ÷ (IL + IZ).`,
   });
   terminal(s, 60, 60, 'VS', 'left');
   s.wire([60, 60], [200, 60]).resistor(200, 60, 200, 140).label(200, 100, 'RS', '', 'right');
-  s.dot(200, 140).wire([200, 140], [460, 140]);
-  terminal(s, 460, 140, 'VZ');
+  const xT = cout ? 580 : 460;
+  s.dot(200, 140).wire([200, 140], [xT, 140]);
+  terminal(s, xT, 140, 'VZ');
+  if (cout) s.dot(500, 140).capacitor(500, 140, 500, 220).ground(500, 220).label(500, 180, 'COUT', cout === true ? '' : cout, 'right');
   s.text(330, 130, 'IZ + IL →', { cls: 'sch-val', anchor: 'middle' });
   const ic = { x: 150, y: 170, w: 100, h: 60 };
   s.ic(ic.x, ic.y, ic.w, ic.h, { top: [{ name: 'CATHODE', x: 200 }], bottom: [{ name: 'ANODE', x: 200 }] }, { title: part });
@@ -185,5 +187,28 @@ export function brushedDcMirror({ id, part = 'DRV8231A' }) {
   s.text(820, 285, '4.5–33 V', { cls: 'sch-net', anchor: 'start' });
   s.dot(620, 260).capacitor(620, 260, 620, 330).ground(620, 330).label(620, 300, '', '0.1 µF', 'left');
   s.dot(700, 260).capacitor(700, 260, 700, 330).ground(700, 330).label(700, 300, '', '47 µF', 'right');
+  return s;
+}
+
+// TPS22914/15, Figure 9-1 ("Typical Application Schematic", SLVSCO0F): VIN with CIN to ground on the VIN pin, VOUT with CL to ground, ON driven by a control signal, GND grounded.
+export function loadSwitchBasic({ id, part = 'TPS22915C' }) {
+  const s = new Sheet(780, 380, {
+    top: 40,
+    id,
+    title: `${part} typical application circuit`,
+    desc:
+      `Typical application of the ${part} load switch, redrawn from Figure 9-1 of the datasheet. The supply VIN feeds the VIN pin with an input capacitor CIN to ground. ` +
+      `The ON pin is driven by a control signal (a GPIO). The VOUT pin is the switched output with an output capacitor CL to ground. The GND pin goes to ground. ` +
+      `The figure gives no values; the datasheet recommends a 1 microfarad CIN and a CL of at most one tenth of CIN.`,
+  });
+  const ic = { x: 300, y: 90, w: 170, h: 170 };
+  const lx = ic.x - 12, rx = ic.x + ic.w + 12;
+  s.ic(ic.x, ic.y, ic.w, ic.h, { left: [{ name: 'VIN', y: 130 }, { name: 'ON', y: 220 }], right: [{ name: 'VOUT', y: 130 }], bottom: [{ name: 'GND', x: 385 }] }, { title: part });
+  s.port(60, 130, 'VIN', 'in').wire([60, 130], [lx, 130]);
+  s.dot(170, 130).capacitor(170, 130, 170, 190).ground(170, 190).label(170, 160, 'CIN', '', 'left');
+  s.port(60, 220, 'ON', 'in').wire([60, 220], [lx, 220]);
+  s.wire([rx, 130], [680, 130]).port(680, 130, 'VOUT', 'out');
+  s.dot(590, 130).capacitor(590, 130, 590, 230).ground(590, 230).label(590, 180, 'CL', '', 'right');
+  s.wire([385, ic.y + ic.h + 12], [385, 320]).ground(385, 320);
   return s;
 }

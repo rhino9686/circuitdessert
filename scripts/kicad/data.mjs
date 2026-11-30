@@ -1219,6 +1219,27 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
   },
+  // TI YFP0004 (DSBGA-4, 0.74 mm square) from the TPS22915 datasheet (SLVSCO0F, outline PDF page 28, land pattern page 29, stencil page 30). The same 2 x 2 ball grid at 0.4 mm pitch and the same 0.23 mm pads as the YFF0004
+  // ('dsbga-4', INA216), but a different outline (die 0.718-0.778, balls 0.21-0.25, 0.5 mm high), so it has its own page. Ball A1 top left, row A at the top, columns 1-2 left to right.
+  'dsbga-4-yfp': {
+    layout: 'bga',
+    name: 'DSBGA-4',
+    file: 'DSBGA-4_0.75x0.75mm_Layout2x2_P0.4mm_YFP0004',
+    descr: 'DSBGA-4 (TI YFP0004), 0.4 mm pitch, 2 x 2 ball grid, 0.75 mm square die; land pattern from the TPS22915 datasheet (SLVSCO0F, PDF pages 28-30)',
+    tags: 'DSBGA-4 WCSP-4 YFP0004 YFP BGA-4 TPS22915 TPS22914',
+    source: { part: 'TPS22915C', revision: 'SLVSCO0F', page: 29 },
+    pitch: 0.4,
+    cols: 2,
+    rows: 2,
+    // Package outline, PDF page 28: D and E 0.718-0.778, ball diameter 0.21-0.25, ball height 0.13-0.19, 0.5 maximum overall height, as printed.
+    body: { width: { min: 0.718, max: 0.778 }, length: { min: 0.718, max: 0.778 }, height: { max: 0.5 } },
+    ball: { min: 0.21, max: 0.25 },
+    ballHeight: { min: 0.13, max: 0.19 },
+    // Example board layout, page 29: 0.23 pads, non-solder-mask-defined (preferred) with the mask opening up to 0.05 larger all round. Stencil, page 30: 0.25 apertures, R0.05, 0.1 mm stencil.
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 160 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -3950,6 +3971,51 @@ export const SYMBOLS = {
       { number: '5', name: 'NC', type: 'passive', side: 'top', pos: 2.54 },
       { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (SBOS547C, page 3); the same pinout as the INA230 in the VSSOP. Layout and pin types are ours.
+  INA226: {
+    package: 'vssop-10',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: 'I2C current, voltage and power monitor with alert, 0-36 V bus, 16-bit, 2.7-5.5 V supply, 16 addresses, VSSOP-10',
+    keywords: 'power monitor current sense shunt i2c smbus alert',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina226.pdf',
+    pins: [
+      { number: '10', name: 'IN+', type: 'input', side: 'left', pos: 7.62 },
+      { number: '9', name: 'IN-', type: 'input', side: 'left', pos: 5.08 },
+      { number: '8', name: 'VBUS', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'A0', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'A1', type: 'input', side: 'left', pos: -7.62 },
+      { number: '4', name: 'SDA', type: 'bidirectional', side: 'right', pos: 7.62 },
+      { number: '5', name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { number: '3', name: 'ALERT', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'VS', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from Table 5-2 (SLVSCO0F, page 3): A1 VOUT, A2 VIN, B1 GND, B2 ON. Layout and pin types are ours.
+  TPS22915C: {
+    package: 'dsbga-4-yfp',
+    description: '5.5 V, 2 A, 37 mOhm load switch with 913 us slew rate and quick output discharge, 1.05-5.5 V input, WCSP-4',
+    keywords: 'load switch power switch quick output discharge slew rate TPS22915B TPS22914B TPS22914C',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps22915.pdf',
+    pins: [
+      { number: 'A2', name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: 'B2', name: 'ON', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'A1', name: 'VOUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: 'B1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from Table 4-1 (SNOS455H, page 3). Pin 3 is "NC" in the table but must float or be connected to pin 2 (anode). Layout and pin types are ours.
+  'LM4050-N-Q1': {
+    package: 'sot23-3-dbz',
+    description: 'Precision micropower shunt voltage reference, 2.048-10 V fixed, 0.1-0.5% (A-C grade), 50 ppm/C maximum, 60 uA to 15 mA, AEC-Q100, SOT-23-3',
+    keywords: 'voltage reference shunt zener precision automotive LM4050-N LM4050AEM3 LM4050QAEM3',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/lm4050-n-q1.pdf',
+    pins: [
+      { number: '1', name: 'CATHODE', type: 'passive', side: 'top', pos: 0 },
+      { number: '2', name: 'ANODE', type: 'passive', side: 'bottom', pos: 0 },
+      { number: '3', name: 'NC', type: 'passive', side: 'right', pos: 0 },
     ],
   },
 };

@@ -42,7 +42,7 @@ import { supplyPoweredSenseAmp } from './designs-sq52104.mjs';
 import { ldoAdjustablePg } from './designs-tps746.mjs';
 import { buckTps62850 } from './designs-tps62850.mjs';
 import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
-import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator } from './designs-ti-batch3.mjs';
+import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator, loadSwitchBasic } from './designs-ti-batch3.mjs';
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
@@ -363,6 +363,9 @@ const designs = {
     desc: 'Typical application of the TPS7B84-Q1 adjustable version, redrawn from Figure 7-7 of the datasheet. The input VI feeds the VI pin (IN in the pin table) with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The VO pin (OUT) is the output with an output capacitor COUT to ground. The feedback divider is R1 from VO to the ADJ pin (FB in the pin table) and R2 from ADJ to ground, which set VO = 0.65 V times (1 + R1 / R2). The GND pin goes to ground. The figure has no values; the capacitor values are the ones the design example uses (1 microfarad in, 10 microfarads out). The figure also brings the ADJ node out to a terminal, which is not drawn here.',
   }),
   'sa21340pfcp-schematic.svg': ldoResetTimeout({ id: 'sa21340pfcp', part: 'SA21340PFCP' }),
+  'ina226-schematic.svg': powerMonitor1Ch({ id: 'ina226', part: 'INA226', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
+  'tps22915c-schematic.svg': loadSwitchBasic({ id: 'tps22915c', part: 'TPS22915C' }),
+  'lm4050-n-q1-schematic.svg': shuntRegulator({ id: 'lm4050-n-q1', part: 'LM4050-N-Q1', fig: 'Figure 8-1', cout: true }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

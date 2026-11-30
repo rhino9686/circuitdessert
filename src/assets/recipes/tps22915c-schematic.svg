@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 780 340" role="img" aria-labelledby="tps22915c-t tps22915c-d">
+<title id="tps22915c-t">TPS22915C typical application circuit</title>
+<desc id="tps22915c-d">Typical application of the TPS22915C load switch, redrawn from Figure 9-1 of the datasheet. The supply VIN feeds the VIN pin with an input capacitor CIN to ground. The ON pin is driven by a control signal (a GPIO). The VOUT pin is the switched output with an output capacitor CL to ground. The GND pin goes to ground. The figure gives no values; the datasheet recommends a 1 microfarad CIN and a CL of at most one tenth of CIN.</desc>
+<rect class="sch-ic" x="300" y="90" width="170" height="170" rx="3"/>
+<path class="sch-w" d="M288 130 L300 130"/>
+<text class="sch-pin" x="308" y="134" text-anchor="start">VIN</text>
+<path class="sch-w" d="M288 220 L300 220"/>
+<text class="sch-pin" x="308" y="224" text-anchor="start">ON</text>
+<path class="sch-w" d="M470 130 L482 130"/>
+<text class="sch-pin" x="462" y="134" text-anchor="end">VOUT</text>
+<path class="sch-w" d="M385 260 L385 272"/>
+<text class="sch-pin" x="385" y="252" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="385" y="179" text-anchor="middle">TPS22915C</text>
+<path class="sch-flag" d="M60 130 L52 122 L14 122 L14 138 L52 138 Z"/>
+<text class="sch-net" x="33" y="134" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M60 130 L288 130"/>
+<circle class="sch-dot" cx="170" cy="130" r="3"/>
+<path class="sch-w" d="M170 130 L170 156"/>
+<path class="sch-w" d="M170 190 L170 164"/>
+<path class="sch-w" d="M159 156 L181 156"/>
+<path class="sch-w" d="M159 164 L181 164"/>
+<path class="sch-w" d="M170 190 L170 198"/>
+<path class="sch-w" d="M159 198 L181 198"/>
+<path class="sch-w" d="M163 203 L177 203"/>
+<path class="sch-w" d="M167 208 L173 208"/>
+<text class="sch-ref" x="154" y="158" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<path class="sch-flag" d="M60 220 L52 212 L14 212 L14 228 L52 228 Z"/>
+<text class="sch-net" x="33" y="224" text-anchor="middle">ON</text>
+<path class="sch-w" d="M60 220 L288 220"/>
+<path class="sch-w" d="M482 130 L680 130"/>
+<path class="sch-flag" d="M680 130 L688 122 L726 122 L726 138 L688 138 Z"/>
+<text class="sch-net" x="707" y="134" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="590" cy="130" r="3"/>
+<path class="sch-w" d="M590 130 L590 176"/>
+<path class="sch-w" d="M590 230 L590 184"/>
+<path class="sch-w" d="M579 176 L601 176"/>
+<path class="sch-w" d="M579 184 L601 184"/>
+<path class="sch-w" d="M590 230 L590 238"/>
+<path class="sch-w" d="M579 238 L601 238"/>
+<path class="sch-w" d="M583 243 L597 243"/>
+<path class="sch-w" d="M587 248 L593 248"/>
+<text class="sch-ref" x="606" y="178" text-anchor="start">C<tspan class="sch-sub" dy="2.5">L</tspan></text>
+<path class="sch-w" d="M385 272 L385 320"/>
+<path class="sch-w" d="M385 320 L385 328"/>
+<path class="sch-w" d="M374 328 L396 328"/>
+<path class="sch-w" d="M378 333 L392 333"/>
+<path class="sch-w" d="M382 338 L388 338"/>
+</svg>
