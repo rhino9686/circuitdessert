@@ -42,6 +42,7 @@ import { supplyPoweredSenseAmp } from './designs-sq52104.mjs';
 import { ldoAdjustablePg } from './designs-tps746.mjs';
 import { buckTps62850 } from './designs-tps62850.mjs';
 import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
+import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator } from './designs-ti-batch3.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
 import { ssdPmicApplication } from './designs-sy70202k.mjs';
@@ -348,6 +349,18 @@ const designs = {
       'The supply side of the shunt goes to the IN+ pin and the load side to the IN- pin. The part has no separate supply pin: IN+ also powers it. The GND pin is grounded, and the OUT pin gives the shunt voltage times the gain (25, 50, 100 or 200 V/V by version), referred to ground. The figure gives no component values and draws no bypass capacitor.',
   }),
   'ina230-schematic.svg': powerMonitor1Ch({ id: 'ina230', part: 'INA230', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
+  'drv8870-schematic.svg': brushedDcTypical({ id: 'drv8870', part: 'DRV8870' }),
+  'drv8231a-schematic.svg': brushedDcMirror({ id: 'drv8231a', part: 'DRV8231A' }),
+  'drv8231a-schematic.svg': brushedDcTypical({ id: 'drv8231a', part: 'DRV8231A', ipropi: true, vm: '4.5–33 V', fig: 'Figure 8-1' }),
+  'ads7953-schematic.svg': adcUnbufferedMux({ id: 'ads7953', part: 'ADS7953' }),
+  'ref5025-schematic.svg': seriesRefBasic({ id: 'ref5025', part: 'REF5025' }),
+  'lm4040-schematic.svg': shuntRegulator({ id: 'lm4040', part: 'LM4040' }),
+  'tps7b84-q1-schematic.svg': ldoAdjustable({
+    id: 'tps7b84-q1', part: 'TPS7B84-Q1',
+    pins: { in: 'VI', out: 'VO', adj: 'ADJ', en: 'EN', gnd: 'GND' }, ports: { in: 'VI', out: 'VO' }, en: 'EN', shortCin: true,
+    cin: { ref: 'CIN', val: '1 µF' }, cout: { ref: 'COUT', val: '10 µF' }, r1: { ref: 'R1', val: '' }, r2: { ref: 'R2', val: '' },
+    desc: 'Typical application of the TPS7B84-Q1 adjustable version, redrawn from Figure 7-7 of the datasheet. The input VI feeds the VI pin (IN in the pin table) with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The VO pin (OUT) is the output with an output capacitor COUT to ground. The feedback divider is R1 from VO to the ADJ pin (FB in the pin table) and R2 from ADJ to ground, which set VO = 0.65 V times (1 + R1 / R2). The GND pin goes to ground. The figure has no values; the capacitor values are the ones the design example uses (1 microfarad in, 10 microfarads out). The figure also brings the ADJ node out to a terminal, which is not drawn here.',
+  }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

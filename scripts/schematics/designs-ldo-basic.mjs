@@ -107,7 +107,7 @@ export function ldoEnablePg({ id, part, v = {} }) {
  * `en` is 'tied' (EN wired to the input rail) or a port name. `bias` is a port name or absent.
  * R1 runs from the output to ADJ and R2 from ADJ to ground, as in the datasheet figures.
  */
-export function ldoAdjustable({ id, part, pins, ports, en, bias, cin, cout, cbias, r1, r2, desc, hopEn = false }) {
+export function ldoAdjustable({ id, part, pins, ports, en, bias, cin, cout, cbias, r1, r2, desc, hopEn = false, shortCin = false }) {
   const hasBias = !!bias;
   const w = 800;
   const h = hasBias ? 430 : 370;
@@ -130,7 +130,9 @@ export function ldoAdjustable({ id, part, pins, ports, en, bias, cin, cout, cbia
   const cinX = 130;
   s.port(60, yIN, ports.in, 'in');
   s.wire([60, yIN], [lx, yIN]);
-  s.dot(cinX, yIN).capacitor(cinX, yIN, cinX, gndY).ground(cinX, gndY).label(cinX, gndY - 40, cin.ref, cin.val, 'left');
+  // `shortCin`: CIN grounded just under the input rail, above the EN row, as in figures that draw it that way (TPS7B84-Q1)
+  if (shortCin) s.dot(cinX, yIN).capacitor(cinX, yIN, cinX, yIN + 45).ground(cinX, yIN + 45).label(cinX, yIN + 25, cin.ref, cin.val, 'left');
+  else s.dot(cinX, yIN).capacitor(cinX, yIN, cinX, gndY).ground(cinX, gndY).label(cinX, gndY - 40, cin.ref, cin.val, 'left');
 
   // enable: tied to the input rail, or its own port
   if (en === 'tied') {
