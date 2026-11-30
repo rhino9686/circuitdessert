@@ -46,6 +46,7 @@ import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, sh
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { adapter2w } from './designs-lnk362.mjs';
+import { linearReplace6v } from './designs-lnk562.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
 import { powerMonitorAccum } from './designs-sy24657.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
@@ -375,6 +376,7 @@ const designs = {
   'ina3221-schematic.svg': tripleMonitorRgv({ id: 'ina3221', part: 'INA3221' }),
   'ads1018-schematic.svg': thermocoupleTwoChannel({ id: 'ads1018', part: 'ADS1018' }),
   'lnk362dn-schematic.svg': adapter2w({ id: 'lnk362dn', part: 'LNK362' }),
+  'lnk562dn-schematic.svg': linearReplace6v({ id: 'lnk562dn' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

@@ -4326,4 +4326,21 @@ export const SYMBOLS = {
       { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from the pin configuration (Figure 3, LNK562-564 Rev. L, page 2): D package (SO-8C) 1 BP, 2 FB, 4 D, 5-8 S; pin 3 is absent. Layout and pin types are ours (same layout as LNK362DN and LNK364DN).
+  LNK562DN: {
+    package: 'so-8c',
+    half: 7.62,
+    description: 'Off-line flyback switcher, 700 V MOSFET, 136 mA current limit, 66 kHz, ON/OFF control, auto-restart, self-biased, SO-8C',
+    keywords: 'off-line switcher flyback linkswitch-lp ac-dc clampless linear-replacement',
+    datasheet: 'https://www.power.com/design-support/data-sheets/linkswitch-lp-data-sheet',
+    pins: [
+      { number: '2', name: 'FB', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'BP', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'D', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'S', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '6', name: 'S', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'S', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
 };
