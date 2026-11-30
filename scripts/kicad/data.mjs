@@ -294,14 +294,14 @@ export const PACKAGES = {
   'sot363': {
     name: 'SOT363',
     file: 'SOT-363_SC-70-6_P0.65mm',
-    descr: 'SOT363 (SC-70-6), 0.65 mm pitch, pad layout from the SY24642 datasheet (Rev 1.0, page 11)',
+    descr: 'SOT363 (SC-70-6), 0.65 mm pitch, pad layout from the SY24642 datasheet (Rev 1.0, page 10)',
     tags: 'SOT363 SOT-363 SC-70-6 SY24642',
-    source: { part: 'SY24642', revision: 'Rev 1.0', page: 11 },
+    source: { part: 'SY24642', revision: 'Rev 1.0', page: 10 },
     pitch: 0.65,
-    // Recommended PCB layout (reference only), page 11: rows 1.95 apart centre to centre (the dimension runs to the pad centres); each pad is 0.85 long (across the body) by 0.35 wide.
+    // Recommended PCB layout (reference only), page 10: rows 1.95 apart centre to centre (the dimension runs to the pad centres); each pad is 0.85 long (across the body) by 0.35 wide.
     rowCentres: 1.95,
     pad: { long: 0.85, wide: 0.35 },
-    // Package outline, page 11. Ranges as printed; `nom` is the midpoint, used for drawing only (ours). Length runs along the pad rows.
+    // Package outline, page 10. Ranges as printed; `nom` is the midpoint, used for drawing only (ours). Length runs along the pad rows.
     body: { length: { min: 2.0, max: 2.2 }, width: { min: 1.15, max: 1.35 }, height: { max: 1.1 } },
     leadSpan: { min: 2.15, max: 2.45 },
     leadWidth: { min: 0.15, max: 0.35 },
@@ -3016,13 +3016,29 @@ export const SYMBOLS = {
       { number: "3", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // One symbol serves SY24641, SY24642 and SY24647: they share one datasheet and one pin table (SOT363, top view), Rev 1.0; change the Value field for the other two. REF is the reference voltage input. CSP goes to the supply side of the shunt and CSN to the load side. Layout and pin types are ours. The footprint is the SOT363 package page's, with the same pad numbers.
+  // SY24641, SY24642 and SY24647 share one datasheet and one pin table (SOT363, top view), Rev 1.0. SY24642 and SY24641 (the next entry) each have a symbol; SY24647 has none, so use either with the Value field changed. REF is the reference voltage input. CSP goes to the supply side of the shunt and CSN to the load side. Layout and pin types are ours. The footprint is the SOT363 package page's, with the same pad numbers.
   "SY24642": {
     package: "sot363",
     half: 5.08,
     description: "High- or low-side current-sense amplifier, fixed gain 100 V/V, -0.3 to 26 V common mode, 3-5.5 V supply, SOT363 (SY24641 and SY24647 have the same pinout)",
     keywords: "current sense amplifier shunt high side low side SY24641 SY24642 SY24647 SOT363",
     datasheet: "https://www.silergy.com/download/downloadFile?id=6173&type=product&ftype=note",
+    pins: [
+      { number: "4", name: "CSP", type: "input", side: "left", pos: 2.54 },
+      { number: "5", name: "CSN", type: "input", side: "left", pos: 0 },
+      { number: "1", name: "REF", type: "input", side: "left", pos: -2.54 },
+      { number: "6", name: "OUT", type: "output", side: "right", pos: 0 },
+      { number: "3", name: "VCC", type: "power_in", side: "top", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // SY24641 (Silergy's product page lists it as "SY24641 (SQ52101)"): the same datasheet, pin table and pinout as the SY24642 above (SOT363, top view, Rev 1.0), so the pins are identical; only the name and the gain in the description differ. Layout and pin types are ours. The footprint is the SOT363 package page's, with the same pad numbers.
+  "SY24641": {
+    package: "sot363",
+    half: 5.08,
+    description: "High- or low-side current-sense amplifier, fixed gain 50 V/V, -0.3 to 26 V common mode, 3-5.5 V supply, SOT363 (also listed as SQ52101; SY24642 and SY24647 have the same pinout)",
+    keywords: "current sense amplifier shunt high side low side SY24641 SQ52101 SY24642 SY24647 SOT363",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6174&type=product&ftype=note",
     pins: [
       { number: "4", name: "CSP", type: "input", side: "left", pos: 2.54 },
       { number: "5", name: "CSN", type: "input", side: "left", pos: 0 },

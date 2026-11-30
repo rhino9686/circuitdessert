@@ -1,6 +1,6 @@
 (footprint "SOT-363_SC-70-6_P0.65mm" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
-  (descr "SOT363 (SC-70-6), 0.65 mm pitch, pad layout from the SY24642 datasheet (Rev 1.0, page 11)")
+  (descr "SOT363 (SC-70-6), 0.65 mm pitch, pad layout from the SY24642 datasheet (Rev 1.0, page 10)")
   (tags "SOT363 SOT-363 SC-70-6 SY24642")
   (attr smd)
   (fp_text reference "REF**" (at 0 -2) (layer "F.SilkS")

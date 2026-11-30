@@ -301,6 +301,7 @@ const designs = {
   'top264-271-fig25-schematic.svg': adapter65w({ id: 'top264-271-fig25' }),
   'top264-271-fig26-schematic.svg': openFrame30w({ id: 'top264-271-fig26' }),
   'sy24642-schematic.svg': currentSenseAmp({ id: 'sy24642', part: 'SY24642' }),
+  'sy24641-schematic.svg': currentSenseAmp({ id: 'sy24641', part: 'SY24641' }),
   'sy24657-schematic.svg': powerMonitorAccum({ id: 'sy24657', part: 'SY24657/B' }),
   'sa59131-schematic.svg': midSupplySenseAmp({ id: 'sa59131', part: 'SA59131' }),
   'sy7t6xx-esp32s3-i2c-wiring.svg': esp32s3I2cWiring({ id: 'sy7t6xx-esp32s3-i2c', part: 'SY7T6xx' }),
