@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 425" role="img" aria-label="SOT-223 package top view and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-lead{fill:var(--cd-muted)}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dim{stroke:var(--cd-muted);stroke-width:1.2;fill:none}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="175" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-lead" x="115" y="46" width="120" height="70"/>
+<rect class="pk-body" x="45" y="116" width="260" height="140" rx="3"/>
+<rect class="pk-lead" x="68" y="256" width="30" height="70"/>
+<text class="pk-t" x="83" y="342" text-anchor="middle">1</text>
+<rect class="pk-lead" x="160" y="256" width="30" height="70"/>
+<text class="pk-t" x="175" y="342" text-anchor="middle">2</text>
+<rect class="pk-lead" x="252" y="256" width="30" height="70"/>
+<text class="pk-t" x="267" y="342" text-anchor="middle">3</text>
+<text class="pk-n" x="175" y="190" text-anchor="middle">tab = pin 4</text>
+<text class="pk-h" x="470" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<polygon class="pk-pad" points="400,46 540,46 540,102 400,102"/>
+<text class="pk-t" x="470" y="79" text-anchor="middle" style="fill:var(--cd-on-accent)">4</text>
+<rect class="pk-pad" x="354" y="294" width="48" height="56" rx="12"/>
+<text class="pk-t" x="378" y="327" text-anchor="middle" style="fill:var(--cd-on-accent)">1</text>
+<rect class="pk-pad" x="446" y="294" width="48" height="56" rx="12"/>
+<text class="pk-t" x="470" y="327" text-anchor="middle" style="fill:var(--cd-on-accent)">2</text>
+<rect class="pk-pad" x="538" y="294" width="48" height="56" rx="12"/>
+<text class="pk-t" x="562" y="327" text-anchor="middle" style="fill:var(--cd-on-accent)">3</text>
+<text class="pk-n" x="470" y="374" text-anchor="middle">pads 1.20 × 1.40, pitch 2.30</text>
+<text class="pk-n" x="470" y="392" text-anchor="middle">tab pad 3.50 wide, 1.40 high, 7.60 overall</text>
+<text class="pk-n" x="175" y="374" text-anchor="middle">body 6.30–6.70 × 3.30–3.70</text>
+<text class="pk-n" x="175" y="392" text-anchor="middle">leads 0.66–0.84 wide, pitch 2.30</text>
+</svg>

@@ -545,6 +545,33 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, width: 640 },
   },
+  // SOT-223 (JEDEC TO-261): three leads on a 2.3 mm pitch and a metal tab that is pin 4. Outline: TI DCY0004A, from the TPS7B6950-Q1 datasheet (SLVSCJ8B). Land pattern: a drawing the user supplied (Nov 29) whose source document
+  // is not named, so `source` below is the outline's. The drawing shows the tab pad at the top and two lead pads at the bottom (pins 1 and 3), pin 1 at the left like the other to-tab packages; it draws no pad for pin 2,
+  // so pad 2 is ours, the same size as pads 1 and 3 and at the middle.
+  'sot223': {
+    layout: 'to-tab',
+    name: 'SOT-223',
+    file: 'SOT-223-4_Tab_P2.3mm',
+    descr: 'SOT-223 (JEDEC TO-261), 2.3 mm lead pitch, metal tab as pin 4; outline from the TPS7B6950-Q1 datasheet (SLVSCJ8B, DCY0004A), land pattern from a supplied drawing, pad 2 ours',
+    tags: 'SOT-223 SOT223 TO-261 DCY0004A TPS7B6950-Q1',
+    source: { part: 'TPS7B6950-Q1', revision: 'SLVSCJ8B (Rev. B, January 2015); packaging addendum dated 10 Nov 2025', page: 24 },
+    // Land pattern as drawn: 6.2 between the lead-pad centre line and the tab-pad centre line, both 1.4 high, so 7.6 overall; lead pads 1.2 wide with 3.4 clear between pads 1 and 3 (4.6 centre to centre);
+    // tab pad 3.5 wide. The stencil apertures in the drawing are the same size as the copper.
+    overall: 7.6,
+    pad: { w: 1.2, l: 1.4 },
+    leads: { count: 3, pitch: 2.3 },
+    tab: { num: '4', top: { w: 3.5, h: 1.4 }, height: 1.4 },
+    // Package outline DCY0004A. Ranges as printed; the midpoint is used for drawing only (ours). Body 6.3-6.7 across the leads by 3.3-3.7 deep, tab 2.9-3.1 wide, overall 6.7-7.3 from tab tip to lead tips.
+    body: { width: { min: 6.3, max: 6.7 }, length: { min: 3.3, max: 3.7 } },
+    tabWidth: { min: 2.9, max: 3.1 },
+    packageLength: { min: 6.7, max: 7.3 },
+    // tabExt and leadLength are not dimensioned: scaled from the top view (both about 1.75, ours), used for the drawing only
+    tabExt: { min: 1.75, max: 1.75 },
+    leadLength: { min: 1.75, max: 1.75 },
+    leadWidth: { min: 0.66, max: 0.84 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, width: 640 },
+  },
   // Two eight-lead gull-wing packages from the INA240-Q1 datasheet (SBOS808E): TI's D0008A (SOIC) and PW0008A (TSSOP), no exposed pad.
   // KiCad orientation: pin 1 top left, pins 1-4 down the left side, 5-8 up the right side, as in the datasheet's drawings.
   'soic-8': {
@@ -1398,9 +1425,9 @@ export const SYMBOLS = {
       { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
-  // The page-1 package figure labels the tab 2, so the tab is ground (our reading of the figure). Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // The page-1 package figure labels the tab 2, so the tab is ground (our reading of the figure); the SOT-223 footprint's tab pad is numbered 4, so the symbol has an `EP` pin 4 for it (ours, passive; connect it to GND). Pin numbers and names are from the pin table on the part page; layout and pin types are ours. The footprint is the SOT-223 package page's, which is made from the TPS7B6950-Q1's drawing and assumed to fit; ST's own drawing has not been compared.
   "L5150BN": {
-    fpFilter: "SOT-223*",
+    package: "sot223",
     half: 5.08,
     description: "Automotive 5 V LDO for 5.6-40 V inputs, 150 mA, about 50 uA quiescent current, AEC-Q100, SOT-223",
     keywords: "ldo linear regulator 5V automotive",
@@ -1409,6 +1436,7 @@ export const SYMBOLS = {
       { number: "1", name: "VS", type: "power_in", side: "top", pos: 0 },
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
       { number: "3", name: "Vo", type: "power_out", side: "right", pos: 0 },
+      { number: "4", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
   // The two packages number the pins differently. The thermal pad has no number in the pin table (it is connected to GND internally); 7 and 9 are ours. The page shows the fixed-output pin table. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
@@ -1433,10 +1461,10 @@ export const SYMBOLS = {
       { numbers: { "vson8": "7" }, name: "NC", type: "passive", side: "top", pos: 2.54 },
     ],
   },
-  // Each package has two ground pins (on the SOT-223 pin 4 is the tab); the SOT-23-5 also has one NC pin. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // Each package has two ground pins (on the SOT-223 pin 4 is the tab); the SOT-23-5 also has one NC pin. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. The SOT-223 symbol links the footprint on the SOT-223 package page, made from this datasheet's drawing DCY0004A (the land pattern is from a supplied drawing, see that page); the SOT-23-5 symbol's Footprint field is empty because this site has no SOT-23-5 page for it.
   "TPS7B6950-Q1": {
+    packages: ["sot223"],
     variants: {
-      "sot223": { name: "SOT-223", fpFilter: "SOT-223*" },
       "sot23": { name: "SOT-23-5", fpFilter: "SOT-23-5*" },
     },
     half: 5.08,
