@@ -127,6 +127,7 @@ spec_groups:
     value: None on the standard numbers. A plus sign and a code after the number, as in SY7T612B+ABC123, is a part pre-programmed with that firmware. The top marking is the same for programmed and blank parts
 datasheet: https://www.silergy.com/download/downloadFile?id=6413&type=product&ftype=note
 datasheet_revision: Rev. 1.1 (January 2026)
+kicad_symbol: SY7T6xx.kicad_sym
 verified: true
 draft: true
 tags:
@@ -175,6 +176,10 @@ Only one interface is active at a time. The chip samples DIO8 after a power-on r
 | SY7T612 | TQFN-32, 5 × 5 mm | AIN1 to AIN4, each P and N | DIO0 to DIO15 | Yes | Pin 23 | XIN 12, XOUT 13 |
 
 The E versions differ only in temperature range, −40 to +105 °C instead of −40 to +85 °C. The ordering table lists E versions of the SY7T609, SY7T610 and SY7T612, and none of the SY7T611.
+
+### KiCad symbol
+
+The symbol is ours, built from the pin table and pinout in section 3.1 of the datasheet (the SY7T609 and SY7T609E, TSSOP-14, 14 pins), and it is the only one so far: the SY7T610, SY7T611 and SY7T612 number their pins differently and need their own pin tables before they can be added. The file `SY7T6xx.kicad_sym` holds one symbol, `SY7T6xx_TSSOP14`; set its Value field to SY7T609 or SY7T609E. The analog and digital grounds (GNDA pin 1, GNDD pin 8) and supplies (V3P3A pin 14, V3P3D pin 7) are separate pins and stay separate, as the datasheet draws them. The pin table lists no exposed pad and no NC pin, so the symbol has none. Pin names are as printed. Layout and pin types are ours: the analog inputs are inputs, MFIO and the DIO pins are bidirectional, and the supplies and grounds are power inputs. No footprint is linked, because this site has no TSSOP-14 package page, so the Footprint field is empty. The symbol has not been opened in KiCad.
 
 ## Talk to it from an ESP32-S3
 

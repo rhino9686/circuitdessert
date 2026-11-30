@@ -4018,4 +4018,30 @@ export const SYMBOLS = {
       { number: '3', name: 'NC', type: 'passive', side: 'right', pos: 0 },
     ],
   },
+  // Pin numbers and names are from the datasheet's section 3.1 pin table and pinout (SY7T609/SY7T609E, TSSOP-14, top view), supplied as a screenshot. The SY7T609 is the only family member with a symbol so far; the SY7T610 (TSSOP-16), SY7T611 (TQFN-24) and SY7T612 (TQFN-32) number their pins differently and need their own pin tables, so each will be another variant of this entry. GNDA and GNDD, V3P3A and V3P3D are separate pins and kept separate. DIO8 is sampled at power-on or reset to select SPI or UART/I2C. The pin table lists no exposed pad and no NC pin. Layout and pin types are ours (analog inputs are inputs, MFIO and every DIO pin are bidirectional, supplies and grounds are power inputs). No footprint is linked: this site has no TSSOP-14 package page.
+  "SY7T6xx": {
+    variants: {
+      "tssop14": { name: "TSSOP14", fpFilter: "TSSOP-14*" },
+    },
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: "Energy measurement processor family: delta-sigma ADC, 24-bit processor and flash, 3.3 V, SPI and UART; this symbol is the SY7T609 / SY7T609E in TSSOP14",
+    keywords: "energy measurement metering delta-sigma adc processor spi uart SY7T6xx SY7T609 SY7T609E TSSOP14",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6413&type=product&ftype=note",
+    pins: [
+      { numbers: { "tssop14": "2" }, name: "AIN1", type: "input", side: "left", pos: 7.62 },
+      { numbers: { "tssop14": "12" }, name: "AIN2P", type: "input", side: "left", pos: 5.08 },
+      { numbers: { "tssop14": "13" }, name: "AIN2N", type: "input", side: "left", pos: 2.54 },
+      { numbers: { "tssop14": "3" }, name: "MFIO", type: "bidirectional", side: "left", pos: -2.54 },
+      { numbers: { "tssop14": "11" }, name: "DIO1", type: "bidirectional", side: "right", pos: 7.62 },
+      { numbers: { "tssop14": "10" }, name: "DIO2", type: "bidirectional", side: "right", pos: 5.08 },
+      { numbers: { "tssop14": "9" }, name: "DIO3", type: "bidirectional", side: "right", pos: 2.54 },
+      { numbers: { "tssop14": "6" }, name: "DIO5", type: "bidirectional", side: "right", pos: 0.0 },
+      { numbers: { "tssop14": "5" }, name: "DIO7", type: "bidirectional", side: "right", pos: -2.54 },
+      { numbers: { "tssop14": "4" }, name: "DIO8", type: "bidirectional", side: "right", pos: -5.08 },
+      { numbers: { "tssop14": "14" }, name: "V3P3A", type: "power_in", side: "top", pos: -2.54 },
+      { numbers: { "tssop14": "7" }, name: "V3P3D", type: "power_in", side: "top", pos: 2.54 },
+      { numbers: { "tssop14": "1" }, name: "GNDA", type: "power_in", side: "bottom", pos: -2.54 },
+      { numbers: { "tssop14": "8" }, name: "GNDD", type: "power_in", side: "bottom", pos: 2.54 },
+    ],
+  },
 };
