@@ -38,6 +38,7 @@ const parts = defineCollection({
       'amplifier',
       'data-converter',
       'voltage-reference',
+      'sensor',
       'processor',
       'other',
     ]),

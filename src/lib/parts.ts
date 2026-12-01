@@ -55,6 +55,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
   amplifier: { label: 'Amplifier', plural: 'Amplifiers', group: 'Signal Chain' },
   'data-converter': { label: 'Data converter', plural: 'Data converters', group: 'Signal Chain' },
   'voltage-reference': { label: 'Voltage reference', plural: 'Voltage references', group: 'Signal Chain' },
+  sensor: { label: 'Sensor', plural: 'Sensors', group: 'Signal Chain' },
   processor: { label: 'Processor', plural: 'Processors', group: 'Digital' },
   other: { label: 'Other', plural: 'Other parts', group: 'Other' },
 };
