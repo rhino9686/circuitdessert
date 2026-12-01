@@ -26,6 +26,7 @@ const parts = defineCollection({
       'boost-converter',
       'buck-boost-converter',
       'battery-charger',
+      'battery-gauge',
       'ldo',
       'ac-dc-controller',
       'gate-driver',

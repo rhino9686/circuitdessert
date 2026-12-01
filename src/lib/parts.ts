@@ -52,6 +52,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
   'pd-controller': { label: 'PD controller', plural: 'PD controllers', group: 'Power Tree' },
   pmic: { label: 'PMIC', plural: 'PMICs', group: 'Power Tree' },
   'battery-charger': { label: 'Battery charger', plural: 'Battery chargers', group: 'Battery' },
+  'battery-gauge': { label: 'Battery gauge', plural: 'Battery gauges', group: 'Battery' },
   amplifier: { label: 'Amplifier', plural: 'Amplifiers', group: 'Signal Chain' },
   'data-converter': { label: 'Data converter', plural: 'Data converters', group: 'Signal Chain' },
   'voltage-reference': { label: 'Voltage reference', plural: 'Voltage references', group: 'Signal Chain' },

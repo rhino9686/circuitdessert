@@ -6,9 +6,9 @@ How part pages, recipes, schematics, packages and KiCad files are written on thi
 
 - Defined in three places that must agree: `CATEGORIES` in `src/lib/parts.ts`, the `category` enum in `src/content.config.ts`, and the comment in `_template/_part.md`.
 - A category section appears on the Parts page once a part uses it. The order in `CATEGORIES` is the page order, and a group's categories must be contiguous. Groups: Power Tree, Battery, Signal Chain, Digital, Other.
-- Keys. Power Tree: `buck-converter`, `boost-converter`, `buck-boost-converter`, `ldo`, `ac-dc-controller`, `gate-driver`, `motor-driver`, `led-driver`, `load-switch`, `power-mux`, `pd-controller`, `pmic`. Battery: `battery-charger`. Signal Chain: `amplifier`, `data-converter`, `voltage-reference`, `sensor`. Then `processor` (Digital) and `other`.
+- Keys. Power Tree: `buck-converter`, `boost-converter`, `buck-boost-converter`, `ldo`, `ac-dc-controller`, `gate-driver`, `motor-driver`, `led-driver`, `load-switch`, `power-mux`, `pd-controller`, `pmic`. Battery: `battery-charger`, `battery-gauge`. Signal Chain: `amplifier`, `data-converter`, `voltage-reference`, `sensor`. Then `processor` (Digital) and `other`.
 - **Keep categories broad.** No sub-type categories (a comparator is `amplifier` with a `comparator` tag). Add a category only when asked for by name, and name it the way the manufacturer does. A part with no match goes in `other`.
-- Where common cases go: wireless MCU modules and energy-metering ICs in `processor`; power monitors, current-sense amplifiers and audio amplifiers in `amplifier`; off-line flyback switch ICs in `ac-dc-controller`; multi-rail SSD power ICs in `pmic`; fuel gauges in `other` with the tag `fuel-gauge`.
+- Where common cases go: wireless MCU modules and energy-metering ICs in `processor`; power monitors, current-sense amplifiers and audio amplifiers in `amplifier`; off-line flyback switch ICs in `ac-dc-controller`; multi-rail SSD power ICs in `pmic`; fuel gauges in `battery-gauge` (tag `fuel-gauge`).
 
 ## Part pages
 
