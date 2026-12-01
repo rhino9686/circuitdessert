@@ -3,7 +3,7 @@ manufacturer: Texas Instruments
 family: TPS7A7200-EP
 part: TPS7A7200-EP
 category: ldo
-summary: "Enhanced-product 2 A LDO: 1.425–6.5 V in, 0.9–5.0 V out (pin-set in 50 mV steps or resistor-set), 180 mV dropout, 40.65 µVRMS noise, soft-start and power good. 5 × 5 mm VQFN-20."
+summary: 'Enhanced-product LDO, output pin-set in 50 mV steps or resistor-set: 180 mV dropout, 40.65 µVRMS noise, soft-start and power good.'
 abstract: "A 2 A low-dropout regulator in the enhanced-product (-EP) flow, for inputs from 1.425 V to 6.5 V. The output is either set to any of 53 values from 0.9 to 3.5 V in 50 mV steps by grounding six setting pins (50mV, 100mV, 200mV, 400mV, 800mV, 1.6V), or set from 0.9 to 5.0 V with a conventional resistor divider. Dropout is 180 mV maximum at 2 A for outputs up to 3.3 V. It has an adjustable soft start (SS pin), a power-good output, an enable input, current limiting at 2.4 to 3.1 A and thermal shutdown at 160 °C. Output noise is 40.65 µVRMS from 100 Hz to 100 kHz. It needs a 4.7 to 47 µF ceramic output capacitor. The package is a 5 × 5 mm 20-pin VQFN (RGW). The TPS7A7100 (1 A) and TPS7A7300 (3 A) are the same family."
 status: active
 packages:

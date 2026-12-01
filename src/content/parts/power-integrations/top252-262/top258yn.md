@@ -3,7 +3,7 @@ manufacturer: Power Integrations
 family: TOP252-262
 part: TOP258YN
 category: ac-dc-controller
-summary: '700 V off-line flyback switcher, TO-220-7C, 4.30 A current limit, 1.7 Ω RDS(ON), line UV/OV sense, 66 or 132 kHz. Table 1: 105 W adapter, 195 W open frame at 230 VAC.'
+summary: '700 V off-line flyback switcher: 4.30 A current limit, 1.7 Ω RDS(ON), line UV/OV sense. Table 1: 105 W adapter, 195 W open frame at 230 VAC.'
 abstract: The TOP258YN is the TOP258 off-line switcher of the TOPSwitch-HX family in the Y package (TO-220-7C), from the TOP252-262 datasheet. It puts a 700 V power MOSFET (1.7 Ω typical), its gate driver, PWM control, a start-up current source from the drain, line sensing, a programmable current limit (4.30 A typical) and fault protection in one package, so the supply needs only the transformer, an output stage and an optocoupler feedback loop. Line undervoltage and overvoltage detection and the current limit are set with resistors, output overvoltage protection can latch or not, and four operating modes keep efficiency up at light load. Table 1 rates it at 105 W in a sealed adapter and 195 W open frame at 230 VAC, and 70 W and 148 W over 85-265 VAC. The datasheet's design example, Figure 42, is a 150 W, 19 V supply from 250 to 380 VDC with a full parts list, and it is redrawn on this page. This page is built from the full 50-page Rev. N datasheet (December 2022); the E-package twin of this part, and the P, G, M and L versions, are covered by the same datasheet and listed in a table.
 status: unknown
 packages:

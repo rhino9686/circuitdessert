@@ -3,7 +3,7 @@ manufacturer: Silergy
 family: SA21340PFCP
 part: SA21340PFCP
 category: ldo
-summary: 'Automotive 300 mA LDO, fixed 3.3 V ±2%: 4–36 V in, 300 mV dropout at 300 mA, 15 µA quiescent, enable, open-drain /RESET with a capacitor-set timeout, short-circuit hiccup, AEC-Q100 grade 1. SO8E.'
+summary: 'Automotive LDO, ±2% output: 300 mV dropout at 300 mA, 15 µA quiescent, enable, open-drain /RESET with a capacitor-set timeout, short-circuit hiccup, AEC-Q100 grade 1.'
 abstract: 'A 300 mA linear regulator with a fixed 3.3 V output for automotive 12 V and 24 V systems. It takes 4 to 36 V in (40 V absolute maximum) and holds the output to ±2% over temperature (3.234 to 3.366 V; ±1% at 25 °C). Dropout is 300 mV typical (540 mV maximum) at 300 mA, and quiescent current is 15 µA typical, 22 µA maximum. It limits output current at 900 mA typical, and if the output falls below about 0.53 V it shuts down for about 16 ms and restarts with a soft start, repeating until the fault clears or the die reaches 170 °C. An active-high enable pin controls the output (shutdown current 5 µA maximum). The open-drain /RESET output goes high when OUT passes 90% of its set value and a capacitor on the TO pin has charged: CTO = 16 µA × timeout ÷ 1.8 V, or 1.6 µs with no capacitor. AEC-Q100 grade 1, in an 8-pin SO8E with exposed pad. It is the Silergy part the cross-reference list pairs with TI''s TPS7B8433, which has no reset output. The datasheet is a revision 1.0 production release.'
 status: unknown
 packages:

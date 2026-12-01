@@ -3,7 +3,7 @@ manufacturer: Silergy
 family: SY80082
 part: SY80082LABT
 category: buck-converter
-summary: '2.5–5.5 V input, 2 A synchronous buck at 1.5 MHz with power good, in SOT23-6. SY80082LABT: 50 Ω output discharge.'
+summary: 'Synchronous buck with power good. SY80082LABT: 50 Ω output discharge.'
 abstract: The latching variant with a fast 50 Ω output discharge. It shares its silicon, ratings and layout rules with SY80082ABT, so see that page for the full notes.
 status: unknown
 packages:

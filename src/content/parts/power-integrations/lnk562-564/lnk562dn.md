@@ -3,7 +3,7 @@ manufacturer: Power Integrations
 family: LNK562-564
 part: LNK562DN
 category: ac-dc-controller
-summary: '700 V off-line flyback switcher, SO-8C: 136 mA current limit, 48 Ω RDS(ON), 66 kHz ON/OFF control, self-biased. 230 VAC and 85–265 VAC: 1.9 W adapter, 1.9 W open frame.'
+summary: '700 V off-line flyback switcher: 136 mA current limit, 48 Ω RDS(ON), ON/OFF control, self-biased. 230 VAC and 85–265 VAC: 1.9 W adapter, 1.9 W open frame.'
 abstract: 'A LinkSwitch-LP off-line switcher for replacing 50/60 Hz linear-transformer supplies up to 3 W: a 700 V power MOSFET, a 66 kHz oscillator with frequency jitter, ON/OFF control, a start-up and operating supply taken from the DRAIN pin, cycle-by-cycle current limit, hysteretic thermal shutdown and auto-restart in one 7-lead SO-8C. A feedback current into the FB pin above about 70 µA skips a cycle, so no loop compensation is needed, and the datasheet gives under 150 mW at 265 VAC with no load. The LNK562 has a 136 mA typical current limit and 48 Ω typical on-resistance, and the datasheet rates it for 1.9 W at 230 VAC and at 85–265 VAC, enclosed adapter or open frame. Clampless designs are allowed up to 2.5 W with a reflected voltage of 90 V or less, so the LNK562 can run without a clamp. The family datasheet covers the LNK562, LNK563 and LNK564 in DIP-8B (P), SMD-8B (G) and SO-8C (D); this page is for the SO-8C part, orderable as LNK562DN-TL (tape and reel, RoHS and halogen free).'
 status: unknown
 packages:

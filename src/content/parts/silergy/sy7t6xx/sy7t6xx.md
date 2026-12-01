@@ -3,7 +3,7 @@ manufacturer: Silergy
 family: SY7T6xx
 part: SY7T6xx
 category: processor
-summary: "Energy measurement processor family: delta-sigma ADC, 24-bit processor and flash in one chip, 3.3 V, TSSOP-14/16 and TQFN-24/32 packages, SPI and UART, and I2C on the SY7T610 to SY7T612."
+summary: 'Energy measurement processor family: delta-sigma ADC, 24-bit processor and flash in one chip, SPI and UART, and I2C on the SY7T610 to SY7T612.'
 abstract: "A single-chip power measurement front end and processor. A multiplexer feeds up to six sense inputs to one delta-sigma ADC with a trimmed reference, and a 24-bit energy measurement processor with on-chip flash turns the readings into measurements. The family covers the SY7T609, SY7T610, SY7T611 and SY7T612, which differ in analog inputs, digital I/O and package, and an E version of each (except the SY7T611) that is rated to 105 °C. A host reads the results over SPI, UART or I2C, chosen when the chip comes out of reset. The datasheet covers the hardware only: the registers, the I2C address, calibration and the serial protocols come from the firmware documentation, and a part ordered without a firmware code has none."
 status: active
 packages:

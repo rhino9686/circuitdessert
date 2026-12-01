@@ -3,7 +3,7 @@ manufacturer: Silergy
 family: SY80082
 part: SY80082FABT
 category: buck-converter
-summary: '2.5–5.5 V input, 2 A synchronous buck at 1.5 MHz with power good, in SOT23-6. SY80082FABT: 1.8 kΩ (slow discharge) output discharge.'
+summary: 'Synchronous buck with power good. SY80082FABT: 1.8 kΩ (slow discharge) output discharge.'
 abstract: The latching variant with a slow 1.8 kΩ output discharge. It shares its silicon, ratings and layout rules with SY80082ABT, so see that page for the full notes.
 status: unknown
 packages:

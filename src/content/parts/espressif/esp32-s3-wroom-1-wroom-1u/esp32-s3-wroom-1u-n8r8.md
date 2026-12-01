@@ -3,7 +3,7 @@ manufacturer: Espressif
 family: ESP32-S3-WROOM-1 / WROOM-1U
 part: ESP32-S3-WROOM-1U-N8R8
 category: processor
-summary: '2.4 GHz Wi-Fi and Bluetooth LE module: dual-core 240 MHz ESP32-S3R8, 8 MB quad flash, 8 MB octal PSRAM, 36 GPIOs, 3.0–3.6 V, antenna connector, 18.0 × 19.2 × 3.2 mm, 65 °C ambient.'
+summary: '2.4 GHz Wi-Fi and Bluetooth LE module: dual-core 240 MHz ESP32-S3R8, 8 MB quad flash, 8 MB octal PSRAM, 36 GPIOs, antenna connector, 18.0 × 19.2 × 3.2 mm, 65 °C ambient.'
 abstract: 'A ready-made 2.4 GHz Wi-Fi and Bluetooth LE module built around Espressif''s ESP32-S3R8: a dual-core 240 MHz Xtensa LX7 processor with 8 MB of octal PSRAM in the chip package, 8 MB of quad SPI flash and a 40 MHz crystal on the module, 36 GPIOs and the usual peripherals, including full-speed USB. The U in the name means the module has a connector for an external antenna and no antenna of its own, so it needs a 50 Ω antenna and cable, and in return it has no antenna keep-out zone on the base board. In the part number, N8 is 8 MB of flash and R8 is 8 MB of PSRAM, and the R8 parts are rated to 65 °C ambient instead of the 85 °C of most other variants. One datasheet covers the PCB-antenna WROOM-1 and the connector WROOM-1U in 22 part numbers. This page is written for the ESP32-S3-WROOM-1U-N8R8 and tabulates all of them.'
 status: active
 packages:

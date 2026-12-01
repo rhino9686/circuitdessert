@@ -3,7 +3,7 @@ manufacturer: Silergy
 family: SY7M7xxJ / SY7T7xxJ
 part: SY7M7xxJ / SY7T7xxJ
 category: processor
-summary: 'Electricity metering SoC family: Cortex-M0, 64-bit compute engine, 512 KB flash, three current ADCs plus a multiplexed ADC, 3.0 to 3.6 V, LQFP-100, LQFP-128 or QFN-68.'
+summary: 'Electricity metering SoC family: Cortex-M0, 64-bit compute engine, 512 KB flash, three current ADCs plus a multiplexed ADC.'
 abstract: 'A family of electricity metering systems on a chip for polyphase and single or dual-phase meters, sub-meters, EV chargers and power monitors. Three staring ADCs read the currents and one multiplexed ADC reads the phase voltages and the neutral current, and a 64-bit compute engine at 40 MHz does the metering arithmetic from its own RAM while a Cortex-M0 at 40 MHz runs the meter firmware. Current sensors can be CTs, Rogowski coils or shunts read through up to three SY7M007 isolated remote ICs. The chip adds 512 KB of flash, a real-time clock with temperature compensation, an LCD driver, six UARTs, SPI and I2C ports, AES, SHA-2, elliptic-curve and random-number hardware, and four power modes that keep the clock and tamper wake-ups running from a battery. Six versions cover three packages: LQFP-100, LQFP-128 and QFN-68.'
 status: active
 packages:

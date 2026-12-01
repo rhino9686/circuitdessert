@@ -3,7 +3,7 @@ manufacturer: Silergy
 family: SA21340IAAT
 part: SA21340IAAT
 category: ldo
-summary: 'Automotive 150 mA LDO, fixed 3.3 V ±2%: 4–36 V in (40 V absolute maximum), 150 mV dropout at 150 mA, 15 µA quiescent, short-circuit hiccup, over-temperature protection, AEC-Q100 grade 1. SOT23-5.'
+summary: 'Automotive LDO, ±2% output: 40 V absolute maximum input, 150 mV dropout at 150 mA, 15 µA quiescent, short-circuit hiccup, over-temperature protection, AEC-Q100 grade 1.'
 abstract: A 150 mA linear regulator with a fixed 3.3 V output for automotive 12 V and 24 V systems. It takes 4 to 36 V in (40 V absolute maximum) and holds the output to ±2% over temperature (3.234 to 3.366 V). Dropout is 150 mV typical at 150 mA, and quiescent current is 15 µA typical. It limits output current at 900 mA typical, and if the output falls below about 0.53 V it shuts down for about 16 ms and restarts with a soft start, repeating until the fault clears or the die reaches 150 °C. It is AEC-Q100 grade 1 and comes in a 5-pin SOT23-5 with two unused pins. The package has no enable pin. The datasheet is a revision 1.0 initial release.
 status: active
 packages:

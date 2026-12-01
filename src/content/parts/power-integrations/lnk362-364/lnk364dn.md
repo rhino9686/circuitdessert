@@ -3,7 +3,7 @@ manufacturer: Power Integrations
 family: LNK362-364
 part: LNK364DN
 category: ac-dc-controller
-summary: '700 V off-line flyback switcher, SO-8C: 250 mA current limit, 24 Ω RDS(ON), 132 kHz ON/OFF control, no bias winding. 230 VAC: 5.5 W adapter, 9 W open frame.'
+summary: '700 V off-line flyback switcher: 250 mA current limit, 24 Ω RDS(ON), ON/OFF control, no bias winding. 230 VAC: 5.5 W adapter, 9 W open frame.'
 abstract: 'A LinkSwitch-XT off-line switcher: a 700 V power MOSFET, a 132 kHz oscillator with frequency jitter, ON/OFF control, a start-up and operating supply taken from the DRAIN pin (no bias winding), cycle-by-cycle current limit, thermal shutdown and auto-restart in one 7-lead SO-8C. A feedback current into the FB pin above 49 µA skips a cycle, so no loop compensation is needed, and light-load consumption is low (under 300 mW at 265 VAC without a bias winding, under 50 mW with one). The LNK364 has a 250 mA typical current limit and 24 Ω typical on-resistance, and the datasheet rates it for 5.5 W as an enclosed adapter and 9 W open frame at 230 VAC (85–265 VAC: 4 W and 6 W). It needs an external RCD or Zener clamp, since clampless designs are only practical up to 2.5 W with the LNK362. The family datasheet is for the LNK362, LNK363 and LNK364 in DIP-8B (P), SMD-8B (G) and SO-8C (D); this page is for the SO-8C part, orderable as LNK364DN-TL (tape and reel, RoHS and halogen free).'
 status: unknown
 packages:

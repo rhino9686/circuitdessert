@@ -54,7 +54,7 @@ How it works (lookups such as pins, versions, register maps and power modes are 
 
 ### Frontmatter gotchas
 
-- `summary` is at most 200 characters for parts and packages and 300 for recipes. `npm run build` checks it; `validate` does not.
+- `summary` is at most 200 characters for parts and packages and 300 for recipes. `npm run build` checks it; `validate` does not. A part's summary doesn't repeat what the Parts table already shows (input, output, current, frequency, package); it says what the part is and what the table can't.
 - Quote any value containing ": ", including feature lines. An unquoted one fails the build as `features.N: Expected string, received object`, and `validate` doesn't catch it. Spec values, `design_tables` cells and column headings must be strings.
 - Build long calculated tables in a script and emit with `yaml.safe_dump(..., allow_unicode=True, sort_keys=False, width=100000)`. Compute every calculated number in the script.
 - The body must start with a `## ` heading; each `## ` becomes a numbered section card.

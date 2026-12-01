@@ -3,7 +3,7 @@ manufacturer: Texas Instruments
 family: TPS7B84-Q1
 part: TPS7B84-Q1
 category: ldo
-summary: 'Automotive 150 mA LDO for the battery rail: 3–40 V in, 1.2–18 V adjustable or fixed 3.3/5 V, ±0.75%, 18 µA quiescent, enable. AEC-Q100 grade 1, VSON-8 or SOT-223.'
+summary: 'Automotive LDO for the battery rail: adjustable or fixed 3.3/5 V, ±0.75%, 18 µA quiescent, enable. AEC-Q100 grade 1.'
 abstract: 'A 150 mA low-dropout regulator built to sit on a car battery: it runs from 3 to 40 V (42 V absolute maximum), draws 18 µA typical with no load and 2.5 µA when disabled, and holds its output to ±0.75% over line, load and temperature (±1% in the SOT-223). The adjustable version sets 1.2 to 18 V with two resistors against a 0.65 V reference; fixed versions give 3.3 V or 5 V. Dropout is 225 mV maximum at 150 mA for outputs of 3.3 V and above. It has an active-high enable, a brick-wall current limit (180–260 mA), thermal shutdown, an output discharge when disabled, and fast line and load transient response for cold-crank conditions. Stable with 2.2 µF or more. AEC-Q100 grade 1, in a 3 × 3 mm VSON-8 with wettable flanks or a SOT-223.'
 status: active
 packages:
