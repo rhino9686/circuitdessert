@@ -79,6 +79,8 @@
   --sl-color-bg-sidebar: var(--cd-bg);
   --sl-color-hairline: var(--cd-border);
   --sl-content-width: 54rem;
+  /* Starlight sizes both the left nav and the right contents column from this (default 18.75rem). */
+  --sl-sidebar-width: 15rem;
 }
 
 h1, h2, h3,
