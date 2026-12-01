@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Circuit Dessert is an open repository of fun circuits and reference designs. If you've built something worth plating, share it. Contributions are pull requests: the site is a Git repository, and GitHub handles review, history and credit.
+Circuit Dessert is an open repository of part information, useful circuits, and reference designs. If you've built something worth plating, share it. Contributions can be made as pull requests: the site is a Git repository, and GitHub handles review, history and credit.
 
 ## How it works
 
@@ -26,7 +26,7 @@ Circuit Dessert is an open repository of fun circuits and reference designs. If 
 1. Fork the repository and create a branch.
 2. Copy the template for what you're adding and fill it in.
 3. Run `npm install`, then `npm run dev` to preview, and `npm run validate` to check your files.
-4. Open a pull request. The template has a short checklist, and automated checks run on every PR.
+4. Open a pull request. The template has a short checklist, and automated checks will run on every PR.
 5. A maintainer reviews it, you tidy up anything they ask for, and it's merged and published.
 
 ## Before you ask
