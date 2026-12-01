@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1100 450" role="img" aria-labelledby="sq33080-t sq33080-d">
+<title id="sq33080-t">SQ33080 driver circuit for a synchronous rectifier</title>
+<desc id="sq33080-d">The driver part of Figure 8 of the SQ33080/A/B datasheet: an SQ33080 U1 driving the gates of synchronous-rectifier MOSFETs. A controller block supplies ENA, INA, INB and ENB. INA and INB each go through a series resistor RIN1 or RIN2 with a capacitor CIN1 or CIN2 from the pin to ground. The GND pin goes to ground. VDD is fed from a 12 V source and has two capacitors to ground, CVDD2 (0.1 microfarad) and CVDD1 (1 microfarad). Each output reaches its gate node through two parallel paths: a resistor RON in one, and a resistor ROFF in series with a diode DOFF in the other, with the diode conducting from the gate toward the driver so that turn-off is faster than turn-on. A resistor RGS from each gate node to ground holds the gate low. The OUTA gate node goes to the gates of the rectifier MOSFETs QS3 and QS4 and the OUTB gate node to QS1 and QS2. The rest of the figure, the half-bridge and transformer with the output rectifier, is not drawn.</desc>
+<rect class="sch-ic" x="300" y="100" width="160" height="220" rx="3"/>
+<path class="sch-w" d="M288 140 L300 140"/>
+<text class="sch-pin" x="308" y="144" text-anchor="start">ENA</text>
+<path class="sch-w" d="M288 190 L300 190"/>
+<text class="sch-pin" x="308" y="194" text-anchor="start">INA</text>
+<path class="sch-w" d="M288 240 L300 240"/>
+<text class="sch-pin" x="308" y="244" text-anchor="start">GND</text>
+<path class="sch-w" d="M288 290 L300 290"/>
+<text class="sch-pin" x="308" y="294" text-anchor="start">INB</text>
+<path class="sch-w" d="M460 140 L472 140"/>
+<text class="sch-pin" x="452" y="144" text-anchor="end">ENB</text>
+<path class="sch-w" d="M460 190 L472 190"/>
+<text class="sch-pin" x="452" y="194" text-anchor="end">OUTA</text>
+<path class="sch-w" d="M460 240 L472 240"/>
+<text class="sch-pin" x="452" y="244" text-anchor="end">VDD</text>
+<path class="sch-w" d="M460 290 L472 290"/>
+<text class="sch-pin" x="452" y="294" text-anchor="end">OUTB</text>
+<text class="sch-ictitle" x="380" y="208" text-anchor="middle">SQ33080</text>
+<text class="sch-val" x="380" y="224" text-anchor="middle">U1</text>
+<rect class="sch-ic" x="40" y="90" width="60" height="230" rx="3"/>
+<text class="sch-ref" x="70" y="200" text-anchor="middle">From</text>
+<text class="sch-ref" x="70" y="214" text-anchor="middle">controller</text>
+<path class="sch-w" d="M100 140 L288 140"/>
+<path class="sch-w" d="M70 90 L70 50 L560 50 L560 140 L472 140"/>
+<path class="sch-w" d="M100 190 L130 190"/>
+<path class="sch-w" d="M130 190 L150 190 L152.5 184 L157.5 196 L162.5 184 L167.5 196 L172.5 184 L177.5 196 L180 190 L200 190"/>
+<path class="sch-w" d="M200 190 L288 190"/>
+<circle class="sch-dot" cx="240" cy="190" r="3"/>
+<path class="sch-w" d="M240 190 L240 208.5"/>
+<path class="sch-w" d="M240 235 L240 216.5"/>
+<path class="sch-w" d="M229 208.5 L251 208.5"/>
+<path class="sch-w" d="M229 216.5 L251 216.5"/>
+<path class="sch-w" d="M240 235 L240 243"/>
+<path class="sch-w" d="M229 243 L251 243"/>
+<path class="sch-w" d="M233 248 L247 248"/>
+<path class="sch-w" d="M237 253 L243 253"/>
+<text class="sch-ref" x="165" y="172" text-anchor="middle">RIN1</text>
+<text class="sch-ref" x="224" y="216" text-anchor="end">CIN1</text>
+<path class="sch-w" d="M100 290 L130 290"/>
+<path class="sch-w" d="M130 290 L150 290 L152.5 284 L157.5 296 L162.5 284 L167.5 296 L172.5 284 L177.5 296 L180 290 L200 290"/>
+<path class="sch-w" d="M200 290 L260 290 A5 5 0 0 1 270 290 L288 290"/>
+<circle class="sch-dot" cx="240" cy="290" r="3"/>
+<path class="sch-w" d="M240 290 L240 308.5"/>
+<path class="sch-w" d="M240 335 L240 316.5"/>
+<path class="sch-w" d="M229 308.5 L251 308.5"/>
+<path class="sch-w" d="M229 316.5 L251 316.5"/>
+<path class="sch-w" d="M240 335 L240 343"/>
+<path class="sch-w" d="M229 343 L251 343"/>
+<path class="sch-w" d="M233 348 L247 348"/>
+<path class="sch-w" d="M237 353 L243 353"/>
+<text class="sch-ref" x="165" y="272" text-anchor="middle">RIN2</text>
+<text class="sch-ref" x="224" y="316" text-anchor="end">CIN2</text>
+<path class="sch-w" d="M288 240 L265 240 L265 420 L600 420"/>
+<circle class="sch-dot" cx="350" cy="420" r="3"/>
+<path class="sch-w" d="M350 420 L350 428"/>
+<path class="sch-w" d="M339 428 L361 428"/>
+<path class="sch-w" d="M343 433 L357 433"/>
+<path class="sch-w" d="M347 438 L353 438"/>
+<path class="sch-w" d="M472 240 L580 240"/>
+<circle class="sch-dot" cx="500" cy="240" r="3"/>
+<path class="sch-w" d="M500 240 L500 326"/>
+<path class="sch-w" d="M500 420 L500 334"/>
+<path class="sch-w" d="M489 326 L511 326"/>
+<path class="sch-w" d="M489 334 L511 334"/>
+<circle class="sch-dot" cx="500" cy="420" r="3"/>
+<circle class="sch-dot" cx="540" cy="240" r="3"/>
+<path class="sch-w" d="M540 240 L540 326"/>
+<path class="sch-w" d="M540 420 L540 334"/>
+<path class="sch-w" d="M529 326 L551 326"/>
+<path class="sch-w" d="M529 334 L551 334"/>
+<circle class="sch-dot" cx="540" cy="420" r="3"/>
+<text class="sch-ref" x="484" y="377.5" text-anchor="end">CVDD2</text>
+<text class="sch-val" x="484" y="390.5" text-anchor="end">0.1 µF</text>
+<text class="sch-ref" x="556" y="377.5" text-anchor="start">CVDD1</text>
+<text class="sch-val" x="556" y="390.5" text-anchor="start">1 µF</text>
+<path class="sch-w" d="M580 240 L580 315"/>
+<circle class="sch-w" cx="580" cy="330" r="15" fill="none"/>
+<path class="sch-w" d="M580 345 L580 420"/>
+<circle class="sch-dot" cx="580" cy="420" r="3"/>
+<text class="sch-ref" x="580" y="335" text-anchor="middle">+</text>
+<text class="sch-net" x="602" y="335" text-anchor="start">12 V</text>
+<path class="sch-w" d="M472 190 L600 190"/>
+<circle class="sch-dot" cx="600" cy="190" r="3"/>
+<path class="sch-w" d="M600 190 L600 150"/>
+<path class="sch-w" d="M600 150 L625 150 L627.5 144 L632.5 156 L637.5 144 L642.5 156 L647.5 144 L652.5 156 L655 150 L680 150"/>
+<path class="sch-w" d="M680 150 L690 150"/>
+<path class="sch-w" d="M750 150 L728 150"/>
+<path class="sch-w" d="M712 150 L690 150"/>
+<path class="sch-w" d="M728 142 L728 158 L712 150 Z"/>
+<path class="sch-w" d="M712 142 L712 158"/>
+<path class="sch-w" d="M750 150 L790 150 L790 190"/>
+<path class="sch-w" d="M600 190 L635 190 L637.5 184 L642.5 196 L647.5 184 L652.5 196 L657.5 184 L662.5 196 L665 190 L700 190"/>
+<path class="sch-w" d="M700 190 L790 190"/>
+<text class="sch-ref" x="640" y="132" text-anchor="middle">ROFF1</text>
+<text class="sch-ref" x="720" y="132" text-anchor="middle">DOFF1</text>
+<text class="sch-ref" x="650" y="214" text-anchor="middle">RON1</text>
+<circle class="sch-dot" cx="790" cy="190" r="3"/>
+<path class="sch-w" d="M790 200 L790 210 L784 212.5 L796 217.5 L784 222.5 L796 227.5 L784 232.5 L796 237.5 L790 240 L790 250"/>
+<path class="sch-w" d="M790 262 L790 270"/>
+<path class="sch-w" d="M779 270 L801 270"/>
+<path class="sch-w" d="M783 275 L797 275"/>
+<path class="sch-w" d="M787 280 L793 280"/>
+<path class="sch-w" d="M790 190 L790 200"/>
+<path class="sch-w" d="M790 250 L790 250"/>
+<text class="sch-ref" x="806" y="229" text-anchor="start">RGS1</text>
+<path class="sch-w" d="M790 190 L900 190"/>
+<path class="sch-flag" d="M900 190 L908 182 L946 182 L946 198 L908 198 Z"/>
+<text class="sch-net" x="927" y="194" text-anchor="middle">to QS3, QS4 gates</text>
+<path class="sch-w" d="M472 290 L495 290 A5 5 0 0 1 505 290 L535 290 A5 5 0 0 1 545 290 L575 290 A5 5 0 0 1 585 290 L630 290"/>
+<circle class="sch-dot" cx="630" cy="290" r="3"/>
+<path class="sch-w" d="M630 290 L630 330"/>
+<path class="sch-w" d="M630 330 L650 330 L652.5 324 L657.5 336 L662.5 324 L667.5 336 L672.5 324 L677.5 336 L680 330 L700 330"/>
+<path class="sch-w" d="M700 330 L710 330"/>
+<path class="sch-w" d="M790 330 L758 330"/>
+<path class="sch-w" d="M742 330 L710 330"/>
+<path class="sch-w" d="M758 322 L758 338 L742 330 Z"/>
+<path class="sch-w" d="M742 322 L742 338"/>
+<path class="sch-w" d="M790 330 L830 330 L830 290"/>
+<path class="sch-w" d="M630 290 L665 290 L667.5 284 L672.5 296 L677.5 284 L682.5 296 L687.5 284 L692.5 296 L695 290 L730 290"/>
+<path class="sch-w" d="M730 290 L830 290"/>
+<text class="sch-ref" x="665" y="354" text-anchor="middle">ROFF2</text>
+<text class="sch-ref" x="750" y="354" text-anchor="middle">DOFF2</text>
+<text class="sch-ref" x="680" y="272" text-anchor="middle">RON2</text>
+<circle class="sch-dot" cx="830" cy="290" r="3"/>
+<path class="sch-w" d="M830 290 L830 300"/>
+<path class="sch-w" d="M830 300 L830 310 L824 312.5 L836 317.5 L824 322.5 L836 327.5 L824 332.5 L836 337.5 L830 340 L830 350"/>
+<path class="sch-w" d="M830 362 L830 370"/>
+<path class="sch-w" d="M819 370 L841 370"/>
+<path class="sch-w" d="M823 375 L837 375"/>
+<path class="sch-w" d="M827 380 L833 380"/>
+<text class="sch-ref" x="846" y="329" text-anchor="start">RGS2</text>
+<path class="sch-w" d="M830 290 L900 290"/>
+<path class="sch-flag" d="M900 290 L908 282 L946 282 L946 298 L908 298 Z"/>
+<text class="sch-net" x="927" y="294" text-anchor="middle">to QS1, QS2 gates</text>
+</svg>

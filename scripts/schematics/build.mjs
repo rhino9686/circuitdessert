@@ -46,6 +46,7 @@ import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, sh
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { adapter2w } from './designs-lnk362.mjs';
+import { lowSideDriverTypical, srDriverPart } from './designs-gatedrv.mjs';
 import { linearReplace6v } from './designs-lnk562.mjs';
 import { buck12v } from './designs-lnk3204.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
@@ -421,6 +422,8 @@ const designs = {
   'lnk362dn-schematic.svg': adapter2w({ id: 'lnk362dn', part: 'LNK362' }),
   'lnk562dn-schematic.svg': linearReplace6v({ id: 'lnk562dn' }),
   'lnk3204-schematic.svg': buck12v({ id: 'lnk3204' }),
+  'ucc27524a-schematic.svg': lowSideDriverTypical({ id: 'ucc27524a', part: 'UCC27524A' }),
+  'sq33080-schematic.svg': srDriverPart({ id: 'sq33080', part: 'SQ33080' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

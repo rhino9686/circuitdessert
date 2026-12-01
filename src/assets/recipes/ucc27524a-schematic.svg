@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 840 420" role="img" aria-labelledby="ucc27524a-t ucc27524a-d">
+<title id="ucc27524a-t">UCC27524A typical application</title>
+<desc id="ucc27524a-d">Typical application of the UCC27524A dual low-side gate driver, redrawn from Figure 7-1 of the datasheet. The four logic signals ENA, INA, INB and ENB are inputs to pins 1, 2, 4 and 8. The GND pin goes to ground, and the VDD pin goes to the supply V+ with a capacitor from VDD to ground. OUTA drives the gate of one N-channel MOSFET and OUTB the gate of another, each through a series resistor; both MOSFET sources go to ground and the drains are left open. The figure draws a body diode on each MOSFET, and gives no values for the capacitor or the resistors; the text recommends a 0.1 microfarad ceramic capacitor close to the VDD and GND pins with a larger one of about 1 microfarad in parallel.</desc>
+<rect class="sch-ic" x="270" y="100" width="170" height="230" rx="3"/>
+<path class="sch-w" d="M258 140 L270 140"/>
+<text class="sch-pin" x="278" y="144" text-anchor="start">ENA</text>
+<path class="sch-w" d="M258 190 L270 190"/>
+<text class="sch-pin" x="278" y="194" text-anchor="start">INA</text>
+<path class="sch-w" d="M258 240 L270 240"/>
+<text class="sch-pin" x="278" y="244" text-anchor="start">GND</text>
+<path class="sch-w" d="M258 290 L270 290"/>
+<text class="sch-pin" x="278" y="294" text-anchor="start">INB</text>
+<path class="sch-w" d="M440 140 L452 140"/>
+<text class="sch-pin" x="432" y="144" text-anchor="end">ENB</text>
+<path class="sch-w" d="M440 190 L452 190"/>
+<text class="sch-pin" x="432" y="194" text-anchor="end">OUTA</text>
+<path class="sch-w" d="M440 240 L452 240"/>
+<text class="sch-pin" x="432" y="244" text-anchor="end">VDD</text>
+<path class="sch-w" d="M440 290 L452 290"/>
+<text class="sch-pin" x="432" y="294" text-anchor="end">OUTB</text>
+<text class="sch-ictitle" x="355" y="219" text-anchor="middle">UCC27524A</text>
+<path class="sch-flag" d="M110 140 L102 132 L64 132 L64 148 L102 148 Z"/>
+<text class="sch-net" x="83" y="144" text-anchor="middle">ENA</text>
+<path class="sch-w" d="M110 140 L258 140"/>
+<path class="sch-flag" d="M110 190 L102 182 L64 182 L64 198 L102 198 Z"/>
+<text class="sch-net" x="83" y="194" text-anchor="middle">INA</text>
+<path class="sch-w" d="M110 190 L258 190"/>
+<path class="sch-flag" d="M110 290 L102 282 L64 282 L64 298 L102 298 Z"/>
+<text class="sch-net" x="83" y="294" text-anchor="middle">INB</text>
+<path class="sch-w" d="M110 290 L225 290 A5 5 0 0 1 235 290 L258 290"/>
+<path class="sch-flag" d="M110 60 L102 52 L64 52 L64 68 L102 68 Z"/>
+<text class="sch-net" x="83" y="64" text-anchor="middle">ENB</text>
+<path class="sch-w" d="M110 60 L560 60 L560 140 L452 140"/>
+<path class="sch-w" d="M258 240 L170 240"/>
+<path class="sch-w" d="M170 240 L170 248"/>
+<path class="sch-w" d="M159 248 L181 248"/>
+<path class="sch-w" d="M163 253 L177 253"/>
+<path class="sch-w" d="M167 258 L173 258"/>
+<circle class="sch-dot" cx="230" cy="240" r="3"/>
+<path class="sch-w" d="M230 240 L230 385"/>
+<path class="sch-w" d="M230 385 L356 385"/>
+<path class="sch-w" d="M490 385 L364 385"/>
+<path class="sch-w" d="M356 374 L356 396"/>
+<path class="sch-w" d="M364 374 L364 396"/>
+<path class="sch-w" d="M490 385 L490 240"/>
+<circle class="sch-dot" cx="490" cy="240" r="3"/>
+<path class="sch-w" d="M452 240 L560 240"/>
+<path class="sch-flag" d="M560 240 L568 232 L606 232 L606 248 L568 248 Z"/>
+<text class="sch-net" x="587" y="244" text-anchor="middle">V+</text>
+<path class="sch-w" d="M452 190 L520 190"/>
+<path class="sch-w" d="M520 190 L540 190 L542.5 184 L547.5 196 L552.5 184 L557.5 196 L562.5 184 L567.5 196 L570 190 L590 190"/>
+<path class="sch-w" d="M590 190 L628 190"/>
+<path class="sch-w" d="M650 150 L650 178 L642 178"/>
+<path class="sch-w" d="M650 230 L650 190"/>
+<path class="sch-w" d="M650 202 L642 202"/>
+<path class="sch-w" d="M650 190 L642 190"/>
+<path class="sch-w" d="M643 190 L648 187 L648 193 Z"/>
+<path class="sch-w" d="M642 176 L642 181"/>
+<path class="sch-w" d="M642 186 L642 194"/>
+<path class="sch-w" d="M642 199 L642 204"/>
+<path class="sch-w" d="M637 176 L637 204"/>
+<path class="sch-w" d="M637 190 L628 190"/>
+<path class="sch-w" d="M650 150 L690 150"/>
+<path class="sch-w" d="M690 230 L690 198"/>
+<path class="sch-w" d="M690 182 L690 150"/>
+<path class="sch-w" d="M682 198 L698 198 L690 182 Z"/>
+<path class="sch-w" d="M682 182 L698 182"/>
+<path class="sch-w" d="M650 230 L690 230"/>
+<text class="sch-ref" x="702" y="194" text-anchor="start">Q1</text>
+<path class="sch-w" d="M650 150 L650 112"/>
+<circle class="sch-w" cx="650" cy="108.5" r="3.5" fill="none"/>
+<path class="sch-w" d="M650 230 L650 345"/>
+<path class="sch-w" d="M650 345 L650 353"/>
+<path class="sch-w" d="M639 353 L661 353"/>
+<path class="sch-w" d="M643 358 L657 358"/>
+<path class="sch-w" d="M647 363 L653 363"/>
+<path class="sch-w" d="M452 290 L520 290"/>
+<path class="sch-w" d="M520 290 L540 290 L542.5 284 L547.5 296 L552.5 284 L557.5 296 L562.5 284 L567.5 296 L570 290 L590 290"/>
+<path class="sch-w" d="M590 290 L645 290 A5 5 0 0 1 655 290 L748 290"/>
+<path class="sch-w" d="M770 250 L770 278 L762 278"/>
+<path class="sch-w" d="M770 330 L770 290"/>
+<path class="sch-w" d="M770 302 L762 302"/>
+<path class="sch-w" d="M770 290 L762 290"/>
+<path class="sch-w" d="M763 290 L768 287 L768 293 Z"/>
+<path class="sch-w" d="M762 276 L762 281"/>
+<path class="sch-w" d="M762 286 L762 294"/>
+<path class="sch-w" d="M762 299 L762 304"/>
+<path class="sch-w" d="M757 276 L757 304"/>
+<path class="sch-w" d="M757 290 L748 290"/>
+<path class="sch-w" d="M770 250 L810 250"/>
+<path class="sch-w" d="M810 330 L810 298"/>
+<path class="sch-w" d="M810 282 L810 250"/>
+<path class="sch-w" d="M802 298 L818 298 L810 282 Z"/>
+<path class="sch-w" d="M802 282 L818 282"/>
+<path class="sch-w" d="M770 330 L810 330"/>
+<text class="sch-ref" x="822" y="294" text-anchor="start">Q2</text>
+<path class="sch-w" d="M770 250 L770 212"/>
+<circle class="sch-w" cx="770" cy="208.5" r="3.5" fill="none"/>
+<path class="sch-w" d="M770 330 L770 392"/>
+<path class="sch-w" d="M770 392 L770 400"/>
+<path class="sch-w" d="M759 400 L781 400"/>
+<path class="sch-w" d="M763 405 L777 405"/>
+<path class="sch-w" d="M767 410 L773 410"/>
+</svg>

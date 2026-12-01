@@ -1426,6 +1426,68 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
   },
+  // Silergy MSOP8E (SQ33080A) from the SQ33080/A/B datasheet (Rev. 1.0, outline and PCB layout on PDF page 15, read on the rendered page, "Reference Only"). Eight leads on a 0.65 mm pitch with an exposed pad.
+  // The layout's 5.5 mm is the overall pad extent: 1.2 mm pads, so 4.3 mm between the row centre lines; the exposed pad is 1.8 mm along the rows by 1.55 across, with 0.775 mm between it and each pad row.
+  'msop8e-sq33080a': {
+    name: 'MSOP-8E',
+    file: 'MSOP-8E_3x3mm_P0.65mm_EP1.8x1.55mm_SQ33080A',
+    descr: 'MSOP-8E (Silergy MSOP8E), 0.65 mm pitch, 3 x 3 mm body, 1.8 x 1.55 mm exposed pad (pad 9); land pattern from the SQ33080/A/B datasheet (Rev. 1.0, PDF page 15, reference only)',
+    tags: 'MSOP-8E MSOP8E MSOP-8 exposed pad SQ33080A',
+    source: { part: 'SQ33080A', revision: 'Rev. 1.0', page: 15 },
+    pinsPerSide: 4,
+    pitch: 0.65,
+    rowCentres: 4.3,
+    pad: { long: 1.2, wide: 0.4 },
+    thermalPad: { num: '9', across: 1.55, along: 1.8 },
+    // Package outline, page 15: body 2.90-3.10 square, 4.70-5.10 over the leads, 1.10 maximum height, leads 0.26-0.38 wide, exposed pad 1.70-1.90 by 1.45-1.65.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { max: 1.1 } },
+    leadSpan: { min: 4.7, max: 5.1 },
+    leadWidth: { min: 0.26, max: 0.38 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 130, bx: 470, width: 660 },
+  },
+  // Silergy DFN3x3-8 (SQ33080B) from the same datasheet (outline and PCB layout, PDF page 16, read on the rendered page). Pads 0.30 by 0.80 on a 0.65 mm pitch, 3.80 mm overall so 3.00 mm between the row centre lines,
+  // exposed pad 2.15 along the rows by 1.20 across with 0.50 mm to each pad row. KiCad orientation: pin 1 top left, 1-4 down the left side, 5-8 up the right side.
+  'dfn3x3-8-sq33080b': {
+    kind: 'dual-nolead',
+    name: 'DFN3x3-8',
+    file: 'DFN-8_3x3mm_P0.65mm_EP2.15x1.2mm_SQ33080B',
+    descr: 'DFN3x3-8 (Silergy), 0.65 mm pitch, 3 x 3 mm body, 2.15 x 1.20 mm exposed pad (pad 9); land pattern from the SQ33080/A/B datasheet (Rev. 1.0, PDF page 16, reference only)',
+    tags: 'DFN3x3-8 DFN-8 exposed pad SQ33080B',
+    source: { part: 'SQ33080B', revision: 'Rev. 1.0', page: 16 },
+    pitch: 0.65,
+    pinsPerSide: 4,
+    rowCentres: 3.0,
+    pad: { long: 0.8, wide: 0.3 },
+    // Package outline, page 16: body 2.90-3.10 square, 0.70-0.80 high, contacts 0.25-0.35 wide and 0.35-0.45 long, exposed pad 2.05-2.25 by 1.10-1.30 (a corner chamfer, not drawn here).
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.35, max: 0.45 },
+    thermal: { num: '9', along: 2.15, across: 1.2, centre: 2.15, finger: 1.2, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2.15, across: 1.2 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 70 },
+  },
+  // TI HVSSOP-8 PowerPAD (DGN0008H) from the UCC27524A datasheet (SLUSBP4C, outline PDF page 36, land pattern page 37, stencil page 38). Pads 1.4 by 0.45 on a 0.65 mm pitch, rows 4.4 mm apart;
+  // the exposed pad is the solder-mask-defined opening, 1.71 across by 1.8 along (the metal under the mask, 2 by 3 mm, and the optional 0.2 mm vias are not drawn). The datasheet also prints a DGN0008G drawing with a 1.57 by 1.89 opening.
+  'hvssop8-dgn': {
+    name: 'HVSSOP-8',
+    file: 'HVSSOP-8_3x3mm_P0.65mm_EP1.71x1.8mm_DGN0008H',
+    descr: 'HVSSOP-8 PowerPAD (TI DGN0008H), 0.65 mm pitch, 3 x 3 mm body, 1.71 x 1.8 mm exposed pad (pad 9); land pattern from the UCC27524A datasheet (SLUSBP4C, PDF page 37), vias omitted',
+    tags: 'HVSSOP-8 VSSOP-8 MSOP-8 PowerPAD DGN0008H DGN UCC27524A',
+    source: { part: 'UCC27524A', revision: 'SLUSBP4C', page: 37 },
+    pinsPerSide: 4,
+    pitch: 0.65,
+    rowCentres: 4.4,
+    pad: { long: 1.4, wide: 0.45 },
+    thermalPad: { num: '9', across: 1.71, along: 1.8 },
+    // Package outline, page 36: body 2.9-3.1 square, 4.75-5.05 over the leads, 1.1 maximum height, leads 0.25-0.38 wide.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { max: 1.1 } },
+    leadSpan: { min: 4.75, max: 5.05 },
+    leadWidth: { min: 0.25, max: 0.38 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 130, bx: 470, width: 660 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -4517,6 +4579,44 @@ export const SYMBOLS = {
       { number: '6', name: 'S', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '7', name: 'S', type: 'power_in', side: 'bottom', pos: 0 },
       { number: '8', name: 'S', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pinout and pin description (SQ33080/A/B Rev. 1.0, page 2): 1 ENA, 2 INA, 3 GND, 4 INB, 5 OUTB, 6 VDD, 7 OUTA, 8 ENB, the same in every package; the exposed pad (where there is one) is 9, ours. Layout and pin types are ours.
+  SQ33080: {
+    packages: ['soic-8', 'msop8e-sq33080a', 'dfn3x3-8-sq33080b'],
+    half: 7.62,
+    description: 'Dual 5 A high-speed low-side gate driver, 4.5-26 V, 13 ns delay, 1 ns channel matching, independent enables, -10 V inputs, SO8, MSOP8E or DFN3x3-8; pin-to-pin with the UCC27524A',
+    keywords: 'gate driver dual low-side mosfet igbt sic synchronous rectifier pin-to-pin ucc27524a',
+    datasheet: 'https://www.silergy.com/productsview/SQ33080',
+    pins: [
+      { numbers: { 'soic-8': '1', 'msop8e-sq33080a': '1', 'dfn3x3-8-sq33080b': '1' }, name: 'ENA', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'soic-8': '2', 'msop8e-sq33080a': '2', 'dfn3x3-8-sq33080b': '2' }, name: 'INA', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'soic-8': '4', 'msop8e-sq33080a': '4', 'dfn3x3-8-sq33080b': '4' }, name: 'INB', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'soic-8': '8', 'msop8e-sq33080a': '8', 'dfn3x3-8-sq33080b': '8' }, name: 'ENB', type: 'input', side: 'right', pos: 5.08 },
+      { numbers: { 'soic-8': '7', 'msop8e-sq33080a': '7', 'dfn3x3-8-sq33080b': '7' }, name: 'OUTA', type: 'output', side: 'right', pos: 2.54 },
+      { numbers: { 'soic-8': '5', 'msop8e-sq33080a': '5', 'dfn3x3-8-sq33080b': '5' }, name: 'OUTB', type: 'output', side: 'right', pos: -2.54 },
+      { numbers: { 'soic-8': '6', 'msop8e-sq33080a': '6', 'dfn3x3-8-sq33080b': '6' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'soic-8': '3', 'msop8e-sq33080a': '3', 'dfn3x3-8-sq33080b': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { numbers: { 'msop8e-sq33080a': '9', 'dfn3x3-8-sq33080b': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
+    ],
+  },
+  // Pin numbers and names from the pinout and pin description (SLUSBP4C, page 3): 1 ENA, 2 INA, 3 GND, 4 INB, 5 OUTB, 6 VDD, 7 OUTA, 8 ENB, the same in every package; the exposed pad (where there is one) is 9, ours. Layout and pin types are ours.
+  UCC27524A: {
+    packages: ['soic-8', 'hvssop8-dgn'],
+    half: 7.62,
+    description: 'Dual 5 A high-speed low-side gate driver, 4.5-18 V, 17 ns delay, 1 ns channel matching, independent enables, negative-voltage inputs, SOIC-8 or HVSSOP-8 PowerPAD; pin-to-pin with the SQ33080',
+    keywords: 'gate driver dual low-side mosfet igbt gan pin-to-pin sq33080',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ucc27524a.pdf',
+    pins: [
+      { numbers: { 'soic-8': '1', 'hvssop8-dgn': '1' }, name: 'ENA', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'soic-8': '2', 'hvssop8-dgn': '2' }, name: 'INA', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'soic-8': '4', 'hvssop8-dgn': '4' }, name: 'INB', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'soic-8': '8', 'hvssop8-dgn': '8' }, name: 'ENB', type: 'input', side: 'right', pos: 5.08 },
+      { numbers: { 'soic-8': '7', 'hvssop8-dgn': '7' }, name: 'OUTA', type: 'output', side: 'right', pos: 2.54 },
+      { numbers: { 'soic-8': '5', 'hvssop8-dgn': '5' }, name: 'OUTB', type: 'output', side: 'right', pos: -2.54 },
+      { numbers: { 'soic-8': '6', 'hvssop8-dgn': '6' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'soic-8': '3', 'hvssop8-dgn': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { numbers: { 'hvssop8-dgn': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
     ],
   },
 };
