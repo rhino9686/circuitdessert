@@ -1507,6 +1507,79 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 110, bx: 470, width: 660 },
   },
+  // DFN1.45x1-6 (Silergy) from the SY6370A datasheet (Rev 1.0A, page 11); the SQ24370F datasheet (Rev 1.0A, page 11) draws the same outline and layout with the same printed numbers. `layout: 'pads'` (pads.mjs): six plain pads and no exposed pad,
+  // which the dual-nolead layout cannot do. The datasheet's views are landscape (1.40-1.50 wide, pin 1 at the bottom left of the top view, pins 1-3 along the bottom); the footprint is that view turned 90 degrees clockwise,
+  // so pin 1 is top left, 1-3 run down the left side and 4-6 up the right side. Recommended PCB layout, as printed: six pads 0.25 wide at 0.5 pitch and 0.5 long, 0.25 between the two rows, 1.25 x 1.25 overall.
+  // Pad positions in mm from the top-left of that extent, x across the body, y along it.
+  'dfn1p45x1-6': {
+    layout: 'pads',
+    name: 'DFN1.45×1-6',
+    file: 'DFN-6_1.45x1mm_P0.5mm',
+    descr: 'DFN1.45x1-6 (Silergy), 0.5 mm pitch, 1.45 x 1.0 mm body, no exposed pad; land pattern from the SY6370A datasheet (Rev 1.0A, PDF page 11, recommended PCB layout), the SQ24370F drawing is the same',
+    tags: 'DFN1.45x1-6 DFN-6 SY6370A SQ24370F',
+    source: { part: 'SY6370A', revision: 'Rev 1.0A', page: 11 },
+    extent: { width: 1.25, height: 1.25 },
+    // Package outline, page 11 (top and side views). Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours). Length runs along the three-pad direction of the datasheet's view, which is vertical here.
+    body: { width: { min: 0.95, max: 1.05 }, length: { min: 1.4, max: 1.5 }, height: { min: 0.51, max: 0.6 } },
+    pads: [
+      { num: '1', rect: [0, 0, 0.5, 0.25], lab: 'l' },
+      { num: '2', rect: [0, 0.5, 0.5, 0.75], lab: 'l' },
+      { num: '3', rect: [0, 1.0, 0.5, 1.25], lab: 'l' },
+      { num: '4', rect: [0.75, 1.0, 1.25, 1.25], lab: 'r' },
+      { num: '5', rect: [0.75, 0.5, 1.25, 0.75], lab: 'r' },
+      { num: '6', rect: [0.75, 0, 1.25, 0.25], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.50 × 0.25 at 0.50 pitch', 'rows 0.25 apart, extent 1.25 × 1.25', 'turned 90° from the datasheet view'] },
+  },
+  // CSP0.89x1.43-6 (Silergy WLCSP) from the SY6884 datasheet (Rev 0.9A, page 9). `layout: 'bga'`. Ball A1 top left, rows A-C down the page, columns 1-2 left to right (the top view's pinout).
+  'csp0p89x1p43-6': {
+    layout: 'bga',
+    name: 'CSP0.89×1.43-6',
+    file: 'CSP-6_0.89x1.43mm_Layout2x3_P0.4mm',
+    descr: 'CSP0.89x1.43-6 (Silergy WLCSP), 0.4 mm pitch, 2 x 3 ball grid, 0.89 x 1.43 mm die; pad diameter from the SY6884 datasheet (Rev 0.9A, page 9), mask and paste openings ours',
+    tags: 'CSP0.89x1.43-6 WLCSP-6 CSP-6 BGA-6 SY6884',
+    source: { part: 'SY6884', revision: 'Rev 0.9A', page: 9 },
+    pitch: 0.4,
+    cols: 2,
+    rows: 3,
+    // Package outline, page 9: die 0.860-0.920 across the two columns and 1.400-1.460 along the three rows, ball diameter 0.230-0.310, ball height 0.155-0.235, overall height 0.505-0.655, as printed.
+    body: { width: { min: 0.86, max: 0.92 }, length: { min: 1.4, max: 1.46 }, height: { min: 0.505, max: 0.655 } },
+    ball: { min: 0.23, max: 0.31 },
+    ballHeight: { min: 0.155, max: 0.235 },
+    // Recommended PCB layout, page 9: pads of 0.270 diameter at 0.400 pitch. The datasheet gives no mask or paste opening: ours are a 0.03 mm mask margin (0.07 mm of mask left between openings)
+    // and a 0.25 square paste aperture with R0.05 corners, the shape used on the DSBGA-30 and CSP1.65x1.65-16 footprints.
+    pad: { metal: 0.27, maskMargin: 0.03, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.27 (datasheet)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
+  // QFN2.5x2-8 (Silergy) from the SQ76001 datasheet (Rev 0.9E, page 8; the drawing is titled QFN2.0x2.5-8). `layout: 'pads'`: two wide end pads and two columns of three pads. Seen from above, pin 1 top left:
+  // 1-3 down the left column, 4 the wide pad at the bottom, 5-7 up the right column, 8 the wide pad at the top. This is the datasheet's pinout figure (landscape, pin 1 at the bottom left) turned 90 degrees clockwise,
+  // which puts pin 1 where the top view's dot is and on the chamfered pad of the mirrored bottom view. Every dimension of the recommended PCB layout is printed: 2.20 x 2.70 overall, wide pads 1.70 x 0.55,
+  // small pads 0.95 x 0.20 at 0.40 pitch, 0.30 between the wide pads and the first small pad, 0.30 between the two columns.
+  'qfn2p5x2-8': {
+    layout: 'pads',
+    name: 'QFN2.5×2-8',
+    file: 'QFN-8_2x2.5mm_P0.4mm',
+    descr: 'QFN2.5x2-8 (Silergy), 0.4 mm pitch, 2.0 x 2.5 mm body, two wide end pads and two columns of three pads, no exposed pad; land pattern from the SQ76001 datasheet (Rev 0.9E, PDF page 8)',
+    tags: 'QFN2.5x2-8 QFN2.0x2.5-8 QFN-8 SQ76001',
+    source: { part: 'SQ76001', revision: 'Rev 0.9E', page: 8 },
+    extent: { width: 2.2, height: 2.7 },
+    // Package outline, page 8: body 1.90-2.10 by 2.40-2.60, 1.15 maximum height (no minimum is printed), standoff 0-0.05. Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 1.9, max: 2.1 }, length: { min: 2.4, max: 2.6 }, height: { max: 1.15 } },
+    pads: [
+      { num: '8', rect: [0.25, 0, 1.95, 0.55], lab: 't' },
+      { num: '1', rect: [0, 0.85, 0.95, 1.05], lab: 'l' },
+      { num: '2', rect: [0, 1.25, 0.95, 1.45], lab: 'l' },
+      { num: '3', rect: [0, 1.65, 0.95, 1.85], lab: 'l' },
+      { num: '7', rect: [1.25, 0.85, 2.2, 1.05], lab: 'r' },
+      { num: '6', rect: [1.25, 1.25, 2.2, 1.45], lab: 'r' },
+      { num: '5', rect: [1.25, 1.65, 2.2, 1.85], lab: 'r' },
+      { num: '4', rect: [0.25, 2.15, 1.95, 2.7], lab: 'b' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 85, noteA: 'contacts not drawn (see the footprint)', captionB: ['wide pads 1.70 × 0.55, small pads 0.95 × 0.20', 'small pads at 0.40 pitch, extent 2.20 × 2.70', 'all dimensions printed on the drawing'] },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -4697,6 +4770,73 @@ export const SYMBOLS = {
       { numbers: { 'sc70-6-dck': '6', 'uqfn10-rsw': '10' }, name: 'OUT', type: 'output', side: 'right', pos: 0 },
       { numbers: { 'uqfn10-rsw': '1' }, name: 'NC', type: 'passive', side: 'right', pos: 5.08 },
       { numbers: { 'uqfn10-rsw': '7' }, name: 'NC', type: 'passive', side: 'right', pos: -5.08 },
+    ],
+  },
+
+  // Pin numbers and names are from the datasheet's pin table and pinout (DFN1.45x1-6, top view: EN 1, GND 2, SENSE 3 down the left, OUT 4, CT 5, VCC 6 up the right). Layout and pin types are ours. OUT is a push-pull output. CT takes a capacitor to ground and is passive. The footprint is the DFN1.45x1-6 package page's, with the same pad numbers.
+  "SY6370A": {
+    package: "dfn1p45x1-6",
+    half: 5.08,
+    description: "Single-channel adjustable voltage monitor, 0.5 V threshold, 1.7-6.5 V supply, 9 uA, capacitor-set delay, enable input, active-high push-pull output, DFN1.45x1-6",
+    keywords: "voltage monitor supervisor reset sequencing adjustable threshold push-pull SY6370A SY20867A DFN1.45x1-6",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=4823&type=product&ftype=note",
+    pins: [
+      { number: "3", name: "SENSE", type: "input", side: "left", pos: 2.54 },
+      { number: "1", name: "EN", type: "input", side: "left", pos: -2.54 },
+      { number: "6", name: "VCC", type: "power_in", side: "top", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+      { number: "4", name: "OUT", type: "output", side: "right", pos: 2.54 },
+      { number: "5", name: "CT", type: "passive", side: "right", pos: -2.54 },
+    ],
+  },
+  // Same pinout as the SY6370A (the SQ24370F datasheet's pin table and pinout, DFN1.45x1-6, top view). Layout and pin types are ours. OUT is an open-drain output (rated 18 V, pull-up required), so open_collector. CT takes a capacitor to ground and is passive. The footprint is the DFN1.45x1-6 package page's.
+  "SQ24370F": {
+    package: "dfn1p45x1-6",
+    half: 5.08,
+    description: "Single-channel adjustable voltage monitor, 0.5 V threshold, 1.7-6.5 V supply, 9 uA, capacitor-set delay, enable input, active-high open-drain output rated 18 V, DFN1.45x1-6",
+    keywords: "voltage monitor supervisor reset sequencing adjustable threshold open-drain SQ24370F SY28637F DFN1.45x1-6",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=5114&type=product&ftype=note",
+    pins: [
+      { number: "3", name: "SENSE", type: "input", side: "left", pos: 2.54 },
+      { number: "1", name: "EN", type: "input", side: "left", pos: -2.54 },
+      { number: "6", name: "VCC", type: "power_in", side: "top", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+      { number: "4", name: "OUT", type: "open_collector", side: "right", pos: 2.54 },
+      { number: "5", name: "CT", type: "passive", side: "right", pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (CSP0.89x1.43-6, top view); the balls are named by row and column (A1 to C2). IN (A2, B2) and OUT (A1, B1) are each two balls on one net; OUT is passive so that the two balls of one net do not trip the ERC. OVLO is an input. Layout and pin types are ours. The footprint is the CSP0.89x1.43-6 package page's, with the same ball names.
+  "SY6884": {
+    package: "csp0p89x1p43-6",
+    half: 5.08,
+    description: "5 A overvoltage protection switch, 2.5-25 V input, 30 mOhm typical, 100 ns OVP response, internal 6.75 V threshold or programmable 4-20 V, CSP0.89x1.43-6",
+    keywords: "overvoltage protection OVP switch load switch OVLO USB SY6884 SY20827 CSP0.89x1.43-6",
+    datasheet: "https://www.silergy.com/productsview/SY20827PYC",
+    pins: [
+      { number: "A2", name: "IN", type: "power_in", side: "left", pos: 2.54 },
+      { number: "B2", name: "IN", type: "power_in", side: "left", pos: 0 },
+      { number: "C2", name: "OVLO", type: "input", side: "left", pos: -2.54 },
+      { number: "A1", name: "OUT", type: "passive", side: "right", pos: 2.54 },
+      { number: "B1", name: "OUT", type: "passive", side: "right", pos: 0 },
+      { number: "C1", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (QFN2.5x2-8, top view: 1 EN, 2 GND, 3 FB down the left side, 4 LX at the bottom, 5 LX, 6 GND, 7 IN up the right side, 8 OUT at the top; the pinout figure is drawn turned 90 degrees, see the package page). GND (2, 6) and LX (4, 5) are each two pads on one net; LX is the built-in inductor's input node, left floating, so it is passive. OUT is the regulator's output, power_out. Layout and pin types are ours. The footprint is the QFN2.5x2-8 package page's, with the same pad numbers.
+  "SQ76001": {
+    package: "qfn2p5x2-8",
+    half: 5.08,
+    description: "1.2 A synchronous buck regulator with built-in 1.0 uH inductor, 2.5-5.5 V input, 3 MHz, adjustable output, QFN2.5x2-8",
+    keywords: "buck converter step-down synchronous inductor built-in module 1.2A 3MHz SQ76001 SY20611 QFN2.5x2-8",
+    datasheet: "https://www.silergy.com/productsview/SY20611RCC",
+    pins: [
+      { number: "7", name: "IN", type: "power_in", side: "top", pos: 0 },
+      { number: "1", name: "EN", type: "input", side: "left", pos: 2.54 },
+      { number: "3", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "8", name: "OUT", type: "power_out", side: "right", pos: 2.54 },
+      { number: "4", name: "LX", type: "passive", side: "right", pos: 0 },
+      { number: "5", name: "LX", type: "passive", side: "right", pos: -2.54 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "6", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
     ],
   },
 };

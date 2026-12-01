@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 28 620 252" role="img" aria-labelledby="sy6370a-t sy6370a-d">
+<title id="sy6370a-t">SY6370A reference circuit</title>
+<desc id="sy6370a-d">Typical application of the SY6370A adjustable voltage monitor, redrawn from the datasheet's schematic diagram. The supply VCC (1.7–6.5 V) feeds the VCC pin, with a 1 µF capacitor C1 to ground, and also feeds a divider: R1 (500 kΩ) from VCC to the SENSE pin and R2 (100 kΩ) from SENSE to ground, so OUT is asserted once VCC rises above (1 + R1/R2) x 0.5 V = 3.0 V. The EN pin connects to VCC through the switch K1, and R4 (1 MΩ) pulls it to ground when K1 is open. A 47 nF capacitor C2 from the CT pin to ground sets the output delay. The push-pull OUT pin feeds the output VOUT directly, with no pull-up resistor. The GND pin is connected to ground.</desc>
+<rect class="sch-ic" x="290" y="90" width="110" height="110" rx="3"/>
+<path class="sch-w" d="M278 120 L290 120"/>
+<text class="sch-pin" x="298" y="124" text-anchor="start">SENSE</text>
+<path class="sch-w" d="M278 180 L290 180"/>
+<text class="sch-pin" x="298" y="184" text-anchor="start">EN</text>
+<path class="sch-w" d="M400 120 L412 120"/>
+<text class="sch-pin" x="392" y="124" text-anchor="end">OUT</text>
+<path class="sch-w" d="M400 180 L412 180"/>
+<text class="sch-pin" x="392" y="184" text-anchor="end">CT</text>
+<path class="sch-w" d="M345 78 L345 90"/>
+<text class="sch-pin" x="345" y="106" text-anchor="middle">VCC</text>
+<path class="sch-w" d="M345 200 L345 212"/>
+<text class="sch-pin" x="345" y="192" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="345" y="149" text-anchor="middle">SY6370A</text>
+<path class="sch-w" d="M345 212 L345 250"/>
+<path class="sch-w" d="M345 250 L345 258"/>
+<path class="sch-w" d="M334 258 L356 258"/>
+<path class="sch-w" d="M338 263 L352 263"/>
+<path class="sch-w" d="M342 268 L348 268"/>
+<path class="sch-flag" d="M54 50 L46 42 L8 42 L8 58 L46 58 Z"/>
+<text class="sch-net" x="27" y="54" text-anchor="middle">VCC</text>
+<text class="sch-net" x="10" y="76" text-anchor="start">1.7–6.5 V</text>
+<path class="sch-w" d="M54 50 L345 50"/>
+<path class="sch-w" d="M345 50 L345 78"/>
+<circle class="sch-dot" cx="345" cy="50" r="3"/>
+<circle class="sch-dot" cx="100" cy="50" r="3"/>
+<path class="sch-w" d="M100 50 L100 146"/>
+<path class="sch-w" d="M100 250 L100 154"/>
+<path class="sch-w" d="M89 146 L111 146"/>
+<path class="sch-w" d="M89 154 L111 154"/>
+<path class="sch-w" d="M100 250 L100 258"/>
+<path class="sch-w" d="M89 258 L111 258"/>
+<path class="sch-w" d="M93 263 L107 263"/>
+<path class="sch-w" d="M97 268 L103 268"/>
+<text class="sch-ref" x="116" y="148" text-anchor="start">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="116" y="161" text-anchor="start">1 µF</text>
+<circle class="sch-dot" cx="150" cy="50" r="3"/>
+<path class="sch-w" d="M150 50 L150 70 L144 72.5 L156 77.5 L144 82.5 L156 87.5 L144 92.5 L156 97.5 L150 100 L150 120"/>
+<text class="sch-ref" x="166" y="83" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="166" y="96" text-anchor="start">500 kΩ</text>
+<circle class="sch-dot" cx="150" cy="120" r="3"/>
+<path class="sch-w" d="M150 120 L150 170 L144 172.5 L156 177.5 L144 182.5 L156 187.5 L144 192.5 L156 197.5 L150 200 L150 250"/>
+<path class="sch-w" d="M150 250 L150 258"/>
+<path class="sch-w" d="M139 258 L161 258"/>
+<path class="sch-w" d="M143 263 L157 263"/>
+<path class="sch-w" d="M147 268 L153 268"/>
+<text class="sch-ref" x="166" y="183" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="166" y="196" text-anchor="start">100 kΩ</text>
+<path class="sch-w" d="M150 120 L215 120 A5 5 0 0 1 225 120 L278 120"/>
+<circle class="sch-dot" cx="220" cy="50" r="3"/>
+<path class="sch-w" d="M220 50 L220 67.5"/>
+<path class="sch-w" d="M220 100.5 L220 180 L278 180"/>
+<circle class="sch-w" cx="220" cy="70" r="2.5"/>
+<circle class="sch-w" cx="220" cy="98" r="2.5"/>
+<path class="sch-w" d="M220 98 L210 72"/>
+<text class="sch-ref" x="232" y="88" text-anchor="start">K1</text>
+<circle class="sch-dot" cx="255" cy="180" r="3"/>
+<path class="sch-w" d="M255 180 L255 200 L249 202.5 L261 207.5 L249 212.5 L261 217.5 L249 222.5 L261 227.5 L255 230 L255 250"/>
+<path class="sch-w" d="M255 250 L255 258"/>
+<path class="sch-w" d="M244 258 L266 258"/>
+<path class="sch-w" d="M248 263 L262 263"/>
+<path class="sch-w" d="M252 268 L258 268"/>
+<text class="sch-ref" x="239" y="213" text-anchor="end">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="239" y="226" text-anchor="end">1 MΩ</text>
+<circle class="sch-dot" cx="450" cy="180" r="3"/>
+<path class="sch-w" d="M412 180 L450 180"/>
+<path class="sch-w" d="M450 180 L450 211"/>
+<path class="sch-w" d="M450 250 L450 219"/>
+<path class="sch-w" d="M439 211 L461 211"/>
+<path class="sch-w" d="M439 219 L461 219"/>
+<path class="sch-w" d="M450 250 L450 258"/>
+<path class="sch-w" d="M439 258 L461 258"/>
+<path class="sch-w" d="M443 263 L457 263"/>
+<path class="sch-w" d="M447 268 L453 268"/>
+<text class="sch-ref" x="466" y="213" text-anchor="start">C<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="466" y="226" text-anchor="start">47 nF</text>
+<path class="sch-w" d="M412 120 L560 120"/>
+<path class="sch-flag" d="M560 120 L568 112 L606 112 L606 128 L568 128 Z"/>
+<text class="sch-net" x="587" y="124" text-anchor="middle">VOUT</text>
+</svg>

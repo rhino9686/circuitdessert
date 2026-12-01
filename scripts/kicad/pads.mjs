@@ -91,8 +91,8 @@ export function illustrationPads(pk) {
   o.push(`<text class="pk-n" x="${X(ax, -bw + 0.25 + 0.16)}" y="${n(cy + (-bl + 0.25) * S + 5)}">pin 1</text>`);
   const ty = cy + hh * S + 40; // below the pad numbers written under the lowest pads
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty)}" text-anchor="middle">body ${rng(pk.body.width)} × ${rng(pk.body.length)}</text>`);
-  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">height ${rng(pk.body.height)}</text>`);
-  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">contacts not drawn (irregular)</text>`);
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">height ${pk.body.height.min === undefined ? `${pk.body.height.max.toFixed(2)} max` : rng(pk.body.height)}</text>`);
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">${pk.illustration?.noteA ?? 'contacts not drawn (irregular)'}</text>`);
   // panel B: footprint
   o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (recommended pads)</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
