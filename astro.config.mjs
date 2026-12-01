@@ -31,6 +31,11 @@ export default defineConfig({
       },
       head: [
         { tag: 'link', attrs: { rel: 'license', href: licensesHref } },
+        // Apply the saved "hide sidebars" choice before first paint (see SidebarToggle.astro).
+        {
+          tag: 'script',
+          content: "try{if(localStorage.getItem('cd-sidebars')==='hidden')document.documentElement.setAttribute('data-cd-wide','')}catch(e){}",
+        },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' } },
         {

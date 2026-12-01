@@ -109,6 +109,14 @@ h1, h2, h3,
 :root:not([data-theme]) .cd-theme-toggle .icon-moon { display: none; }
 :root[data-theme='light'] .cd-theme-toggle .icon-sun { display: none; }
 
+/* ---------- Hide-sidebars button (header) ---------- */
+/* With the sidebars hidden, Starlight's two columns collapse to zero and the content takes the width. */
+:root[data-cd-wide] { --sl-sidebar-width: 0rem; --sl-content-width: 72rem; }
+:root[data-cd-wide] .sidebar-pane,
+:root[data-cd-wide] .right-sidebar-container { display: none; }
+.cd-wide-toggle[aria-pressed='true'] { border-color: var(--cd-accent); color: var(--cd-accent); }
+:root:not([data-has-sidebar]) .cd-wide-toggle { display: none; }
+
 /* ---------- Shared bits ---------- */
 .cd-eyebrow {
   font-size: 0.78rem; color: var(--cd-muted); font-weight: 600;
