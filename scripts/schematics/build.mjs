@@ -47,6 +47,7 @@ import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { adapter2w } from './designs-lnk362.mjs';
 import { lowSideDriverTypical, srDriverPart } from './designs-gatedrv.mjs';
+import { monitorBusAtSupply } from './designs-ti-batch6.mjs';
 import { linearReplace6v } from './designs-lnk562.mjs';
 import { buck12v } from './designs-lnk3204.mjs';
 import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
@@ -424,6 +425,9 @@ const designs = {
   'lnk3204-schematic.svg': buck12v({ id: 'lnk3204' }),
   'ucc27524a-schematic.svg': lowSideDriverTypical({ id: 'ucc27524a', part: 'UCC27524A' }),
   'sq33080-schematic.svg': srDriverPart({ id: 'sq33080', part: 'SQ33080' }),
+  'ina199-schematic.svg': currentSenseAmp({ id: 'ina199', part: 'INA199', v: { vcc: '2.7–26 V', rsense: '', rref: 'RSHUNT', cbypass: '0.1 µF', csp: 'IN+', csn: 'IN−', vccp: 'V+' } }),
+  'sq52206-schematic.svg': monitorBusAtSupply({ id: 'sq52206', part: 'SQ52206', supplyPort: 'IN+', loadPort: 'IN−', rshunt: '10 mΩ', rref: 'RSENSE', cbypass: '100 nF', pulls: ['1 kΩ', '1 kΩ', '10 kΩ'], busText: 'VBUS = 0–120 V', desc: `Application schematic of the SQ52206 I2C power monitor, redrawn from Figure 10 of the datasheet. A high-side shunt RSENSE (10 milliohms) lies between the IN+ and IN- terminals; the IN+ side goes to the IN+ pin and to the VBUS pin, and the IN- side to the IN- pin. `+`The VS pin takes 2.7 to 5.5 V and has a 100 nanofarad bypass capacitor CBYPASS to ground. SDA and SCL have 1 kilohm pull-ups RSDA and RSCL and the ALERT pin a 10 kilohm pull-up RALERT, all to VS. The A0 and A1 address pins and the GND pin are tied to ground, which gives the I2C address 1000000.` }),
+  'ina238-schematic.svg': monitorBusAtSupply({ id: 'ina238', part: 'INA238', supplyPort: 'BATT', loadPort: 'LOAD', rshunt: '', rref: 'RSHUNT', cbypass: '100 nF', pulls: ['10 kΩ', '10 kΩ', '10 kΩ'], busText: 'VBUS = 48 V', desc: `High-side sensing application of the INA238 power monitor, redrawn from Figure 7-2 of the datasheet. A shunt RSHUNT lies between a 48 V battery (the IN+ side) and the load, which the figure draws as a changeover to a load or a charger; the battery side of the shunt goes to the IN+ pin and to the VBUS pin and the load side to the IN- pin. `+`The VS pin takes 2.7 to 5.5 V and has a 100 nanofarad bypass capacitor to ground. SCL, SDA and ALERT have 10 kilohm pull-ups to VS (the figure draws three). The A0 and A1 address pins and the GND pin are tied to ground, which gives the I2C address 0x40. The figure's changeover switch is drawn as a single load connection, and the figure gives no value for the shunt.` }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

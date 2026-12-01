@@ -1488,6 +1488,25 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 130, bx: 470, width: 660 },
   },
+  // Silergy MSOP10 (SQ52206) from the SQ52206 datasheet (Rev. 1.0, outline and PCB layout on PDF page 26, read on the rendered page, "Recommended Pad Layout"). Ten leads on a 0.5 mm pitch.
+  // The layout's 5.300 is the overall pad extent: 1.35 mm pads, so 3.95 mm between the row centre lines.
+  'msop10-sq52206': {
+    name: 'MSOP-10',
+    file: 'MSOP-10_3x3mm_P0.5mm_SQ52206',
+    descr: 'MSOP-10 (Silergy MSOP10), 0.5 mm pitch, 3 x 3 mm body, no exposed pad; land pattern from the SQ52206 datasheet (Rev. 1.0, PDF page 26, recommended pad layout)',
+    tags: 'MSOP-10 MSOP10 VSSOP-10 SQ52206',
+    source: { part: 'SQ52206', revision: 'Rev. 1.0', page: 26 },
+    pinsPerSide: 5,
+    pitch: 0.5,
+    rowCentres: 3.95,
+    pad: { long: 1.35, wide: 0.3 },
+    // Package outline, page 26: body 2.85-3.10 square, 4.70-5.10 across the leads, leads 0.18-0.28 wide, body thickness 0.75-0.95 (no overall height is printed).
+    body: { length: { min: 2.85, max: 3.1 }, width: { min: 2.85, max: 3.1 }, height: { min: 0.75, max: 0.95 } },
+    leadSpan: { min: 4.7, max: 5.1 },
+    leadWidth: { min: 0.18, max: 0.28 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 110, bx: 470, width: 660 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -4617,6 +4636,67 @@ export const SYMBOLS = {
       { numbers: { 'soic-8': '6', 'hvssop8-dgn': '6' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
       { numbers: { 'soic-8': '3', 'hvssop8-dgn': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
       { numbers: { 'hvssop8-dgn': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
+    ],
+  },
+  // Pin numbers and names from the pin description and pinout (SQ52206 Rev. 1.0, page 2): 1 A1, 2 A0, 3 Alert, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+, the same as the INA238's VSSOP-10. Layout and pin types are ours.
+  SQ52206: {
+    package: 'msop10-sq52206',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: '120 V 16-bit I2C power, energy and charge monitor with temperature sensor, 2.7-5.5 V supply, 16 addresses, MSOP-10; pin-to-pin with the INA238',
+    keywords: 'power monitor energy charge current sense shunt i2c smbus alert temperature sensor pin-to-pin ina238',
+    datasheet: 'https://www.silergy.com/productsview/SQ52206',
+    pins: [
+      { number: '10', name: 'IN+', type: 'input', side: 'left', pos: 7.62 },
+      { number: '9', name: 'IN-', type: 'input', side: 'left', pos: 5.08 },
+      { number: '8', name: 'VBUS', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'A0', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'A1', type: 'input', side: 'left', pos: -7.62 },
+      { number: '4', name: 'SDA', type: 'bidirectional', side: 'right', pos: 7.62 },
+      { number: '5', name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { number: '3', name: 'ALERT', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'VS', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from Table 4-1 (SLYS025B, page 3), the same as the SQ52206's MSOP-10 and the INA226/INA230 VSSOP-10. Layout and pin types are ours.
+  INA238: {
+    package: 'vssop-10',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: '85 V 16-bit I2C power monitor with temperature sensor, 2.7-5.5 V supply, 16 addresses, VSSOP-10; pin-to-pin with the SQ52206',
+    keywords: 'power monitor current sense shunt i2c smbus alert temperature sensor pin-to-pin sq52206',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina238.pdf',
+    pins: [
+      { number: '10', name: 'IN+', type: 'input', side: 'left', pos: 7.62 },
+      { number: '9', name: 'IN-', type: 'input', side: 'left', pos: 5.08 },
+      { number: '8', name: 'VBUS', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'A0', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'A1', type: 'input', side: 'left', pos: -7.62 },
+      { number: '4', name: 'SDA', type: 'bidirectional', side: 'right', pos: 7.62 },
+      { number: '5', name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { number: '3', name: 'ALERT', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'VS', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from Table 5-1 (SBOS469H, page 3). SC70-6 (DCK): 1 REF, 2 GND, 3 V+, 4 IN+, 5 IN-, 6 OUT. UQFN-10 (RSW): 1 and 7 NC, 2 and 3 IN+, 4 and 5 IN-, 6 V+, 8 REF, 9 GND, 10 OUT.
+  // The two input pins of the UQFN are tied together. Layout and pin types are ours.
+  INA199: {
+    packages: ['sc70-6-dck', 'uqfn10-rsw'],
+    half: 7.62,
+    description: '26 V bidirectional zero-drift current-shunt monitor, gains 50/100/200 V/V (x1/x2/x3), 2.7-26 V supply, 150 uV offset, SC70-6 or UQFN-10; pin-to-pin with the SY24641/SQ52101 family',
+    keywords: 'current sense amplifier shunt monitor zero-drift bidirectional pin-to-pin sy24641 sq52101',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina199.pdf',
+    pins: [
+      { numbers: { 'sc70-6-dck': '4', 'uqfn10-rsw': '2' }, name: 'IN+', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'uqfn10-rsw': '3' }, name: 'IN+', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'sc70-6-dck': '5', 'uqfn10-rsw': '4' }, name: 'IN-', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'uqfn10-rsw': '5' }, name: 'IN-', type: 'input', side: 'left', pos: -5.08 },
+      { numbers: { 'sc70-6-dck': '1', 'uqfn10-rsw': '8' }, name: 'REF', type: 'input', side: 'bottom', pos: -2.54 },
+      { numbers: { 'sc70-6-dck': '2', 'uqfn10-rsw': '9' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { numbers: { 'sc70-6-dck': '3', 'uqfn10-rsw': '6' }, name: 'V+', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'sc70-6-dck': '6', 'uqfn10-rsw': '10' }, name: 'OUT', type: 'output', side: 'right', pos: 0 },
+      { numbers: { 'uqfn10-rsw': '1' }, name: 'NC', type: 'passive', side: 'right', pos: 5.08 },
+      { numbers: { 'uqfn10-rsw': '7' }, name: 'NC', type: 'passive', side: 'right', pos: -5.08 },
     ],
   },
 };
