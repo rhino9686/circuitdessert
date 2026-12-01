@@ -14,7 +14,7 @@ Datasheets tell you what a part can do. Reference designs show you how it can be
 ## What it aims to do
 
 - **Plate designs like recipes.** The parts list is the ingredients, and the reasoning and calculations are the steps to cook something up.
-- **Credit every design to its maker** We respect all IP and link back to the original source. If you see something confidential or plagiarized on here, let us know.
+- **Credit every design to its maker.** We respect all IP and link back to the original source. If you see something confidential or plagiarized on here, let us know.
 - **Be upfront about confidence.** We say what was checked, which values we calculated ourselves, and mark prose that still needs peer review as a draft.
 - **Stay open.** Hobbyists, students and working engineers can all [contribute a recipe or a part](site:contribute/) through GitHub, and anyone can copy the site.
 
