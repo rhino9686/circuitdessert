@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 900 420" role="img" aria-labelledby="ina181-bidirectional-t ina181-bidirectional-d">
+<title id="ina181-bidirectional-t">INA181 bidirectional current-sense circuit</title>
+<desc id="ina181-bidirectional-d">Bidirectional current-sense circuit redrawn from Figure 8-7 of the INAx181 datasheet. A bus voltage of minus 0.2 V to 26 V feeds a sense resistor RSENSE in series with a load that returns to ground. The bus side of RSENSE goes to the IN+ pin and the load side to the IN- pin. The VS pin takes 2.7 V to 5.5 V with a 0.1 microfarad bypass capacitor CBYPASS to ground, and GND is grounded. OUT is the output. The REF pin goes through a two-way switch to either the reference voltage itself or the output of a unity-gain buffer that follows a resistor divider across the reference voltage, so the output rests at the REF voltage with no current.</desc>
+<rect class="sch-ic" x="330" y="140" width="170" height="160" rx="3"/>
+<path class="sch-w" d="M318 180 L330 180"/>
+<text class="sch-pin" x="338" y="184" text-anchor="start">IN−</text>
+<path class="sch-w" d="M318 260 L330 260"/>
+<text class="sch-pin" x="338" y="264" text-anchor="start">IN+</text>
+<path class="sch-w" d="M500 180 L512 180"/>
+<text class="sch-pin" x="492" y="184" text-anchor="end">OUT</text>
+<path class="sch-w" d="M500 260 L512 260"/>
+<text class="sch-pin" x="492" y="264" text-anchor="end">REF</text>
+<path class="sch-w" d="M415 128 L415 140"/>
+<text class="sch-pin" x="415" y="156" text-anchor="middle">VS</text>
+<path class="sch-w" d="M415 300 L415 312"/>
+<text class="sch-pin" x="415" y="292" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="415" y="218" text-anchor="middle">INA181</text>
+<text class="sch-val" x="415" y="234" text-anchor="middle">U1</text>
+<circle class="sch-w" cx="60" cy="60" r="3"/>
+<text class="sch-net" x="60" y="30" text-anchor="middle">Bus voltage</text>
+<text class="sch-net" x="60" y="44" text-anchor="middle">−0.2 V to +26 V</text>
+<path class="sch-w" d="M63 60 L120 60"/>
+<circle class="sch-dot" cx="120" cy="60" r="3"/>
+<path class="sch-w" d="M120 60 L160 60 L162.5 54 L167.5 66 L172.5 54 L177.5 66 L182.5 54 L187.5 66 L190 60 L230 60"/>
+<text class="sch-ref" x="191" y="38" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SENSE</tspan></text>
+<circle class="sch-dot" cx="230" cy="60" r="3"/>
+<path class="sch-w" d="M230 60 L270 60"/>
+<rect class="sch-ic" x="270" y="36" width="80" height="48" rx="3"/>
+<text class="sch-ictitle" x="310" y="65" text-anchor="middle">Load</text>
+<path class="sch-w" d="M350 60 L380 60"/>
+<path class="sch-w" d="M380 60 L380 68"/>
+<path class="sch-w" d="M369 68 L391 68"/>
+<path class="sch-w" d="M373 73 L387 73"/>
+<path class="sch-w" d="M377 78 L383 78"/>
+<path class="sch-w" d="M120 60 L120 260 L318 260"/>
+<path class="sch-w" d="M230 60 L230 180 L318 180"/>
+<path class="sch-w" d="M415 128 L415 96 L340 96"/>
+<path class="sch-flag" d="M340 96 L332 88 L294 88 L294 104 L332 104 Z"/>
+<text class="sch-net" x="313" y="100" text-anchor="middle">VS</text>
+<text class="sch-net" x="300" y="122" text-anchor="start">2.7 V to 5.5 V</text>
+<circle class="sch-dot" cx="415" cy="96" r="3"/>
+<path class="sch-w" d="M415 96 L560 96"/>
+<path class="sch-w" d="M560 96 L560 119"/>
+<path class="sch-w" d="M560 150 L560 127"/>
+<path class="sch-w" d="M549 119 L571 119"/>
+<path class="sch-w" d="M549 127 L571 127"/>
+<path class="sch-w" d="M560 150 L560 158"/>
+<path class="sch-w" d="M549 158 L571 158"/>
+<path class="sch-w" d="M553 163 L567 163"/>
+<path class="sch-w" d="M557 168 L563 168"/>
+<text class="sch-ref" x="576" y="116" text-anchor="start">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="576" y="129" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M415 312 L415 330"/>
+<path class="sch-w" d="M415 330 L415 338"/>
+<path class="sch-w" d="M404 338 L426 338"/>
+<path class="sch-w" d="M408 343 L422 343"/>
+<path class="sch-w" d="M412 348 L418 348"/>
+<path class="sch-w" d="M512 180 L600 180"/>
+<path class="sch-flag" d="M600 180 L608 172 L646 172 L646 188 L608 188 Z"/>
+<text class="sch-net" x="627" y="184" text-anchor="middle">OUT</text>
+<path class="sch-w" d="M512 260 L657 260"/>
+<circle class="sch-w" cx="660" cy="260" r="3"/>
+<circle class="sch-w" cx="716" cy="236" r="3"/><circle class="sch-w" cx="716" cy="284" r="3"/>
+<line class="sch-w" x1="663" y1="258" x2="712" y2="240"/>
+<path class="sch-w" d="M716 233 L716 200 L830 200"/>
+<circle class="sch-dot" cx="830" cy="200" r="3"/>
+<circle class="sch-w" cx="830" cy="150" r="3"/>
+<text class="sch-net" x="830" y="124" text-anchor="middle">Reference</text>
+<text class="sch-net" x="830" y="138" text-anchor="middle">voltage</text>
+<path class="sch-w" d="M830 153 L830 240"/>
+<path class="sch-w" d="M830 240 L830 261 L824 263.5 L836 268.5 L824 273.5 L836 278.5 L824 283.5 L836 288.5 L830 291 L830 312"/>
+<circle class="sch-dot" cx="830" cy="312" r="3"/>
+<path class="sch-w" d="M830 312 L830 337 L824 339.5 L836 344.5 L824 349.5 L836 354.5 L824 359.5 L836 364.5 L830 367 L830 392"/>
+<path class="sch-w" d="M830 392 L830 400"/>
+<path class="sch-w" d="M819 400 L841 400"/>
+<path class="sch-w" d="M823 405 L837 405"/>
+<path class="sch-w" d="M827 410 L833 410"/>
+<path class="sch-ic" d="M790 300 L790 360 L740 330 Z"/>
+<text class="sch-pin" x="784" y="316" text-anchor="end">+</text>
+<text class="sch-pin" x="784" y="356" text-anchor="end">−</text>
+<path class="sch-w" d="M790 312 L830 312"/>
+<path class="sch-w" d="M790 348 L808 348 L808 380 L716 380 L716 330"/>
+<path class="sch-w" d="M740 330 L716 330"/>
+<circle class="sch-dot" cx="716" cy="330" r="3"/>
+<path class="sch-w" d="M716 287 L716 330"/>
+<text class="sch-net" x="60" y="412" text-anchor="start">The datasheet figure draws the amplifier inside the device (an op amp and four resistors); here it is a box.</text>
+<text class="sch-net" x="60" y="428" text-anchor="start">The gain version is not named in the figure ("Single-Channel TI Device"). The resistors in the reference stage have no values.</text>
+</svg>

@@ -57,6 +57,9 @@ import { usbEsdApplication, pinConnections } from './designs-sy205229awc.mjs';
 import { classDAmpTypical } from './designs-sy6045b.mjs';
 import { singleInductorBuckBoost } from './designs-tps63020.mjs';
 import { inlineMotorSense, solenoidSense } from './designs-ina240.mjs';
+import { bidirectionalSense as ina181Bidirectional } from './designs-ina181.mjs';
+import { typicalApplication as tps62810Application } from './designs-tps6281x.mjs';
+import { temperatureSensor } from './designs-i2c-temperature.mjs';
 import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
 import { meterBasics as meter71m6511Basics } from './designs-71m6511.mjs';
 import { ldoNoiseReduction } from './designs-tps7a8101.mjs';
@@ -336,6 +339,44 @@ const designs = {
   'sq52212xfs-schematic.svg': powerMonitor2Ch({ id: 'sq52212xfs' }),
   'ina240-motor-schematic.svg': inlineMotorSense({ id: 'ina240-motor' }),
   'ina240-solenoid-schematic.svg': solenoidSense({ id: 'ina240-solenoid' }),
+  'ina181-bidirectional-schematic.svg': ina181Bidirectional({ id: 'ina181-bidirectional' }),
+  'tps62810-q1-schematic.svg': tps62810Application({ id: 'tps62810-q1' }),
+  'tmp112-schematic.svg': temperatureSensor({
+    id: 'tmp112',
+    part: 'TMP112',
+    addrName: 'ADD0',
+    vccName: 'V+',
+    supply: '1.4 V to 3.6 V',
+    pullup: '5 kΩ',
+    bypass: '0.01 µF',
+    addrNote: 'ADD0 to GND: address 1001000',
+    desc:
+      'Typical connections of the six-pin TMP112 redrawn from Figure 8-1 of the TMP112 datasheet. The SDA, SCL and ALERT pins are open drain, and each has a 5 kilohm pull-up resistor to the supply rail, which is 1.4 V to 3.6 V. ' +
+      'A 0.01 microfarad capacitor CBYPASS connects the V+ pin to ground. The GND pin and the ADD0 pin are connected to ground, which selects the two-wire address 1001000. SDA, SCL and ALERT go out to the host controller.',
+    notes: [
+      'Figure 8-1 draws 5 kΩ pull-ups and a 0.01 µF supply bypass capacitor, and gives no part numbers.',
+      'It draws ADD0 tied to ground (address 1001000); the address table also allows V+, SDA or SCL.',
+      'The layout text says to keep the SDA and ALERT pull-up current small, to avoid self-heating.',
+    ],
+  }),
+  'sy24697-schematic.svg': temperatureSensor({
+    id: 'sy24697',
+    part: 'SY24697',
+    addrName: 'ADDr',
+    vccName: 'VCC',
+    supply: '1.62 V to 3.6 V',
+    pullup: '2 kΩ',
+    bypass: '100 nF',
+    addrNote: 'ADDr to GND: address 1001000',
+    desc:
+      'Application schematic of the SY24697 redrawn from the datasheet. The SDA, SCL and ALERT pins are open drain, and each has a 2 kilohm pull-up resistor to the supply rail, which is 1.62 V to 3.6 V. ' +
+      'A 100 nanofarad capacitor CBYPASS connects the VCC pin to ground. The GND pin and the ADDr pin are connected to ground, which selects the two-wire address 1001000. SDA, SCL and ALERT go out to the host controller.',
+    notes: [
+      'The datasheet draws the pull-ups as RSDA, RSCL and RALERT, listed as R1 to R3: 2 kΩ, 0603, 1%.',
+      'C1 is 100 nF, 50 V, 0603. Figure 1 of the datasheet shows 5 kΩ pull-ups and 10 nF instead.',
+      'The drawing ties ADDr to ground; the address table also allows ADDr on VCC, SDA or SCL.',
+    ],
+  }),
   'tps63020-schematic.svg': singleInductorBuckBoost({ id: 'tps63020' }),
   'tps63020-2a-schematic.svg': singleInductorBuckBoost({ id: 'tps63020-2a', fast: true }),
   'top252-262-schematic.svg': flybackTypical({ id: 'top252-262' }),

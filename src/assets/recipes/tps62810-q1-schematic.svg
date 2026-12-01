@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 940 420" role="img" aria-labelledby="tps62810-q1-t tps62810-q1-d">
+<title id="tps62810-q1-t">TPS62810-Q1 typical application</title>
+<desc id="tps62810-q1-d">Typical application of the TPS62810-Q1 4 A step-down converter, redrawn from Figure 9-1 of the TPS6281x-Q1 datasheet. VIN is 2.75 V to 6 V with a 22 microfarad input capacitor CIN to ground. The EN and MODE/SYNC pins are both tied to VIN, so the converter is enabled and in forced PWM mode. A resistor RCF from COMP/FSET to ground sets the switching frequency and the loop compensation, and a capacitor CSS from SS/TR to ground sets the start-up ramp. The SW pin drives a 0.47 microhenry inductor L to the output VOUT. A divider R1 from VOUT to FB and R2 from FB to ground sets the output voltage, with a feed-forward capacitor CFF across R1. The output capacitor COUT is 2 times 22 microfarads plus 10 microfarads. PG is open drain, with a 100 kilohm resistor R3 pulling it up to VOUT. GND goes to ground.</desc>
+<rect class="sch-ic" x="330" y="110" width="200" height="250" rx="3"/>
+<path class="sch-w" d="M318 130 L330 130"/>
+<text class="sch-pin" x="338" y="134" text-anchor="start">VIN</text>
+<path class="sch-w" d="M318 180 L330 180"/>
+<text class="sch-pin" x="338" y="184" text-anchor="start">EN</text>
+<path class="sch-w" d="M318 215 L330 215"/>
+<text class="sch-pin" x="338" y="219" text-anchor="start">MODE/SYNC</text>
+<path class="sch-w" d="M318 255 L330 255"/>
+<text class="sch-pin" x="338" y="259" text-anchor="start">COMP/FSET</text>
+<path class="sch-w" d="M318 290 L330 290"/>
+<text class="sch-pin" x="338" y="294" text-anchor="start">SS/TR</text>
+<path class="sch-w" d="M530 130 L542 130"/>
+<text class="sch-pin" x="522" y="134" text-anchor="end">SW</text>
+<path class="sch-w" d="M530 190 L542 190"/>
+<text class="sch-pin" x="522" y="194" text-anchor="end">FB</text>
+<path class="sch-w" d="M530 325 L542 325"/>
+<text class="sch-pin" x="522" y="329" text-anchor="end">PG</text>
+<path class="sch-w" d="M430 360 L430 372"/>
+<text class="sch-pin" x="430" y="352" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="520" y="252" text-anchor="end">TPS62810-Q1</text>
+<text class="sch-val" x="520" y="268" text-anchor="end">U1</text>
+<path class="sch-flag" d="M110 130 L102 122 L64 122 L64 138 L102 138 Z"/>
+<text class="sch-net" x="83" y="134" text-anchor="middle">VIN</text>
+<text class="sch-net" x="60" y="110" text-anchor="start">2.75 V to 6 V</text>
+<path class="sch-w" d="M110 130 L318 130"/>
+<circle class="sch-dot" cx="200" cy="130" r="3"/>
+<path class="sch-w" d="M200 130 L200 161"/>
+<path class="sch-w" d="M200 200 L200 169"/>
+<path class="sch-w" d="M189 161 L211 161"/>
+<path class="sch-w" d="M189 169 L211 169"/>
+<path class="sch-w" d="M200 200 L200 208"/>
+<path class="sch-w" d="M189 208 L211 208"/>
+<path class="sch-w" d="M193 213 L207 213"/>
+<path class="sch-w" d="M197 218 L203 218"/>
+<text class="sch-ref" x="184" y="158" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="184" y="171" text-anchor="end">22 µF</text>
+<circle class="sch-dot" cx="270" cy="130" r="3"/>
+<path class="sch-w" d="M270 130 L270 215"/>
+<path class="sch-w" d="M270 180 L318 180"/>
+<circle class="sch-dot" cx="270" cy="180" r="3"/>
+<path class="sch-w" d="M270 215 L318 215"/>
+<path class="sch-w" d="M318 255 L190 255"/>
+<path class="sch-w" d="M190 255 L190 280 L184 282.5 L196 287.5 L184 292.5 L196 297.5 L184 302.5 L196 307.5 L190 310 L190 335"/>
+<path class="sch-w" d="M190 335 L190 343"/>
+<path class="sch-w" d="M179 343 L201 343"/>
+<path class="sch-w" d="M183 348 L197 348"/>
+<path class="sch-w" d="M187 353 L193 353"/>
+<text class="sch-ref" x="174" y="295" text-anchor="end">R<tspan class="sch-sub" dy="2.5">CF</tspan></text>
+<text class="sch-val" x="174" y="308" text-anchor="end">8.06 kΩ</text>
+<path class="sch-w" d="M318 290 L270 290"/>
+<path class="sch-w" d="M270 290 L270 316"/>
+<path class="sch-w" d="M270 350 L270 324"/>
+<path class="sch-w" d="M259 316 L281 316"/>
+<path class="sch-w" d="M259 324 L281 324"/>
+<path class="sch-w" d="M270 350 L270 358"/>
+<path class="sch-w" d="M259 358 L281 358"/>
+<path class="sch-w" d="M263 363 L277 363"/>
+<path class="sch-w" d="M267 368 L273 368"/>
+<text class="sch-ref" x="254" y="320" text-anchor="end">C<tspan class="sch-sub" dy="2.5">SS</tspan></text>
+<text class="sch-val" x="254" y="333" text-anchor="end">4.7 nF</text>
+<path class="sch-w" d="M542 130 L560 130"/>
+<path class="sch-w" d="M560 130 L576 130 A6 6 0 0 1 588 130 A6 6 0 0 1 600 130 A6 6 0 0 1 612 130 A6 6 0 0 1 624 130 L640 130"/>
+<text class="sch-ref" x="600" y="99" text-anchor="middle">L</text>
+<text class="sch-val" x="600" y="112" text-anchor="middle">0.47 µH</text>
+<path class="sch-w" d="M640 130 L810 130 L860 130"/>
+<path class="sch-flag" d="M860 130 L868 122 L906 122 L906 138 L868 138 Z"/>
+<text class="sch-net" x="887" y="134" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="660" cy="130" r="3"/>
+<circle class="sch-dot" cx="710" cy="130" r="3"/>
+<circle class="sch-dot" cx="760" cy="130" r="3"/>
+<circle class="sch-dot" cx="810" cy="130" r="3"/>
+<path class="sch-w" d="M542 190 L660 190"/>
+<circle class="sch-dot" cx="660" cy="190" r="3"/>
+<path class="sch-w" d="M660 130 L660 145 L654 147.5 L666 152.5 L654 157.5 L666 162.5 L654 167.5 L666 172.5 L660 175 L660 190"/>
+<text class="sch-ref" x="644" y="158" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="644" y="171" text-anchor="end">sets VOUT</text>
+<path class="sch-w" d="M710 130 L710 156"/>
+<path class="sch-w" d="M710 190 L710 164"/>
+<path class="sch-w" d="M699 156 L721 156"/>
+<path class="sch-w" d="M699 164 L721 164"/>
+<path class="sch-w" d="M710 190 L660 190"/>
+<text class="sch-ref" x="726" y="158" text-anchor="start">C<tspan class="sch-sub" dy="2.5">FF</tspan></text>
+<text class="sch-val" x="726" y="171" text-anchor="start">10 pF</text>
+<path class="sch-w" d="M660 190 L660 220 L654 222.5 L666 227.5 L654 232.5 L666 237.5 L654 242.5 L666 247.5 L660 250 L660 280"/>
+<path class="sch-w" d="M660 280 L660 288"/>
+<path class="sch-w" d="M649 288 L671 288"/>
+<path class="sch-w" d="M653 293 L667 293"/>
+<path class="sch-w" d="M657 298 L663 298"/>
+<text class="sch-ref" x="644" y="238" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="644" y="251" text-anchor="end">sets VOUT</text>
+<path class="sch-w" d="M542 325 L760 325"/>
+<circle class="sch-dot" cx="760" cy="325" r="3"/>
+<path class="sch-w" d="M760 325 L787 325"/>
+<circle class="sch-w" cx="790" cy="325" r="3"/>
+<text class="sch-net" x="804" y="329" text-anchor="start">PG</text>
+<path class="sch-w" d="M760 130 L760 212.5 L754 215 L766 220 L754 225 L766 230 L754 235 L766 240 L760 242.5 L760 325"/>
+<text class="sch-ref" x="744" y="233" text-anchor="end">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="744" y="246" text-anchor="end">100 kΩ</text>
+<path class="sch-w" d="M810 130 L810 166"/>
+<path class="sch-w" d="M810 210 L810 174"/>
+<path class="sch-w" d="M799 166 L821 166"/>
+<path class="sch-w" d="M799 174 L821 174"/>
+<path class="sch-w" d="M810 210 L810 218"/>
+<path class="sch-w" d="M799 218 L821 218"/>
+<path class="sch-w" d="M803 223 L817 223"/>
+<path class="sch-w" d="M807 228 L813 228"/>
+<text class="sch-ref" x="826" y="163" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="826" y="176" text-anchor="start">2 × 22 µF + 10 µF</text>
+<path class="sch-w" d="M430 372 L430 400"/>
+<path class="sch-w" d="M430 400 L430 408"/>
+<path class="sch-w" d="M419 408 L441 408"/>
+<path class="sch-w" d="M423 413 L437 413"/>
+<path class="sch-w" d="M427 418 L433 418"/>
+<text class="sch-net" x="60" y="435" text-anchor="start">Figure 9-1 runs EN and MODE/SYNC from the VIN rail: the converter is enabled and in forced PWM mode.</text>
+<text class="sch-net" x="60" y="451" text-anchor="start">R1 and R2 depend on VOUT (Table 9-2). The other values are from Table 7-1, the measurement setup of the same circuit;</text>
+<text class="sch-net" x="60" y="467" text-anchor="start">the figure itself prints only L, CIN, COUT and the 2.75 V to 6 V range.</text>
+</svg>

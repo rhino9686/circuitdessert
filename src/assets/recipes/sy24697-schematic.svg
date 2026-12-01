@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 780 426" role="img" aria-labelledby="sy24697-t sy24697-d">
+<title id="sy24697-t">SY24697 temperature sensor circuit</title>
+<desc id="sy24697-d">Application schematic of the SY24697 redrawn from the datasheet. The SDA, SCL and ALERT pins are open drain, and each has a 2 kilohm pull-up resistor to the supply rail, which is 1.62 V to 3.6 V. A 100 nanofarad capacitor CBYPASS connects the VCC pin to ground. The GND pin and the ADDr pin are connected to ground, which selects the two-wire address 1001000. SDA, SCL and ALERT go out to the host controller.</desc>
+<rect class="sch-ic" x="330" y="150" width="170" height="110" rx="3"/>
+<path class="sch-w" d="M318 180 L330 180"/>
+<text class="sch-pin" x="338" y="184" text-anchor="start">ALERT</text>
+<path class="sch-w" d="M318 215 L330 215"/>
+<text class="sch-pin" x="338" y="219" text-anchor="start">SCL</text>
+<path class="sch-w" d="M318 250 L330 250"/>
+<text class="sch-pin" x="338" y="254" text-anchor="start">GND</text>
+<path class="sch-w" d="M500 180 L512 180"/>
+<text class="sch-pin" x="492" y="184" text-anchor="end">SDA</text>
+<path class="sch-w" d="M500 215 L512 215"/>
+<text class="sch-pin" x="492" y="219" text-anchor="end">VCC</text>
+<path class="sch-w" d="M500 250 L512 250"/>
+<text class="sch-pin" x="492" y="254" text-anchor="end">ADDr</text>
+<text class="sch-ictitle" x="415" y="176" text-anchor="middle">SY24697</text>
+<text class="sch-val" x="415" y="192" text-anchor="middle">U1</text>
+<path class="sch-w" d="M100 70 L630 70"/>
+<circle class="sch-dot" cx="100" cy="70" r="3"/>
+<circle class="sch-dot" cx="230" cy="70" r="3"/>
+<circle class="sch-dot" cx="340" cy="70" r="3"/>
+<circle class="sch-dot" cx="580" cy="70" r="3"/>
+<path class="sch-flag" d="M630 70 L638 62 L676 62 L676 78 L638 78 Z"/>
+<text class="sch-net" x="657" y="74" text-anchor="middle">VCC</text>
+<text class="sch-net" x="620" y="52" text-anchor="start">1.62 V to 3.6 V</text>
+<path class="sch-flag" d="M60 215 L52 207 L14 207 L14 223 L52 223 Z"/>
+<text class="sch-net" x="33" y="219" text-anchor="middle">SCL</text>
+<path class="sch-w" d="M60 215 L318 215"/>
+<circle class="sch-dot" cx="100" cy="215" r="3"/>
+<path class="sch-w" d="M100 70 L100 127.5 L94 130 L106 135 L94 140 L106 145 L94 150 L106 155 L100 157.5 L100 215"/>
+<text class="sch-ref" x="84" y="138" text-anchor="end">R<tspan class="sch-sub" dy="2.5">SCL</tspan></text>
+<text class="sch-val" x="84" y="151" text-anchor="end">2 kΩ</text>
+<path class="sch-flag" d="M200 180 L192 172 L154 172 L154 188 L192 188 Z"/>
+<text class="sch-net" x="173" y="184" text-anchor="middle">ALERT</text>
+<path class="sch-w" d="M200 180 L318 180"/>
+<circle class="sch-dot" cx="230" cy="180" r="3"/>
+<path class="sch-w" d="M230 70 L230 110 L224 112.5 L236 117.5 L224 122.5 L236 127.5 L224 132.5 L236 137.5 L230 140 L230 180"/>
+<text class="sch-ref" x="214" y="126" text-anchor="end">R<tspan class="sch-sub" dy="2.5">ALERT</tspan></text>
+<text class="sch-val" x="214" y="139" text-anchor="end">2 kΩ</text>
+<path class="sch-flag" d="M300 110 L292 102 L254 102 L254 118 L292 118 Z"/>
+<text class="sch-net" x="273" y="114" text-anchor="middle">SDA</text>
+<path class="sch-w" d="M300 110 L540 110 L540 180 L512 180"/>
+<circle class="sch-dot" cx="340" cy="110" r="3"/>
+<path class="sch-w" d="M340 70 L340 75 L334 77.5 L346 82.5 L334 87.5 L346 92.5 L334 97.5 L346 102.5 L340 105 L340 110"/>
+<text class="sch-ref" x="356" y="92" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SDA</tspan></text>
+<text class="sch-val" x="356" y="105" text-anchor="start">2 kΩ</text>
+<path class="sch-w" d="M512 215 L580 215"/>
+<circle class="sch-dot" cx="580" cy="215" r="3"/>
+<path class="sch-w" d="M580 70 L580 215"/>
+<path class="sch-w" d="M580 215 L580 253.5"/>
+<path class="sch-w" d="M580 300 L580 261.5"/>
+<path class="sch-w" d="M569 253.5 L591 253.5"/>
+<path class="sch-w" d="M569 261.5 L591 261.5"/>
+<path class="sch-w" d="M580 300 L580 308"/>
+<path class="sch-w" d="M569 308 L591 308"/>
+<path class="sch-w" d="M573 313 L587 313"/>
+<path class="sch-w" d="M577 318 L583 318"/>
+<text class="sch-ref" x="596" y="260" text-anchor="start">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="596" y="273" text-anchor="start">100 nF</text>
+<path class="sch-w" d="M318 250 L300 250 L300 320"/>
+<path class="sch-w" d="M300 320 L300 328"/>
+<path class="sch-w" d="M289 328 L311 328"/>
+<path class="sch-w" d="M293 333 L307 333"/>
+<path class="sch-w" d="M297 338 L303 338"/>
+<path class="sch-w" d="M512 250 L530 250 L530 320"/>
+<path class="sch-w" d="M530 320 L530 328"/>
+<path class="sch-w" d="M519 328 L541 328"/>
+<path class="sch-w" d="M523 333 L537 333"/>
+<path class="sch-w" d="M527 338 L533 338"/>
+<text class="sch-net" x="530" y="356" text-anchor="middle">ADDr to GND: address 1001000</text>
+<text class="sch-net" x="40" y="388" text-anchor="start">The datasheet draws the pull-ups as RSDA, RSCL and RALERT, listed as R1 to R3: 2 kΩ, 0603, 1%.</text>
+<text class="sch-net" x="40" y="404" text-anchor="start">C1 is 100 nF, 50 V, 0603. Figure 1 of the datasheet shows 5 kΩ pull-ups and 10 nF instead.</text>
+<text class="sch-net" x="40" y="420" text-anchor="start">The drawing ties ADDr to ground; the address table also allows ADDr on VCC, SDA or SCL.</text>
+</svg>

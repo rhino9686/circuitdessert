@@ -471,6 +471,25 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 110, dimX: 24 },
   },
+  // SOT563 (TI DRL0006A) from the TMP112 datasheet (SBOS473L, PDF pages 39 and 40). Pin 1 at the top left of the top view, pins 1-3 down the left side and 4-6 up the right: no turning.
+  'sot563-drl': {
+    name: 'SOT563 (DRL)',
+    file: 'SOT-563_DRL0006A',
+    descr: 'SOT563 (TI DRL0006A), 0.5 mm pitch, 1.5-1.7 x 1.1-1.3 mm body; land pattern from the TMP112 datasheet (SBOS473L, PDF page 40)',
+    tags: 'SOT563 SOT-563 SOT-5X3 DRL0006A DRL TMP112',
+    source: { part: 'TMP112', revision: 'SBOS473L', page: 40 },
+    pitch: 0.5,
+    // Example board layout, PDF page 40: 6 pads (0.67) long across the body by (0.3) wide, R0.05, 4X (0.5) pitch, rows (1.48) apart centre to centre. All in parentheses, which TI uses for reference dimensions.
+    rowCentres: 1.48,
+    pad: { long: 0.67, wide: 0.3, ratio: 0.1667 },
+    // Package outline, PDF page 39: body 1.5-1.7 along the rows by 1.1-1.3 across, 1.5-1.7 over the leads, leads 0.15-0.27 wide, feet 0.1-0.3, 0.6 maximum height.
+    body: { length: { min: 1.5, max: 1.7 }, width: { min: 1.1, max: 1.3 }, height: { max: 0.6 } },
+    leadSpan: { min: 1.5, max: 1.7 },
+    leadWidth: { min: 0.15, max: 0.27 },
+    footLength: { min: 0.1, max: 0.3 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, dimX: 24 },
+  },
   // DFN1.6x1.6-6 from the SY81152 outline screenshot (Silergy). Pin 1 at the bottom left of the top view, pins 1-3 along the bottom, so the footprint is that view turned 90 degrees clockwise: pin 1 top left, 1-3 down the left, 4-6 up the right.
   // The exposed pad is numbered after the last lead (ours; the symbol's EP pin is 7).
   'dfn1p6x1p6-6': {
@@ -1214,6 +1233,44 @@ export const PACKAGES = {
     leadWidth: { min: 0.3, max: 0.5 },
     courtyardMargin: 0.25,
     illustration: { scale: 90, bx: 500, width: 660 },
+  },
+  // TI DBV0006A (SOT-23-6) from the INA181 datasheet (SBOS793H, outline PDF page 50, board layout page 51). Pin 1 top left, pins 1-3 down the left side and 4-6 up the right side.
+  'sot23-6-dbv': {
+    name: 'SOT-23-6 (DBV)',
+    file: 'SOT-23-6_DBV0006A',
+    descr: 'SOT-23-6 (TI DBV0006A), 0.95 mm pitch; land pattern from the INA181 datasheet (SBOS793H, PDF page 51)',
+    tags: 'SOT-23-6 SOT-23 SOT23-6 DBV0006A DBV INA181',
+    source: { part: 'INA181', revision: 'SBOS793H', page: 51 },
+    pitch: 0.95,
+    // Example board layout, PDF page 51: rows (2.6) apart centre to centre, 6 pads 1.1 long (across the body) by 0.6 wide, R0.05, 2X (0.95) pitch.
+    rowCentres: 2.6,
+    pad: { long: 1.1, wide: 0.6, ratio: 0.0833 },
+    // Package outline, PDF page 50: body 2.75-3.05 along the rows by 1.45-1.75 across, 2.6-3.0 over the leads, leads 0.25-0.50 wide, feet 0.3-0.6, 1.45 maximum height.
+    body: { length: { min: 2.75, max: 3.05 }, width: { min: 1.45, max: 1.75 }, height: { max: 1.45 } },
+    leadSpan: { min: 2.6, max: 3.0 },
+    leadWidth: { min: 0.25, max: 0.5 },
+    footLength: { min: 0.3, max: 0.6 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, bx: 500, width: 660 },
+  },
+  // TI DCK0006A (SC70-6) from the INA181 datasheet (SBOS793H, outline PDF page 53, board layout page 54). Pin 1 top left, pins 1-3 down the left side and 4-6 up the right side.
+  'sc70-6-dck': {
+    name: 'SC70-6 (DCK)',
+    file: 'SC70-6_DCK0006A',
+    descr: 'SC70-6 (TI DCK0006A), 0.65 mm pitch; land pattern from the INA181 datasheet (SBOS793H, PDF page 54)',
+    tags: 'SC70-6 SC-70-6 SOT-363 SOT363 DCK0006A DCK INA181',
+    source: { part: 'INA181', revision: 'SBOS793H', page: 54 },
+    pitch: 0.65,
+    // Example board layout, PDF page 54: rows (2.2) apart centre to centre, 6 pads 0.9 long (across the body) by 0.4 wide, R0.05, 4X (0.65) pitch.
+    rowCentres: 2.2,
+    pad: { long: 0.9, wide: 0.4, ratio: 0.125 },
+    // Package outline, PDF page 53: body 1.85-2.15 along the rows by 1.1-1.4 across, 1.8-2.4 over the leads, leads 0.15-0.30 wide, feet 0.26-0.46, 1.1 maximum height.
+    body: { length: { min: 1.85, max: 2.15 }, width: { min: 1.1, max: 1.4 }, height: { max: 1.1 } },
+    leadSpan: { min: 1.8, max: 2.4 },
+    leadWidth: { min: 0.15, max: 0.3 },
+    footLength: { min: 0.26, max: 0.46 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, bx: 500, width: 660 },
   },
   // TI DSG0008A (WSON-8, 2 x 2 mm) from the DRV8231A datasheet (SLVSFZ8A, outline PDF page 41, land pattern page 42). Pins 1-4 down the left side, 5-8 up the right side;
   // the drawing numbers the exposed pad 9.
@@ -2765,6 +2822,38 @@ export const SYMBOLS = {
       { number: "3", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
+  // Pin numbers and names are from the datasheet's pin table and pinout (SOT563, top view). The datasheet's pin table calls pin 4 ADDr. SCL, SDA and ALERT are open-drain, and SDA is bidirectional. Layout and pin types are ours. The footprint is the SOT563 package page's; this datasheet's outline and recommended layout match it.
+  "SY24697": {
+    package: "sot563",
+    half: 5.08,
+    description: "Digital temperature sensor, +/-0.5 C from 0 to 65 C, 12-bit, SMBus and two-wire (I2C) interface with alert, 1.62-3.6 V, SOT563",
+    keywords: "temperature sensor digital i2c smbus alert SY24697 SQ52911 SOT563",
+    datasheet: "https://www.silergy.com/productsview/SY24697",
+    pins: [
+      { number: "1", name: "SCL", type: "input", side: "left", pos: 2.54 },
+      { number: "3", name: "ALERT", type: "open_collector", side: "left", pos: 0 },
+      { number: "4", name: "ADDr", type: "input", side: "left", pos: -2.54 },
+      { number: "5", name: "VCC", type: "power_in", side: "right", pos: 2.54 },
+      { number: "6", name: "SDA", type: "bidirectional", side: "right", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // One symbol serves the six-pin SOT563 versions: TMP112A, TMP112B and TMP112N (TMP112D is also listed for this package in Table 7-4, with no orderable in the addendum). The TMP112D and TMP112D0 to D3 in the 5-pin X2SON have a different pinout and no symbol here. Pin numbers and names are from the pin table and pinout (DRL, top view). Layout and pin types are ours.
+  "TMP112": {
+    package: "sot563-drl",
+    half: 5.08,
+    description: "Digital temperature sensor, +/-0.5 C (TMP112A and B) or +/-1 C (TMP112N), 12-bit, SMBus and two-wire (I2C) interface with alert, 1.4-3.6 V, SOT563",
+    keywords: "temperature sensor digital i2c smbus alert TMP112 TMP112A TMP112B TMP112N SOT563",
+    datasheet: "https://www.ti.com/lit/ds/symlink/tmp112.pdf",
+    pins: [
+      { number: "1", name: "SCL", type: "input", side: "left", pos: 2.54 },
+      { number: "3", name: "ALERT", type: "open_collector", side: "left", pos: 0 },
+      { number: "4", name: "ADD0", type: "input", side: "left", pos: -2.54 },
+      { number: "5", name: "V+", type: "power_in", side: "right", pos: 2.54 },
+      { number: "6", name: "SDA", type: "bidirectional", side: "right", pos: 0 },
+      { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
   // One symbol serves the SQ52104EWMS (200 V/V) and the SQ52104WMS (100 V/V), which share a pinout and a package. IN+ is both the supply and the positive sense input. Ball names come from the pin table and the pinout (top view). Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
   "SQ52104E": {
     fpFilter: "CSP*0.76*4*",
@@ -3902,6 +3991,43 @@ export const SYMBOLS = {
       { numbers: { 'x2qfn10-rug': '9', 'vssop-10': '9' }, name: 'DOUT/~{DRDY}', type: 'output', side: 'right', pos: -5.08 },
       { numbers: { 'x2qfn10-rug': '8', 'vssop-10': '8' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
       { numbers: { 'x2qfn10-rug': '3', 'vssop-10': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from Table 5-1 (SLVSDU1K, page 4); the RWY (VQFN-HR, 9 pins) is the only package. The 1 A, 2 A and 3 A versions and the fixed-voltage versions share the pinout, with FB connected
+  // directly to the output on the fixed ones. No footprint is linked: this site has no page for the RWY package yet. Layout and pin types are ours: SW is passive, PG is open drain.
+  'TPS62810-Q1': {
+    fpFilter: 'VQFN*RWY*',
+    half: 7.62,
+    description: '4 A automotive step-down converter, 2.75-6 V input, 0.6-5.5 V adjustable output, 1.8-4 MHz adjustable switching frequency, PFM/PWM or forced PWM, power good, VQFN-HR 3 x 2 mm (RWY)',
+    keywords: 'buck converter step-down dc-dc automotive aec-q100 4A TPS62810 TPS62811 TPS62812 TPS62813',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps62810-q1.pdf',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '8', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '1', name: 'MODE/SYNC', type: 'input', side: 'left', pos: 2.54 },
+      { number: '7', name: 'COMP/FSET', type: 'input', side: 'left', pos: -2.54 },
+      { number: '6', name: 'SS/TR', type: 'input', side: 'left', pos: -5.08 },
+      { number: '3', name: 'SW', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '9', name: 'PG', type: 'open_collector', side: 'right', pos: -5.08 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from Table 5-1 (SBOS793H, page 4), SOT-23 (DBV) and SC70 (DCK) columns. The INA181 is the single-channel part: the INA2181 and INA4181 in the same datasheet are not covered.
+  // Layout and pin types are ours.
+  INA181: {
+    packages: ['sot23-6-dbv', 'sc70-6-dck'],
+    half: 5.08,
+    description: 'Bidirectional current-sense amplifier, -0.2 to 26 V common mode, 2.7-5.5 V supply, gains 20/50/100/200 V/V (A1-A4), +/-150 uV offset, 195 uA, SOT-23-6 or SC70-6',
+    keywords: 'current sense amplifier shunt monitor bidirectional low-side high-side INA181A1 INA181A2 INA181A3 INA181A4',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina181.pdf',
+    pins: [
+      { numbers: { 'sot23-6-dbv': '3', 'sc70-6-dck': '4' }, name: 'IN+', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'sot23-6-dbv': '4', 'sc70-6-dck': '5' }, name: 'IN-', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'sot23-6-dbv': '1', 'sc70-6-dck': '6' }, name: 'OUT', type: 'output', side: 'right', pos: 2.54 },
+      { numbers: { 'sot23-6-dbv': '5', 'sc70-6-dck': '1' }, name: 'REF', type: 'input', side: 'right', pos: -2.54 },
+      { numbers: { 'sot23-6-dbv': '6', 'sc70-6-dck': '3' }, name: 'VS', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'sot23-6-dbv': '2', 'sc70-6-dck': '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Pin names from the pin configurations (SBOS503C, page 3). The WCSP uses ball names, the UQFN numbers; IN+ and IN- are on two UQFN pins each (passive, so the two pins of one net
