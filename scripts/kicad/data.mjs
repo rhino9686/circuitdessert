@@ -1234,6 +1234,87 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 90, bx: 500, width: 660 },
   },
+  // TI DCK0005A (SC70-5) from the TL4050 datasheet (SLOS486B, outline PDF page 39, board layout page 40). Three-per-side slots: pins 1-3 down the left side, pin 4 bottom right (slot 4),
+  // slot 5 (middle right) has no pad, pin 5 top right (slot 6).
+  'sc70-5-dck': {
+    name: 'SC70-5 (DCK)',
+    file: 'SC70-5_DCK0005A',
+    descr: 'SC70-5 (TI DCK0005A), 0.65 mm pitch, 1.3 mm between pins 4 and 5; land pattern from the TL4050 datasheet (SLOS486B, PDF page 40)',
+    tags: 'SC70-5 SC-70-5 SOT-353 SOT353 DCK0005A DCK TL4050',
+    source: { part: 'TL4050', revision: 'SLOS486B', page: 40 },
+    pitch: 0.65,
+    pinsPerSide: 3,
+    missing: ['5'],
+    padNumbers: { 6: '5' },
+    // Example board layout, PDF page 40: rows (2.2) apart centre to centre, 5 pads 0.95 long (across the body) by 0.4 wide, R0.05, 2X (0.65) pitch on the left, (1.3) between pins 4 and 5 on the right.
+    rowCentres: 2.2,
+    pad: { long: 0.95, wide: 0.4, ratio: 0.125 },
+    // Package outline, PDF page 39: body 1.85-2.15 along the rows by 1.1-1.4 across, 1.8-2.4 over the leads, leads 0.15-0.33 wide, feet 0.26-0.46, 1.1 maximum height.
+    body: { length: { min: 1.85, max: 2.15 }, width: { min: 1.1, max: 1.4 }, height: { max: 1.1 } },
+    leadSpan: { min: 1.8, max: 2.4 },
+    leadWidth: { min: 0.15, max: 0.33 },
+    footLength: { min: 0.26, max: 0.46 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, bx: 500, width: 660 },
+  },
+  // TI DSD0008B (WSON-8, 3 x 3 mm) from the UCC27624 datasheet (SLUSE44E, outline PDF page 34, land pattern page 35). Pins 1-4 down the left side, 5-8 up the right side;
+  // the thermal pad has no number in the pin table, the drawing does not number it either, and 9 is ours.
+  'wson8-dsd': {
+    kind: 'dual-nolead',
+    name: 'WSON-8 (DSD)',
+    file: 'WSON-8_3x3mm_P0.65mm_EP1.65x2.4mm_DSD0008B',
+    descr: 'WSON-8 (TI DSD0008B), 0.65 mm pitch, 3 x 3 mm body, 1.65 x 2.4 mm exposed pad (pad 9, ours); land pattern from the UCC27624 datasheet (SLUSE44E, PDF page 35), optional vias omitted',
+    tags: 'WSON-8 SON-8 DSD0008B DSD UCC27624',
+    source: { part: 'UCC27624', revision: 'SLUSE44E', page: 35 },
+    pitch: 0.65,
+    pinsPerSide: 4,
+    // Example board layout, PDF page 35, checked on the rendered page: (2.8) between the pad centre lines, 8 pads 0.6 long by 0.31 wide, R0.05, 6X (0.65) pitch; exposed pad (1.65) across by (2.4) along.
+    rowCentres: 2.8,
+    pad: { long: 0.6, wide: 0.31 },
+    padRadius: 0.05,
+    // Package outline, PDF page 34: body 2.9-3.1 square, 0.8 maximum height, contacts 0.26-0.36 wide and 0.35-0.45 long, exposed pad 1.55-1.75 across by 2.3-2.5 along.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { max: 0.8 } },
+    leadWidth: { min: 0.26, max: 0.36 },
+    leadLength: { min: 0.35, max: 0.45 },
+    thermal: { num: '9', along: 2.4, across: 1.65, centre: 2.4, finger: 1.65, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2.4, across: 1.65 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 60 },
+  },
+  // QFN3.5x4-14 (Silergy) from the SA24406/SA24406E datasheet (Rev. 1.0A, outline and "Recommended PCB layout (Reference only)" on PDF page 20). `layout: 'pads'` (pads.mjs): the pads are listed one by one,
+  // in mm from the top-left corner of the 4.70 x 4.20 land pattern, x right and y down, as the datasheet draws it (pin 1 top left, the same orientation as its pinout): pins 1-4 down the left side (1 is an L-shaped
+  // pad, 2-4 are 0.90 long), 5 an L-shaped pad bottom left, 6-8 along the bottom, 9 an L-shaped pad bottom right, 10 and 11 up the right side (10 is 2.60 long, 11 an L-shaped pad), 12-14 along the top.
+  // Printed dimensions: 4.70 and 4.20 overall, 0.875 and 1.00 for the wide parts of the L-shaped pads, 0.40 and 0.50 for their stems, 0.70 and 0.50 for the parts of the stems, 0.30 and 0.90 for pins 6, 7, 13 and 14,
+  // 0.50 and 1.20 for pins 8 and 12, 0.35 and 0.525 for the pitch and height of pins 2-4, 0.50 for pin 10; the other edges were measured on the embedded image (132 px/mm) and fall on the same 0.025 grid.
+  'qfn3p5x4-14': {
+    layout: 'pads',
+    name: 'QFN3.5×4-14',
+    file: 'QFN-14_3.5x4mm_SA24406',
+    descr: 'QFN3.5x4-14 (Silergy) with wettable flanks, 3.5 x 4 mm body, irregular pads (L-shaped pads 1, 5, 9 and 11); land pattern from the SA24406 datasheet (Rev. 1.0A, PDF page 20, reference only)',
+    tags: 'QFN3.5x4-14 QFN-14 SA24406 SA24406E SA24404',
+    source: { part: 'SA24406', revision: 'Rev. 1.0A', page: 20 },
+    extent: { width: 4.7, height: 4.2 },
+    // Package outline, PDF page 20 (top and front views). Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 3.95, max: 4.05 }, length: { min: 3.45, max: 3.55 }, height: { min: 0.8, max: 0.9 } },
+    pads: [
+      { num: '1', poly: [[0.475, 0], [0.875, 0], [0.875, 1.2], [0, 1.2], [0, 0.7], [0.475, 0.7]], anchor: [0.7, 0.9], lab: 't' },
+      { num: '2', rect: [0, 1.425, 0.9, 1.725], lab: 'l' },
+      { num: '3', rect: [0, 1.925, 0.9, 2.275], lab: 'l' },
+      { num: '4', rect: [0, 2.475, 0.9, 2.775], lab: 'l' },
+      { num: '5', poly: [[0, 3.0], [0.875, 3.0], [0.875, 4.2], [0.475, 4.2], [0.475, 3.5], [0, 3.5]], anchor: [0.7, 3.3], lab: 'b' },
+      { num: '6', rect: [1.075, 3.3, 1.375, 4.2], lab: 'b' },
+      { num: '7', rect: [1.575, 3.3, 1.875, 4.2], lab: 'b' },
+      { num: '8', rect: [2.55, 3.0, 3.05, 4.2], lab: 'b' },
+      { num: '9', poly: [[3.7, 3.0], [4.7, 3.0], [4.7, 3.5], [4.2, 3.5], [4.2, 4.2], [3.7, 4.2]], anchor: [4.0, 3.3], lab: 'b' },
+      { num: '10', rect: [2.1, 1.85, 4.7, 2.35], lab: 'r' },
+      { num: '11', poly: [[3.7, 0], [4.2, 0], [4.2, 0.7], [4.7, 0.7], [4.7, 1.2], [3.7, 1.2]], anchor: [4.0, 0.9], lab: 't' },
+      { num: '12', rect: [2.55, 0, 3.05, 1.2], lab: 't' },
+      { num: '13', rect: [1.575, 0, 1.875, 0.9], lab: 't' },
+      { num: '14', rect: [1.075, 0, 1.375, 0.9], lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 55, width: 640, captionB: ['reference layout from the datasheet', 'pins 1, 5, 9 and 11 are L-shaped pads', 'extent 4.70 × 4.20'] },
+  },
   // TI DBV0006A (SOT-23-6) from the INA181 datasheet (SBOS793H, outline PDF page 50, board layout page 51). Pin 1 top left, pins 1-3 down the left side and 4-6 up the right side.
   'sot23-6-dbv': {
     name: 'SOT-23-6 (DBV)',
@@ -4709,6 +4790,87 @@ export const SYMBOLS = {
       { numbers: { 'soic-8': '6', 'hvssop8-dgn': '6' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
       { numbers: { 'soic-8': '3', 'hvssop8-dgn': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
       { numbers: { 'hvssop8-dgn': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
+    ],
+  },
+  // Pin numbers and names from Table 4-1 (SLUSE44E, page 4), the same in all five packages (D, DDA, DGK, DGN, DSD) and the same as the UCC27524A's and the SQ33080's.
+  // The thermal pad (DDA, DGN, DSD) has no number in the pin table; 9 is the number the TI drawings give the SO8E and HVSSOP-8 pads on this site, and ours for the WSON. Layout and pin types are ours.
+  UCC27624: {
+    packages: ['soic-8', 'so8e', 'vssop-8', 'hvssop8-dgn', 'wson8-dsd'],
+    half: 7.62,
+    description: 'Dual 5 A high-speed low-side gate driver, 4.5-26 V, 17 ns delay, 1 ns channel matching, independent enables, -10 V inputs, five 8-pin packages; pin-to-pin with the SQ33080 and the UCC27524A',
+    keywords: 'gate driver dual low-side mosfet igbt sic gan pin-to-pin sq33080 sa30080 ucc27524a',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ucc27624.pdf',
+    pins: [
+      { numbers: { 'soic-8': '1', so8e: '1', 'vssop-8': '1', 'hvssop8-dgn': '1', 'wson8-dsd': '1' }, name: 'ENA', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'soic-8': '2', so8e: '2', 'vssop-8': '2', 'hvssop8-dgn': '2', 'wson8-dsd': '2' }, name: 'INA', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'soic-8': '4', so8e: '4', 'vssop-8': '4', 'hvssop8-dgn': '4', 'wson8-dsd': '4' }, name: 'INB', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'soic-8': '8', so8e: '8', 'vssop-8': '8', 'hvssop8-dgn': '8', 'wson8-dsd': '8' }, name: 'ENB', type: 'input', side: 'right', pos: 5.08 },
+      { numbers: { 'soic-8': '7', so8e: '7', 'vssop-8': '7', 'hvssop8-dgn': '7', 'wson8-dsd': '7' }, name: 'OUTA', type: 'output', side: 'right', pos: 2.54 },
+      { numbers: { 'soic-8': '5', so8e: '5', 'vssop-8': '5', 'hvssop8-dgn': '5', 'wson8-dsd': '5' }, name: 'OUTB', type: 'output', side: 'right', pos: -2.54 },
+      { numbers: { 'soic-8': '6', so8e: '6', 'vssop-8': '6', 'hvssop8-dgn': '6', 'wson8-dsd': '6' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'soic-8': '3', so8e: '3', 'vssop-8': '3', 'hvssop8-dgn': '3', 'wson8-dsd': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { numbers: { so8e: '9', 'hvssop8-dgn': '9', 'wson8-dsd': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
+    ],
+  },
+  // Pin numbers and names from the pin description and pinout (TL4050 SLOS486B, page 3). SOT-23-3 (DBZ): 1 CATHODE, 2 ANODE, 3 * (float or connect to the anode). SC70-5 (DCK): 1 ANODE, 2 *, 3 CATHODE, 4 and 5 NC.
+  // Layout and pin types are ours.
+  TL4050: {
+    packages: ['sot23-3-dbz', 'sc70-5-dck'],
+    description: 'Precision micropower shunt voltage reference, 2.5, 4.096, 5 or 10 V fixed, 0.1-0.5% initial accuracy (A-C grade), 50 ppm/C maximum, 60 uA to 15 mA, SOT-23-3 or SC70-5; Silergy SQ82550 is pin-to-pin',
+    keywords: 'voltage reference shunt zener precision TL4050A TL4050B TL4050C sq82550 pin-to-pin',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tl4050.pdf',
+    pins: [
+      { numbers: { 'sot23-3-dbz': '1', 'sc70-5-dck': '3' }, name: 'CATHODE', type: 'passive', side: 'top', pos: 0 },
+      { numbers: { 'sot23-3-dbz': '2', 'sc70-5-dck': '1' }, name: 'ANODE', type: 'passive', side: 'bottom', pos: 0 },
+      { numbers: { 'sot23-3-dbz': '3', 'sc70-5-dck': '2' }, name: '*', type: 'passive', side: 'right', pos: 0 },
+      { numbers: { 'sc70-5-dck': '4' }, name: 'NC', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { 'sc70-5-dck': '5' }, name: 'NC', type: 'passive', side: 'right', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin description and pinout (SY24655FBP Rev. 1.0, page 2): 1 A1, 2 A0, 3 ALERT, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+, the same as the SQ52206's and the INA226's.
+  // The pad layout is the SQ52206's (same drawing numbers). Layout and pin types are ours.
+  SY24655: {
+    package: 'msop10-sq52206',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: '36 V 16-bit I2C current, voltage and power monitor with power accumulator, 2.7-5.5 V supply, 16 addresses, MSOP-10; same pinout as the INA226 and the SQ52206',
+    keywords: 'power monitor energy accumulator current sense shunt i2c smbus alert pin-to-pin ina226 sq52201',
+    datasheet: 'https://www.silergy.com/productsview/SY24655',
+    pins: [
+      { number: '10', name: 'IN+', type: 'input', side: 'left', pos: 7.62 },
+      { number: '9', name: 'IN-', type: 'input', side: 'left', pos: 5.08 },
+      { number: '8', name: 'VBUS', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'A0', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'A1', type: 'input', side: 'left', pos: -7.62 },
+      { number: '4', name: 'SDA', type: 'bidirectional', side: 'right', pos: 7.62 },
+      { number: '5', name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { number: '3', name: 'ALERT', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'VS', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin description and pinout (SA24406/SA24406E Rev. 1.0A, page 2): 1 BIAS, 2 VCC, 3 AGND, 4 FB, 5 PG, 6 FS, 7 EN/SYNC, 8 VIN1, 9 PGND1, 10 LX, 11 PGND2, 12 VIN2, 13 RBS, 14 CBS.
+  // One symbol for both versions (SA24406, PFM; SA24406E, FCCM). The datasheet's pin table lists no exposed pad. Layout and pin types are ours.
+  SA24406: {
+    package: 'qfn3p5x4-14',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: '4-36 V input, 6 A synchronous step-down regulator, 300 kHz-2.2 MHz, spread spectrum, AEC-Q100 Grade 1, QFN3.5x4-14; SA24406 (PFM) and SA24406E (FCCM); pin-to-pin with the LM61460',
+    keywords: 'buck converter step-down synchronous automotive aec-q100 pin-to-pin lm61460 sa24404 sa24406e',
+    datasheet: 'https://www.silergy.com/productsview/SA24406',
+    pins: [
+      { number: '7', name: 'EN/SYNC', type: 'input', side: 'left', pos: 7.62 },
+      { number: '6', name: 'FS', type: 'passive', side: 'left', pos: 5.08 },
+      { number: '4', name: 'FB', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'PG', type: 'open_collector', side: 'left', pos: -2.54 },
+      { number: '10', name: 'LX', type: 'output', side: 'right', pos: 7.62 },
+      { number: '14', name: 'CBS', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '13', name: 'RBS', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '1', name: 'BIAS', type: 'power_in', side: 'right', pos: -2.54 },
+      { number: '2', name: 'VCC', type: 'power_out', side: 'right', pos: -5.08 },
+      { number: '8', name: 'VIN1', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '12', name: 'VIN2', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '9', name: 'PGND1', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '3', name: 'AGND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '11', name: 'PGND2', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
   // Pin numbers and names from the pin description and pinout (SQ52206 Rev. 1.0, page 2): 1 A1, 2 A0, 3 Alert, 4 SDA, 5 SCL, 6 VS, 7 GND, 8 VBUS, 9 IN-, 10 IN+, the same as the INA238's VSSOP-10. Layout and pin types are ours.

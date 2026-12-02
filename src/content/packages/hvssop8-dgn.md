@@ -32,6 +32,7 @@ source:
   datasheet: https://www.ti.com/lit/ds/symlink/ucc27524a.pdf
 checked_against:
 - UCC27524A
+- UCC27624
 opened_in_kicad: false
 draft: true
 ---

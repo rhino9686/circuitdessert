@@ -112,3 +112,74 @@ export function srDriverPart({ id, part = 'SQ33080' }) {
   s.wire([830, 290], [900, 290]).port(900, 290, 'to QS1, QS2 gates', 'out');
   return s;
 }
+
+// UCC27624, Figure 7-1 ("Typical Application Diagram", SLUSE44E): the driver in an interleaved two-phase boost stage.
+// ENA and ENB are tied to the VBias rail that feeds VDD; OUTA and OUTB each reach a MOSFET gate through a resistor in parallel with a resistor and diode (the diode conducts from the gate toward the driver).
+export function interleavedBoostDriver({ id, part = 'UCC27624' }) {
+  const s = new Sheet(1070, 580, {
+    top: 10,
+    id,
+    title: `${part} typical application`,
+    desc:
+      `Typical application of the ${part} dual low-side gate driver, redrawn from Figure 7-1 of the datasheet: the driver in an interleaved two-phase boost converter. ` +
+      `A bias supply VBias feeds the VDD pin, which has a capacitor CVDD to ground, and also holds the ENA and ENB enable pins high. The GND pin goes to ground, and the INA and INB inputs come from a controller. ` +
+      `Each output reaches its MOSFET gate through two parallel paths: a resistor, and a second resistor in series with a diode that conducts from the gate toward the driver, so that turn-off is faster than turn-on. A resistor RGS from each gate to ground holds the gate low. ` +
+      `A DC or rectified AC source Vin feeds two boost inductors LBoost. The drain of the MOSFET driven by OUTA joins the first inductor and the drain of the one driven by OUTB joins the second, each through a diode to a 400 V output with a capacitor to ground and the load. ` +
+      `The figure gives no values for the resistors, the capacitors or VBias, and draws a resistor symbol in each of the two input lines, which is not drawn here.`,
+  });
+  const ic = { x: 130, y: 240, w: 150, h: 290 };
+  const lx = ic.x - 12, rx = ic.x + ic.w + 12;
+  s.ic(ic.x, ic.y, ic.w, ic.h, {
+    left: [{ name: 'ENB', y: 280 }, { name: 'ENA', y: 340 }, { name: 'INA', y: 430 }, { name: 'INB', y: 490 }],
+    right: [{ name: 'VDD', y: 280 }, { name: 'OUTA', y: 340 }, { name: 'OUTB', y: 430 }, { name: 'GND', y: 490 }],
+  }, { title: part });
+  // inputs
+  s.port(100, 430, 'INA', 'in').wire([100, 430], [lx, 430]);
+  s.port(100, 490, 'INB', 'in').wire([100, 490], [lx, 490]);
+  s.text(54, 456, 'From', { cls: 'sch-val' }).text(54, 469, 'controller', { cls: 'sch-val' });
+  // ENA and ENB tied to the VBias rail
+  s.wire([lx, 280], [90, 280], [90, 340], [lx, 340]).dot(90, 280);
+  s.wire([90, 280], [90, 200], [340, 200]);
+  s.text(215, 190, 'VBias', { cls: 'sch-net', anchor: 'middle' });
+  // VDD, CVDD, ground
+  s.wire([rx, 280], [340, 280]).dot(340, 280).wire([340, 200], [340, 280]);
+  s.capacitor(340, 280, 340, 490).label(340, 385, 'CVDD', '', 'right');
+  s.wire([rx, 490], [900, 490]).dot(310, 490).ground(310, 490).dot(340, 490);
+  // OUTA: ROFF + diode and RON in parallel, RGS, MOSFET Q1
+  s.hwire(340, rx, 420, [340]).dot(420, 340);
+  s.wire([420, 340], [420, 300]).resistor(420, 300, 490, 300).wire([490, 300], [500, 300]).diode(560, 300, 500, 300).wire([560, 300], [580, 300], [580, 340]);
+  s.resistor(420, 340, 520, 340).wire([520, 340], [618, 340]).dot(580, 340).dot(600, 340);
+  s.resistor(600, 340, 600, 380).wire([600, 380], [600, 490]).dot(600, 490);
+  s.label(600, 360, 'RGS', '', 'left');
+  nmosWithDiode(s, 640, 300, 380);
+  s.wire([640, 380], [640, 490]).dot(640, 490);
+  // OUTB: same again, MOSFET Q2
+  s.hwire(430, rx, 420, [340]).dot(420, 430);
+  s.wire([420, 430], [420, 390]).resistor(420, 390, 490, 390).wire([490, 390], [500, 390]).diode(560, 390, 500, 390).wire([560, 390], [580, 390], [580, 430]);
+  s.resistor(420, 430, 520, 430).wire([520, 430], [580, 430]).dot(580, 430);
+  s.hwire(430, 580, 738, [600, 640]).dot(710, 430);
+  s.resistor(710, 430, 710, 470).wire([710, 470], [710, 490]).dot(710, 490);
+  s.label(710, 450, 'RGS', '', 'left');
+  nmosWithDiode(s, 760, 390, 470);
+  s.wire([760, 470], [760, 490]).dot(760, 490);
+  // boost stage: Vin, two inductors, two diodes, 400 V output
+  s.add('<circle class="sch-w" cx="380" cy="150" r="15" fill="none"/>');
+  s.text(380, 148, '+', { cls: 'sch-ref', anchor: 'middle' }).text(380, 162, '−', { cls: 'sch-ref', anchor: 'middle' });
+  s.text(402, 155, 'Vin', { cls: 'sch-ref' });
+  s.text(362, 146, 'DC or', { cls: 'sch-val', anchor: 'end' }).text(362, 159, 'rectified AC', { cls: 'sch-val', anchor: 'end' });
+  s.wire([380, 135], [380, 60]).dot(380, 100).ground(380, 165);
+  s.wire([380, 60], [430, 60]).inductor(430, 60, 530, 60).wire([530, 60], [680, 60]).dot(640, 60);
+  s.text(480, 44, 'LBoost', { cls: 'sch-ref', anchor: 'middle' });
+  s.diode(680, 60, 740, 60).wire([740, 60], [900, 60]);
+  s.wire([640, 300], [640, 60]);
+  s.wire([380, 100], [430, 100]).inductor(430, 100, 530, 100);
+  s.text(480, 124, 'LBoost', { cls: 'sch-ref', anchor: 'middle' });
+  s.hwire(100, 530, 760, [640]).dot(760, 100).wire([760, 100], [760, 390]);
+  s.diode(790, 100, 850, 100).wire([760, 100], [790, 100]).wire([850, 100], [900, 100]);
+  s.wire([900, 60], [900, 300]).dot(900, 100);
+  s.text(900, 46, '400 V', { cls: 'sch-net', anchor: 'middle' });
+  s.capacitor(900, 300, 900, 380).wire([900, 380], [900, 490]).dot(900, 490);
+  s.dot(850, 490).ground(850, 490);
+  s.wire([900, 100], [940, 100]).port(940, 100, 'To load', 'out');
+  return s;
+}

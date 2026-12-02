@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 620 270" role="img" aria-labelledby="tl4050-t tl4050-d">
+<title id="tl4050-t">TL4050 shunt regulator</title>
+<desc id="tl4050-d">Shunt regulator connection of the TL4050, redrawn from Figure 8-3 of the datasheet. The supply VS feeds a series resistor RS, which carries the reference current IZ plus the load current IL. The far end of RS is the output VZ: it goes to the CATHODE pin and to the load. The ANODE pin goes to ground. RS = (VS − VZ) ÷ (IL + IZ).</desc>
+<circle class="sch-w" cx="56" cy="60" r="3.5"/>
+<text class="sch-net" x="46" y="64" text-anchor="end">VS</text>
+<path class="sch-w" d="M60 60 L200 60"/>
+<path class="sch-w" d="M200 60 L200 85 L194 87.5 L206 92.5 L194 97.5 L206 102.5 L194 107.5 L206 112.5 L200 115 L200 140"/>
+<text class="sch-ref" x="216" y="98" text-anchor="start">R<tspan class="sch-sub" dy="2.5">S</tspan></text>
+<circle class="sch-dot" cx="200" cy="140" r="3"/>
+<path class="sch-w" d="M200 140 L460 140"/>
+<circle class="sch-w" cx="464" cy="140" r="3.5"/>
+<text class="sch-net" x="474" y="144" text-anchor="start">VZ</text>
+<text class="sch-val" x="330" y="130" text-anchor="middle">IZ + IL →</text>
+<rect class="sch-ic" x="150" y="170" width="100" height="60" rx="3"/>
+<path class="sch-w" d="M200 158 L200 170"/>
+<text class="sch-pin" x="200" y="186" text-anchor="middle">CATHODE</text>
+<path class="sch-w" d="M200 230 L200 242"/>
+<text class="sch-pin" x="200" y="222" text-anchor="middle">ANODE</text>
+<text class="sch-ictitle" x="200" y="204" text-anchor="middle">TL4050</text>
+<path class="sch-w" d="M200 140 L200 158"/>
+<path class="sch-w" d="M200 242 L200 270"/>
+<path class="sch-w" d="M200 270 L200 278"/>
+<path class="sch-w" d="M189 278 L211 278"/>
+<path class="sch-w" d="M193 283 L207 283"/>
+<path class="sch-w" d="M197 288 L203 288"/>
+<circle class="sch-dot" cx="380" cy="140" r="3"/>
+<path class="sch-w" d="M380 140 L380 180"/>
+<rect class="sch-ic" x="350" y="180" width="60" height="50" rx="3"/>
+<text class="sch-ref" x="380" y="210" text-anchor="middle">Load</text>
+<path class="sch-w" d="M380 230 L380 270"/>
+<path class="sch-w" d="M380 270 L380 278"/>
+<path class="sch-w" d="M369 278 L391 278"/>
+<path class="sch-w" d="M373 283 L387 283"/>
+<path class="sch-w" d="M377 288 L383 288"/>
+<text class="sch-val" x="392" y="168" text-anchor="start">IL</text>
+</svg>

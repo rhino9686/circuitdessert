@@ -28,6 +28,7 @@ source:
   datasheet: https://www.ti.com/lit/ds/symlink/lm4040.pdf
 checked_against:
 - LM4040
+- TL4050
 opened_in_kicad: false
 draft: true
 ---

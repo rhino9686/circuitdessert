@@ -30,6 +30,7 @@ source:
   datasheet: https://www.ti.com/lit/ds/symlink/ref5025.pdf
 checked_against:
 - REF5025
+- UCC27624
 opened_in_kicad: false
 draft: true
 ---

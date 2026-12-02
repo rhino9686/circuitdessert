@@ -31,7 +31,7 @@ source:
   revision: "SBOS808E"
   page: 33
   datasheet: https://www.ti.com/lit/ds/symlink/ina240-q1.pdf
-checked_against: [INA240-Q1, SA59131, SA21345G]
+checked_against: [INA240-Q1, SA59131, SA21345G, UCC27624]
 opened_in_kicad: false
 draft: true
 ---
