@@ -41,6 +41,7 @@ const brands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loc
     </p>
     <p class="cd-actions">
       <a class="cd-btn is-primary" href={browse.href}>{browse.label}</a>
+      {recipes.length > 0 && <a class="cd-btn is-grey" href={url('parts/')}>Browse our parts</a>}
       <a class="cd-btn" href={url('contribute/')}>Contribute a design</a>
     </p>
   </section>

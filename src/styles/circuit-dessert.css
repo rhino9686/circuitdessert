@@ -18,6 +18,9 @@
   --cd-accent: #e2542a;
   --cd-accent-hover: #ef6b45;
   --cd-on-accent: #121212;
+  --cd-grey: #4a4a4a;
+  --cd-grey-hover: #5e5e5e;
+  --cd-on-grey: #f2f0ea;
   --cd-gold: #d8b45a;
   --cd-gold-border: #4a3f22;
   --cd-ok: #7cc58a;
@@ -50,6 +53,9 @@
   --cd-accent: #bf3b12;
   --cd-accent-hover: #9c2f0d;
   --cd-on-accent: #ffffff;
+  --cd-grey: #444444;
+  --cd-grey-hover: #2b2b2b;
+  --cd-on-grey: #ffffff;
   --cd-gold: #80610c;
   --cd-gold-border: #e3d4a3;
   --cd-ok: #23723a;
@@ -142,6 +148,8 @@ h1, h2, h3,
 .cd-btn:hover { border-color: var(--cd-text); }
 .cd-btn.is-primary { background: var(--cd-accent); border-color: var(--cd-accent); color: var(--cd-on-accent); }
 .cd-btn.is-primary:hover { background: var(--cd-accent-hover); border-color: var(--cd-accent-hover); }
+.cd-btn.is-grey { background: var(--cd-grey); border-color: var(--cd-grey); color: var(--cd-on-grey); }
+.cd-btn.is-grey:hover { background: var(--cd-grey-hover); border-color: var(--cd-grey-hover); }
 
 .cd-link { color: var(--cd-accent); text-decoration: none; font-weight: 500; }
 .cd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
