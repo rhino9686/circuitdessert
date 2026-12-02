@@ -37,7 +37,7 @@ source:
   revision: "Rev. B"
   page: 26
   datasheet: https://www.ti.com/lit/ds/symlink/drv8870.pdf
-checked_against: [UCC27624]
+checked_against: [UCC27624, TPS54560]
 assumed_for: [SY67134]
 opened_in_kicad: false
 draft: true

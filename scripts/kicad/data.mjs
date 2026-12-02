@@ -369,6 +369,44 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 70, captionB: ['pads 0.20 wide at 0.40 pitch; 1 and 10 are 1.6 long', 'pins 11 to 14 are one copper shape', 'extent 2.7 × 3.7'] },
   },
+  // QFN2x3-14 as drawn in the SY26105 datasheet (Silergy Rev1.0, outline and recommended PCB layout on PDF page 17, "Reference only"). `layout: 'pads'`, in mm from the top-left corner of the 2.7 x 3.7 extent, x right and y down, as the
+  // datasheet draws it (a view from above, pin 1 top left): pins 1-5 down the left side, 6-7 along the bottom, 8-12 up the right side and 13-14 back along the top, all fourteen separate pads (the SY21219's QFN2x3-14 pattern merges
+  // four of them, so this one has its own page). The figure is a raster image: the pad positions were measured on the page rendered at 400 dpi (350 px/mm) and checked against the printed dimensions: 2.7 and 3.7 extent, 0.3 pad width,
+  // 0.5 pitch, 0.8 and 1.0 and 1.4 pad lengths (1.4 reaches 0.05 past the centre line), 0.95 from the left edge to pad 14, 0.125 x 45 degree corner chamfers on the eight corner-side pads. The pitch of the side pads
+  // (0.5) and the rows' centres (0.85 to 2.85) follow from the measurement.
+  'qfn2x3-14-sy26105': {
+    layout: 'pads',
+    name: 'QFN2×3-14',
+    file: 'QFN-14_2x3mm_P0.5mm_SY26105',
+    descr: 'QFN2x3-14 (Silergy), 14 separate pads at 0.5 mm pitch, 2 x 3 mm body; land pattern from the SY26105 datasheet (Rev1.0, PDF page 17, reference only)',
+    tags: 'QFN2x3-14 QFN-14 SY26105',
+    source: { part: 'SY26105', revision: 'Rev1.0', page: 17 },
+    extent: { width: 2.7, height: 3.7 },
+    // Package outline, page 17 (top and front views). Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 1.9, max: 2.1 }, length: { min: 2.9, max: 3.1 }, height: { min: 0.65, max: 0.85 } },
+    pads: [
+      // left side, pin 1 at the top; 1 and 5 are 0.8 long with a chamfer on the corner toward the body's end, 2 and 4 are 1.0 long, 3 is 1.4 long
+      { num: '1', poly: [[0, 0.7], [0.675, 0.7], [0.8, 0.825], [0.8, 1.0], [0, 1.0]], anchor: [0.4, 0.85], lab: 'l' },
+      { num: '2', rect: [0, 1.2, 1.0, 1.5], lab: 'l' },
+      { num: '3', rect: [0, 1.7, 1.4, 2.0], lab: 'l' },
+      { num: '4', rect: [0, 2.2, 1.0, 2.5], lab: 'l' },
+      { num: '5', poly: [[0, 2.7], [0.8, 2.7], [0.8, 2.875], [0.675, 3.0], [0, 3.0]], anchor: [0.4, 2.85], lab: 'l' },
+      // bottom, left to right
+      { num: '6', poly: [[1.075, 2.9], [1.25, 2.9], [1.25, 3.7], [0.95, 3.7], [0.95, 3.025]], anchor: [1.1, 3.3], lab: 'b' },
+      { num: '7', poly: [[1.45, 2.9], [1.625, 2.9], [1.75, 3.025], [1.75, 3.7], [1.45, 3.7]], anchor: [1.6, 3.3], lab: 'b' },
+      // right side, pin 8 at the bottom
+      { num: '8', poly: [[1.9, 2.7], [2.7, 2.7], [2.7, 3.0], [2.025, 3.0], [1.9, 2.875]], anchor: [2.3, 2.85], lab: 'r' },
+      { num: '9', rect: [1.7, 2.2, 2.7, 2.5], lab: 'r' },
+      { num: '10', rect: [1.7, 1.7, 2.7, 2.0], lab: 'r' },
+      { num: '11', rect: [1.7, 1.2, 2.7, 1.5], lab: 'r' },
+      { num: '12', poly: [[2.025, 0.7], [2.7, 0.7], [2.7, 1.0], [1.9, 1.0], [1.9, 0.825]], anchor: [2.3, 0.85], lab: 'r' },
+      // top, right to left
+      { num: '13', poly: [[1.45, 0], [1.75, 0], [1.75, 0.675], [1.625, 0.8], [1.45, 0.8]], anchor: [1.6, 0.4], lab: 't' },
+      { num: '14', poly: [[0.95, 0], [1.25, 0], [1.25, 0.8], [1.075, 0.8], [0.95, 0.675]], anchor: [1.1, 0.4], lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 70, captionB: ['pads 0.30 wide at 0.50 pitch; lengths 0.8, 1.0 and 1.4', 'corner chamfers 0.125 × 45° as drawn', 'extent 2.7 × 3.7'] },
+  },
   // CSP1.5x1-6 (Silergy WLCSP) from the SY6813C datasheet (Rev. 1.0). `layout: 'bga'`. Ball A1 top left, rows A-C down the page, columns 1-2 left to right.
   'csp1p5x1-6': {
     layout: 'bga',
@@ -1418,6 +1456,27 @@ export const PACKAGES = {
     body: { length: { min: 4.8, max: 5.0 }, width: { min: 3.8, max: 4.0 }, height: { min: 1.3, max: 1.7 } },
     leadSpan: { min: 5.8, max: 6.2 },
     leadWidth: { min: 0.3, max: 0.51 },
+    footLength: { min: 0.4, max: 1.27 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
+  },
+  // SO8E as drawn in the SQ27693 datasheet (Silergy Rev 1.0, outline and recommended layout on PDF page 14, "Reference Only"; the figure is a raster image, so the pad sizes were read from the rendered page and checked against its printed
+  // dimensions). The same eight pads as the 'so8e' entry (rows 5.4 apart, 1.55 x 0.6 pads at 1.27 pitch) but a different exposed pad (2.55 across by 3.4 along the pad rows, against TI's 2.71 by 3.40), so it has its own page.
+  'so8e-sq27693': {
+    name: 'SO8E', // the symbol is named <PART>_<name>: SQ27693_SO8E
+    file: 'SO8E_SQ27693',
+    descr: 'SO8E, 8 pins and exposed pad, 1.27 mm pitch; pad layout from the SQ27693 datasheet (Silergy Rev 1.0, PDF page 14, reference only)',
+    tags: 'SO8E SOIC-8 exposed pad SQ27693',
+    source: { part: 'SQ27693', revision: 'Rev 1.0', page: 14 },
+    pinsPerSide: 4,
+    pitch: 1.27,
+    rowCentres: 5.4,
+    pad: { long: 1.55, wide: 0.6 },
+    thermalPad: { num: '9', across: 2.55, along: 3.4, radius: 0.05 },
+    // Package outline, PDF page 14. Ranges as printed; the midpoint is used for drawing only (ours).
+    body: { length: { min: 4.8, max: 5.1 }, width: { min: 3.8, max: 4.0 }, height: { min: 1.3, max: 1.7 } },
+    leadSpan: { min: 5.8, max: 6.2 },
+    leadWidth: { min: 0.3, max: 0.5 },
     footLength: { min: 0.4, max: 1.27 },
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
@@ -4477,6 +4536,72 @@ export const SYMBOLS = {
       { number: '5', name: 'NC', type: 'passive', side: 'top', pos: 2.54 },
       { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (SLVSBN0C, pages 3 and 4). BOOT is the bootstrap pin, which goes to SW through a 0.1 uF capacitor; SW is passive because it is a switching node; COMP is passive because it
+  // connects to an external compensation network. The exposed pad is 9 (ours), as on the other SO8E parts; the datasheet connects it to GND. The footprint is the SO8E package page's (TI DDA0008B). Layout and pin types are ours.
+  TPS54560: {
+    package: 'so8e',
+    half: 7.62,
+    description: '60 V, 5 A step-down converter with Eco-mode, 4.5-60 V input, peak current mode, adjustable 100 kHz to 2.5 MHz switching, 0.8 V reference, SO8E',
+    keywords: 'buck converter step-down high voltage 60V asynchronous eco-mode TPS54560 SO8E',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps54560.pdf',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '3', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '4', name: 'RT/CLK', type: 'input', side: 'left', pos: -2.54 },
+      { number: '8', name: 'SW', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'COMP', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '1', name: 'BOOT', type: 'passive', side: 'top', pos: 2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (DS_SQ27693 Rev 1.0, page 2). BS is the bootstrap pin, which goes to LX through a 100 nF capacitor; LX is passive because it is a switching node; COMP is passive because it
+  // connects to an external compensation network. The exposed pad is 9 (ours); the datasheet connects it to GND. The footprint is the SO8E (SQ27693) package page's. Layout and pin types are ours.
+  SQ27693: {
+    package: 'so8e-sq27693',
+    half: 7.62,
+    description: '60 V, 3.5 A asynchronous buck converter, 4.5-60 V input, peak current mode, adjustable switching frequency, 0.8 V reference, SO8E',
+    keywords: 'buck converter step-down high voltage 60V asynchronous SQ27693 SO8E',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=5417&type=product&ftype=note',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '3', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '4', name: 'FS', type: 'input', side: 'left', pos: -2.54 },
+      { number: '8', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'COMP', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '1', name: 'BS', type: 'passive', side: 'top', pos: 2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (DS_SY26105 Rev1.0, page 3, QFN23-14 top view). Pins 1 and 14 are both GND and LX is on pins 2 and 11, each drawn as its own pin; the pin table lists no exposed pad. VCC is the internal 3.3 V LDO
+  // output, which an external 3.48-3.6 V supply may also drive. BS is the bootstrap pin (a 0.1 uF capacitor to LX); ILMT and SS are passive because each connects to an external resistor or capacitor to AGND; LX is passive because it is a
+  // switching node. MODE takes a resistor to AGND or a connection to VCC. Layout and pin types are ours.
+  SY26105: {
+    package: 'qfn2x3-14-sy26105',
+    half: 7.62,
+    description: '16 V, 6 A synchronous buck converter, 2.85-16 V input, constant on-time, 0.6 V reference, selectable PFM/FCCM and 660/1100/2200 kHz, programmable valley current limit, QFN2x3-14',
+    keywords: 'buck converter step-down synchronous 6A constant on-time instant-PWM SY26105 QFN2x3-14',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=5277&type=product&ftype=note',
+    pins: [
+      { number: '5', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '12', name: 'MODE', type: 'input', side: 'left', pos: 2.54 },
+      { number: '4', name: 'ILMT', type: 'passive', side: 'left', pos: 0 },
+      { number: '8', name: 'SS', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '6', name: 'FB', type: 'input', side: 'left', pos: -5.08 },
+      { number: '2', name: 'LX', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '11', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '10', name: 'BS', type: 'passive', side: 'right', pos: 0 },
+      { number: '9', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '3', name: 'IN', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '13', name: 'VCC', type: 'power_out', side: 'top', pos: 2.54 },
+      { number: '1', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '14', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '7', name: 'AGND', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
   // Pin numbers and names from the pin table and pinout (SBOS547C, page 3); the same pinout as the INA230 in the VSSOP. Layout and pin types are ours.

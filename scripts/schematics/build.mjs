@@ -21,6 +21,9 @@ import { shuntRefApplication } from './designs-sq82550.mjs';
 import { ap431sShuntRegulator, ap431sHighCurrentShunt, ap431sCurrentSource, ap431sPrecision5V, ap431sPwmConverter } from './designs-ap431s.mjs';
 import { lowIqBuckStb } from './designs-sy20011.mjs';
 import { highVoltageAsyncBuck } from './designs-sy21034.mjs';
+import { buckTps54560 } from './designs-tps54560.mjs';
+import { asyncBuckSq27693 } from './designs-sq27693.mjs';
+import { syncBuckSy26105 } from './designs-sy26105.mjs';
 import { boostLedDriver } from './designs-sy22101a.mjs';
 import { bypassBoostApplication, esp32s3I2cWiringSy87004a } from './designs-sy87004a.mjs';
 import { bypassBoostFigure1 } from './designs-sy87004.mjs';
@@ -128,6 +131,9 @@ const designs = {
   'ap431s-pwm-schematic.svg': ap431sPwmConverter({ id: 'ap431s-pwm', part: 'AP431S' }),
   'sy20011-schematic.svg': lowIqBuckStb({ id: 'sy20011', part: 'SY20011' }),
   'sy21034-schematic.svg': highVoltageAsyncBuck({ id: 'sy21034', part: 'SY21034' }),
+  'tps54560-schematic.svg': buckTps54560({ id: 'tps54560', part: 'TPS54560' }),
+  'sq27693-schematic.svg': asyncBuckSq27693({ id: 'sq27693', part: 'SQ27693' }),
+  'sy26105-schematic.svg': syncBuckSy26105({ id: 'sy26105', part: 'SY26105' }),
   'sy22101a-schematic.svg': boostLedDriver({ id: 'sy22101a', part: 'SY22101A' }),
   'sy87004a-schematic.svg': bypassBoostApplication({ id: 'sy87004a', part: 'SY87004A' }),
   'sy87004a-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy87004a({ id: 'sy87004a-esp32s3-i2c', part: 'SY87004A' }),
