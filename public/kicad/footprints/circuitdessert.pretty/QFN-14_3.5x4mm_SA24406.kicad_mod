@@ -1,7 +1,7 @@
 (footprint "QFN-14_3.5x4mm_SA24406" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
   (descr "QFN3.5x4-14 (Silergy) with wettable flanks, 3.5 x 4 mm body, irregular pads (L-shaped pads 1, 5, 9 and 11); land pattern from the SA24406 datasheet (Rev. 1.0A, PDF page 20, reference only)")
-  (tags "QFN3.5x4-14 QFN-14 SA24406 SA24406E SA24404")
+  (tags "QFN3.5x4-14 QFN-14 SA24406 SA24406E SA24404 SA24506")
   (attr smd)
   (fp_text reference "REF**" (at 0 -3.05) (layer "F.SilkS")
     (effects (font (size 1 1) (thickness 0.15)))
