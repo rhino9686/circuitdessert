@@ -1013,6 +1013,55 @@ export const PACKAGES = {
     leadThickness: { min: 0.2, max: 0.4 },
     courtyardMargin: 0.25,
   },
+  // TI DNP0006A (USON-6 with exposed pad, optical package with clear mold compound) from the OPT3001-Q1 datasheet (SBOS853C, outline PDF page 42, example board layout page 43, stencil page 44).
+  // KiCad orientation: pin 1 top left, pins 1-3 down the left side and 4-6 up the right side, as in the datasheet's land pattern view. The exposed pad is not numbered by TI; 7 is ours.
+  'uson6-dnp': {
+    kind: 'dual-nolead',
+    name: 'USON-6 (DNP)',
+    file: 'USON-6_2x2mm_P0.65mm_EP0.65x1.35mm_DNP0006A',
+    descr: 'USON-6 (TI DNP0006A, optical, clear mold compound), 0.65 mm pitch, 2 x 2 mm body, 0.65 x 1.35 mm exposed pad (pad 7); land pattern from the OPT3001-Q1 datasheet (SBOS853C, PDF page 43)',
+    tags: 'USON-6 DNP0006A DNP OPT3001-Q1 OPT3001 ambient light sensor',
+    source: { part: 'OPT3001-Q1', revision: 'SBOS853C', page: 43 },
+    pitch: 0.65,
+    pinsPerSide: 3,
+    // Example board layout, PDF page 43, checked on the rendered page: 6 pads 0.5 long (across) by 0.25 wide, with round ends, at 0.65 pitch; (1.9) runs between the pad centre lines of the two rows.
+    rowCentres: 1.9,
+    pad: { long: 0.5, wide: 0.25 },
+    // Package outline, PDF page 42. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 }, height: { min: 0.55, max: 0.65 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.25, max: 0.35 },
+    // Exposed pad: 0.65 across by 1.35 along (0.65 +/- 0.1 by 1.35 +/- 0.1) on both the land pattern and the package; the land pattern's two optional 0.2 mm vias are not placed (ours, see the package page).
+    thermal: { num: '7', along: 1.35, across: 0.65, centre: 1.35, finger: 0.65, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.35, across: 0.65 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80 },
+  },
+  // Silergy LGA2x2-6 (2.0 x 2.0 x 0.6 mm, optical, transparent molding compound) from the SA88137AS22-J00 datasheet (Rev. 1.0B, PDF page 14: package outline drawings and recommended land pattern).
+  // KiCad orientation: pin 1 top left, pins 1-3 down the left side and 4-6 up the right side (the datasheet's bottom view, mirrored left to right to read as seen from the board). The centre pad is drawn and numbered 7 in the datasheet.
+  'lga2x2-6-sa88137': {
+    kind: 'dual-nolead',
+    name: 'LGA2×2-6',
+    file: 'LGA-6_2x2mm_P0.65mm_EP0.65x1.35mm_SA88137',
+    descr: 'LGA2x2-6 (Silergy, optical, transparent molding compound), 0.65 mm pitch, 2 x 2 mm body, 0.65 x 1.35 mm centre pad (pad 7); land pattern from the SA88137AS22-J00 datasheet (Rev. 1.0B, PDF page 14)',
+    tags: 'LGA2x2-6 LGA-6 SA88137AS22-J00 SA88137 ambient light sensor',
+    source: { part: 'SA88137AS22-J00', revision: 'Rev. 1.0B', page: 14 },
+    pitch: 0.65,
+    pinsPerSide: 3,
+    // Recommended land pattern, PDF page 14, checked on the rendered page at 300 dpi: six square pads 0.25 x 0.25 at 0.65 pitch, 0.80 either side of the centre line (1.6 between the pad centre lines), and a 0.65 x 1.35 centre pad.
+    rowCentres: 1.6,
+    pad: { long: 0.25, wide: 0.25 },
+    padRadius: 0.0125, // the drawing shows square pads; our generator rounds every pad a little, so this is 5% of the pad width, nearly square
+    // Package outline, PDF page 14: 2.00 x 2.00 x 0.60, "all tolerances are +/-0.1 mm unless otherwise noted". Printed as nominal values; the +/-0.1 ranges are ours, from that note.
+    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 }, height: { min: 0.5, max: 0.7 } },
+    leadWidth: { min: 0.15, max: 0.35 },
+    leadLength: { min: 0.15, max: 0.35 },
+    // Centre pad: 0.65 across by 1.35 along on both the land pattern and the package (the bottom view prints 0.65 and 1.35 with a 0.30 x 0.30 corner mark).
+    thermal: { num: '7', along: 1.35, across: 0.65, centre: 1.35, finger: 0.65, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.35, across: 0.65 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80 },
+  },
   // TI DRV0006A (WSON-6, 2 x 2 mm) from the TPS746 datasheet (SBVS337A, outline PDF page 32, land pattern page 33). KiCad orientation: pin 1 top left, pins 1-3 down the left side,
   // 4-6 up the right side, as the datasheet's land pattern draws it. The drawing numbers the exposed pad 7, so 7 is TI's number, not ours.
   'wson6-drv': {
@@ -5200,6 +5249,40 @@ export const SYMBOLS = {
       { number: '9', name: 'PGND1', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '3', name: 'AGND', type: 'power_in', side: 'bottom', pos: 0 },
       { number: '11', name: 'PGND2', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin description (SA88137AS22-J00 Rev. 1.0B, page 2): 1 VDD, 2 ADDR, 3 GND, 4 SCL, 5 INTn, 6 SDA. The table lists no centre pad; the package drawings number it 7 and the datasheet doesn't say what it connects to, so EP is passive here (ours). Layout and pin types are ours.
+  'SA88137AS22-J00': {
+    package: 'lga2x2-6-sa88137',
+    half: 5.08,
+    description: 'AEC-Q100 Grade 2 ambient light sensor with ALS and CLEAR channels, 16-bit counts, I2C to 1 MHz, window interrupt, 2.5-3.6 V supply, LGA2x2-6; pin-to-pin with the OPT3001-Q1',
+    keywords: 'ambient light sensor als lux i2c automotive aec-q100 interrupt pin-to-pin opt3001-q1',
+    datasheet: 'https://www.silergy.com/productsview/SA88137AS22-J00',
+    pins: [
+      { number: '4', name: 'SCL', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'SDA', type: 'bidirectional', side: 'left', pos: 0 },
+      { number: '2', name: 'ADDR', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'INTn', type: 'open_collector', side: 'right', pos: 2.54 },
+      { number: '1', name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from Table 4-1 and Figure 4-1 (OPT3001-Q1, SBOS853C, page 3): 1 VDD, 2 ADDR, 3 GND, 4 SCL, 5 INT, 6 SDA. The drawing shows a thermal pad with no number and the table lists none; 7 is ours (the footprint's exposed pad), passive. Layout and pin types are ours.
+  'OPT3001-Q1': {
+    package: 'uson6-dnp',
+    half: 5.08,
+    description: 'AEC-Q100 ambient light sensor matched to the human eye, 0.01-83k lux with automatic range, I2C/SMBus with four addresses and interrupt, 1.6-3.6 V supply, USON-6; pin-to-pin with the SA88137',
+    keywords: 'ambient light sensor als lux i2c smbus automotive aec-q100 interrupt pin-to-pin sa88137',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/opt3001-q1.pdf',
+    pins: [
+      { number: '4', name: 'SCL', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'SDA', type: 'bidirectional', side: 'left', pos: 0 },
+      { number: '2', name: 'ADDR', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'INT', type: 'open_collector', side: 'right', pos: 2.54 },
+      { number: '1', name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '7', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
   // Pin numbers and names from Table 6-1 and Figure 6-1 (LM61460, SNVSBD5D, page 3): 1 BIAS, 2 VCC, 3 AGND, 4 FB, 5 PGOOD, 6 RT, 7 EN/SYNC, 8 VIN1, 9 PGND1, 10 SW, 11 PGND2, 12 VIN2, 13 RBOOT, 14 CBOOT.

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 680 450" role="img" aria-labelledby="sa88137-esp32s3-i2c-t sa88137-esp32s3-i2c-d">
+<title id="sa88137-esp32s3-i2c-t">SA88137AS22-J00 wired to an ESP32-S3 over I2C</title>
+<desc id="sa88137-esp32s3-i2c-d">Wiring for talking to an SA88137AS22-J00 from an ESP32-S3 dev board. The board's 3V3 pin feeds the part's VDD through a 10 Ω resistor, with a 0.1 µF capacitor from VDD to ground, and the three pull-ups. ESP32-S3 GPIO9 (SCL) goes to the SCL pin, GPIO8 (SDA) to the SDA pin and GPIO4 to the INTn pin, each with a 10 kΩ pull-up to 3.3 V. The ADDR pin is tied to ground, which selects the address 0x44. The grounds of the board and the part are joined.</desc>
+<rect class="sch-ic" x="10" y="100" width="120" height="340" rx="3"/>
+<path class="sch-w" d="M130 160 L142 160"/>
+<text class="sch-pin" x="122" y="164" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M130 190 L142 190"/>
+<text class="sch-pin" x="122" y="194" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M130 220 L142 220"/>
+<text class="sch-pin" x="122" y="224" text-anchor="end">GPIO4</text>
+<path class="sch-w" d="M130 350 L142 350"/>
+<text class="sch-pin" x="122" y="354" text-anchor="end">GND</text>
+<path class="sch-w" d="M70 88 L70 100"/>
+<text class="sch-pin" x="70" y="116" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="70" y="268" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="70" y="284" text-anchor="middle">dev board, 3.3 V</text>
+<text class="sch-net" x="10" y="62" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M70 88 L70 70"/>
+<rect class="sch-ic" x="440" y="100" width="150" height="270" rx="3"/>
+<path class="sch-w" d="M428 160 L440 160"/>
+<text class="sch-pin" x="448" y="164" text-anchor="start">SCL</text>
+<path class="sch-w" d="M428 190 L440 190"/>
+<text class="sch-pin" x="448" y="194" text-anchor="start">SDA</text>
+<path class="sch-w" d="M428 220 L440 220"/>
+<text class="sch-pin" x="448" y="224" text-anchor="start">INTn</text>
+<path class="sch-w" d="M428 310 L440 310"/>
+<text class="sch-pin" x="448" y="314" text-anchor="start">ADDR</text>
+<path class="sch-w" d="M515 88 L515 100"/>
+<text class="sch-pin" x="515" y="116" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M515 370 L515 382"/>
+<text class="sch-pin" x="515" y="362" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="515" y="239" text-anchor="middle">SA88137AS22-J00</text>
+<path class="sch-w" d="M70 70 L380 70"/>
+<path class="sch-w" d="M380 70 L405 70 L407.5 64 L412.5 76 L417.5 64 L422.5 76 L427.5 64 L432.5 76 L435 70 L460 70"/>
+<text class="sch-ref" x="420" y="39" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="420" y="52" text-anchor="middle">10 Ω</text>
+<path class="sch-w" d="M460 70 L570 70"/>
+<circle class="sch-dot" cx="515" cy="70" r="3"/>
+<path class="sch-w" d="M515 70 L515 88"/>
+<path class="sch-w" d="M570 70 L570 106"/>
+<path class="sch-w" d="M570 150 L570 114"/>
+<path class="sch-w" d="M559 106 L581 106"/>
+<path class="sch-w" d="M559 114 L581 114"/>
+<path class="sch-w" d="M570 150 L570 158"/>
+<path class="sch-w" d="M559 158 L581 158"/>
+<path class="sch-w" d="M563 163 L577 163"/>
+<path class="sch-w" d="M567 168 L573 168"/>
+<text class="sch-ref" x="596" y="110" text-anchor="start">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="596" y="123" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M142 160 L280 160 A5 5 0 0 1 290 160 L365 160 A5 5 0 0 1 375 160 L428 160"/>
+<circle class="sch-dot" cx="200" cy="160" r="3"/>
+<path class="sch-w" d="M200 160 L200 130 L194 127.5 L206 122.5 L194 117.5 L206 112.5 L194 107.5 L206 102.5 L200 100 L200 70"/>
+<circle class="sch-dot" cx="200" cy="70" r="3"/>
+<text class="sch-ref" x="216" y="110" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU1</tspan></text>
+<text class="sch-val" x="216" y="123" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M142 190 L365 190 A5 5 0 0 1 375 190 L428 190"/>
+<circle class="sch-dot" cx="285" cy="190" r="3"/>
+<path class="sch-w" d="M285 190 L285 145 L279 142.5 L291 137.5 L279 132.5 L291 127.5 L279 122.5 L291 117.5 L285 115 L285 70"/>
+<circle class="sch-dot" cx="285" cy="70" r="3"/>
+<text class="sch-ref" x="301" y="110" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU2</tspan></text>
+<text class="sch-val" x="301" y="123" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M142 220 L428 220"/>
+<circle class="sch-dot" cx="370" cy="220" r="3"/>
+<path class="sch-w" d="M370 220 L370 160 L364 157.5 L376 152.5 L364 147.5 L376 142.5 L364 137.5 L376 132.5 L370 130 L370 70"/>
+<circle class="sch-dot" cx="370" cy="70" r="3"/>
+<text class="sch-ref" x="386" y="110" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU3</tspan></text>
+<text class="sch-val" x="386" y="123" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M428 310 L390 310"/>
+<path class="sch-w" d="M390 310 L390 318"/>
+<path class="sch-w" d="M379 318 L401 318"/>
+<path class="sch-w" d="M383 323 L397 323"/>
+<path class="sch-w" d="M387 328 L393 328"/>
+<text class="sch-val" x="382" y="342" text-anchor="end">address 0x44</text>
+<path class="sch-w" d="M142 350 L200 350 L200 420 L515 420 L515 382"/>
+<circle class="sch-dot" cx="515" cy="420" r="3"/>
+<path class="sch-w" d="M515 420 L515 428"/>
+<path class="sch-w" d="M504 428 L526 428"/>
+<path class="sch-w" d="M508 433 L522 433"/>
+<path class="sch-w" d="M512 438 L518 438"/>
+<text class="sch-val" x="206" y="413" text-anchor="start">join the grounds</text>
+<text class="sch-val" x="150" y="462" text-anchor="start">INTn is not read by the sketch; the wire to GPIO4 is for your own use.</text>
+</svg>

@@ -55,6 +55,7 @@ import { lowSideDriverTypical, srDriverPart, interleavedBoostDriver } from './de
 import { buck5V } from './designs-sa24406.mjs';
 import { buck5V as buck5VSa24506 } from './designs-sa24506.mjs';
 import { buck5V as buck5VLm61460 } from './designs-lm61460.mjs';
+import { alsApplication, esp32s3I2cWiringAls } from './designs-sa88137.mjs';
 import { monitorBusAtSupply } from './designs-ti-batch6.mjs';
 import { linearReplace6v } from './designs-lnk562.mjs';
 import { buck12v } from './designs-lnk3204.mjs';
@@ -448,6 +449,35 @@ const designs = {
   'sa24406-schematic.svg': buck5V({ id: 'sa24406', part: 'SA24406' }),
   'sa24506-schematic.svg': buck5VSa24506({ id: 'sa24506', part: 'SA24506' }),
   'lm61460-schematic.svg': buck5VLm61460({ id: 'lm61460', part: 'LM61460' }),
+  'sa88137-schematic.svg': alsApplication({
+    id: 'sa88137',
+    part: 'SA88137AS22-J00',
+    vddRange: '2.5–3.6 V',
+    seriesRes: '10 Ω',
+    capVal: '0.1–1 µF',
+    intName: 'INTn',
+    pullVal: '10–100 kΩ',
+    pullNote: '1.7–5.5 V',
+    addrText: 'ADDR low: 0x44, high: 0x45. Never open.',
+    desc:
+      "Typical application of the SA88137AS22-J00 ambient light sensor, redrawn from the datasheet's Figure 1. The supply, 2.5 to 3.6 V, goes through a 10 ohm resistor R4 to the VDD pin, which has a 0.1 to 1 microfarad capacitor C1 to ground. " +
+      'The INTn, SCL and SDA pins each have a pull-up resistor of 10 to 100 kilohms to VBUS, 1.7 to 5.5 V, and go to the host through net flags. The GND pin is grounded. The ADDR pin is tied to ground for the address 0x44, or to VDD for 0x45, and must not be left open.',
+  }),
+  'sa88137-esp32s3-i2c-wiring.svg': esp32s3I2cWiringAls({ id: 'sa88137-esp32s3-i2c', part: 'SA88137AS22-J00', intName: 'INTn', series: '10 Ω', capVal: '0.1 µF', addr: '0x44', pullup: '10 kΩ' }),
+  'opt3001-q1-schematic.svg': alsApplication({
+    id: 'opt3001-q1',
+    part: 'OPT3001-Q1',
+    vddRange: '1.6–3.6 V',
+    capVal: '100 nF',
+    intName: 'INT',
+    pullVal: '10 kΩ',
+    pullNote: 'VDD to 5.5 V',
+    addrText: ['ADDR to GND: 0x44', 'to VDD 0x45, SDA 0x46, SCL 0x47'],
+    desc:
+      "Typical application of the OPT3001-Q1 ambient light sensor, redrawn from the datasheet's Figure 8-1. The supply, 1.6 to 3.6 V, goes to the VDD pin, which has a 100 nanofarad bypass capacitor C1 to ground (the value is from the datasheet's text; the figure shows none). " +
+      'The INT, SCL and SDA pins each have a 10 kilohm pull-up resistor to a bus supply between VDD and 5.5 V, and go to the host through net flags. The GND pin is grounded. The ADDR pin is tied to ground, which selects the address 0x44; tied to VDD, SDA or SCL it selects 0x45, 0x46 or 0x47.',
+  }),
+  'opt3001-q1-esp32s3-i2c-wiring.svg': esp32s3I2cWiringAls({ id: 'opt3001-q1-esp32s3-i2c', part: 'OPT3001-Q1', intName: 'INT', capVal: '100 nF', addr: '0x44', pullup: '10 kΩ' }),
   'sq52206-schematic.svg': monitorBusAtSupply({ id: 'sq52206', part: 'SQ52206', supplyPort: 'IN+', loadPort: 'IN−', rshunt: '10 mΩ', rref: 'RSENSE', cbypass: '100 nF', pulls: ['1 kΩ', '1 kΩ', '10 kΩ'], busText: 'VBUS = 0–120 V', desc: `Application schematic of the SQ52206 I2C power monitor, redrawn from Figure 10 of the datasheet. A high-side shunt RSENSE (10 milliohms) lies between the IN+ and IN- terminals; the IN+ side goes to the IN+ pin and to the VBUS pin, and the IN- side to the IN- pin. `+`The VS pin takes 2.7 to 5.5 V and has a 100 nanofarad bypass capacitor CBYPASS to ground. SDA and SCL have 1 kilohm pull-ups RSDA and RSCL and the ALERT pin a 10 kilohm pull-up RALERT, all to VS. The A0 and A1 address pins and the GND pin are tied to ground, which gives the I2C address 1000000.` }),
   'ina238-schematic.svg': monitorBusAtSupply({ id: 'ina238', part: 'INA238', supplyPort: 'BATT', loadPort: 'LOAD', rshunt: '', rref: 'RSHUNT', cbypass: '100 nF', pulls: ['10 kΩ', '10 kΩ', '10 kΩ'], busText: 'VBUS = 48 V', desc: `High-side sensing application of the INA238 power monitor, redrawn from Figure 7-2 of the datasheet. A shunt RSHUNT lies between a 48 V battery (the IN+ side) and the load, which the figure draws as a changeover to a load or a charger; the battery side of the shunt goes to the IN+ pin and to the VBUS pin and the load side to the IN- pin. `+`The VS pin takes 2.7 to 5.5 V and has a 100 nanofarad bypass capacitor to ground. SCL, SDA and ALERT have 10 kilohm pull-ups to VS (the figure draws three). The A0 and A1 address pins and the GND pin are tied to ground, which gives the I2C address 0x40. The figure's changeover switch is drawn as a single load connection, and the figure gives no value for the shunt.` }),
   'sy6370a-schematic.svg': voltageMonitor({ id: 'sy6370a', part: 'SY6370A' }),

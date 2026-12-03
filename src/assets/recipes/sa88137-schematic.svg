@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 790 390" role="img" aria-labelledby="sa88137-t sa88137-d">
+<title id="sa88137-t">SA88137AS22-J00 typical application</title>
+<desc id="sa88137-d">Typical application of the SA88137AS22-J00 ambient light sensor, redrawn from the datasheet's Figure 1. The supply, 2.5 to 3.6 V, goes through a 10 ohm resistor R4 to the VDD pin, which has a 0.1 to 1 microfarad capacitor C1 to ground. The INTn, SCL and SDA pins each have a pull-up resistor of 10 to 100 kilohms to VBUS, 1.7 to 5.5 V, and go to the host through net flags. The GND pin is grounded. The ADDR pin is tied to ground for the address 0x44, or to VDD for 0x45, and must not be left open.</desc>
+<rect class="sch-ic" x="300" y="100" width="150" height="260" rx="3"/>
+<path class="sch-w" d="M288 140 L300 140"/>
+<text class="sch-pin" x="308" y="144" text-anchor="start">VDD</text>
+<path class="sch-w" d="M288 280 L300 280"/>
+<text class="sch-pin" x="308" y="284" text-anchor="start">ADDR</text>
+<path class="sch-w" d="M450 140 L462 140"/>
+<text class="sch-pin" x="442" y="144" text-anchor="end">INTn</text>
+<path class="sch-w" d="M450 190 L462 190"/>
+<text class="sch-pin" x="442" y="194" text-anchor="end">SCL</text>
+<path class="sch-w" d="M450 280 L462 280"/>
+<text class="sch-pin" x="442" y="284" text-anchor="end">SDA</text>
+<path class="sch-w" d="M375 360 L375 372"/>
+<text class="sch-pin" x="375" y="352" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="375" y="234" text-anchor="middle">SA88137AS22-J00</text>
+<path class="sch-w" d="M375 372 L375 380"/>
+<path class="sch-w" d="M375 380 L375 388"/>
+<path class="sch-w" d="M364 388 L386 388"/>
+<path class="sch-w" d="M368 393 L382 393"/>
+<path class="sch-w" d="M372 398 L378 398"/>
+<path class="sch-flag" d="M60 140 L52 132 L14 132 L14 148 L52 148 Z"/>
+<text class="sch-net" x="33" y="144" text-anchor="middle">VDD</text>
+<text class="sch-net" x="14" y="166" text-anchor="start">2.5–3.6 V</text>
+<path class="sch-w" d="M60 140 L100 140"/>
+<path class="sch-w" d="M100 140 L120 140 L122.5 134 L127.5 146 L132.5 134 L137.5 146 L142.5 134 L147.5 146 L150 140 L170 140"/>
+<text class="sch-ref" x="135" y="109" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="135" y="122" text-anchor="middle">10 Ω</text>
+<path class="sch-w" d="M170 140 L288 140"/>
+<circle class="sch-dot" cx="250" cy="140" r="3"/>
+<path class="sch-w" d="M250 140 L250 181"/>
+<path class="sch-w" d="M250 230 L250 189"/>
+<path class="sch-w" d="M239 181 L261 181"/>
+<path class="sch-w" d="M239 189 L261 189"/>
+<path class="sch-w" d="M250 230 L250 238"/>
+<path class="sch-w" d="M239 238 L261 238"/>
+<path class="sch-w" d="M243 243 L257 243"/>
+<path class="sch-w" d="M247 248 L253 248"/>
+<text class="sch-ref" x="234" y="188" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="234" y="201" text-anchor="end">0.1–1 µF</text>
+<path class="sch-w" d="M288 280 L240 280"/>
+<path class="sch-w" d="M240 280 L240 288"/>
+<path class="sch-w" d="M229 288 L251 288"/>
+<path class="sch-w" d="M233 293 L247 293"/>
+<path class="sch-w" d="M237 298 L243 298"/>
+<text class="sch-val" x="232" y="314" text-anchor="end">ADDR low: 0x44, high: 0x45. Never open.</text>
+<text class="sch-net" x="480" y="46" text-anchor="start">VBUS: 1.7–5.5 V</text>
+<path class="sch-w" d="M480 60 L690 60"/>
+<path class="sch-w" d="M462 140 L510 140"/>
+<path class="sch-flag" d="M510 140 L518 132 L556 132 L556 148 L518 148 Z"/>
+<text class="sch-net" x="537" y="144" text-anchor="middle">INTn</text>
+<circle class="sch-dot" cx="480" cy="60" r="3"/>
+<circle class="sch-dot" cx="480" cy="140" r="3"/>
+<path class="sch-w" d="M480 60 L480 85 L474 87.5 L486 92.5 L474 97.5 L486 102.5 L474 107.5 L486 112.5 L480 115 L480 140"/>
+<text class="sch-ref" x="496" y="100" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="496" y="113" text-anchor="start">10–100 kΩ</text>
+<path class="sch-w" d="M462 190 L620 190"/>
+<path class="sch-flag" d="M620 190 L628 182 L666 182 L666 198 L628 198 Z"/>
+<text class="sch-net" x="647" y="194" text-anchor="middle">SCL</text>
+<circle class="sch-dot" cx="590" cy="60" r="3"/>
+<circle class="sch-dot" cx="590" cy="190" r="3"/>
+<path class="sch-w" d="M590 60 L590 110 L584 112.5 L596 117.5 L584 122.5 L596 127.5 L584 132.5 L596 137.5 L590 140 L590 190"/>
+<text class="sch-ref" x="606" y="125" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="606" y="138" text-anchor="start">10–100 kΩ</text>
+<path class="sch-w" d="M462 280 L720 280"/>
+<path class="sch-flag" d="M720 280 L728 272 L766 272 L766 288 L728 288 Z"/>
+<text class="sch-net" x="747" y="284" text-anchor="middle">SDA</text>
+<circle class="sch-dot" cx="690" cy="60" r="3"/>
+<circle class="sch-dot" cx="690" cy="280" r="3"/>
+<path class="sch-w" d="M690 60 L690 155 L684 157.5 L696 162.5 L684 167.5 L696 172.5 L684 177.5 L696 182.5 L690 185 L690 280"/>
+<text class="sch-ref" x="706" y="170" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="706" y="183" text-anchor="start">10–100 kΩ</text>
+</svg>
