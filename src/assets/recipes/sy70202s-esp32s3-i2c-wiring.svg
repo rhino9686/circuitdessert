@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 700 540" role="img" aria-labelledby="sy70202s-esp32s3-i2c-t sy70202s-esp32s3-i2c-d">
+<title id="sy70202s-esp32s3-i2c-t">SY70202S wired to an ESP32-S3 over I2C</title>
+<desc id="sy70202s-esp32s3-i2c-d">Wiring for talking to an SY70202S from an ESP32-S3 dev board. The PMIC runs from its own 2.8 to 3.7 V supply VIN, which feeds the AVIN and buck input pins and, through 100 kΩ pull-ups, the GPIO5 (DPSLP) and GPIO8 (SLEEP) pins. ESP32-S3 GPIO9 (SCL) goes to the SCL pin and GPIO8 (SDA) to the SDA pin, each with a 4.7 kΩ pull-up to the board's 3.3 V; GPIO4 reads the open-drain nRESET pin (GPIO1 of the PMIC), which has a 10 kΩ pull-up to the same 3.3 V. The grounds of the dev board and the PMIC are joined.</desc>
+<rect class="sch-ic" x="10" y="100" width="120" height="380" rx="3"/>
+<path class="sch-w" d="M130 160 L142 160"/>
+<text class="sch-pin" x="122" y="164" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M130 190 L142 190"/>
+<text class="sch-pin" x="122" y="194" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M130 220 L142 220"/>
+<text class="sch-pin" x="122" y="224" text-anchor="end">GPIO4</text>
+<path class="sch-w" d="M130 440 L142 440"/>
+<text class="sch-pin" x="122" y="444" text-anchor="end">GND</text>
+<path class="sch-w" d="M70 88 L70 100"/>
+<text class="sch-pin" x="70" y="116" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="70" y="288" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="70" y="304" text-anchor="middle">dev board, 3.3 V</text>
+<text class="sch-net" x="10" y="62" text-anchor="start">3.3 V (dev board)</text>
+<path class="sch-w" d="M70 88 L70 70"/>
+<rect class="sch-ic" x="450" y="100" width="190" height="330" rx="3"/>
+<path class="sch-w" d="M438 160 L450 160"/>
+<text class="sch-pin" x="458" y="164" text-anchor="start">SCL</text>
+<path class="sch-w" d="M438 190 L450 190"/>
+<text class="sch-pin" x="458" y="194" text-anchor="start">SDA</text>
+<path class="sch-w" d="M438 220 L450 220"/>
+<text class="sch-pin" x="458" y="224" text-anchor="start">GPIO1</text>
+<path class="sch-w" d="M438 310 L450 310"/>
+<text class="sch-pin" x="458" y="314" text-anchor="start">GPIO5</text>
+<path class="sch-w" d="M438 350 L450 350"/>
+<text class="sch-pin" x="458" y="354" text-anchor="start">GPIO8</text>
+<path class="sch-w" d="M545 88 L545 100"/>
+<text class="sch-pin" x="545" y="116" text-anchor="middle">AVIN</text>
+<path class="sch-w" d="M545 430 L545 442"/>
+<text class="sch-pin" x="545" y="422" text-anchor="middle">AGND, PGND</text>
+<text class="sch-ictitle" x="545" y="263" text-anchor="middle">SY70202S</text>
+<text class="sch-val" x="545" y="279" text-anchor="middle">U1</text>
+<text class="sch-val" x="512" y="224" text-anchor="start">nRESET</text>
+<text class="sch-val" x="512" y="314" text-anchor="start">DPSLP</text>
+<text class="sch-val" x="512" y="354" text-anchor="start">SLEEP</text>
+<text class="sch-val" x="512" y="164" text-anchor="start">I2C clock</text>
+<text class="sch-val" x="512" y="194" text-anchor="start">I2C data</text>
+<path class="sch-w" d="M70 70 L385 70"/>
+<path class="sch-w" d="M142 160 L285 160 A5 5 0 0 1 295 160 L370 160 A5 5 0 0 1 380 160 L438 160"/>
+<circle class="sch-dot" cx="205" cy="160" r="3"/>
+<path class="sch-w" d="M205 160 L205 130 L199 127.5 L211 122.5 L199 117.5 L211 112.5 L199 107.5 L211 102.5 L205 100 L205 70"/>
+<circle class="sch-dot" cx="205" cy="70" r="3"/>
+<text class="sch-ref" x="221" y="110" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU1</tspan></text>
+<text class="sch-val" x="221" y="123" text-anchor="start">4.7 kΩ</text>
+<path class="sch-w" d="M142 190 L370 190 A5 5 0 0 1 380 190 L438 190"/>
+<circle class="sch-dot" cx="290" cy="190" r="3"/>
+<path class="sch-w" d="M290 190 L290 145 L284 142.5 L296 137.5 L284 132.5 L296 127.5 L284 122.5 L296 117.5 L290 115 L290 70"/>
+<circle class="sch-dot" cx="290" cy="70" r="3"/>
+<text class="sch-ref" x="306" y="110" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU2</tspan></text>
+<text class="sch-val" x="306" y="123" text-anchor="start">4.7 kΩ</text>
+<path class="sch-w" d="M142 220 L438 220"/>
+<circle class="sch-dot" cx="375" cy="220" r="3"/>
+<path class="sch-w" d="M375 220 L375 160 L369 157.5 L381 152.5 L369 147.5 L381 142.5 L369 137.5 L381 132.5 L375 130 L375 70"/>
+<circle class="sch-dot" cx="375" cy="70" r="3"/>
+<text class="sch-ref" x="391" y="110" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="391" y="123" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M545 60 L545 88"/>
+<path class="sch-flag" d="M545 60 L537 52 L499 52 L499 68 L537 68 Z"/>
+<text class="sch-net" x="518" y="64" text-anchor="middle">VIN</text>
+<text class="sch-net" x="490" y="56" text-anchor="end">2.8 to 3.7 V, the PMIC's own supply</text>
+<path class="sch-w" d="M300 262 L385 262"/>
+<path class="sch-flag" d="M300 262 L292 254 L254 254 L254 270 L292 270 Z"/>
+<text class="sch-net" x="273" y="266" text-anchor="middle">VIN</text>
+<circle class="sch-dot" cx="340" cy="262" r="3"/>
+<circle class="sch-dot" cx="385" cy="262" r="3"/>
+<path class="sch-w" d="M385 262 L385 271 L379 273.5 L391 278.5 L379 283.5 L391 288.5 L379 293.5 L391 298.5 L385 301 L385 310"/>
+<text class="sch-ref" x="401" y="286" text-anchor="start">R<tspan class="sch-sub" dy="2.5">7</tspan></text>
+<text class="sch-val" x="401" y="299" text-anchor="start">100 kΩ</text>
+<path class="sch-w" d="M385 310 L438 310"/>
+<circle class="sch-dot" cx="385" cy="310" r="3"/>
+<path class="sch-w" d="M340 262 L340 291 L334 293.5 L346 298.5 L334 303.5 L346 308.5 L334 313.5 L346 318.5 L340 321 L340 350"/>
+<text class="sch-ref" x="324" y="304" text-anchor="end">R<tspan class="sch-sub" dy="2.5">10</tspan></text>
+<text class="sch-val" x="324" y="317" text-anchor="end">100 kΩ</text>
+<path class="sch-w" d="M340 350 L438 350"/>
+<circle class="sch-dot" cx="340" cy="350" r="3"/>
+<path class="sch-w" d="M142 440 L250 440 L250 490 L545 490 L545 442"/>
+<circle class="sch-dot" cx="545" cy="490" r="3"/>
+<path class="sch-w" d="M545 490 L545 498"/>
+<path class="sch-w" d="M534 498 L556 498"/>
+<path class="sch-w" d="M538 503 L552 503"/>
+<path class="sch-w" d="M542 508 L548 508"/>
+<text class="sch-val" x="256" y="483" text-anchor="start">join the grounds</text>
+<text class="sch-val" x="10" y="530" text-anchor="start">R7 and R10 as in the datasheet: GPIO5 and GPIO8 held high.</text>
+<text class="sch-val" x="10" y="546" text-anchor="start">GPIO2, 3, 4, 6 and 7 are left to your bank choice.</text>
+</svg>

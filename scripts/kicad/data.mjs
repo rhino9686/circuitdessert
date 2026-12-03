@@ -552,6 +552,27 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 100, ballDigits: 3, captionB: ['pads ⌀0.23 (datasheet)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
   },
+  // CSP2.5x2.45-36 (Silergy WLCSP) from the SY70202S datasheet (Rev. 1.0, page 77). `layout: 'bga'`. Ball A1 top left, rows A-F down the page, columns 1-6 left to right (the datasheet's top view).
+  'csp2p5x2p45-36': {
+    layout: 'bga',
+    name: 'CSP2.5×2.45-36',
+    file: 'CSP-36_2.5x2.45mm_Layout6x6_P0.4mm',
+    descr: 'CSP2.5x2.45-36 (Silergy WLCSP), 0.4 mm pitch, 6 x 6 ball grid, 2.50 x 2.45 mm die; pad diameter from the SY70202S datasheet (Rev. 1.0, page 77), mask and paste openings ours',
+    tags: 'CSP2.5x2.45-36 WLCSP-36 CSP-36 BGA-36 SY70202S',
+    source: { part: 'SY70202S', revision: 'Rev. 1.0', page: 77 },
+    pitch: 0.4,
+    cols: 6,
+    rows: 6,
+    // Package outline, page 77: die 2.470-2.530 across the six columns (the top view's width) and 2.420-2.480 along the six rows (its height), ball diameter 0.220-0.320, ball height 0.150-0.230 and overall height 0.495-0.595, as printed.
+    body: { width: { min: 2.47, max: 2.53 }, length: { min: 2.42, max: 2.48 }, height: { min: 0.495, max: 0.595 } },
+    ball: { min: 0.22, max: 0.32 },
+    ballHeight: { min: 0.15, max: 0.23 },
+    // Recommended PCB layout, page 77 (reference only): pads of 0.270 diameter at 0.400 pitch. The datasheet gives no mask or paste opening: ours are a 0.03 mm mask margin (0.07 mm of mask left between openings)
+    // and a 0.25 square paste aperture with R0.05 corners, the numbers used on the CSP1.65x1.65-16 and CSP1.39x1.68-12 footprints for the same pitch.
+    pad: { metal: 0.27, maskMargin: 0.03, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, ballDigits: 3, captionB: ['pads ⌀0.27 (datasheet, reference only)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
   // TSOT23-6 from the SY21034 datasheet (Silergy Rev 1.0, page 14). Pin 1 at the bottom left of the datasheet's top view, pins 1-3 along the bottom: the footprint is that view turned 90 degrees clockwise, so pin 1 is
   // top left, pins 1-3 down the left side and 4-6 up the right (KiCad orientation).
   'tsot23-6': {
@@ -3403,6 +3424,35 @@ export const SYMBOLS = {
       { numbers: { 'sot143': '1' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names are from the pin table and pinout (Rev 1.0). PG is open drain, low when the output is outside 90-120% of regulation. Layout and pin types are ours. The footprint is the site's SOT23-6 page (SY26533 drawing); the SY20122E drawing's pads are the same.
+  'SY20122E': {
+    package: 'sot23-6',
+    description: '2 A synchronous buck converter, 2.7-5.5 V input, 1 MHz forced PWM, power-good, enable, SOT23-6',
+    keywords: 'buck converter dc-dc synchronous 2A power good',
+    datasheet: 'https://www.silergy.com/productsview/SY20122EABC',
+    pins: [
+      { number: '4', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '3', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the pin table and pinout (Rev 1.0B). One symbol for SY20149 and SY20149A (same pinout). Layout and pin types are ours. The footprint is the site's SOT-23-5 (SY6340) page; the SY20149 drawing's pads are the same.
+  'SY20149': {
+    package: 'sot23-5-sy6340',
+    description: '2 A (3 A peak) synchronous buck converter, 2.7-5.5 V input, 1 MHz, enable, SOT23-5. SY20149 and SY20149A',
+    keywords: 'buck converter dc-dc synchronous 2A 3A',
+    datasheet: 'https://www.silergy.com/productsview/SY20149AAC',
+    pins: [
+      { number: '4', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '3', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin numbers and names are from the pin table and pinout (Rev 1.0A). Layout and pin types are ours. No footprint is linked: the SOT-23-5 pages on this site are built from other parts' drawings.
   'SY20031': {
     variants: { 'sot23-5': { name: 'SOT23-5', fpFilter: 'SOT-23-5*' } },
@@ -4108,6 +4158,52 @@ export const SYMBOLS = {
       { number: "F4", name: "PGND34", type: "power_in", side: "bottom", pos: 2.54 },
       { number: "F5", name: "PGND34", type: "power_in", side: "bottom", pos: 5.08 },
       { number: "E4", name: "AGND", type: "power_in", side: "bottom", pos: 7.62 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pinout (CSP2.5x2.45-36, top view) and pin table (Rev. 1.0, pages 1 and 2); the balls are named by row (A to F from the top) and column (1 to 6 from the left). SW_B1 (A1, A2), PGND12 (A3, B3, B4), VIN_B1 (B1, B2), SW_B3 (F5, F6) and PGND34 (E4, F3, F4) are several balls each, so each is that many pins on the symbol. GPIO1 is the nRESET open-drain output; GPIO5 and GPIO7 are configurable (input or open-drain output) and so bidirectional; GPIO2, GPIO3, GPIO4, GPIO6 and GPIO8 are inputs. The SW pins are passive so that the balls of one net do not trip the ERC; LDO1 and LDO2 are outputs. Layout and pin types are ours. The footprint is the CSP2.5x2.45-36 package page's, with the same ball names.
+  SY70202S: {
+    package: 'csp2p5x2p45-36',
+    body: { halfW: 10.16, halfH: 20.32 },
+    description: 'SSD power-management IC: four 2 MHz buck converters (4, 2, 4 and 2 A, Buck4 can be an LDO) and two 0.4 A LDOs from a 2.8-3.7 V supply, GPIO banks, I2C control, CSP2.5x2.45-36',
+    keywords: 'pmic ssd buck regulator ldo i2c sequencing sy70202s sy70202k csp2.5x2.45-36',
+    datasheet: 'https://www.silergy.com/productsview/SY70202SVTS',
+    pins: [
+      { number: 'D2', name: 'SCL', type: 'input', side: 'left', pos: 10.16 },
+      { number: 'D3', name: 'SDA', type: 'bidirectional', side: 'left', pos: 7.62 },
+      { number: 'E3', name: 'GPIO1', type: 'open_collector', side: 'left', pos: 5.08 },
+      { number: 'D1', name: 'GPIO2', type: 'input', side: 'left', pos: 2.54 },
+      { number: 'C1', name: 'GPIO3', type: 'input', side: 'left', pos: 0 },
+      { number: 'E5', name: 'GPIO4', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'D4', name: 'GPIO5', type: 'bidirectional', side: 'left', pos: -5.08 },
+      { number: 'C5', name: 'GPIO6', type: 'input', side: 'left', pos: -7.62 },
+      { number: 'C2', name: 'GPIO7', type: 'bidirectional', side: 'left', pos: -10.16 },
+      { number: 'E2', name: 'GPIO8', type: 'input', side: 'left', pos: -12.7 },
+      { number: 'A1', name: 'SW_B1', type: 'passive', side: 'right', pos: 15.24 },
+      { number: 'A2', name: 'SW_B1', type: 'passive', side: 'right', pos: 12.7 },
+      { number: 'A4', name: 'SW_B2', type: 'passive', side: 'right', pos: 10.16 },
+      { number: 'F5', name: 'SW_B3', type: 'passive', side: 'right', pos: 7.62 },
+      { number: 'F6', name: 'SW_B3', type: 'passive', side: 'right', pos: 5.08 },
+      { number: 'F2', name: 'SW_B4', type: 'passive', side: 'right', pos: 2.54 },
+      { number: 'C3', name: 'FB_B1', type: 'input', side: 'right', pos: -2.54 },
+      { number: 'B5', name: 'FB_B2', type: 'input', side: 'right', pos: -5.08 },
+      { number: 'D5', name: 'FB_B3', type: 'input', side: 'right', pos: -7.62 },
+      { number: 'E1', name: 'FB_B4', type: 'input', side: 'right', pos: -10.16 },
+      { number: 'B6', name: 'LDO1', type: 'power_out', side: 'right', pos: -15.24 },
+      { number: 'C6', name: 'LDO2', type: 'power_out', side: 'right', pos: -17.78 },
+      { number: 'B1', name: 'VIN_B1', type: 'power_in', side: 'top', pos: -7.62 },
+      { number: 'B2', name: 'VIN_B1', type: 'power_in', side: 'top', pos: -5.08 },
+      { number: 'A5', name: 'VIN_B2', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: 'E6', name: 'VIN_B3', type: 'power_in', side: 'top', pos: 0 },
+      { number: 'F1', name: 'VIN_B4', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: 'A6', name: 'VIN_LDO1', type: 'power_in', side: 'top', pos: 5.08 },
+      { number: 'D6', name: 'AVIN', type: 'power_in', side: 'top', pos: 7.62 },
+      { number: 'A3', name: 'PGND12', type: 'power_in', side: 'bottom', pos: -7.62 },
+      { number: 'B3', name: 'PGND12', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: 'B4', name: 'PGND12', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: 'E4', name: 'PGND34', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: 'F3', name: 'PGND34', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { number: 'F4', name: 'PGND34', type: 'power_in', side: 'bottom', pos: 5.08 },
+      { number: 'C4', name: 'AGND', type: 'power_in', side: 'bottom', pos: 7.62 },
     ],
   },
   // Pin numbers and names are from the datasheet's pinout (QFN3x4-16, top view) and pin table. VBUS is two pins (1 and 16). VBUS is passive because it is both an input and an output with discharge switches; ADDR is set with a resistor to GND, so passive; ALERT_L is open-drain. The pads are drawn as one row per side; the table lists no exposed pad. Layout and pin types are ours. No footprint is linked: this site has no QFN3x4-16 package page.

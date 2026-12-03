@@ -63,6 +63,7 @@ import { powerMonitor1Ch, powerMonitor2Ch } from './designs-sq5220x.mjs';
 import { powerMonitorAccum } from './designs-sy24657.mjs';
 import { dimmingInterface } from './designs-sy5867z.mjs';
 import { ssdPmicApplication } from './designs-sy70202k.mjs';
+import { ssdPmicApplicationS, esp32s3I2cWiringS } from './designs-sy70202s.mjs';
 import { ssdPmic70201 } from './designs-sy70201.mjs';
 import { usbEsdApplication, pinConnections } from './designs-sy205229awc.mjs';
 import { classDAmpTypical } from './designs-sy6045b.mjs';
@@ -99,6 +100,14 @@ const designs = {
   'sy81153-schematic.svg': compactBuck({ id: 'sy81153', part: 'SY81153', vin: '4.5–18 V', vout: '3.3 V', ...OUT_5(['22 µF']), cff: '22 pF', l: '4.7 µH' }),
   'sy81153c-schematic.svg': compactBuck({ id: 'sy81153c', part: 'SY81153C', vin: '4–18 V', vout: '3.3 V', ...OUT_5(['22 µF', '22 µF']), cff: '220 pF', l: '2.2 µH' }),
   'sy81154u-schematic.svg': compactBuck({ id: 'sy81154u', part: 'SY81154U', vin: '4.5–18 V', vout: '3.3 V', ...OUT_5(['22 µF', '22 µF']), cff: '220 pF', l: '2.2 µH' }),
+  'sy20122e-schematic.svg': compactBuck({
+    id: 'sy20122e', part: 'SY20122E', vin: '2.7–5.5 V', vout: '1.8 V', bs: false, pgOpen: true, enPort: 'ON/OFF',
+    cin1: null, cin2: '22 µF', couts: ['22 µF', '22 µF'], cff: '22 pF', l: '2.2 µH', rh: '200 kΩ', rl: '100 kΩ',
+  }),
+  'sy20149-schematic.svg': compactBuck({
+    id: 'sy20149', part: 'SY20149', vin: '2.7–5.5 V', vout: '1.8 V', bs: false, enPort: 'ON/OFF',
+    cin1: null, cin2: '22 µF', couts: ['22 µF', '22 µF'], cff: '22 pF', l: '2.2 µH', rh: '200 kΩ', rl: '100 kΩ',
+  }),
   'sy20031-schematic.svg': compactBuck({
     id: 'sy20031', part: 'SY20031', vin: '2.5–5.5 V', vout: '1.8 V', bs: false,
     cin1: '47 µF', cin2: '10 µF', couts: ['10 µF'], cff: '22 pF', l: '2.2 µH', rh: '100 kΩ', rl: '49.9 kΩ', renh: '10 kΩ', renl: '1 MΩ',
@@ -347,6 +356,8 @@ const designs = {
   'sy23435-schematic.svg': pdInterface({ id: 'sy23435' }),
   'sq52104e-schematic.svg': supplyPoweredSenseAmp({ id: 'sq52104e', part: 'SQ52104E', gain: '200 V/V' }),
   'sy70202k-schematic.svg': ssdPmicApplication({ id: 'sy70202k' }),
+  'sy70202s-schematic.svg': ssdPmicApplicationS({ id: 'sy70202s' }),
+  'sy70202s-esp32s3-i2c-wiring.svg': esp32s3I2cWiringS({ id: 'sy70202s-esp32s3-i2c', part: 'SY70202S' }),
   'sy70201-schematic.svg': ssdPmic70201({ id: 'sy70201' }),
   'sy205229awc-schematic.svg': usbEsdApplication({ id: 'sy205229awc', part: 'SY205229AWC' }),
   'sy205229awc-pin-connections.svg': pinConnections({ id: 'sy205229awc-pin-connections', part: 'SY205229AWC' }),

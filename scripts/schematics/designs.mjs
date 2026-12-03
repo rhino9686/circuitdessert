@@ -10,22 +10,24 @@ import { Sheet, refMarkup } from './lib.mjs';
  * EN is fed from VIN through a divider; the output is set by RH/RL with a feedforward capacitor across RH.
  *   enPort (name string) draws EN as a control input from the system (a net flag with this name) instead of the VIN divider
  *                        (SY8113B); renh and renl are then ignored.
+ *   pgOpen (false)       draws the PG pin with nothing connected to it (SY20122E, as in its datasheet figure)
  *   cin1   (null)        leaves out the bulk input capacitor, for circuits that show a single input capacitor.
  */
-export function compactBuck({ id, part, vin, vout, cin1, cin2, couts, cbs, cff, l, rh, rl, renh, renl, bs = true, rpg = null, enPort = null }) {
+export function compactBuck({ id, part, vin, vout, cin1, cin2, couts, cbs, cff, l, rh, rl, renh, renl, bs = true, rpg = null, enPort = null, pgOpen = false }) {
   const GY = 230; // every ground terminal sits on this row
   const X = { cin1: 90, cin2: 150, en: 220, rh: 540, cff: 590, cout1: 670, cout2: 740 };
   const outEnd = couts.length > 1 ? X.cout2 + 50 : X.cout1 + 60;
   const W = outEnd + 56;
   const s = new Sheet(W, 270, {
     id,
-    top: bs || rpg ? 0 : 50, // nothing is drawn above the IC when there is no BS or PG pin
+    top: bs || rpg || pgOpen ? 0 : 50, // nothing is drawn above the IC when there is no BS or PG pin
     title: `${part} reference circuit`,
     desc:
       `Typical application of the ${part} buck converter. VIN (${vin}) feeds the IN pin through ${cin1 ? `${cin1} and ${cin2} input capacitors` : `a ${cin2} input capacitor`}. ` +
       (enPort ? `The EN pin is driven by a ${enPort} control signal from the system. ` : `A ${renh} / ${renl} divider from VIN sets the enable level on EN. `) +
       (bs ? `The ${cbs} bootstrap capacitor connects BS to LX. ` : '') +
       (rpg ? `The open-drain PG output is pulled up to VIN through ${rpg}. ` : '') +
+      (pgOpen ? 'The PG pin is left unconnected, as in the datasheet circuit. ' : '') +
       `LX drives a ${l} inductor to the ${vout} output, which has ${couts.length} output capacitor${couts.length > 1 ? 's' : ''} of ${couts[0]}. ` +
       `RH (${rh}) and RL (${rl}) form the feedback divider to FB, with a ${cff} feedforward capacitor across RH.`,
   });
@@ -36,7 +38,7 @@ export function compactBuck({ id, part, vin, vout, cin1, cin2, couts, cbs, cff, 
   s.ic(ic.x, ic.y, ic.w, ic.h, {
     left: [{ name: 'IN', y: pinIN }, { name: 'EN', y: pinEN }],
     right: [{ name: 'LX', y: pinIN }, { name: 'FB', y: pinEN }],
-    top: bs ? [{ name: 'BS', x: 330 }] : rpg ? [{ name: 'PG', x: 330 }] : [],
+    top: bs ? [{ name: 'BS', x: 330 }] : rpg || pgOpen ? [{ name: 'PG', x: 330 }] : [],
     bottom: [{ name: 'GND', x: 345 }],
   }, { title: part });
   s.wire([345, ic.y + ic.h + 12], [345, GY]).ground(345, GY);
@@ -62,6 +64,8 @@ export function compactBuck({ id, part, vin, vout, cin1, cin2, couts, cbs, cff, 
   if (rpg) {
     s.wire([262, pinIN], [262, 50]).dot(262, pinIN).resistor(262, 50, 330, 50).wire([330, 50], [330, ic.y - 12]).label(296, 50, 'RPG', rpg, 'above');
   }
+
+  if (pgOpen) s.text(330, ic.y - 22, 'PG open', { cls: 'sch-pin', anchor: 'middle' });
 
   // --- LX, inductor and output rail
   s.wire([ic.x + ic.w + 12, pinIN], [lxX, pinIN]);
