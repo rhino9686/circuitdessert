@@ -43,6 +43,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
   'boost-converter': { label: 'Boost converter', plural: 'Boost converters', group: 'Power Tree' },
   'buck-boost-converter': { label: 'Buck-boost converter', plural: 'Buck-boost converters', group: 'Power Tree' },
   ldo: { label: 'LDO', plural: 'Linear regulators (LDO)', group: 'Power Tree' },
+  'ddr-termination-regulator': { label: 'DDR termination regulator', plural: 'DDR termination regulators', group: 'Power Tree' },
   'ac-dc-controller': { label: 'AC-DC controller', plural: 'AC-DC controllers', group: 'Power Tree' },
   'gate-driver': { label: 'Gate driver', plural: 'Gate drivers', group: 'Power Tree' },
   'motor-driver': { label: 'Motor driver', plural: 'Motor drivers', group: 'Power Tree' },

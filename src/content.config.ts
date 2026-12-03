@@ -28,6 +28,7 @@ const parts = defineCollection({
       'battery-charger',
       'battery-gauge',
       'ldo',
+      'ddr-termination-regulator',
       'ac-dc-controller',
       'gate-driver',
       'motor-driver',
