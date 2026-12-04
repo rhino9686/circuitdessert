@@ -32,6 +32,8 @@ import { bypassBoostFigure1 } from './designs-sy87004.mjs';
 import { buckBoost1MHz } from './designs-sy20516a.mjs';
 import { lowVoltageBoostFixed } from './designs-sy7070b.mjs';
 import { ldoWithReset } from './designs-sy2a27352.mjs';
+import { ldoFixedWithReset } from './designs-sy2a27352i.mjs';
+import { ldoEnableSwitch } from './designs-sa21340pdad.mjs';
 import { currentSenseAmp } from './designs-sy24642.mjs';
 import { midSupplySenseAmp } from './designs-sa59131.mjs';
 import { esp32s3I2cWiring } from './designs-sy7t6xx.mjs';
@@ -441,6 +443,8 @@ const designs = {
     desc: 'Typical application of the TPS7B84-Q1 adjustable version, redrawn from Figure 7-7 of the datasheet. The input VI feeds the VI pin (IN in the pin table) with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The VO pin (OUT) is the output with an output capacitor COUT to ground. The feedback divider is R1 from VO to the ADJ pin (FB in the pin table) and R2 from ADJ to ground, which set VO = 0.65 V times (1 + R1 / R2). The GND pin goes to ground. The figure has no values; the capacitor values are the ones the design example uses (1 microfarad in, 10 microfarads out). The figure also brings the ADJ node out to a terminal, which is not drawn here.',
   }),
   'sa21340pfcp-schematic.svg': ldoResetTimeout({ id: 'sa21340pfcp', part: 'SA21340PFCP' }),
+  'sa21340pdad-schematic.svg': ldoEnableSwitch({ id: 'sa21340pdad', part: 'SA21340PDAD' }),
+  'sy2a27352i-schematic.svg': ldoFixedWithReset({ id: 'sy2a27352i', part: 'SY2A27352I' }),
   'ina226-schematic.svg': powerMonitor1Ch({ id: 'ina226', part: 'INA226', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
   'ina231-schematic.svg': powerMonitor1Ch({ id: 'ina231', part: 'INA231', figs: 'Figure 9-3', cbypass: '0.1 µF', busPin: 'BUS', busRange: '0–28 V', ncNote: 'NC (balls B2 and C2) are left floating, as the pin table says' }),
   'tps22915c-schematic.svg': loadSwitchBasic({ id: 'tps22915c', part: 'TPS22915C' }),

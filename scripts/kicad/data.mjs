@@ -1791,6 +1791,29 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 70 },
   },
+  // Silergy DFN3x3-8 from the SA21340PDAD datasheet (Rev1.0, outline and recommended PCB layout on PDF page 15, read on the rendered page; "Reference only"). Pads 0.30 by 0.80 on a 0.65 mm pitch, 3.80 mm overall
+  // so 3.00 mm between the row centre lines (the same eight pads as the SQ33080B's), exposed pad 2.40 along the rows by 1.60 across, centred (it overhangs the pad row by 0.08 each end, as printed).
+  // The exposed pad is pad 9 (ours: the pin table lists it without a number). KiCad orientation: pin 1 top left, 1-4 down the left side, 5-8 up the right side.
+  'dfn3x3-8-sa21340pdad': {
+    kind: 'dual-nolead',
+    name: 'DFN3x3-8',
+    file: 'DFN-8_3x3mm_P0.65mm_EP2.4x1.6mm_SA21340PDAD',
+    descr: 'DFN3x3-8 (Silergy), 0.65 mm pitch, 3 x 3 mm body, 2.4 x 1.6 mm exposed pad (pad 9); land pattern from the SA21340PDAD datasheet (Rev1.0, PDF page 15, reference only)',
+    tags: 'DFN3x3-8 DFN-8 exposed pad SA21340PDAD',
+    source: { part: 'SA21340PDAD', revision: 'Rev1.0', page: 15 },
+    pitch: 0.65,
+    pinsPerSide: 4,
+    rowCentres: 3.0,
+    pad: { long: 0.8, wide: 0.3 },
+    // Package outline, page 15: body 2.90-3.10 square, 0.80-0.90 high, contacts 0.25-0.35 wide and 0.30-0.50 long, exposed pad 2.30-2.50 by 1.50-1.70 (a corner chamfer, not drawn here).
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { min: 0.8, max: 0.9 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.3, max: 0.5 },
+    thermal: { num: '9', along: 2.4, across: 1.6, centre: 2.4, finger: 1.6, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2.4, across: 1.6 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 70 },
+  },
   // TI HVSSOP-8 PowerPAD (DGN0008H) from the UCC27524A datasheet (SLUSBP4C, outline PDF page 36, land pattern page 37, stencil page 38). Pads 1.4 by 0.45 on a 0.65 mm pitch, rows 4.4 mm apart;
   // the exposed pad is the solder-mask-defined opening, 1.71 across by 1.8 along (the metal under the mask, 2 by 3 mm, and the optional 0.2 mm vias are not drawn). The datasheet also prints a DGN0008G drawing with a 1.57 by 1.89 opening.
   'hvssop8-dgn': {
@@ -5532,6 +5555,46 @@ export const SYMBOLS = {
       { number: "5", name: "LX", type: "passive", side: "right", pos: -2.54 },
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
       { number: "6", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names are from the pin table and pinout (DS_SA21340PDAD Rev1.0, page 2): 1 OUT, 5 GND, 7 EN, 8 IN, and NC on 2, 3, 4 and 6. The exposed pad is listed without a number, so EP is 9 (ours, the footprint's exposed pad);
+  // the datasheet says to connect it to the ground plane. Layout and pin types are ours. The footprint is the DFN3x3-8 (SA21340PDAD) package page's.
+  "SA21340PDAD": {
+    package: "dfn3x3-8-sa21340pdad",
+    half: 7.62,
+    description: "Automotive 300 mA fixed 3.3 V LDO, 4-36 V input, +/-2%, 15 uA quiescent current, enable, hiccup short-circuit protection, AEC-Q100 grade 1, DFN3x3-8",
+    keywords: "ldo linear regulator 3.3V automotive wide input 300mA enable SA21340P",
+    datasheet: "https://www.silergy.com/productsview/SA21340PDAD",
+    pins: [
+      { number: "8", name: "IN", type: "power_in", side: "left", pos: 5.08 },
+      { number: "7", name: "EN", type: "input", side: "left", pos: 2.54 },
+      { number: "1", name: "OUT", type: "power_out", side: "right", pos: 5.08 },
+      { number: "2", name: "NC", type: "passive", side: "right", pos: 2.54 },
+      { number: "3", name: "NC", type: "passive", side: "right", pos: 0 },
+      { number: "4", name: "NC", type: "passive", side: "right", pos: -2.54 },
+      { number: "6", name: "NC", type: "passive", side: "right", pos: -5.08 },
+      { number: "5", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (AN_SY2A27352I Rev0.9B, page 2): the same eight pins as the SA21340PFCP's (1 /RESET, 2 OUT, 3 NC, 4 GND, 5 NC, 6 EN, 7 IN, 8 TO). The pin table lists the exposed pad without a number,
+  // so EP is 9 (ours, as on the other SO8E parts). /RESET is open drain, active low. Layout and pin types are ours, the same as the SA21340PFCP symbol's. The footprint is the SO8E (SA21340PFCP) package page's, whose drawing this datasheet's matches.
+  "SY2A27352I": {
+    package: "so8e-sa21340pfcp",
+    half: 7.62,
+    description: "Automotive 300 mA fixed 3.3 V LDO, 4-36 V input, 15 uA quiescent current, enable, open-drain reset with programmable timeout, AEC-Q100 grade 1, SO8E",
+    keywords: "ldo linear regulator 3.3V automotive reset timeout SY2A27352I SA21340IFCP",
+    datasheet: "https://www.silergy.com/productsview/SY2A27352IFCP",
+    pins: [
+      { number: "7", name: "IN", type: "power_in", side: "left", pos: 2.54 },
+      { number: "6", name: "EN", type: "input", side: "left", pos: -2.54 },
+      { number: "8", name: "TO", type: "passive", side: "left", pos: -5.08 },
+      { number: "2", name: "OUT", type: "power_out", side: "right", pos: 2.54 },
+      { number: "1", name: "~{RESET}", type: "open_collector", side: "right", pos: 0 },
+      { number: "3", name: "NC", type: "passive", side: "top", pos: -2.54 },
+      { number: "5", name: "NC", type: "passive", side: "top", pos: 2.54 },
+      { number: "4", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
 };
