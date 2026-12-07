@@ -11,6 +11,8 @@ dimensions:
   value: "0.5 mm"
 - label: Body
   value: "1.90–2.10 mm × 1.90–2.10 mm"
+- label: Height
+  value: "0.45–0.65 mm; contact standoff 0–0.05 mm"
 - label: Contact width
   value: "0.20–0.30 mm"
 - label: Contact length

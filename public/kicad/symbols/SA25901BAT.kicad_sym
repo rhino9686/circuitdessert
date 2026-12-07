@@ -2,11 +2,11 @@
   (symbol "SA25901BAT_SOT583" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SA25901BAT" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:SOT-583-8_P0.5mm_Silergy" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=6533&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "1 A synchronous buck converter, 2.8-6 V input, 2.3 MHz with spread spectrum, mode select and power-good, SOT583" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "buck converter dc-dc synchronous 1A power good" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "SOT-583*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "SOT-583-8_P0.5mm_Silergy*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SA25901BAT_SOT583_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 328" role="img" aria-label="SOT583 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="117" y="64" width="96" height="168" rx="4"/>
+<circle class="pk-dot" cx="137" cy="84" r="7"/>
+<text class="pk-n" x="149.8" y="89">pin 1</text>
+<text class="pk-n" x="165" y="272" text-anchor="middle">body 1.10–1.30 × 2.00–2.20</text>
+<text class="pk-n" x="165" y="290" text-anchor="middle">height 0.50–0.60</text>
+<text class="pk-n" x="165" y="308" text-anchor="middle">leads not drawn</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="392" y="64" width="96" height="168" rx="4"/>
+<rect class="pk-pad" x="360" y="76" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="360" y="116" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="360" y="156" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="360" y="196" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="464" y="196" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="464" y="156" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="464" y="116" width="56" height="24" rx="6"/>
+<rect class="pk-pad" x="464" y="76" width="56" height="24" rx="6"/>
+<text class="pk-t" x="354" y="93" text-anchor="end">1</text>
+<text class="pk-t" x="354" y="133" text-anchor="end">2</text>
+<text class="pk-t" x="354" y="173" text-anchor="end">3</text>
+<text class="pk-t" x="354" y="213" text-anchor="end">4</text>
+<text class="pk-t" x="526" y="213" text-anchor="start">5</text>
+<text class="pk-t" x="526" y="173" text-anchor="start">6</text>
+<text class="pk-t" x="526" y="133" text-anchor="start">7</text>
+<text class="pk-t" x="526" y="93" text-anchor="start">8</text>
+<circle class="pk-dot" cx="380" cy="52" r="4"/>
+<text class="pk-n" x="440" y="272" text-anchor="middle">pads 0.70 × 0.30, pitch 0.50</text>
+<text class="pk-n" x="440" y="290" text-anchor="middle">rows 1.30 apart, centre to centre</text>
+</svg>

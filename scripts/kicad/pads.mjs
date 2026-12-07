@@ -6,11 +6,13 @@
 // A pad is `rect: [x0, y0, x1, y1]` or `poly: [[x, y], ...]` with an `anchor: [x, y]` inside it. `stacked: true` marks a numbered pad that lies inside
 // another pad's copper (the pins the datasheet merges into one shape): it has copper and mask but no paste of its own.
 // `lab` (l, r, t or b) says on which side of the pad its number is written in the illustration.
+// Rectangular pads get a corner radius of 25% of the short side; `maxPadRadius` (mm) caps it, so that large pads keep their copper.
 // For very small packages: `fabChamfer` (mm) and `silkDot` {x, y, r, width} replace the default pin 1 marks, and in `illustration`,
 // `dotInset` (mm) moves the pin 1 dot of the top view. `illustration.heightText` replaces the height line.
 const n = (v) => String(+v.toFixed(4));
 const mid = (r) => (r.min + r.max) / 2;
 const rng = (r, d = 2) => `${r.min.toFixed(d)}–${r.max.toFixed(d)}`;
+const ratio = (pk, p) => Math.min(0.25, (pk.maxPadRadius ?? Infinity) / Math.min(p.w, p.h));
 
 export function padListPads(pk) {
   const cx = pk.extent.width / 2, cy = pk.extent.height / 2;
@@ -60,7 +62,7 @@ export function footprintPads(pk) {
       const poly = p.poly.map(([x, y]) => `(xy ${n(x - p.ax)} ${n(y - p.ay)})`).join(' ');
       L.push(`  (pad "${p.num}" smd custom (at ${n(p.ax)} ${n(p.ay)}) (size 0.2 0.2) (layers "F.Cu" "F.Paste" "F.Mask")\n    (options (clearance outline) (anchor rect))\n    (primitives\n      (gr_poly (pts ${poly}) (width 0) (fill yes))\n    )\n  )`);
     } else {
-      L.push(`  (pad "${p.num}" smd roundrect (at ${n(p.x)} ${n(p.y)}) (size ${n(p.w)} ${n(p.h)}) (layers "F.Cu" ${p.stacked ? '' : '"F.Paste" '}"F.Mask") (roundrect_rratio 0.25))`);
+      L.push(`  (pad "${p.num}" smd roundrect (at ${n(p.x)} ${n(p.y)}) (size ${n(p.w)} ${n(p.h)}) (layers "F.Cu" ${p.stacked ? '' : '"F.Paste" '}"F.Mask") (roundrect_rratio ${n(ratio(pk, p))}))`);
     }
   }
   L.push(')');
@@ -101,7 +103,7 @@ export function illustrationPads(pk) {
   o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
   for (const p of pads) {
     if (p.poly) o.push(`<polygon class="pk-pad" points="${p.poly.map(([x, y]) => `${X(bx, x)},${Y(y)}`).join(' ')}"/>`);
-    else o.push(`<rect class="pk-pad" x="${X(bx, p.x - p.w / 2)}" y="${Y(p.y - p.h / 2)}" width="${n(p.w * S)}" height="${n(p.h * S)}" rx="${n(Math.min(p.w, p.h) * S * 0.25)}"/>`);
+    else o.push(`<rect class="pk-pad" x="${X(bx, p.x - p.w / 2)}" y="${Y(p.y - p.h / 2)}" width="${n(p.w * S)}" height="${n(p.h * S)}" rx="${n(Math.min(p.w, p.h) * S * ratio(pk, p))}"/>`);
   }
   for (const p of pads) {
     const b = p.bbox, gap = 6;

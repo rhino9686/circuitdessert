@@ -2,11 +2,11 @@
   (symbol "SQ52212" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 16.51 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SQ52212" (id 1) (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:CSP-16_1.51x1.51mm_Layout4x4_P0.4mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=6485&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "Dual-channel bus voltage and current monitor with I2C and alert output, 2.7-5.5 V supply, CSP1.51x1.51-16" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "current monitor power monitor dual channel i2c shunt SQ52212 CSP" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "CSP*1.51*16*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "CSP-16_1.51x1.51mm_Layout4x4_P0.4mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SQ52212_0_1"
       (rectangle (start -10.16 12.7) (end 10.16 -12.7) (stroke (width 0.254) (type default)) (fill (type background)))
     )

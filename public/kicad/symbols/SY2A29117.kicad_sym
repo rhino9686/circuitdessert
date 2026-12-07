@@ -2,11 +2,11 @@
   (symbol "SY2A29117" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 13.97 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY2A29117" (id 1) (at 0 -13.97 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:QFN-15_3x4mm_Silergy" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=5272&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "Synchronous boost regulator with output disconnect: 1.2-16 V input, 15 A peak switch current, 3.3 A output limit, 400 kHz, battery-monitor standby input, AEC-Q100, QFN3x4-15" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "boost converter disconnect switch automotive backup battery monitor SY2A29117 QFN3x4-15" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "QFN-15*3x4mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "QFN-15_3x4mm_Silergy*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SY2A29117_0_1"
       (rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
     )
