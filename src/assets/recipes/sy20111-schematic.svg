@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 640 256" role="img" aria-labelledby="sy20111-t sy20111-d">
+<title id="sy20111-t">SY20111x reference circuit</title>
+<desc id="sy20111-d">Typical application of the SY20111x fixed-output buck converter, redrawn from Figure 1 of the datasheet. VIN (2.5–5.5 V) feeds the IN pin with a 10 µF capacitor CIN to ground, and the EN pin is driven by an ON/OFF signal. The LX pin drives a 1.0 µH inductor L1 to the output, which has a 4.7 µF capacitor COUT. The OUT pin is wired to the output to sense it. The SGND and PGND pins are joined and connected to ground. The output voltage is 1.2, 1.5, 1.8, 2.5, 3.3 or 1.0 V for versions A to F.</desc>
+<rect class="sch-ic" x="240" y="90" width="140" height="130" rx="3"/>
+<path class="sch-w" d="M228 120 L240 120"/>
+<text class="sch-pin" x="248" y="124" text-anchor="start">IN</text>
+<path class="sch-w" d="M228 170 L240 170"/>
+<text class="sch-pin" x="248" y="174" text-anchor="start">EN</text>
+<path class="sch-w" d="M380 120 L392 120"/>
+<text class="sch-pin" x="372" y="124" text-anchor="end">LX</text>
+<path class="sch-w" d="M380 170 L392 170"/>
+<text class="sch-pin" x="372" y="174" text-anchor="end">OUT</text>
+<path class="sch-w" d="M280 220 L280 232"/>
+<text class="sch-pin" x="280" y="212" text-anchor="middle">SGND</text>
+<path class="sch-w" d="M340 220 L340 232"/>
+<text class="sch-pin" x="340" y="212" text-anchor="middle">PGND</text>
+<text class="sch-ictitle" x="310" y="159" text-anchor="middle">SY20111x</text>
+<path class="sch-w" d="M280 232 L280 246 L340 246 L340 232"/>
+<circle class="sch-dot" cx="310" cy="246" r="3"/>
+<path class="sch-w" d="M310 246 L310 270"/>
+<path class="sch-w" d="M310 270 L310 278"/>
+<path class="sch-w" d="M299 278 L321 278"/>
+<path class="sch-w" d="M303 283 L317 283"/>
+<path class="sch-w" d="M307 288 L313 288"/>
+<path class="sch-flag" d="M54 120 L46 112 L8 112 L8 128 L46 128 Z"/>
+<text class="sch-net" x="27" y="124" text-anchor="middle">VIN</text>
+<text class="sch-net" x="10" y="102" text-anchor="start">2.5–5.5 V</text>
+<path class="sch-w" d="M54 120 L228 120"/>
+<path class="sch-w" d="M120 120 L120 191"/>
+<path class="sch-w" d="M120 270 L120 199"/>
+<path class="sch-w" d="M109 191 L131 191"/>
+<path class="sch-w" d="M109 199 L131 199"/>
+<path class="sch-w" d="M120 270 L120 278"/>
+<path class="sch-w" d="M109 278 L131 278"/>
+<path class="sch-w" d="M113 283 L127 283"/>
+<path class="sch-w" d="M117 288 L123 288"/>
+<circle class="sch-dot" cx="120" cy="120" r="3"/>
+<text class="sch-ref" x="136" y="193" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="136" y="206" text-anchor="start">10 µF</text>
+<path class="sch-flag" d="M228 170 L220 162 L182 162 L182 178 L220 178 Z"/>
+<text class="sch-net" x="201" y="174" text-anchor="middle">ON/OFF</text>
+<path class="sch-w" d="M392 120 L407 120 A6 6 0 0 1 419 120 A6 6 0 0 1 431 120 A6 6 0 0 1 443 120 A6 6 0 0 1 455 120 L470 120"/>
+<text class="sch-ref" x="431" y="89" text-anchor="middle">L<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="431" y="102" text-anchor="middle">1.0 µH</text>
+<path class="sch-w" d="M470 120 L570 120"/>
+<path class="sch-flag" d="M570 120 L578 112 L616 112 L616 128 L578 128 Z"/>
+<text class="sch-net" x="597" y="124" text-anchor="middle">VOUT</text>
+<text class="sch-net" x="616" y="102" text-anchor="end">fixed</text>
+<circle class="sch-dot" cx="485" cy="120" r="3"/>
+<path class="sch-w" d="M392 170 L485 170 L485 120"/>
+<path class="sch-w" d="M540 120 L540 191"/>
+<path class="sch-w" d="M540 270 L540 199"/>
+<path class="sch-w" d="M529 191 L551 191"/>
+<path class="sch-w" d="M529 199 L551 199"/>
+<path class="sch-w" d="M540 270 L540 278"/>
+<path class="sch-w" d="M529 278 L551 278"/>
+<path class="sch-w" d="M533 283 L547 283"/>
+<path class="sch-w" d="M537 288 L543 288"/>
+<circle class="sch-dot" cx="540" cy="120" r="3"/>
+<text class="sch-ref" x="556" y="193" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="556" y="206" text-anchor="start">4.7 µF</text>
+</svg>

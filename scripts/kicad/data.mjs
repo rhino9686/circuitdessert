@@ -2077,6 +2077,71 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 85, noteA: 'contacts not drawn (see the footprint)', captionB: ['wide pads 1.70 × 0.55, small pads 0.95 × 0.20', 'small pads at 0.40 pitch, extent 2.20 × 2.70', 'all dimensions printed on the drawing'] },
   },
+  'csp1p54x0p9-6': {
+    layout: 'bga',
+    name: 'CSP1.54×0.9-6',
+    file: 'CSP-6_0.9x1.54mm_Layout2x3_P0.4mm',
+    descr: 'CSP1.54x0.9-6 (Silergy WLCSP), 0.4 mm pitch, 2 x 3 ball grid, 0.9 x 1.54 mm die; pad diameter from the SY20489C datasheet (Rev0.9A, page 9), mask and paste openings ours',
+    tags: 'CSP1.54x0.9-6 WLCSP-6 CSP-6 BGA-6 SY20489C',
+    source: { part: 'SY20489C', revision: 'Rev0.9A', page: 9 },
+    pitch: 0.4,
+    cols: 2,
+    rows: 3,
+    // Package outline, page 9: die 0.870-0.930 across the two columns and 1.510-1.570 along the three rows, ball diameter 0.200-0.300, ball height 0.120-0.300, overall height 0.475-0.625, as printed.
+    body: { width: { min: 0.87, max: 0.93 }, length: { min: 1.51, max: 1.57 }, height: { min: 0.475, max: 0.625 } },
+    ball: { min: 0.2, max: 0.3 },
+    ballHeight: { min: 0.12, max: 0.3 },
+    // Recommended PCB layout, page 9: pads of 0.230 diameter at 0.400 pitch. The datasheet gives no mask or paste opening: ours follow the site's other 0.23 mm pads (0.05 mm mask margin,
+    // 0.25 square paste aperture with R0.05 corners).
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.23 (datasheet)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
+  'dfn1p5x1p5-6': {
+    layout: 'pads',
+    name: 'DFN1.5×1.5-6',
+    file: 'DFN-6_1.5x1.5mm_P0.5mm',
+    descr: 'DFN1.5x1.5-6 (Silergy), 0.5 mm pitch, 1.5 mm square body, no exposed pad, longer contacts on pins 4 to 6; land pattern from the SY80053B datasheet (Rev.1.0A, page 15, recommended PCB layout)',
+    tags: 'DFN1.5x1.5-6 DFN-6 SY80053B',
+    source: { part: 'SY80053B', revision: 'Rev.1.0A', page: 15 },
+    extent: { width: 2.2, height: 1.3 },
+    // Package outline, page 15. Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 1.4, max: 1.6 }, length: { min: 1.4, max: 1.6 }, height: { min: 0.45, max: 0.65 } },
+    // Recommended PCB layout, page 15: 2.2 x 1.3 overall, pads 0.3 wide at 0.5 pitch, 0.8 long on the pin 1-3 side and 1.2 long on the pin 4-6 side (so 0.2 between the two columns).
+    pads: [
+      { num: '1', rect: [0, 0, 0.8, 0.3], lab: 'l' },
+      { num: '2', rect: [0, 0.5, 0.8, 0.8], lab: 'l' },
+      { num: '3', rect: [0, 1.0, 0.8, 1.3], lab: 'l' },
+      { num: '4', rect: [1.0, 1.0, 2.2, 1.3], lab: 'r' },
+      { num: '5', rect: [1.0, 0.5, 2.2, 0.8], lab: 'r' },
+      { num: '6', rect: [1.0, 0, 2.2, 0.3], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.3 wide at 0.5 pitch', '0.8 long (pins 1–3), 1.2 long (pins 4–6)', 'extent 2.2 × 1.3'] },
+  },
+  'dfn1p5x1p5-6-sy20111': {
+    layout: 'pads',
+    name: 'DFN1.5×1.5-6 (SY20111)',
+    file: 'DFN-6_1.5x1.5mm_P0.5mm_SY20111',
+    descr: 'DFN1.5x1.5-6 (Silergy SY20111 outline), 0.5 mm pitch, 1.5 mm square body, no exposed pad; our own land pattern: the SY20111A-F datasheet (Rev.1.0, page 8) draws the package only',
+    tags: 'DFN1.5x1.5-6 DFN-6 SY20111',
+    source: { part: 'SY20111', revision: 'Rev.1.0', page: 8 },
+    extent: { width: 2.2, height: 1.3 },
+    // Package outline, page 8: body 1.50 +/- 0.10 square, height 0.55 +/- 0.05, contacts 0.45 +/- 0.10 long and 0.25 +/- 0.10 wide at 0.50 pitch.
+    body: { width: { min: 1.4, max: 1.6 }, length: { min: 1.4, max: 1.6 }, height: { min: 0.5, max: 0.6 } },
+    // No recommended layout in the datasheet. Ours: each pad starts the longest contact (0.55) inside the nominal body edge and ends 0.30 past the largest body edge (0.20 to 1.10 from the middle,
+    // so 0.90 long), 0.30 wide. The rule is the one used on our LFCSP-40 footprint.
+    pads: [
+      { num: '1', rect: [0, 0, 0.9, 0.3], lab: 'l' },
+      { num: '2', rect: [0, 0.5, 0.9, 0.8], lab: 'l' },
+      { num: '3', rect: [0, 1.0, 0.9, 1.3], lab: 'l' },
+      { num: '4', rect: [1.3, 1.0, 2.2, 1.3], lab: 'r' },
+      { num: '5', rect: [1.3, 0.5, 2.2, 0.8], lab: 'r' },
+      { num: '6', rect: [1.3, 0, 2.2, 0.3], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, titleB: 'Footprint (our pads)', noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.90 × 0.30 at 0.50 pitch (ours)', 'rows 0.40 apart, extent 2.2 × 1.3', 'turned 90° from the datasheet view'] },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -5867,6 +5932,66 @@ export const SYMBOLS = {
       { numbers: { 'sot23-6-dbv': '5', 'wson6-drv': '2' }, name: 'ILIM', type: 'passive', side: 'right', pos: -2.54 },
       { numbers: { 'sot23-6-dbv': '2', 'wson6-drv': '5' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { numbers: { 'wson6-drv': '7' }, name: 'PowerPAD', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Ball names and functions from the pin table (Rev0.9A, page 2). Layout and pin types are ours.
+  SY20489C: {
+    package: 'csp1p54x0p9-6',
+    description: 'Synchronous boost converter with load disconnect and automatic bypass, 2.5-5.5 V input, 2.5-5.6 V adjustable output, 3 A valley current limit, 1 MHz, CSP1.54x0.9-6. Silergy lists it as SY20489CUMC (SY7069CUMC)',
+    keywords: 'boost converter step-up dc-dc synchronous bypass load disconnect SY20489CUMC SY7069C',
+    datasheet: 'https://www.silergy.com/productsview/SY20489CUMC',
+    pins: [
+      { number: 'A1', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: 'C1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'B1', name: 'LX', type: 'passive', side: 'left', pos: 0 },
+      { number: 'B2', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: 'C2', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: 'A2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin table (Rev.1.0, page 2), the same for all six fixed voltages. Layout and pin types are ours; OUT is the sense input, not a power output.
+  SY20111: {
+    package: 'dfn1p5x1p5-6-sy20111',
+    description: '1 A synchronous buck converter, 2.5-5.5 V input, fixed output, 3 MHz, DFN1.5x1.5-6. SY20111A 1.2 V, B 1.5 V, C 1.8 V, D 2.5 V, E 3.3 V, F 1.0 V',
+    keywords: 'buck converter dc-dc synchronous fixed output 1A SY20111A SY20111B SY20111C SY20111D SY20111E SY20111F SY8081',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=3140&type=product&ftype=note',
+    pins: [
+      { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '4', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '3', name: 'OUT', type: 'input', side: 'right', pos: -2.54 },
+      { number: '2', name: 'SGND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '5', name: 'PGND', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin description table (Rev.1.0A, page 2). Layout and pin types are ours.
+  SY80053B: {
+    package: 'dfn1p5x1p5-6',
+    description: '3 A synchronous buck converter, 2.5-5.5 V input, 0.45 V reference, 2.2 MHz, 16 uA quiescent current, enable and power good, DFN1.5x1.5-6',
+    keywords: 'buck converter dc-dc synchronous 3A power good SY80053BDQD',
+    datasheet: 'https://www.silergy.com/productsview/SY80053BDQD',
+    pins: [
+      { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin table (Rev. 1.0, page 2), which calls pin 3 VIN (the application figure calls it IN). Layout and pin types are ours.
+  SY20213B: {
+    package: 'dfn1p45x1-6',
+    description: '0.6 A synchronous buck converter, 1.85-5.5 V input, 0.4 V reference, 3 MHz, selectable PFM or forced CCM, DFN1.45x1-6. Silergy lists it as SY20213BDTC (SY8078BDTC)',
+    keywords: 'buck converter dc-dc synchronous 600mA mode pin SY20213BDTC SY8078B',
+    datasheet: 'https://www.silergy.com/productsview/SY20213BDTC',
+    pins: [
+      { number: '3', name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '5', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '1', name: 'MODE', type: 'input', side: 'left', pos: -2.54 },
+      { number: '2', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '6', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
 };

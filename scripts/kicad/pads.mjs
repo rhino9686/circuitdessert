@@ -94,7 +94,7 @@ export function illustrationPads(pk) {
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">height ${pk.body.height.min === undefined ? `${pk.body.height.max.toFixed(2)} max` : rng(pk.body.height)}</text>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">${pk.illustration?.noteA ?? 'contacts not drawn (irregular)'}</text>`);
   // panel B: footprint
-  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (recommended pads)</text>`);
+  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">${pk.illustration?.titleB ?? 'Footprint (recommended pads)'}</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
   for (const p of pads) {
     if (p.poly) o.push(`<polygon class="pk-pad" points="${p.poly.map(([x, y]) => `${X(bx, x)},${Y(y)}`).join(' ')}"/>`);

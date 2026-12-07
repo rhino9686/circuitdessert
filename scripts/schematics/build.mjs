@@ -100,6 +100,9 @@ import { ucc27211Typical } from './designs-ucc27211.mjs';
 import { voltageMonitor } from './designs-voltage-monitor.mjs';
 import { ovpSwitch } from './designs-sy6884.mjs';
 import { builtInInductorBuck } from './designs-sq76001.mjs';
+import { boostBypass } from './designs-sy20489c.mjs';
+import { fixedBuck } from './designs-sy20111.mjs';
+import { modeSelectBuck } from './designs-sy20213b.mjs';
 
 const out = (name) => fileURLToPath(new URL(`../../src/assets/recipes/${name}`, import.meta.url));
 
@@ -527,6 +530,13 @@ const designs = {
   'sq27000sxc-schematic.svg': sq27000sxcBuck({ id: 'sq27000sxc' }),
   'ucc27211-schematic.svg': ucc27211Typical({ id: 'ucc27211' }),
   'sq52912-schematic.svg': sq52912Application({ id: 'sq52912' }),
+  'sy20489c-schematic.svg': boostBypass({ id: 'sy20489c' }),
+  'sy20111-schematic.svg': fixedBuck({ id: 'sy20111' }),
+  'sy80053b-schematic.svg': compactBuck({
+    id: 'sy80053b', part: 'SY80053B', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ',
+    cin1: '47 µF', cin2: '10 µF', couts: ['10 µF'], cff: '22 pF', l: '0.47 µH', rh: '100 kΩ', rl: '33.2 kΩ', renh: '10 kΩ', renl: '1 MΩ',
+  }),
+  'sy20213b-schematic.svg': modeSelectBuck({ id: 'sy20213b' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
