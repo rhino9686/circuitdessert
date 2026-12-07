@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 780 350" role="img" aria-labelledby="sy28892z-t sy28892z-d">
+<title id="sy28892z-t">SY28892Z typical application circuit</title>
+<desc id="sy28892z-d">Typical application circuit of the SY28892Z programmable current-limit switch, redrawn from Figure 1 of the datasheet. The supply voltage goes to the IN pin, with a 10 microfarad capacitor CIN to ground. The EN pin is the chip enable input. The OUT pin is the VBUS output, with a 10 microfarad capacitor COUT to ground. The ISET pin has a 230 ohm resistor RSET to ground, which sets a current limit of 1 ampere. The open-drain OCB pin is the over-current signal and has a pull-up resistor of 10 to 100 kilohms to the supply voltage. The GND pin goes to ground.</desc>
+<rect class="sch-ic" x="300" y="100" width="170" height="150" rx="3"/>
+<path class="sch-w" d="M288 140 L300 140"/>
+<text class="sch-pin" x="308" y="144" text-anchor="start">IN</text>
+<path class="sch-w" d="M288 220 L300 220"/>
+<text class="sch-pin" x="308" y="224" text-anchor="start">EN</text>
+<path class="sch-w" d="M470 140 L482 140"/>
+<text class="sch-pin" x="462" y="144" text-anchor="end">OCB</text>
+<path class="sch-w" d="M470 190 L482 190"/>
+<text class="sch-pin" x="462" y="194" text-anchor="end">OUT</text>
+<path class="sch-w" d="M470 240 L482 240"/>
+<text class="sch-pin" x="462" y="244" text-anchor="end">ISET</text>
+<path class="sch-w" d="M385 250 L385 262"/>
+<text class="sch-pin" x="385" y="242" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="385" y="179" text-anchor="middle">SY28892Z</text>
+<circle class="sch-w" cx="80" cy="140" r="3.5" fill="none"/>
+<text class="sch-val" x="80" y="126" text-anchor="start">Supply voltage</text>
+<path class="sch-w" d="M84 140 L288 140"/>
+<circle class="sch-dot" cx="190" cy="140" r="3"/>
+<path class="sch-w" d="M190 140 L190 156"/>
+<path class="sch-w" d="M190 180 L190 164"/>
+<path class="sch-w" d="M179 156 L201 156"/>
+<path class="sch-w" d="M179 164 L201 164"/>
+<path class="sch-w" d="M190 180 L190 188"/>
+<path class="sch-w" d="M179 188 L201 188"/>
+<path class="sch-w" d="M183 193 L197 193"/>
+<path class="sch-w" d="M187 198 L193 198"/>
+<text class="sch-ref" x="206" y="166" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="206" y="179" text-anchor="start">10 µF</text>
+<circle class="sch-dot" cx="240" cy="140" r="3"/>
+<path class="sch-w" d="M240 140 L240 60"/>
+<path class="sch-w" d="M240 60 L375 60 L377.5 54 L382.5 66 L387.5 54 L392.5 66 L397.5 54 L402.5 66 L405 60 L540 60"/>
+<text class="sch-val" x="390" y="38" text-anchor="middle">Pull-up resistor</text>
+<text class="sch-val" x="390" y="51" text-anchor="middle">10 kΩ to 100 kΩ</text>
+<path class="sch-w" d="M540 60 L540 140"/>
+<circle class="sch-w" cx="80" cy="220" r="3.5" fill="none"/>
+<text class="sch-val" x="80" y="206" text-anchor="start">Chip enable</text>
+<path class="sch-w" d="M84 220 L288 220"/>
+<path class="sch-w" d="M482 140 L630 140"/>
+<circle class="sch-dot" cx="540" cy="140" r="3"/>
+<circle class="sch-w" cx="634" cy="140" r="3.5" fill="none"/>
+<text class="sch-val" x="646" y="144" text-anchor="start">Over-current signal</text>
+<path class="sch-w" d="M482 190 L630 190"/>
+<circle class="sch-dot" cx="570" cy="190" r="3"/>
+<circle class="sch-w" cx="634" cy="190" r="3.5" fill="none"/>
+<text class="sch-val" x="646" y="194" text-anchor="start">VBUS</text>
+<path class="sch-w" d="M570 190 L570 226"/>
+<path class="sch-w" d="M570 270 L570 234"/>
+<path class="sch-w" d="M559 226 L581 226"/>
+<path class="sch-w" d="M559 234 L581 234"/>
+<path class="sch-w" d="M570 270 L570 278"/>
+<path class="sch-w" d="M559 278 L581 278"/>
+<path class="sch-w" d="M563 283 L577 283"/>
+<path class="sch-w" d="M567 288 L573 288"/>
+<text class="sch-ref" x="586" y="233" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="586" y="246" text-anchor="start">10 µF</text>
+<path class="sch-w" d="M482 240 L520 240"/>
+<path class="sch-w" d="M520 240 L520 265 L514 267.5 L526 272.5 L514 277.5 L526 282.5 L514 287.5 L526 292.5 L520 295 L520 320"/>
+<path class="sch-w" d="M520 320 L520 328"/>
+<path class="sch-w" d="M509 328 L531 328"/>
+<path class="sch-w" d="M513 333 L527 333"/>
+<path class="sch-w" d="M517 338 L523 338"/>
+<text class="sch-ref" x="504" y="283" text-anchor="end">R<tspan class="sch-sub" dy="2.5">SET</tspan></text>
+<text class="sch-val" x="504" y="296" text-anchor="end">230 Ω</text>
+<path class="sch-w" d="M385 262 L385 290"/>
+<path class="sch-w" d="M385 290 L385 298"/>
+<path class="sch-w" d="M374 298 L396 298"/>
+<path class="sch-w" d="M378 303 L392 303"/>
+<path class="sch-w" d="M382 308 L388 308"/>
+</svg>

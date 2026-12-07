@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 760 330" role="img" aria-labelledby="sy21664b-t sy21664b-d">
+<title id="sy21664b-t">SY21664B typical application</title>
+<desc id="sy21664b-d">Typical application of the SY21664B 120 volt high-side and low-side gate driver, redrawn from Figure 1 of the datasheet, which gives no component values. The bulk supply Vbulk goes to the drain of the high-side N-channel MOSFET Q1 and has a capacitor to ground. The 12 volt supply goes to the VCC pin, with a capacitor to ground, and through a diode to the VB pin. A capacitor joins the VB pin to the VS pin, which connects to the source of Q1 and the drain of the low-side N-channel MOSFET Q2. The HO pin drives the gate of Q1 and the LO pin the gate of Q2. The source of Q2 and the GND pin go to ground. HIN and LIN are the two logic inputs.</desc>
+<rect class="sch-ic" x="300" y="100" width="150" height="210" rx="3"/>
+<path class="sch-w" d="M288 130 L300 130"/>
+<text class="sch-pin" x="308" y="134" text-anchor="start">VCC</text>
+<path class="sch-w" d="M288 200 L300 200"/>
+<text class="sch-pin" x="308" y="204" text-anchor="start">HIN</text>
+<path class="sch-w" d="M288 240 L300 240"/>
+<text class="sch-pin" x="308" y="244" text-anchor="start">LIN</text>
+<path class="sch-w" d="M288 280 L300 280"/>
+<text class="sch-pin" x="308" y="284" text-anchor="start">GND</text>
+<path class="sch-w" d="M450 130 L462 130"/>
+<text class="sch-pin" x="442" y="134" text-anchor="end">VB</text>
+<path class="sch-w" d="M450 160 L462 160"/>
+<text class="sch-pin" x="442" y="164" text-anchor="end">HO</text>
+<path class="sch-w" d="M450 230 L462 230"/>
+<text class="sch-pin" x="442" y="234" text-anchor="end">VS</text>
+<path class="sch-w" d="M450 280 L462 280"/>
+<text class="sch-pin" x="442" y="284" text-anchor="end">LO</text>
+<text class="sch-ictitle" x="375" y="209" text-anchor="middle">SY21664B</text>
+<path class="sch-flag" d="M100 60 L92 52 L54 52 L54 68 L92 68 Z"/>
+<text class="sch-net" x="73" y="64" text-anchor="middle">Vbulk</text>
+<path class="sch-w" d="M100 60 L640 60"/>
+<circle class="sch-dot" cx="150" cy="60" r="3"/>
+<path class="sch-w" d="M150 60 L150 73.5"/>
+<path class="sch-w" d="M150 95 L150 81.5"/>
+<path class="sch-w" d="M139 73.5 L161 73.5"/>
+<path class="sch-w" d="M139 85.5 Q150 76.5 161 85.5"/>
+<text class="sch-ref" x="135" y="69.5" text-anchor="end">+</text>
+<path class="sch-w" d="M150 95 L150 103"/>
+<path class="sch-w" d="M139 103 L161 103"/>
+<path class="sch-w" d="M143 108 L157 108"/>
+<path class="sch-w" d="M147 113 L153 113"/>
+<path class="sch-flag" d="M100 130 L92 122 L54 122 L54 138 L92 138 Z"/>
+<text class="sch-net" x="73" y="134" text-anchor="middle">12V</text>
+<path class="sch-w" d="M100 130 L288 130"/>
+<circle class="sch-dot" cx="180" cy="130" r="3"/>
+<path class="sch-w" d="M180 130 L180 156"/>
+<path class="sch-w" d="M180 190 L180 164"/>
+<path class="sch-w" d="M169 156 L191 156"/>
+<path class="sch-w" d="M169 164 L191 164"/>
+<path class="sch-w" d="M180 190 L180 198"/>
+<path class="sch-w" d="M169 198 L191 198"/>
+<path class="sch-w" d="M173 203 L187 203"/>
+<path class="sch-w" d="M177 208 L183 208"/>
+<circle class="sch-dot" cx="240" cy="130" r="3"/>
+<path class="sch-w" d="M240 130 L240 90"/>
+<path class="sch-w" d="M240 90 L372 90"/>
+<path class="sch-w" d="M388 90 L520 90"/>
+<path class="sch-w" d="M372 82 L372 98 L388 90 Z"/>
+<path class="sch-w" d="M388 82 L388 98"/>
+<path class="sch-w" d="M520 90 L520 130"/>
+<path class="sch-flag" d="M260 200 L252 192 L214 192 L214 208 L252 208 Z"/>
+<text class="sch-net" x="233" y="204" text-anchor="middle">HIN</text>
+<path class="sch-w" d="M260 200 L288 200"/>
+<path class="sch-flag" d="M260 240 L252 232 L214 232 L214 248 L252 248 Z"/>
+<text class="sch-net" x="233" y="244" text-anchor="middle">LIN</text>
+<path class="sch-w" d="M260 240 L288 240"/>
+<path class="sch-w" d="M288 280 L250 280"/>
+<path class="sch-w" d="M250 280 L250 288"/>
+<path class="sch-w" d="M239 288 L261 288"/>
+<path class="sch-w" d="M243 293 L257 293"/>
+<path class="sch-w" d="M247 298 L253 298"/>
+<path class="sch-w" d="M462 130 L520 130"/>
+<circle class="sch-dot" cx="520" cy="130" r="3"/>
+<path class="sch-w" d="M520 130 L520 176"/>
+<path class="sch-w" d="M520 230 L520 184"/>
+<path class="sch-w" d="M509 176 L531 176"/>
+<path class="sch-w" d="M509 184 L531 184"/>
+<circle class="sch-dot" cx="520" cy="230" r="3"/>
+<path class="sch-w" d="M462 160 L515 160 A5 5 0 0 1 525 160 L590 160"/>
+<path class="sch-w" d="M590 160 L590 180 L618 180"/>
+<path class="sch-w" d="M640 130 L640 60"/>
+<circle class="sch-dot" cx="640" cy="60" r="3"/>
+<path class="sch-w" d="M640 130 L640 168 L632 168"/>
+<path class="sch-w" d="M640 230 L640 180"/>
+<path class="sch-w" d="M640 192 L632 192"/>
+<path class="sch-w" d="M640 180 L632 180"/>
+<path class="sch-w" d="M633 180 L638 177 L638 183 Z"/>
+<path class="sch-w" d="M632 166 L632 171"/>
+<path class="sch-w" d="M632 176 L632 184"/>
+<path class="sch-w" d="M632 189 L632 194"/>
+<path class="sch-w" d="M627 166 L627 194"/>
+<path class="sch-w" d="M627 180 L618 180"/>
+<path class="sch-w" d="M640 230 L640 268 L632 268"/>
+<path class="sch-w" d="M640 330 L640 280"/>
+<path class="sch-w" d="M640 292 L632 292"/>
+<path class="sch-w" d="M640 280 L632 280"/>
+<path class="sch-w" d="M633 280 L638 277 L638 283 Z"/>
+<path class="sch-w" d="M632 266 L632 271"/>
+<path class="sch-w" d="M632 276 L632 284"/>
+<path class="sch-w" d="M632 289 L632 294"/>
+<path class="sch-w" d="M627 266 L627 294"/>
+<path class="sch-w" d="M627 280 L618 280"/>
+<path class="sch-w" d="M462 230 L640 230"/>
+<circle class="sch-dot" cx="640" cy="230" r="3"/>
+<path class="sch-w" d="M462 280 L618 280"/>
+<path class="sch-w" d="M640 330 L640 338"/>
+<path class="sch-w" d="M629 338 L651 338"/>
+<path class="sch-w" d="M633 343 L647 343"/>
+<path class="sch-w" d="M637 348 L643 348"/>
+<text class="sch-ref" x="656" y="184" text-anchor="start">Q1</text>
+<text class="sch-ref" x="656" y="284" text-anchor="start">Q2</text>
+</svg>

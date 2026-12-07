@@ -199,6 +199,136 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 60 },
   },
+  // DFN4x4-8 from the SY21664B datasheet (Silergy Rev. 1.0A, PDF page 11). The land pattern is already in KiCad's orientation (pad rows down the sides): pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
+  // The pin table has no row for the exposed pad (the pinout just marks it EP), so it is numbered after the last lead (ours).
+  'dfn4x4-8': {
+    kind: 'dual-nolead',
+    name: 'DFN4×4-8',
+    file: 'DFN-8_4x4mm_P0.8mm_EP2.45x3.38mm_SY21664B',
+    descr: 'DFN4x4-8 (Silergy), 0.8 mm pitch, 4 x 4 mm body, 2.45 x 3.38 mm exposed pad (pad 9); land pattern from the SY21664B datasheet (Rev. 1.0A, PDF page 11, reference only)',
+    tags: 'DFN4x4-8 DFN-8 exposed pad SY21664B',
+    source: { part: 'SY21664B', revision: 'Rev. 1.0A', page: 11 },
+    pitch: 0.8,
+    pinsPerSide: 4,
+    // Recommended PCB layout (reference only), read on a 170 dpi render: 4.7 over the outer edges of the two pad rows, pads 0.80 long (across the body) by 0.35 wide (along the row) at 0.80 pitch,
+    // exposed pad 2.45 across the rows by 3.38 along them (0.325 between the pad ends and the exposed pad). Rows 3.90 apart centre to centre = 4.70 less one pad length (ours).
+    rowCentres: 3.9,
+    pad: { long: 0.8, wide: 0.35 },
+    padRadius: 0.0875, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, PDF page 11. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: a plain rectangle on the land pattern (3.38 along the rows by 2.45 across). The package's own pad is 3.28-3.48 by 2.35-2.55 with one corner chamfered 0.3 x 45 degrees (not drawn);
+    // drawn as a plain rectangle at the midpoints of those ranges (ours).
+    thermal: { num: '9', along: 3.38, across: 2.45, centre: 3.38, finger: 2.45, gap: 0, fingers: 1 },
+    thermalPkg: { along: 3.38, across: 2.45 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40 },
+  },
+  // DFN4x4-8 as drawn in the SQ27000SXC application note (Silergy AN Rev. 0.9, PDF page 12): a second DFN4x4-8 outline on this site, with narrower pads (0.8 x 0.3, against 0.8 x 0.35) and a smaller exposed pad
+  // (1.98 x 3, against 2.45 x 3.38), joined to pin 1 (GND) as the pin table has it, so the footprint has two pads numbered 1. Already in KiCad's orientation: pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
+  'dfn4x4-8-sq27000sxc': {
+    kind: 'dual-nolead',
+    name: 'DFN4×4-8',
+    file: 'DFN-8_4x4mm_P0.8mm_EP1.98x3mm_SQ27000SXC',
+    descr: 'DFN4x4-8 (Silergy SQ27000SXC), 0.8 mm pitch, 4 x 4 mm body, 1.98 x 3 mm exposed pad joined to pin 1 (GND); land pattern from the SQ27000SXC application note (Rev. 0.9, PDF page 12, reference only)',
+    tags: 'DFN4x4-8 DFN-8 SQ27000SXC SY26406SXC',
+    source: { part: 'SQ27000SXC', revision: 'AN Rev. 0.9', page: 12 },
+    pitch: 0.8,
+    pinsPerSide: 4,
+    // PCB layout (reference only), read on a 250 dpi render: 4.7 over the outer edges of the two pad rows, pads 0.8 long (across the body) by 0.3 wide (along the row) at 0.8 pitch,
+    // exposed pad 1.98 across the rows by 3 along them. Rows 3.9 apart centre to centre = 4.7 less one pad length (ours).
+    rowCentres: 3.9,
+    pad: { long: 0.8, wide: 0.3 },
+    padRadius: 0.075, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, PDF page 12. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: a plain rectangle on the land pattern (3 along the rows by 1.98 across). The package's own pad is 2.90-3.10 long by 1.88-2.08 across, with one chamfered corner; drawn as a plain rectangle at the midpoints (ours).
+    thermal: { num: '1', along: 3.0, across: 1.98, centre: 3.0, finger: 1.98, gap: 0, fingers: 1 },
+    thermalPkg: { along: 3.0, across: 1.98 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40 },
+  },
+  // TI DRM0008A (VSON, 4 x 4 mm, R-PVSON-N8) from the UCC27211 datasheet (SLUSAT7H, outline PDF page 41, example board layout page 42). Pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
+  // The drawing numbers the exposed pad 9; the pin table says it is not connected to any lead but to the substrate (ground).
+  'vson8-drm': {
+    kind: 'dual-nolead',
+    name: 'VSON-8 (DRM)',
+    file: 'VSON-8_4x4mm_P0.8mm_EP2.45x3.38mm_DRM0008A',
+    descr: 'VSON-8 (TI DRM0008A), 0.8 mm pitch, 4 x 4 mm body, 2.45 x 3.38 mm exposed pad (pad 9); land pattern from the UCC27211 datasheet (SLUSAT7H, PDF page 42)',
+    tags: 'VSON-8 SON-8 DRM0008A DRM UCC27211',
+    source: { part: 'UCC27211', revision: 'SLUSAT7H', page: 42 },
+    pitch: 0.8,
+    pinsPerSide: 4,
+    // Example board layout, PDF page 42, checked on the rendered page: pads 0.6 long (across) by 0.3 wide, R0.05, at 0.8 pitch; (3.8) runs between the pad centre lines of the two rows.
+    rowCentres: 3.8,
+    pad: { long: 0.6, wide: 0.3 },
+    padRadius: 0.05,
+    // Package outline, PDF page 41. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0.8, max: 1.0 } },
+    leadWidth: { min: 0.23, max: 0.38 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: 2.45 across by 3.38 along on both the land pattern and the package (2.45 +/- 0.1 by 3.38 +/- 0.1); the land pattern's twelve optional vias are not placed (ours, see the package page).
+    thermal: { num: '9', along: 3.38, across: 2.45, centre: 3.38, finger: 2.45, gap: 0, fingers: 1 },
+    thermalPkg: { along: 3.38, across: 2.45 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40 },
+  },
+  // TI DPR0010A (WSON, 4 x 4 mm, R-PWSON-N10) from the UCC27211 datasheet (SLUSAT7H, outline PDF page 45, example board layout page 46). Pin 1 top left, pins 1-5 down the left side, 6-10 up the right side.
+  // The drawing numbers the exposed pad 11.
+  'wson10-dpr': {
+    kind: 'dual-nolead',
+    name: 'WSON-10 (DPR)',
+    file: 'WSON-10_4x4mm_P0.5mm_EP2.6x3mm_DPR0010A',
+    descr: 'WSON-10 (TI DPR0010A), 0.5 mm pitch, 4 x 4 mm body, 2.6 x 3 mm exposed pad (pad 11); land pattern from the UCC27211 datasheet (SLUSAT7H, PDF page 46)',
+    tags: 'WSON-10 SON-10 DPR0010A DPR UCC27211',
+    source: { part: 'UCC27211', revision: 'SLUSAT7H', page: 46 },
+    pitch: 0.5,
+    pinsPerSide: 5,
+    // Example board layout, PDF page 46, checked on the rendered page: pads 0.6 long (across) by 0.3 wide, R0.05, at 0.5 pitch; (3.8) runs between the pad centre lines of the two rows.
+    rowCentres: 3.8,
+    pad: { long: 0.6, wide: 0.3 },
+    padRadius: 0.05,
+    // Package outline, PDF page 45. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: 2.6 across by 3 along (2.6 +/- 0.1 by 3 +/- 0.1 on the package); the land pattern draws small steps at the right-hand corners beside pins 10 and 6, left out here (ours), and five optional vias, not placed.
+    thermal: { num: '11', along: 3.0, across: 2.6, centre: 3.0, finger: 2.6, gap: 0, fingers: 1 },
+    thermalPkg: { along: 3.0, across: 2.6 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40 },
+  },
+  // DFN2x2-6 as drawn in the SY28892Z datasheet (Silergy Rev. 1.0, PDF page 10): a third DFN2x2-6 outline on this site, with a tall plain exposed pad joined to pin 5 (GND), as the pin table has it.
+  // The land pattern is already in KiCad's orientation: pin 1 top left, pins 1-3 down the left side, 4-6 up the right side.
+  'dfn2x2-6-sy28892z': {
+    kind: 'dual-nolead',
+    name: 'DFN2x2-6', // the symbol is named <PART>_<name>: SY28892Z_DFN2x2-6
+    file: 'DFN-6_2x2mm_P0.65mm_EP0.96x1.85mm_SY28892Z',
+    descr: 'DFN2x2-6 (Silergy SY28892Z), 0.65 mm pitch, 2 x 2 mm body, 0.96 x 1.85 mm exposed pad joined to pin 5 (GND); land pattern from the SY28892Z datasheet (Rev. 1.0, PDF page 10)',
+    tags: 'DFN2x2-6 DFN-6 SY28892Z',
+    source: { part: 'SY28892Z', revision: 'Rev. 1.0', page: 10 },
+    pitch: 0.65,
+    pinsPerSide: 3,
+    // Recommended PCB layout, read on a 170 dpi render: 2.4 over the outer edges of the two pad rows, pads 0.50 long (across the body) by 0.40 wide (along the row) at 0.65 pitch,
+    // exposed pad 0.96 across the rows by 1.85 along them (1.85 = 2 x 0.65 + 0.40 + 2 x 0.075, so it runs 0.075 past the outer pads). Rows 1.90 apart centre to centre = 2.40 less one pad length (ours).
+    rowCentres: 1.9,
+    pad: { long: 0.5, wide: 0.4 },
+    padRadius: 0.1, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, PDF page 10. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.25, max: 0.35 },
+    // Exposed pad: a plain rectangle on the land pattern. The package's own pad is 0.86-1.06 across; its length along the rows is not printed, so it is drawn 1.65 (measured on the render, ours) with the
+    // chamfered corner left out.
+    thermal: { num: '5', along: 1.85, across: 0.96, centre: 1.85, finger: 0.96, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.65, across: 0.96 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80 },
+  },
   'dfn3x3-8': {
     kind: 'dual-nolead',
     name: 'DFN3×3-8',
@@ -5595,6 +5725,97 @@ export const SYMBOLS = {
       { number: "5", name: "NC", type: "passive", side: "top", pos: 2.54 },
       { number: "4", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
       { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table (SY21664B Rev. 1.0A, page 2); the pinout marks the exposed pad EP and gives it no number, so it is 9 (ours). Layout and pin types are ours.
+  SY21664B: {
+    package: 'dfn4x4-8',
+    description: '120 V high-side and low-side gate driver, 4 A source and sink, 8-17 V VCC, 5 ns delay matching, CMOS/TTL inputs, DFN4x4-8',
+    keywords: 'gate driver half-bridge high-side low-side bootstrap 120V SQ55664BSXD SY21664BSXD',
+    datasheet: 'https://www.silergy.com/productsview/SY21664BSXD',
+    pins: [
+      { number: '1', name: 'VCC', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '2', name: 'VB', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '5', name: 'HIN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'LIN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '3', name: 'HO', type: 'output', side: 'right', pos: 2.54 },
+      { number: '4', name: 'VS', type: 'passive', side: 'right', pos: 0 },
+      { number: '8', name: 'LO', type: 'output', side: 'right', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table (SQ27000SXC application note Rev. 0.9, page 3); the table gives the exposed pad as part of pin 1 (GND), so the footprint has two pads numbered 1. RON is passive because it connects to a resistor
+  // from IN; BS to LX takes a 0.1 uF capacitor and LX is a switching node, so both are passive; VCC is passive because it normally takes only a decoupling capacitor (an auxiliary 4.8-28 V supply through a diode is optional). Layout and pin types are ours.
+  SQ27000SXC: {
+    package: 'dfn4x4-8-sq27000sxc',
+    description: '100 V, 0.6 A synchronous buck converter, 7-100 V input, constant on-time, 1.225 V reference, 200 kHz to 1 MHz set by one resistor, DFN4x4-8; also sold as SY26406SXC',
+    keywords: 'buck converter step-down high voltage 100V synchronous constant on-time SQ27000SXC SY26406SXC telecom bias',
+    datasheet: 'https://www.silergy.com/productsview/SY26406SXC',
+    pins: [
+      { number: '2', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '3', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '4', name: 'RON', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '8', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'VCC', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '7', name: 'BS', type: 'passive', side: 'top', pos: 0 },
+      { number: '1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from Table 4-1 (SLUSAT7H, page 4): D, DDA and DRM share the numbers; the DPR has two N/C pins (5 and 6) and renumbers HI, LI, VSS and LO as 7, 8, 9 and 10. The PowerPAD (DDA, DRM, DPR) has no pin number
+  // in the table; the TI drawings number it 9 (DDA, DRM) and 11 (DPR). The datasheet says it is connected to the substrate (ground), not to a lead, so it is a passive pin here. Layout and pin types are ours.
+  UCC27211: {
+    packages: ['soic-8', 'so8e', 'vson8-drm', 'wson10-dpr'],
+    half: 7.62,
+    description: '120 V half-bridge gate driver, 3.7 A source and 4.5 A sink, 8-17 V VDD, on-chip bootstrap diode, TTL inputs, independent HI and LI, four packages; same functions as the SY21664B but with the diode inside',
+    keywords: 'gate driver half-bridge high-side low-side bootstrap 120V TTL SY21664B SQ55664BSXD UCC27211',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ucc27211.pdf',
+    pins: [
+      { numbers: { 'soic-8': '1', so8e: '1', 'vson8-drm': '1', 'wson10-dpr': '1' }, name: 'VDD', type: 'power_in', side: 'top', pos: -2.54 },
+      { numbers: { 'soic-8': '2', so8e: '2', 'vson8-drm': '2', 'wson10-dpr': '2' }, name: 'HB', type: 'power_in', side: 'top', pos: 2.54 },
+      { numbers: { 'soic-8': '5', so8e: '5', 'vson8-drm': '5', 'wson10-dpr': '7' }, name: 'HI', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'soic-8': '6', so8e: '6', 'vson8-drm': '6', 'wson10-dpr': '8' }, name: 'LI', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'wson10-dpr': '5' }, name: 'NC', type: 'passive', side: 'right', pos: 5.08 },
+      { numbers: { 'soic-8': '3', so8e: '3', 'vson8-drm': '3', 'wson10-dpr': '3' }, name: 'HO', type: 'output', side: 'right', pos: 2.54 },
+      { numbers: { 'soic-8': '4', so8e: '4', 'vson8-drm': '4', 'wson10-dpr': '4' }, name: 'HS', type: 'passive', side: 'right', pos: 0 },
+      { numbers: { 'soic-8': '8', so8e: '8', 'vson8-drm': '8', 'wson10-dpr': '10' }, name: 'LO', type: 'output', side: 'right', pos: -2.54 },
+      { numbers: { 'wson10-dpr': '6' }, name: 'NC', type: 'passive', side: 'right', pos: -5.08 },
+      { numbers: { 'soic-8': '7', so8e: '7', 'vson8-drm': '7', 'wson10-dpr': '9' }, name: 'VSS', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { so8e: '9', 'vson8-drm': '9', 'wson10-dpr': '11' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table (SY28892Z Rev. 1.0, page 2); the table gives the exposed pad as part of pin 5 (GND), so the footprint has two pads numbered 5. Layout and pin types are ours.
+  SY28892Z: {
+    package: 'dfn2x2-6-sy28892z',
+    description: '2 A power distribution switch, 2.5-5.5 V, 65 mOhm, resistor-programmable current limit, open-drain fault flag, reverse blocking, DFN2x2-6',
+    keywords: 'load switch power distribution switch usb current limit programmable reverse blocking SQ24092ZDEC SY28892ZDEC',
+    datasheet: 'https://www.silergy.com/productsview/SY28892ZDEC',
+    pins: [
+      { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '4', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '1', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: '3', name: 'OCB', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '2', name: 'ISET', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from Table 5-1 (SLVS841G, page 4), SOT-23 (DBV) and WSON (DRV) columns for the TPS2553. The TPS2552 differs only in its EN polarity, and the -1 versions and the TPS25530-1 in their
+  // fault response and output discharge, none of which changes the pins. The DRV drawing numbers the PowerPAD 7. Layout and pin types are ours; ILIM is passive (a resistor to ground).
+  TPS2553: {
+    packages: ['sot23-6-dbv', 'wson6-drv'],
+    half: 5.08,
+    description: '1.5 A current-limited power switch, 2.5-6.5 V, 85 mOhm, 75 mA to 1.7 A current limit set by a resistor, active-high enable, fault flag, reverse-voltage protection, SOT-23-6 or WSON-6',
+    keywords: 'load switch power distribution switch usb current limit adjustable TPS2552 TPS2553-1 TPS25530-1 SQ24092ZDEC',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps2553.pdf',
+    pins: [
+      { numbers: { 'sot23-6-dbv': '1', 'wson6-drv': '6' }, name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { numbers: { 'sot23-6-dbv': '3', 'wson6-drv': '4' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'sot23-6-dbv': '6', 'wson6-drv': '1' }, name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { numbers: { 'sot23-6-dbv': '4', 'wson6-drv': '3' }, name: 'FAULT', type: 'open_collector', side: 'right', pos: 0 },
+      { numbers: { 'sot23-6-dbv': '5', 'wson6-drv': '2' }, name: 'ILIM', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { 'sot23-6-dbv': '2', 'wson6-drv': '5' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { 'wson6-drv': '7' }, name: 'PowerPAD', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
 };

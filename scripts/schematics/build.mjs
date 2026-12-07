@@ -89,6 +89,11 @@ import { dualPhaseCt } from './designs-sy7m212h.mjs';
 import { essentialConnections as sy7m7xxjConnections } from './designs-sy7m7xxj.mjs';
 import { ap2202Fixed, ap2202Adjustable } from './designs-ap2202.mjs';
 import { sy6340Typical } from './designs-sy6340.mjs';
+import { sy21664bTypical } from './designs-sy21664b.mjs';
+import { sy28892zTypical } from './designs-sy28892z.mjs';
+import { tps2553UsbSwitch } from './designs-tps2553.mjs';
+import { sq27000sxcBuck } from './designs-sq27000sxc.mjs';
+import { ucc27211Typical } from './designs-ucc27211.mjs';
 import { voltageMonitor } from './designs-voltage-monitor.mjs';
 import { ovpSwitch } from './designs-sy6884.mjs';
 import { builtInInductorBuck } from './designs-sq76001.mjs';
@@ -499,6 +504,11 @@ const designs = {
   'sq24370f-schematic.svg': voltageMonitor({ id: 'sq24370f', part: 'SQ24370F', pullup: true }),
   'sy6884-schematic.svg': ovpSwitch({ id: 'sy6884' }),
   'sq76001-schematic.svg': builtInInductorBuck({ id: 'sq76001' }),
+  'sy21664b-schematic.svg': sy21664bTypical({ id: 'sy21664b' }),
+  'sy28892z-schematic.svg': sy28892zTypical({ id: 'sy28892z' }),
+  'tps2553-schematic.svg': tps2553UsbSwitch({ id: 'tps2553' }),
+  'sq27000sxc-schematic.svg': sq27000sxcBuck({ id: 'sq27000sxc' }),
+  'ucc27211-schematic.svg': ucc27211Typical({ id: 'ucc27211' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
