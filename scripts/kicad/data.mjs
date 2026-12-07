@@ -2321,13 +2321,13 @@ export const SYMBOLS = {
       { number: '5', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
     ],
   },
-  // Pin numbers and names are from the pin table (Rev. 1.0a). The package drawing shows an exposed pad that the pin table does not mention, so the symbol has no pin for it (the footprint's pad 7 is ours and stays unconnected). Layout and pin types are ours.
-  'SY6307B': {
+  // Pin numbers and names are from the pin table and pinout (Rev. 1.0a). Silergy lists the part as SY20733B (SY6307B), and the site's earlier SY6307B symbol had these same pins. The package drawing shows an exposed pad that the pin table does not number (Note 2 calls it the case position), so the symbol has no pin for it (the footprint's pad 7 is ours and stays unconnected). Layout and pin types are ours.
+  'SY20733B': {
     package: 'dfn1p2x1p2-6',
     half: 5.08,
     description: 'Adjustable LDO with a separate bias supply, 0.8-5.5 V input, 2.4-5.5 V bias, enable, DFN1.2x1.2-6',
     keywords: 'ldo linear regulator adjustable bias supply',
-    datasheet: 'https://www.silergy.com/download/downloadFile?id=3962&type=product&ftype=note',
+    datasheet: 'https://www.silergy.com/productsview/SY20733BSCC',
     pins: [
       { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
       { number: '4', name: 'Bias', type: 'power_in', side: 'left', pos: 0 },
@@ -2335,6 +2335,20 @@ export const SYMBOLS = {
       { number: '1', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
       { number: '2', name: 'ADJ', type: 'input', side: 'right', pos: -2.54 },
       { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the pin table and pinout (Rev. 1.0, PDF pages 1 and 3). Layout and pin types are ours. The footprint is the site's SOT-23-5 (SY6340) page: the SY20725 package drawing (page 10) prints the same outline and recommended pads.
+  'SY20725': {
+    package: 'sot23-5-sy6340',
+    description: '40 V, 300 mA adjustable LDO, 4-40 V input, 0.6 V reference, +/-2% accuracy, enable, SOT23-5',
+    keywords: 'ldo linear regulator adjustable wide input 300mA 40V',
+    datasheet: 'https://www.silergy.com/productsview/SY20725AAC',
+    pins: [
+      { number: '1', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '3', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: '4', name: 'ADJ', type: 'input', side: 'right', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Pin numbers and names are from the pin table (Rev. 0.9). The exposed pad is listed as "Pad" with no number (ground); 9 is ours (the footprint's exposed pad). Layout and pin types are ours.

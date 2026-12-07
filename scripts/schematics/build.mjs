@@ -78,6 +78,8 @@ import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
 import { meterBasics as meter71m6511Basics } from './designs-71m6511.mjs';
 import { ldoNoiseReduction } from './designs-tps7a8101.mjs';
 import { ldoThreePin, ldoEnablePg, ldoAdjustable, ldoLowNoise } from './designs-ldo-basic.mjs';
+import { biasLdoApplication } from './designs-sy20733b.mjs';
+import { ldoSwitchEnableApplication } from './designs-sy20725.mjs';
 import { buckSy8388b } from './designs-batch3.mjs';
 import { ddrTps51200, ddrRt2568, ddrTps51206, ldoBypass, chargerBq25171, buckTps5139x, ldoUserSet } from './designs-batch2.mjs';
 import { fuelGaugeHighSide } from './designs-bq27426.mjs';
@@ -299,11 +301,25 @@ const designs = {
     cin: { ref: 'CIN', val: '' }, cout: { ref: 'COUT', val: '' }, r1: { ref: 'R1', val: '' }, r2: { ref: 'R2', val: '' },
     desc: 'Adjustable-output application circuit of the SQ24333 3 A LDO, redrawn from Figure 1 of the datasheet. The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the FB pin and R2 from FB to ground, which set VOUT = 1.24 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.',
   }),
-  'sy6307b-schematic.svg': ldoAdjustable({
-    id: 'sy6307b', part: 'SY6307B', hopEn: true,
+  'sy20733b-schematic.svg': ldoAdjustable({
+    id: 'sy20733b', part: 'SY20733B', hopEn: true,
     pins: { in: 'IN', out: 'OUT', adj: 'ADJ', en: 'EN', bias: 'Bias', gnd: 'GND' }, ports: { in: 'VIN', out: 'VOUT' }, en: 'EN', bias: 'VBIAS',
     cin: { ref: 'CIN', val: '1 µF' }, cout: { ref: 'COUT', val: '2.2 µF' }, cbias: { ref: 'CBIAS', val: '0.1 µF' }, r1: { ref: 'RH', val: '49.9 kΩ' }, r2: { ref: 'RL', val: '200 kΩ' },
-    desc: 'Typical application circuit of the SY6307B 500 mA bias-rail LDO, redrawn from Figure 1 of the datasheet for a 1.0 V output from a 1.2 V input. The input VIN feeds the IN pin with a 1 µF capacitor CIN to ground. A separate bias supply VBIAS (above 2.4 V) feeds the Bias pin with a 0.1 µF capacitor CBIAS to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with a 2.2 µF capacitor COUT to ground. The feedback divider is RH (49.9 kilohms) from VOUT to the ADJ pin and RL (200 kilohms) from ADJ to ground, which set VOUT = 0.8 times (1 + RH / RL). The GND pin goes to ground.',
+    desc: 'Typical application circuit of the SY20733B 500 mA bias-rail LDO, redrawn from Figure 1 of the datasheet for a 1.0 V output from a 1.2 V input. The input VIN feeds the IN pin with a 1 µF capacitor CIN to ground. A separate bias supply VBIAS (above 2.4 V) feeds the Bias pin with a 0.1 µF capacitor CBIAS to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with a 2.2 µF capacitor COUT to ground. The feedback divider is RH (49.9 kilohms) from VOUT to the ADJ pin and RL (200 kilohms) from ADJ to ground, which set VOUT = 0.8 times (1 + RH / RL). The GND pin goes to ground.',
+  }),
+  'sy20733b-application-schematic.svg': biasLdoApplication({
+    id: 'sy20733b-app', part: 'SY20733B',
+    desc: 'Application schematic of the SY20733B 500 mA bias-rail LDO for a 1.0 V output, redrawn from the datasheet\'s "Application Schematic (VOUT = 1.0V)" and its BOM. The input VIN, 1.2 to 5.5 V, feeds the IN pin with a 100 µF electrolytic capacitor C4 and a 1 µF capacitor C1 to ground. A switch K, drawn open, joins VIN to the EN pin, which has a 1 megohm resistor R3 to ground. The bias supply VBIAS, 2.4 to 5.5 V, feeds the Bias pin with a 0.1 µF capacitor C3 to ground. The OUT pin is the output VOUT, 1.0 V, with a 2.2 µF capacitor C2 to ground. The feedback divider is R1 (49.9 kilohms) from VOUT to the ADJ pin and R2 (200 kilohms) from ADJ to ground. The GND pin goes to ground.',
+  }),
+  'sy20725-schematic.svg': ldoAdjustable({
+    id: 'sy20725', part: 'SY20725', shortCin: true,
+    pins: { in: 'IN', out: 'OUT', adj: 'ADJ', en: 'EN', gnd: 'GND' }, ports: { in: 'VIN', out: 'VOUT' }, en: 'EN',
+    cin: { ref: 'CIN', val: '' }, cout: { ref: 'COUT', val: '' }, r1: { ref: 'R1', val: '' }, r2: { ref: 'R2', val: '' },
+    desc: 'Typical application circuit of the SY20725 40 V, 300 mA adjustable LDO, redrawn from Figure 1 of the datasheet. The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate enable signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the ADJ pin and R2 from ADJ to ground, which set VOUT = 0.6 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.',
+  }),
+  'sy20725-application-schematic.svg': ldoSwitchEnableApplication({
+    id: 'sy20725-app', part: 'SY20725AAC',
+    desc: 'Application schematic of the SY20725 40 V, 300 mA LDO for a 5 V output, redrawn from the datasheet\'s "Application Schematic (VOUT = 5V)" and its BOM. The input VIN feeds the IN pin with a 2.2 µF capacitor C2 to ground. A switch K1, drawn open, joins VIN to the EN pin, which has a 1 megohm resistor R3 to ground. The OUT pin is the output VOUT with a 2.2 µF capacitor C3 to ground. The feedback divider is R1 (100 kilohms) from VOUT to the ADJ pin and R2 (13.7 kilohms) from ADJ to ground, with a 47 picofarad capacitor C4 across R1. The GND pin goes to ground.',
   }),
   'sq24345h-schematic.svg': ldoAdjustable({
     id: 'sq24345h', part: 'SQ24345H',

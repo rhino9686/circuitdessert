@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 800 360" role="img" aria-labelledby="sy6307b-t sy6307b-d">
-<title id="sy6307b-t">SY6307B typical application circuit</title>
-<desc id="sy6307b-d">Typical application circuit of the SY6307B 500 mA bias-rail LDO, redrawn from Figure 1 of the datasheet for a 1.0 V output from a 1.2 V input. The input VIN feeds the IN pin with a 1 µF capacitor CIN to ground. A separate bias supply VBIAS (above 2.4 V) feeds the Bias pin with a 0.1 µF capacitor CBIAS to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with a 2.2 µF capacitor COUT to ground. The feedback divider is RH (49.9 kilohms) from VOUT to the ADJ pin and RL (200 kilohms) from ADJ to ground, which set VOUT = 0.8 times (1 + RH / RL). The GND pin goes to ground.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 800 360" role="img" aria-labelledby="sy20733b-t sy20733b-d">
+<title id="sy20733b-t">SY20733B typical application circuit</title>
+<desc id="sy20733b-d">Typical application circuit of the SY20733B 500 mA bias-rail LDO, redrawn from Figure 1 of the datasheet for a 1.0 V output from a 1.2 V input. The input VIN feeds the IN pin with a 1 µF capacitor CIN to ground. A separate bias supply VBIAS (above 2.4 V) feeds the Bias pin with a 0.1 µF capacitor CBIAS to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with a 2.2 µF capacitor COUT to ground. The feedback divider is RH (49.9 kilohms) from VOUT to the ADJ pin and RL (200 kilohms) from ADJ to ground, which set VOUT = 0.8 times (1 + RH / RL). The GND pin goes to ground.</desc>
 <rect class="sch-ic" x="280" y="100" width="150" height="210" rx="3"/>
 <path class="sch-w" d="M268 140 L280 140"/>
 <text class="sch-pin" x="288" y="144" text-anchor="start">IN</text>
@@ -14,7 +14,7 @@
 <text class="sch-pin" x="422" y="214" text-anchor="end">ADJ</text>
 <path class="sch-w" d="M360 310 L360 322"/>
 <text class="sch-pin" x="360" y="302" text-anchor="middle">GND</text>
-<text class="sch-ictitle" x="355" y="209" text-anchor="middle">SY6307B</text>
+<text class="sch-ictitle" x="355" y="209" text-anchor="middle">SY20733B</text>
 <path class="sch-flag" d="M60 140 L52 132 L14 132 L14 148 L52 148 Z"/>
 <text class="sch-net" x="33" y="144" text-anchor="middle">VIN</text>
 <path class="sch-w" d="M60 140 L268 140"/>
