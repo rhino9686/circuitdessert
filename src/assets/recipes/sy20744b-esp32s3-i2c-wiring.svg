@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 760 420" role="img" aria-labelledby="sy20744b-w-t sy20744b-w-d">
+<title id="sy20744b-w-t">SY20744B charger board wired to an ESP32-S3 over I2C</title>
+<desc id="sy20744b-w-d">Wiring for talking to an SY20744B charger circuit from an ESP32-S3 dev board. GPIO9 (SCL), GPIO8 (SDA) and GPIO10 (/INT) each have a 10 kΩ pull-up to 3.3 V and go to SCL, SDA and /INT of the charger. The grounds are joined. /CE and OTG of the charger are tied to ground. The charger is powered from its own USB or bench input and battery, and the board is powered by its own USB cable.</desc>
+<rect class="sch-ic" x="10" y="90" width="140" height="270" rx="3"/>
+<path class="sch-w" d="M150 140 L162 140"/>
+<text class="sch-pin" x="142" y="144" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M150 180 L162 180"/>
+<text class="sch-pin" x="142" y="184" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M150 220 L162 220"/>
+<text class="sch-pin" x="142" y="224" text-anchor="end">GPIO10</text>
+<path class="sch-w" d="M150 330 L162 330"/>
+<text class="sch-pin" x="142" y="334" text-anchor="end">GND</text>
+<path class="sch-w" d="M80 78 L80 90"/>
+<text class="sch-pin" x="80" y="106" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="80" y="266" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="80" y="282" text-anchor="middle">dev board</text>
+<text class="sch-net" x="10" y="42" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M80 78 L80 50 L360 50"/>
+<circle class="sch-dot" cx="240" cy="50" r="3"/>
+<path class="sch-w" d="M240 50 L240 60 L234 62.5 L246 67.5 L234 72.5 L246 77.5 L234 82.5 L246 87.5 L240 90 L240 100"/>
+<path class="sch-w" d="M240 100 L240 180"/>
+<circle class="sch-dot" cx="240" cy="180" r="3"/>
+<text class="sch-ref" x="249" y="80" text-anchor="start">R1</text>
+<circle class="sch-dot" cx="300" cy="50" r="3"/>
+<path class="sch-w" d="M300 50 L300 60 L294 62.5 L306 67.5 L294 72.5 L306 77.5 L294 82.5 L306 87.5 L300 90 L300 100"/>
+<path class="sch-w" d="M300 100 L300 140"/>
+<circle class="sch-dot" cx="300" cy="140" r="3"/>
+<text class="sch-ref" x="309" y="80" text-anchor="start">R2</text>
+<path class="sch-w" d="M360 50 L360 60 L354 62.5 L366 67.5 L354 72.5 L366 77.5 L354 82.5 L366 87.5 L360 90 L360 100"/>
+<path class="sch-w" d="M360 100 L360 220"/>
+<circle class="sch-dot" cx="360" cy="220" r="3"/>
+<text class="sch-ref" x="369" y="80" text-anchor="start">R3</text>
+<rect class="sch-ic" x="520" y="100" width="150" height="260" rx="3"/>
+<path class="sch-w" d="M508 140 L520 140"/>
+<text class="sch-pin" x="528" y="144" text-anchor="start">SCL (F5)</text>
+<path class="sch-w" d="M508 180 L520 180"/>
+<text class="sch-pin" x="528" y="184" text-anchor="start">SDA (E4)</text>
+<path class="sch-w" d="M508 220 L520 220"/>
+<text class="sch-pin" x="528" y="224" text-anchor="start">/INT (F4)</text>
+<path class="sch-w" d="M508 260 L520 260"/>
+<text class="sch-pin" x="528" y="264" text-anchor="start">/CE (E3)</text>
+<path class="sch-w" d="M508 290 L520 290"/>
+<text class="sch-pin" x="528" y="294" text-anchor="start">OTG (E5)</text>
+<path class="sch-w" d="M508 330 L520 330"/>
+<text class="sch-pin" x="528" y="334" text-anchor="start">PGND</text>
+<text class="sch-ictitle" x="662" y="122" text-anchor="end">SY20744B</text>
+<path class="sch-w" d="M162 140 L235 140 A5 5 0 0 1 245 140 L355 140 A5 5 0 0 1 365 140 L508 140"/>
+<path class="sch-w" d="M162 180 L355 180 A5 5 0 0 1 365 180 L508 180"/>
+<path class="sch-w" d="M162 220 L508 220"/>
+<path class="sch-w" d="M508 260 L440 260 L440 330"/>
+<path class="sch-w" d="M508 290 L440 290"/>
+<circle class="sch-dot" cx="440" cy="290" r="3"/>
+<circle class="sch-dot" cx="440" cy="330" r="3"/>
+<path class="sch-w" d="M162 330 L508 330"/>
+<circle class="sch-dot" cx="200" cy="330" r="3"/>
+<path class="sch-w" d="M200 330 L200 338"/>
+<path class="sch-w" d="M189 338 L211 338"/>
+<path class="sch-w" d="M193 343 L207 343"/>
+<path class="sch-w" d="M197 348 L203 348"/>
+<text class="sch-val" x="380" y="100" text-anchor="start">R1 to R3: 10 kΩ</text>
+<text class="sch-net" x="10" y="400" text-anchor="start">BUS, battery and the other charger parts are as in the application circuit.</text>
+</svg>

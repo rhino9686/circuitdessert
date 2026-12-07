@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 860 420" role="img" aria-labelledby="sy64912-wiring-t sy64912-wiring-d">
+<title id="sy64912-wiring-t">SY64912 wired to an ESP32-S3 through a PCA9306 level translator</title>
+<desc id="sy64912-wiring-d">Wiring for reading an SY64912 temperature sensor from an ESP32-S3 dev board through a PCA9306 translator. On the 3.3 volt side, GPIO9 goes to SCL2 and GPIO8 to SDA2, each with a 10 kΩ pull-up, R3 and R4, to the board's 3.3 volts. VREF2 and EN are joined, pulled to 3.3 volts through R5, 200 kΩ, with C3, 100 pF, to ground. On the 1.8 volt side, SCL1 and SDA1 go to SCL and SDA of the sensor, with 2 kΩ pull-ups R2 and R1. A separate 1.8 volt supply feeds VREF1 and the sensor's VDDIO and VDDSPD. SA and VSS of the sensor, the translator ground and the board ground are joined.</desc>
+<rect class="sch-ic" x="10" y="110" width="130" height="240" rx="3"/>
+<path class="sch-w" d="M140 170 L152 170"/>
+<text class="sch-pin" x="132" y="174" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M140 220 L152 220"/>
+<text class="sch-pin" x="132" y="224" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M140 320 L152 320"/>
+<text class="sch-pin" x="132" y="324" text-anchor="end">GND</text>
+<path class="sch-w" d="M75 98 L75 110"/>
+<text class="sch-pin" x="75" y="126" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="75" y="272" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="75" y="288" text-anchor="middle">dev board</text>
+<rect class="sch-ic" x="360" y="110" width="130" height="240" rx="3"/>
+<path class="sch-w" d="M348 170 L360 170"/>
+<text class="sch-pin" x="368" y="174" text-anchor="start">SCL2 (6)</text>
+<path class="sch-w" d="M348 220 L360 220"/>
+<text class="sch-pin" x="368" y="224" text-anchor="start">SDA2 (5)</text>
+<path class="sch-w" d="M348 265 L360 265"/>
+<text class="sch-pin" x="368" y="269" text-anchor="start">VREF2 (7)</text>
+<path class="sch-w" d="M348 295 L360 295"/>
+<text class="sch-pin" x="368" y="299" text-anchor="start">EN (8)</text>
+<path class="sch-w" d="M490 170 L502 170"/>
+<text class="sch-pin" x="482" y="174" text-anchor="end">SCL1 (3)</text>
+<path class="sch-w" d="M490 220 L502 220"/>
+<text class="sch-pin" x="482" y="224" text-anchor="end">SDA1 (4)</text>
+<path class="sch-w" d="M490 265 L502 265"/>
+<text class="sch-pin" x="482" y="269" text-anchor="end">VREF1 (2)</text>
+<path class="sch-w" d="M425 350 L425 362"/>
+<text class="sch-pin" x="425" y="342" text-anchor="middle">GND (1)</text>
+<text class="sch-ictitle" x="425" y="134" text-anchor="middle">PCA9306</text>
+<rect class="sch-ic" x="690" y="110" width="130" height="240" rx="3"/>
+<path class="sch-w" d="M678 170 L690 170"/>
+<text class="sch-pin" x="698" y="174" text-anchor="start">SCL (A1)</text>
+<path class="sch-w" d="M678 220 L690 220"/>
+<text class="sch-pin" x="698" y="224" text-anchor="start">SDA (B1)</text>
+<path class="sch-w" d="M678 265 L690 265"/>
+<text class="sch-pin" x="698" y="269" text-anchor="start">VDDIO (A2)</text>
+<path class="sch-w" d="M678 295 L690 295"/>
+<text class="sch-pin" x="698" y="299" text-anchor="start">VDDSPD (C2)</text>
+<path class="sch-w" d="M678 320 L690 320"/>
+<text class="sch-pin" x="698" y="324" text-anchor="start">VSS, SA</text>
+<text class="sch-ictitle" x="755" y="134" text-anchor="middle">SY64912</text>
+<text class="sch-net" x="10" y="42" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M75 98 L75 50 L310 50"/>
+<circle class="sch-dot" cx="200" cy="50" r="3"/>
+<path class="sch-w" d="M200 50 L200 60 L194 62.5 L206 67.5 L194 72.5 L206 77.5 L194 82.5 L206 87.5 L200 90 L200 100"/>
+<path class="sch-w" d="M200 100 L200 170"/>
+<circle class="sch-dot" cx="200" cy="170" r="3"/>
+<text class="sch-ref" x="216" y="70" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="216" y="83" text-anchor="start">10 kΩ</text>
+<circle class="sch-dot" cx="255" cy="50" r="3"/>
+<path class="sch-w" d="M255 50 L255 60 L249 62.5 L261 67.5 L249 72.5 L261 77.5 L249 82.5 L261 87.5 L255 90 L255 100"/>
+<path class="sch-w" d="M255 100 L255 220"/>
+<circle class="sch-dot" cx="255" cy="220" r="3"/>
+<text class="sch-ref" x="271" y="70" text-anchor="start">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="271" y="83" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M310 50 L310 60 L304 62.5 L316 67.5 L304 72.5 L316 77.5 L304 82.5 L316 87.5 L310 90 L310 100"/>
+<path class="sch-w" d="M310 100 L310 265"/>
+<circle class="sch-dot" cx="310" cy="265" r="3"/>
+<text class="sch-ref" x="326" y="70" text-anchor="start">R<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<text class="sch-val" x="326" y="83" text-anchor="start">200 kΩ</text>
+<path class="sch-w" d="M152 170 L250 170 A5 5 0 0 1 260 170 L305 170 A5 5 0 0 1 315 170 L348 170"/>
+<path class="sch-w" d="M152 220 L305 220 A5 5 0 0 1 315 220 L348 220"/>
+<path class="sch-w" d="M310 265 L348 265"/>
+<path class="sch-w" d="M310 265 L310 295 L348 295"/>
+<circle class="sch-dot" cx="310" cy="295" r="3"/>
+<path class="sch-w" d="M310 295 L280 295"/>
+<path class="sch-w" d="M280 295 L280 311"/>
+<path class="sch-w" d="M280 335 L280 319"/>
+<path class="sch-w" d="M269 311 L291 311"/>
+<path class="sch-w" d="M269 319 L291 319"/>
+<path class="sch-w" d="M280 335 L280 343"/>
+<path class="sch-w" d="M269 343 L291 343"/>
+<path class="sch-w" d="M273 348 L287 348"/>
+<path class="sch-w" d="M277 353 L283 353"/>
+<text class="sch-ref" x="264" y="313" text-anchor="end">C<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="264" y="326" text-anchor="end">100 pF</text>
+<text class="sch-net" x="530" y="42" text-anchor="start">1.8 V (own supply)</text>
+<path class="sch-w" d="M530 50 L650 50 L650 295"/>
+<circle class="sch-dot" cx="650" cy="265" r="3"/>
+<circle class="sch-dot" cx="540" cy="50" r="3"/>
+<path class="sch-w" d="M540 50 L540 60 L534 62.5 L546 67.5 L534 72.5 L546 77.5 L534 82.5 L546 87.5 L540 90 L540 100"/>
+<path class="sch-w" d="M540 100 L540 170"/>
+<circle class="sch-dot" cx="540" cy="170" r="3"/>
+<text class="sch-ref" x="556" y="70" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="556" y="83" text-anchor="start">2 kΩ</text>
+<circle class="sch-dot" cx="595" cy="50" r="3"/>
+<path class="sch-w" d="M595 50 L595 60 L589 62.5 L601 67.5 L589 72.5 L601 77.5 L589 82.5 L601 87.5 L595 90 L595 100"/>
+<path class="sch-w" d="M595 100 L595 220"/>
+<circle class="sch-dot" cx="595" cy="220" r="3"/>
+<text class="sch-ref" x="611" y="70" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="611" y="83" text-anchor="start">2 kΩ</text>
+<path class="sch-w" d="M502 170 L590 170 A5 5 0 0 1 600 170 L645 170 A5 5 0 0 1 655 170 L678 170"/>
+<path class="sch-w" d="M502 220 L645 220 A5 5 0 0 1 655 220 L678 220"/>
+<path class="sch-w" d="M502 265 L678 265"/>
+<path class="sch-w" d="M650 295 L678 295"/>
+<path class="sch-w" d="M678 320 L665 320 L665 345"/>
+<path class="sch-w" d="M665 345 L665 353"/>
+<path class="sch-w" d="M654 353 L676 353"/>
+<path class="sch-w" d="M658 358 L672 358"/>
+<path class="sch-w" d="M662 363 L668 363"/>
+<path class="sch-w" d="M425 362 L425 370"/>
+<path class="sch-w" d="M414 370 L436 370"/>
+<path class="sch-w" d="M418 375 L432 375"/>
+<path class="sch-w" d="M422 380 L428 380"/>
+<path class="sch-w" d="M152 320 L180 320"/>
+<path class="sch-w" d="M180 320 L180 328"/>
+<path class="sch-w" d="M169 328 L191 328"/>
+<path class="sch-w" d="M173 333 L187 333"/>
+<path class="sch-w" d="M177 338 L183 338"/>
+<text class="sch-net" x="10" y="410" text-anchor="start">The sensor's 100 nF capacitors on VDDIO and VDDSPD are as in the application circuit.</text>
+</svg>

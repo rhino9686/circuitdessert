@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 760 380" role="img" aria-labelledby="sy24621-w-t sy24621-w-d">
+<title id="sy24621-w-t">SY24621 gauge board wired to an ESP32-S3 over I2C</title>
+<desc id="sy24621-w-d">Wiring for talking to an SY24621 gauge circuit from an ESP32-S3 dev board. ESP32-S3 GPIO9 (SCL) and GPIO8 (SDA) each have a 4.7 kΩ pull-up to 3.3 V and go to the gauge circuit's SCL and SDA terminals, behind which two 100 Ω resistors in series lead to the SCL and SDA pins. The ESP32-S3's ground goes to PACK(−), the load side of the sense resistor, and not to the VSS pin or the cell's negative terminal. The gauge is powered by the cell through its own BAT pin, so the board's 3V3 feeds only the two pull-ups.</desc>
+<rect class="sch-ic" x="10" y="90" width="120" height="230" rx="3"/>
+<path class="sch-w" d="M130 150 L142 150"/>
+<text class="sch-pin" x="122" y="154" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M130 190 L142 190"/>
+<text class="sch-pin" x="122" y="194" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M130 300 L142 300"/>
+<text class="sch-pin" x="122" y="304" text-anchor="end">GND</text>
+<path class="sch-w" d="M70 78 L70 90"/>
+<text class="sch-pin" x="70" y="106" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="70" y="238" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="70" y="254" text-anchor="middle">dev board</text>
+<text class="sch-net" x="10" y="42" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M70 78 L70 50 L260 50"/>
+<circle class="sch-dot" cx="200" cy="50" r="3"/>
+<path class="sch-w" d="M200 50 L200 65 L194 67.5 L206 72.5 L194 77.5 L206 82.5 L194 87.5 L206 92.5 L200 95 L200 110"/>
+<path class="sch-w" d="M200 110 L200 190"/>
+<text class="sch-ref" x="184" y="78" text-anchor="end">R<tspan class="sch-sub" dy="2.5">9</tspan></text>
+<text class="sch-val" x="184" y="91" text-anchor="end">4.7 kΩ</text>
+<path class="sch-w" d="M260 50 L260 65 L254 67.5 L266 72.5 L254 77.5 L266 82.5 L254 87.5 L266 92.5 L260 95 L260 110"/>
+<path class="sch-w" d="M260 110 L260 150"/>
+<text class="sch-ref" x="276" y="78" text-anchor="start">R<tspan class="sch-sub" dy="2.5">8</tspan></text>
+<text class="sch-val" x="276" y="91" text-anchor="start">4.7 kΩ</text>
+<rect class="sch-ic" x="520" y="110" width="130" height="160" rx="3"/>
+<path class="sch-w" d="M508 150 L520 150"/>
+<text class="sch-pin" x="528" y="154" text-anchor="start">SCL</text>
+<path class="sch-w" d="M508 190 L520 190"/>
+<text class="sch-pin" x="528" y="194" text-anchor="start">SDA</text>
+<path class="sch-w" d="M508 244 L520 244"/>
+<text class="sch-pin" x="528" y="248" text-anchor="start">VSS</text>
+<text class="sch-ictitle" x="599" y="218" text-anchor="middle">SY24621</text>
+<text class="sch-val" x="599" y="232" text-anchor="middle">on the cell</text>
+<path class="sch-w" d="M142 150 L195 150 A5 5 0 0 1 205 150 L400 150"/>
+<circle class="sch-dot" cx="260" cy="150" r="3"/>
+<path class="sch-w" d="M400 150 L420 150 L422.5 144 L427.5 156 L432.5 144 L437.5 156 L442.5 144 L447.5 156 L450 150 L470 150"/>
+<path class="sch-w" d="M470 150 L508 150"/>
+<path class="sch-w" d="M142 190 L400 190"/>
+<circle class="sch-dot" cx="200" cy="190" r="3"/>
+<path class="sch-w" d="M400 190 L420 190 L422.5 184 L427.5 196 L432.5 184 L437.5 196 L442.5 184 L447.5 196 L450 190 L470 190"/>
+<path class="sch-w" d="M470 190 L508 190"/>
+<text class="sch-val" x="435" y="136" text-anchor="middle">2 × 100 Ω</text>
+<text class="sch-val" x="435" y="214" text-anchor="middle">2 × 100 Ω</text>
+<path class="sch-w" d="M508 244 L490 244 L490 300"/>
+<path class="sch-w" d="M142 300 L330 300"/>
+<path class="sch-w" d="M330 300 L360 300 L362.5 294 L367.5 306 L372.5 294 L377.5 306 L382.5 294 L387.5 306 L390 300 L420 300"/>
+<path class="sch-w" d="M420 300 L690 300"/>
+<circle class="sch-dot" cx="490" cy="300" r="3"/>
+<text class="sch-val" x="375" y="326" text-anchor="middle">R1: sense, 1 to 10 mΩ</text>
+<circle class="sch-dot" cx="220" cy="300" r="3"/>
+<path class="sch-w" d="M220 300 L220 308"/>
+<path class="sch-w" d="M209 308 L231 308"/>
+<path class="sch-w" d="M213 313 L227 313"/>
+<path class="sch-w" d="M217 318 L223 318"/>
+<text class="sch-net" x="180" y="350" text-anchor="middle">PACK(−): ESP32 ground here</text>
+<text class="sch-net" x="560" y="322" text-anchor="middle">cell − (VSS)</text>
+<path class="sch-flag" d="M690 300 L698 292 L736 292 L736 308 L698 308 Z"/>
+<text class="sch-net" x="717" y="304" text-anchor="middle">cell −</text>
+<text class="sch-net" x="10" y="380" text-anchor="start">Zener clamps and the other gauge parts are as in the application circuit.</text>
+</svg>

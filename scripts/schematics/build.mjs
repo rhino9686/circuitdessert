@@ -104,6 +104,9 @@ import { boostBypass } from './designs-sy20489c.mjs';
 import { smallLoadSwitch } from './designs-sy208xx.mjs';
 import { fixedBuck } from './designs-sy20111.mjs';
 import { modeSelectBuck } from './designs-sy20213b.mjs';
+import { sy64912Application, esp32s3I2cWiringSy64912 } from './designs-sy64912.mjs';
+import { gaugeApplication, esp32s3I2cWiringGauge } from './designs-sy-gauge-1s.mjs';
+import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744b.mjs';
 
 const out = (name) => fileURLToPath(new URL(`../../src/assets/recipes/${name}`, import.meta.url));
 
@@ -541,6 +544,16 @@ const designs = {
     cin1: '47 µF', cin2: '10 µF', couts: ['10 µF'], cff: '22 pF', l: '0.47 µH', rh: '100 kΩ', rl: '33.2 kΩ', renh: '10 kΩ', renl: '1 MΩ',
   }),
   'sy20213b-schematic.svg': modeSelectBuck({ id: 'sy20213b' }),
+  'sy64912-schematic.svg': sy64912Application({ id: 'sy64912' }),
+  'sy64912-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy64912({ id: 'sy64912-wiring' }),
+  'sy24621-csp-schematic.svg': gaugeApplication({ id: 'sy24621-csp', part: 'SY24621', pkg: 'csp', figure: 1, ntc: '103-AT', clamp: 'VSS' }),
+  'sy24621-dfn-schematic.svg': gaugeApplication({ id: 'sy24621-dfn', part: 'SY24621', pkg: 'dfn', figure: 2, ntc: '103-AT', clamp: 'VSS', gpio1Pullup: false }),
+  'sy24621-esp32s3-i2c-wiring.svg': esp32s3I2cWiringGauge({ id: 'sy24621-w', part: 'SY24621' }),
+  'sy62510-csp-schematic.svg': gaugeApplication({ id: 'sy62510-csp', part: 'SY62510', pkg: 'csp', figure: 1, ntc: 'NTC', clamp: 'PACK−' }),
+  'sy62510-dfn-schematic.svg': gaugeApplication({ id: 'sy62510-dfn', part: 'SY62510', pkg: 'dfn', figure: 2, ntc: 'NTC', clamp: 'PACK−', gpio1Pullup: true }),
+  'sy62510-esp32s3-i2c-wiring.svg': esp32s3I2cWiringGauge({ id: 'sy62510-w', part: 'SY62510' }),
+  'sy20744b-schematic.svg': sy20744bApplication({ id: 'sy20744b' }),
+  'sy20744b-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy20744b({ id: 'sy20744b-w' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
