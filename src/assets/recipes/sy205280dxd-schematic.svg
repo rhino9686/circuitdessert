@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 720 530" role="img" aria-labelledby="sy205280dxd-t sy205280dxd-d">
+<title id="sy205280dxd-t">SY205280DXD on the SuperSpeed lines of a USB Type-C receptacle</title>
+<desc id="sy205280dxd-d">Application circuit of the SY205280DXD TVS, redrawn from Figure 4 on page 6 of the datasheet. Eight parts, D1 to D8, protect the eight SuperSpeed contacts of a USB Type-C receptacle. Each part connects one line to ground: A2 SSTXp1, A3 SSTXn1, A10 SSRXn2, A11 SSRXp2 on the A side and B11 SSRXp1, B10 SSRXn1, B3 SSTXn2, B2 SSTXp2 on the B side. The other receptacle contacts are not drawn.</desc>
+<rect class="sch-ic" x="240" y="30" width="240" height="480" rx="3"/>
+<path class="sch-w" d="M228 60 L240 60"/>
+<text class="sch-pin" x="248" y="64" text-anchor="start">A2 SSTXp1</text>
+<path class="sch-w" d="M228 170 L240 170"/>
+<text class="sch-pin" x="248" y="174" text-anchor="start">A3 SSTXn1</text>
+<path class="sch-w" d="M228 330 L240 330"/>
+<text class="sch-pin" x="248" y="334" text-anchor="start">A10 SSRXn2</text>
+<path class="sch-w" d="M228 440 L240 440"/>
+<text class="sch-pin" x="248" y="444" text-anchor="start">A11 SSRXp2</text>
+<path class="sch-w" d="M480 60 L492 60"/>
+<text class="sch-pin" x="472" y="64" text-anchor="end">B11 SSRXp1</text>
+<path class="sch-w" d="M480 170 L492 170"/>
+<text class="sch-pin" x="472" y="174" text-anchor="end">B10 SSRXn1</text>
+<path class="sch-w" d="M480 330 L492 330"/>
+<text class="sch-pin" x="472" y="334" text-anchor="end">B3 SSTXn2</text>
+<path class="sch-w" d="M480 440 L492 440"/>
+<text class="sch-pin" x="472" y="444" text-anchor="end">B2 SSTXp2</text>
+<text class="sch-ictitle" x="360" y="268" text-anchor="middle">USB Type-C</text>
+<text class="sch-val" x="360" y="284" text-anchor="middle">receptacle</text>
+<path class="sch-w" d="M40 60 L228 60"/>
+<circle class="sch-dot" cx="140" cy="60" r="3"/>
+<path class="sch-w" d="M140 60 L140 70"/>
+<path class="sch-w" d="M140 86 L140 96"/>
+<path class="sch-w" d="M132 70 L148 70 L140 86 Z"/>
+<path class="sch-w" d="M132 90 L132 86 L148 86 L148 82"/>
+<path class="sch-w" d="M140 132 L140 122"/>
+<path class="sch-w" d="M140 106 L140 96"/>
+<path class="sch-w" d="M132 122 L148 122 L140 106 Z"/>
+<path class="sch-w" d="M132 102 L132 106 L148 106 L148 110"/>
+<path class="sch-w" d="M140 132 L140 140"/>
+<path class="sch-w" d="M129 140 L151 140"/>
+<path class="sch-w" d="M133 145 L147 145"/>
+<path class="sch-w" d="M137 150 L143 150"/>
+<text class="sch-ref" x="124" y="94" text-anchor="end">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M680 60 L492 60"/>
+<circle class="sch-dot" cx="580" cy="60" r="3"/>
+<path class="sch-w" d="M580 60 L580 70"/>
+<path class="sch-w" d="M580 86 L580 96"/>
+<path class="sch-w" d="M572 70 L588 70 L580 86 Z"/>
+<path class="sch-w" d="M572 90 L572 86 L588 86 L588 82"/>
+<path class="sch-w" d="M580 132 L580 122"/>
+<path class="sch-w" d="M580 106 L580 96"/>
+<path class="sch-w" d="M572 122 L588 122 L580 106 Z"/>
+<path class="sch-w" d="M572 102 L572 106 L588 106 L588 110"/>
+<path class="sch-w" d="M580 132 L580 140"/>
+<path class="sch-w" d="M569 140 L591 140"/>
+<path class="sch-w" d="M573 145 L587 145"/>
+<path class="sch-w" d="M577 150 L583 150"/>
+<text class="sch-ref" x="596" y="94" text-anchor="start">D<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<path class="sch-w" d="M40 170 L228 170"/>
+<circle class="sch-dot" cx="140" cy="170" r="3"/>
+<path class="sch-w" d="M140 170 L140 180"/>
+<path class="sch-w" d="M140 196 L140 206"/>
+<path class="sch-w" d="M132 180 L148 180 L140 196 Z"/>
+<path class="sch-w" d="M132 200 L132 196 L148 196 L148 192"/>
+<path class="sch-w" d="M140 242 L140 232"/>
+<path class="sch-w" d="M140 216 L140 206"/>
+<path class="sch-w" d="M132 232 L148 232 L140 216 Z"/>
+<path class="sch-w" d="M132 212 L132 216 L148 216 L148 220"/>
+<path class="sch-w" d="M140 242 L140 250"/>
+<path class="sch-w" d="M129 250 L151 250"/>
+<path class="sch-w" d="M133 255 L147 255"/>
+<path class="sch-w" d="M137 260 L143 260"/>
+<text class="sch-ref" x="124" y="204" text-anchor="end">D<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<path class="sch-w" d="M680 170 L492 170"/>
+<circle class="sch-dot" cx="580" cy="170" r="3"/>
+<path class="sch-w" d="M580 170 L580 180"/>
+<path class="sch-w" d="M580 196 L580 206"/>
+<path class="sch-w" d="M572 180 L588 180 L580 196 Z"/>
+<path class="sch-w" d="M572 200 L572 196 L588 196 L588 192"/>
+<path class="sch-w" d="M580 242 L580 232"/>
+<path class="sch-w" d="M580 216 L580 206"/>
+<path class="sch-w" d="M572 232 L588 232 L580 216 Z"/>
+<path class="sch-w" d="M572 212 L572 216 L588 216 L588 220"/>
+<path class="sch-w" d="M580 242 L580 250"/>
+<path class="sch-w" d="M569 250 L591 250"/>
+<path class="sch-w" d="M573 255 L587 255"/>
+<path class="sch-w" d="M577 260 L583 260"/>
+<text class="sch-ref" x="596" y="204" text-anchor="start">D<tspan class="sch-sub" dy="2.5">6</tspan></text>
+<path class="sch-w" d="M40 330 L228 330"/>
+<circle class="sch-dot" cx="140" cy="330" r="3"/>
+<path class="sch-w" d="M140 330 L140 340"/>
+<path class="sch-w" d="M140 356 L140 366"/>
+<path class="sch-w" d="M132 340 L148 340 L140 356 Z"/>
+<path class="sch-w" d="M132 360 L132 356 L148 356 L148 352"/>
+<path class="sch-w" d="M140 402 L140 392"/>
+<path class="sch-w" d="M140 376 L140 366"/>
+<path class="sch-w" d="M132 392 L148 392 L140 376 Z"/>
+<path class="sch-w" d="M132 372 L132 376 L148 376 L148 380"/>
+<path class="sch-w" d="M140 402 L140 410"/>
+<path class="sch-w" d="M129 410 L151 410"/>
+<path class="sch-w" d="M133 415 L147 415"/>
+<path class="sch-w" d="M137 420 L143 420"/>
+<text class="sch-ref" x="124" y="364" text-anchor="end">D<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-w" d="M680 330 L492 330"/>
+<circle class="sch-dot" cx="580" cy="330" r="3"/>
+<path class="sch-w" d="M580 330 L580 340"/>
+<path class="sch-w" d="M580 356 L580 366"/>
+<path class="sch-w" d="M572 340 L588 340 L580 356 Z"/>
+<path class="sch-w" d="M572 360 L572 356 L588 356 L588 352"/>
+<path class="sch-w" d="M580 402 L580 392"/>
+<path class="sch-w" d="M580 376 L580 366"/>
+<path class="sch-w" d="M572 392 L588 392 L580 376 Z"/>
+<path class="sch-w" d="M572 372 L572 376 L588 376 L588 380"/>
+<path class="sch-w" d="M580 402 L580 410"/>
+<path class="sch-w" d="M569 410 L591 410"/>
+<path class="sch-w" d="M573 415 L587 415"/>
+<path class="sch-w" d="M577 420 L583 420"/>
+<text class="sch-ref" x="596" y="364" text-anchor="start">D<tspan class="sch-sub" dy="2.5">7</tspan></text>
+<path class="sch-w" d="M40 440 L228 440"/>
+<circle class="sch-dot" cx="140" cy="440" r="3"/>
+<path class="sch-w" d="M140 440 L140 450"/>
+<path class="sch-w" d="M140 466 L140 476"/>
+<path class="sch-w" d="M132 450 L148 450 L140 466 Z"/>
+<path class="sch-w" d="M132 470 L132 466 L148 466 L148 462"/>
+<path class="sch-w" d="M140 512 L140 502"/>
+<path class="sch-w" d="M140 486 L140 476"/>
+<path class="sch-w" d="M132 502 L148 502 L140 486 Z"/>
+<path class="sch-w" d="M132 482 L132 486 L148 486 L148 490"/>
+<path class="sch-w" d="M140 512 L140 520"/>
+<path class="sch-w" d="M129 520 L151 520"/>
+<path class="sch-w" d="M133 525 L147 525"/>
+<path class="sch-w" d="M137 530 L143 530"/>
+<text class="sch-ref" x="124" y="474" text-anchor="end">D<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<path class="sch-w" d="M680 440 L492 440"/>
+<circle class="sch-dot" cx="580" cy="440" r="3"/>
+<path class="sch-w" d="M580 440 L580 450"/>
+<path class="sch-w" d="M580 466 L580 476"/>
+<path class="sch-w" d="M572 450 L588 450 L580 466 Z"/>
+<path class="sch-w" d="M572 470 L572 466 L588 466 L588 462"/>
+<path class="sch-w" d="M580 512 L580 502"/>
+<path class="sch-w" d="M580 486 L580 476"/>
+<path class="sch-w" d="M572 502 L588 502 L580 486 Z"/>
+<path class="sch-w" d="M572 482 L572 486 L588 486 L588 490"/>
+<path class="sch-w" d="M580 512 L580 520"/>
+<path class="sch-w" d="M569 520 L591 520"/>
+<path class="sch-w" d="M573 525 L587 525"/>
+<path class="sch-w" d="M577 530 L583 530"/>
+<text class="sch-ref" x="596" y="474" text-anchor="start">D<tspan class="sch-sub" dy="2.5">8</tspan></text>
+<text class="sch-val" x="360" y="530" text-anchor="middle">D1 to D8: SY205280DXD</text>
+</svg>

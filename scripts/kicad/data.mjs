@@ -2175,7 +2175,28 @@ export const PACKAGES = {
       { num: '6', rect: [1.0, 0, 2.2, 0.3], lab: 'r' },
     ],
     courtyardMargin: 0.25,
-    illustration: { scale: 90, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.3 wide at 0.5 pitch', '0.8 long (pins 1–3), 1.2 long (pins 4–6)', 'extent 2.2 × 1.3'] },
+    // The SQ28003A drawing (Rev.1.0, page 15) has the same pads but a taller body, 0.80-0.90, so the height line names it.
+    illustration: { scale: 90, heightText: 'height 0.45–0.65 (SQ28003A 0.80–0.90)', noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.3 wide at 0.5 pitch', '0.8 long (pins 1–3), 1.2 long (pins 4–6)', 'extent 2.2 × 1.3'] },
+  },
+  'dfn0p6x0p3-2': {
+    layout: 'pads',
+    name: 'DFN0.6×0.3-2',
+    file: 'DFN-2_0.6x0.3mm',
+    descr: 'DFN0.6x0.3-2 (Silergy), two-terminal TVS package, 0.6 x 0.3 mm body; land pattern from the SY205280DXD datasheet (Rev.1.0, page 7, recommended PCB layout)',
+    tags: 'DFN0.6x0.3-2 DFN-2 0201 SY205280DXD SYT22U05DXD',
+    source: { part: 'SY205280DXD', revision: 'Rev.1.0', page: 7 },
+    extent: { width: 0.65, height: 0.3 },
+    // Package outline, page 7. Ranges as printed (the SYT22U05DXD drawing prints 0.25-0.37 for the short side); the body is centred on the land pattern (ours).
+    body: { width: { min: 0.55, max: 0.65 }, length: { min: 0.25, max: 0.35 }, height: { min: 0.27, max: 0.35 } },
+    // Recommended PCB layout, page 7: two pads 0.25 wide x 0.30 high with a 0.15 gap.
+    pads: [
+      { num: '1', rect: [0, 0, 0.25, 0.3], lab: 'l' },
+      { num: '2', rect: [0.4, 0, 0.65, 0.3], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    fabChamfer: 0.1, // ours: the default would be longer than the body is wide
+    silkDot: { x: -0.5, y: 0, r: 0.05, width: 0.1 }, // ours: beside pad 1, because a corner dot would touch the pad
+    illustration: { scale: 260, dotInset: 0.07, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.25 × 0.30', '0.15 gap'] },
   },
   'dfn1p5x1p5-6-sy20111': {
     layout: 'pads',
@@ -6158,6 +6179,58 @@ export const SYMBOLS = {
       { number: '2', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
       { number: '3', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
       { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin tables (SQ28003A Rev.1.0 and SY26023 Rev. 1.0A, page 2). The two have the same pinout. Layout and pin types are ours.
+  SQ28003A: {
+    package: 'dfn1p5x1p5-6',
+    description: '3 A synchronous buck converter, 2.5-5.5 V input, 0.6 V reference, 2.2 MHz, 21 uA quiescent current, enable and power good, DFN1.5x1.5-6',
+    keywords: 'buck converter dc-dc synchronous 3A power good SQ28003ADQD',
+    datasheet: 'https://www.silergy.com/productsview/SQ28003ADQD',
+    pins: [
+      { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  SY26023: {
+    package: 'dfn1p5x1p5-6',
+    description: '3 A synchronous buck converter, 2.5-5.5 V input, 0.6 V reference, 2.2 MHz, 21 uA quiescent current, enable and power good, DFN1.5x1.5-6. Silergy lists it as SY26023DQD (SY80003DQD)',
+    keywords: 'buck converter dc-dc synchronous 3A power good SY26023DQD SY80003DQD',
+    datasheet: 'https://www.silergy.com/productsview/SY26023DQD',
+    pins: [
+      { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers from the pin tables (page 2). The SY205280DXD table calls both pins IO; IO1 and IO2 are the names on its circuit diagram (page 1).
+  SY205280DXD: {
+    package: 'dfn0p6x0p3-2',
+    description: 'Bi-directional ultra-low capacitance TVS for one high-speed data line, 1 V working voltage, 0.14 pF, IEC 61000-4-2 +/-12 kV air, +/-10 kV contact, DFN0.6x0.3-2',
+    keywords: 'tvs esd protection usb4 thunderbolt low capacitance bidirectional',
+    datasheet: 'https://www.silergy.com/productsview/SY205280DXD',
+    ref: 'D',
+    pins: [
+      { number: '1', name: 'IO1', type: 'passive', side: 'left', pos: 0 },
+      { number: '2', name: 'IO2', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  SYT22U05DXD: {
+    package: 'dfn0p6x0p3-2',
+    description: 'Uni-directional low capacitance TVS for one data line, 5 V working voltage, 0.5 pF, IEC 61000-4-2 +/-15 kV, DFN0.6x0.3-2',
+    keywords: 'tvs esd protection usb hdmi low capacitance unidirectional',
+    datasheet: 'https://www.silergy.com/list/ESD+Protection',
+    ref: 'D',
+    pins: [
+      { number: '1', name: 'IO', type: 'passive', side: 'left', pos: 0 },
+      { number: '2', name: 'GND', type: 'passive', side: 'right', pos: 0 },
     ],
   },
   // Pin numbers and names from the pin table (Rev. 1.0, page 2), which calls pin 3 VIN (the application figure calls it IN). Layout and pin types are ours.

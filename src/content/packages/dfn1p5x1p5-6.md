@@ -12,7 +12,7 @@ dimensions:
 - label: Body
   value: "1.40–1.60 mm square"
 - label: Height
-  value: "0.45–0.65 mm; contact standoff 0–0.05 mm"
+  value: "0.45–0.65 mm (SY80053B and SY26023 drawings), 0.80–0.90 mm (SQ28003A drawing); contact standoff 0–0.05 mm"
 - label: Contacts on pins 1–3
   value: "0.35–0.45 mm long, 0.20–0.30 mm wide"
 - label: Contacts on pins 4–6
@@ -27,14 +27,14 @@ source:
   revision: "Rev.1.0A"
   page: 15
   datasheet: https://www.silergy.com/productsview/SY80053BDQD
-checked_against: [SY80053B]
+checked_against: [SY80053B, SQ28003A, SY26023 (SY80003)]
 opened_in_kicad: false
 draft: true
 ---
 
 ## How the footprint was made
 
-The package outline and the recommended PCB layout are both on PDF page 15 of the SY80053B datasheet (Rev.1.0A). The layout prints every number the pads need. The drawing marks it "only for reference".
+The package outline and the recommended PCB layout are both on PDF page 15 of the SY80053B datasheet (Rev.1.0A). The layout prints every number the pads need. The drawing marks it "only for reference". The SQ28003A (page 15) and SY26023 (page 11) datasheets give the same land pattern.
 
 Everything else is ours: the body centred on the land pattern, the 0.25 mm courtyard, the pad corner radius, the silkscreen pin 1 dot and the fab outline. Mask and paste are KiCad's defaults.
 
@@ -44,6 +44,7 @@ Pin 1 is at the top left, as in the datasheet's top view: pins 1 to 3 run down t
 
 ## Things to watch
 
+- **Height depends on the part.** The SQ28003A drawing gives 0.80–0.90 mm, the other two 0.45–0.65 mm. The footprint is the same.
 - **The package is lopsided.** The contacts on pins 4 to 6 are about twice as long as those on pins 1 to 3, and so are their pads. A part rotated by 180° will not fit.
 - **Don't use this for other DFN1.5×1.5-6 parts without checking.** The [SY20111x](site:parts/silergy/sy20111x/) is the same nominal size with equal contacts on both sides, and has its own footprint.
 - **Narrow gap.** 0.2 mm between the two pad columns and between neighbouring pads.

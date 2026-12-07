@@ -13,7 +13,7 @@
 <circle class="pk-dot" cx="120" cy="86.5" r="7"/>
 <text class="pk-n" x="134.4" y="91.5">pin 1</text>
 <text class="pk-n" x="165" y="239" text-anchor="middle">body 1.40–1.60 × 1.40–1.60</text>
-<text class="pk-n" x="165" y="257" text-anchor="middle">height 0.45–0.65</text>
+<text class="pk-n" x="165" y="257" text-anchor="middle">height 0.45–0.65 (SQ28003A 0.80–0.90)</text>
 <text class="pk-n" x="165" y="275" text-anchor="middle">contacts not drawn (see the footprint)</text>
 <text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
 <rect class="pk-out" x="372.5" y="64" width="135" height="135" rx="4"/>

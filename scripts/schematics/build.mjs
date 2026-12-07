@@ -104,6 +104,7 @@ import { boostBypass } from './designs-sy20489c.mjs';
 import { smallLoadSwitch } from './designs-sy208xx.mjs';
 import { fixedBuck } from './designs-sy20111.mjs';
 import { modeSelectBuck } from './designs-sy20213b.mjs';
+import { usbcSuperSpeed, singleLine } from './designs-silergy-tvs.mjs';
 import { sy64912Application, esp32s3I2cWiringSy64912 } from './designs-sy64912.mjs';
 import { gaugeApplication, esp32s3I2cWiringGauge } from './designs-sy-gauge-1s.mjs';
 import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744b.mjs';
@@ -544,6 +545,16 @@ const designs = {
     cin1: '47 µF', cin2: '10 µF', couts: ['10 µF'], cff: '22 pF', l: '0.47 µH', rh: '100 kΩ', rl: '33.2 kΩ', renh: '10 kΩ', renl: '1 MΩ',
   }),
   'sy20213b-schematic.svg': modeSelectBuck({ id: 'sy20213b' }),
+  'sq28003a-schematic.svg': compactBuck({
+    id: 'sq28003a', part: 'SQ28003A', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ',
+    cin1: '47 µF', cin2: '10 µF', couts: ['22 µF'], cff: '220 pF', l: '0.47 µH', rh: '100 kΩ', rl: '49.9 kΩ', renh: '10 kΩ', renl: '1 MΩ',
+  }),
+  'sy26023-schematic.svg': compactBuck({
+    id: 'sy26023', part: 'SY26023', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ', enPort: 'EN',
+    cin1: null, cin2: '4.7 µF', couts: ['22 µF'], cff: '120 pF', l: '0.47 µH', rh: '200 kΩ', rl: '100 kΩ',
+  }),
+  'sy205280dxd-schematic.svg': usbcSuperSpeed({ id: 'sy205280dxd' }),
+  'syt22u05dxd-schematic.svg': singleLine({ id: 'syt22u05dxd' }),
   'sy64912-schematic.svg': sy64912Application({ id: 'sy64912' }),
   'sy64912-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy64912({ id: 'sy64912-wiring' }),
   'sy24621-csp-schematic.svg': gaugeApplication({ id: 'sy24621-csp', part: 'SY24621', pkg: 'csp', figure: 1, ntc: '103-AT', clamp: 'VSS' }),

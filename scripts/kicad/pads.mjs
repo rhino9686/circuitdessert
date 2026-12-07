@@ -6,6 +6,8 @@
 // A pad is `rect: [x0, y0, x1, y1]` or `poly: [[x, y], ...]` with an `anchor: [x, y]` inside it. `stacked: true` marks a numbered pad that lies inside
 // another pad's copper (the pins the datasheet merges into one shape): it has copper and mask but no paste of its own.
 // `lab` (l, r, t or b) says on which side of the pad its number is written in the illustration.
+// For very small packages: `fabChamfer` (mm) and `silkDot` {x, y, r, width} replace the default pin 1 marks, and in `illustration`,
+// `dotInset` (mm) moves the pin 1 dot of the top view. `illustration.heightText` replaces the height line.
 const n = (v) => String(+v.toFixed(4));
 const mid = (r) => (r.min + r.max) / 2;
 const rng = (r, d = 2) => `${r.min.toFixed(d)}–${r.max.toFixed(d)}`;
@@ -34,7 +36,7 @@ export function footprintPads(pk) {
   const cx = Math.ceil((Math.max(ex, bw) + pk.courtyardMargin) * 20) / 20;
   const cy = Math.ceil((Math.max(ey, bl) + pk.courtyardMargin) * 20) / 20;
   const line = (x1, y1, x2, y2, layer, w) => `  (fp_line (start ${n(x1)} ${n(y1)}) (end ${n(x2)} ${n(y2)}) (stroke (width ${w}) (type solid)) (layer "${layer}"))`;
-  const ch = 0.5; // pin 1 chamfer on the fab outline (ours)
+  const ch = pk.fabChamfer ?? 0.5; // pin 1 chamfer on the fab outline (ours)
   const L = [];
   L.push(`(footprint "${pk.file}" (version 20221018) (generator pcbnew)`);
   L.push(`  (layer "F.Cu")`);
@@ -45,8 +47,8 @@ export function footprintPads(pk) {
   L.push(`  (fp_text value "${pk.file}" (at 0 ${n(cy + 0.7)}) (layer "F.Fab")\n    (effects (font (size 1 1) (thickness 0.15)))\n  )`);
   L.push(`  (fp_text user "\${REFERENCE}" (at 0 0) (layer "F.Fab")\n    (effects (font (size 0.5 0.5) (thickness 0.075)))\n  )`);
   // silkscreen: a dot outside the body's pin 1 corner, clear of every pad
-  const dx = -bw - 0.15, dy = -bl - 0.15;
-  L.push(`  (fp_circle (center ${n(dx)} ${n(dy)}) (end ${n(dx + 0.1)} ${n(dy)}) (stroke (width 0.2) (type solid)) (fill solid) (layer "F.SilkS"))`);
+  const dot = pk.silkDot ?? { x: -bw - 0.15, y: -bl - 0.15, r: 0.1, width: 0.2 };
+  L.push(`  (fp_circle (center ${n(dot.x)} ${n(dot.y)}) (end ${n(dot.x + dot.r)} ${n(dot.y)}) (stroke (width ${dot.width}) (type solid)) (fill solid) (layer "F.SilkS"))`);
   // fab outline with the pin 1 chamfer
   const pts = [[-bw, -bl + ch], [-bw + ch, -bl], [bw, -bl], [bw, bl], [-bw, bl]];
   pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; L.push(line(p[0], p[1], q[0], q[1], 'F.Fab', 0.1)); });
@@ -87,11 +89,12 @@ export function illustrationPads(pk) {
   // panel A: package top view (the contacts are not drawn: see the page)
   o.push(`<text class="pk-h" x="${ax}" y="24" text-anchor="middle">Package, top view</text>`);
   o.push(`<rect class="pk-body" x="${X(ax, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
-  o.push(`<circle class="pk-dot" cx="${X(ax, -bw + 0.25)}" cy="${Y(-bl + 0.25)}" r="7"/>`);
-  o.push(`<text class="pk-n" x="${X(ax, -bw + 0.25 + 0.16)}" y="${n(cy + (-bl + 0.25) * S + 5)}">pin 1</text>`);
+  const inset = pk.illustration?.dotInset ?? 0.25;
+  o.push(`<circle class="pk-dot" cx="${X(ax, -bw + inset)}" cy="${Y(-bl + inset)}" r="7"/>`);
+  o.push(`<text class="pk-n" x="${X(ax, -bw + inset + 0.16)}" y="${n(cy + (-bl + inset) * S + 5)}">pin 1</text>`);
   const ty = cy + hh * S + 40; // below the pad numbers written under the lowest pads
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty)}" text-anchor="middle">body ${rng(pk.body.width)} × ${rng(pk.body.length)}</text>`);
-  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">height ${pk.body.height.min === undefined ? `${pk.body.height.max.toFixed(2)} max` : rng(pk.body.height)}</text>`);
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">${pk.illustration?.heightText ?? `height ${pk.body.height.min === undefined ? `${pk.body.height.max.toFixed(2)} max` : rng(pk.body.height)}`}</text>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">${pk.illustration?.noteA ?? 'contacts not drawn (irregular)'}</text>`);
   // panel B: footprint
   o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">${pk.illustration?.titleB ?? 'Footprint (recommended pads)'}</text>`);
@@ -107,7 +110,7 @@ export function illustrationPads(pk) {
     const ty2 = cy + at[1] * S + (p.lab === 't' ? -gap : p.lab === 'b' ? gap + 11 : 5);
     o.push(`<text class="pk-t" x="${n(tx)}" y="${n(ty2)}" text-anchor="${at[2]}">${p.num}</text>`);
   }
-  o.push(`<circle class="pk-dot" cx="${X(bx, -bw - 0.15)}" cy="${Y(-bl - 0.15)}" r="4"/>`); // the silkscreen pin 1 dot
+  o.push(`<circle class="pk-dot" cx="${X(bx, pk.silkDot?.x ?? -bw - 0.15)}" cy="${Y(pk.silkDot?.y ?? -bl - 0.15)}" r="4"/>`); // the silkscreen pin 1 dot
   for (const [i, t] of (pk.illustration?.captionB ?? []).entries()) o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18 * i)}" text-anchor="middle">${t}</text>`);
   o.push('</svg>');
   return o.join('\n') + '\n';

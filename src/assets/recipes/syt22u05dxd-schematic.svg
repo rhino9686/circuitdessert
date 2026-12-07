@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 520 210" role="img" aria-labelledby="syt22u05dxd-t syt22u05dxd-d">
+<title id="syt22u05dxd-t">SYT22U05DXD on one data line</title>
+<desc id="syt22u05dxd-d">Application circuit of the SYT22U05DXD TVS, redrawn from Figure 2 on page 5 of the datasheet. The line to be protected runs from the connector to the protected IC. Pin 1 of the TVS, the cathode, taps the line and pin 2 goes to ground. The connector and IC labels are added.</desc>
+<path class="sch-w" d="M130 70 L390 70"/>
+<text class="sch-net" x="122" y="74" text-anchor="end">Connector</text>
+<text class="sch-net" x="398" y="74" text-anchor="start">Protected IC</text>
+<text class="sch-net" x="260" y="54" text-anchor="middle">Line to be protected</text>
+<circle class="sch-dot" cx="260" cy="70" r="3"/>
+<path class="sch-w" d="M260 170 L260 128"/>
+<path class="sch-w" d="M260 112 L260 70"/>
+<path class="sch-w" d="M252 128 L268 128 L260 112 Z"/>
+<path class="sch-w" d="M252 108 L252 112 L268 112 L268 116"/>
+<path class="sch-w" d="M260 170 L260 178"/>
+<path class="sch-w" d="M249 178 L271 178"/>
+<path class="sch-w" d="M253 183 L267 183"/>
+<path class="sch-w" d="M257 188 L263 188"/>
+<text class="sch-ref" x="276" y="118" text-anchor="start">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="276" y="131" text-anchor="start">SYT22U05DXD</text>
+<text class="sch-pin" x="252" y="88" text-anchor="end">1</text>
+<text class="sch-pin" x="252" y="162" text-anchor="end">2</text>
+</svg>

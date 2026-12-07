@@ -106,7 +106,7 @@ function symbolBlock(name, value, s, pk, numberOf) {
   const hid = `(effects (font (size 1.27 1.27)) hide)`;
   const L = [];
   L.push(`  (symbol "${name}" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)`);
-  L.push(`    (property "Reference" "U" (id 0) (at 0 ${n(hh + plen + 1.27)} 0) ${fx})`);
+  L.push(`    (property "Reference" "${s.ref ?? 'U'}" (id 0) (at 0 ${n(hh + plen + 1.27)} 0) ${fx})`);
   L.push(`    (property "Value" "${value}" (id 1) (at 0 ${n(-(hh + plen + 1.27))} 0) ${fx})`);
   L.push(`    (property "Footprint" "${pk ? `${LIB}:${pk.file}` : ''}" (id 2) (at 0 0 0) ${hid})`);
   L.push(`    (property "Datasheet" "${s.datasheet}" (id 3) (at 0 0 0) ${hid})`);
