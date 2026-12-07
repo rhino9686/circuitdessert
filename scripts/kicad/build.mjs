@@ -90,7 +90,7 @@ function footprint(pk) {
 }
 
 // ---------------------------------------------------------------- symbol
-// A symbol file holds one symbol, or one per package when `packages` (verified footprints) or `variants` (no footprint yet) is given (a part whose packages number the pins differently):
+// A symbol file holds one symbol, one per version when `versions` is given (see symbol() below), or one per package when `packages` (verified footprints) or `variants` (no footprint yet) is given (a part whose packages number the pins differently):
 // then each pin has `numbers: { <package slug>: '<pin number>' }` and the symbols are named <PART>_<package name>.
 function symbolBlock(name, value, s, pk, numberOf) {
   const plen = 2.54;
@@ -139,6 +139,10 @@ function symbol(name, s) {
     for (const [key, v] of Object.entries(s.variants ?? {})) {
       L.push(...symbolBlock(`${name}_${v.name}`, name, { ...s, fpFilter: v.fpFilter }, null, (p) => p.numbers[key]));
     }
+  } else if (s.versions) {
+    // `versions`: part numbers that share one package but number the balls differently. One symbol per version, named for it, with its own description,
+    // keywords and datasheet; each pin has `numbers: { <version>: '<pin number>' }`.
+    for (const [v, own] of Object.entries(s.versions)) L.push(...symbolBlock(v, v, { ...s, ...own }, PACKAGES[s.package], (p) => p.numbers[v]));
   } else {
     // a symbol can come before its footprint: then Footprint stays empty
     L.push(...symbolBlock(name, name, s, s.package ? PACKAGES[s.package] : null, (p) => p.number));

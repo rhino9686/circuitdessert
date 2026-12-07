@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 560 228" role="img" aria-labelledby="sy20806a-t sy20806a-d">
+<title id="sy20806a-t">SY20806A reference circuit</title>
+<desc id="sy20806a-d">Typical application of the SY20806A load switch, redrawn from the datasheet's application schematic (page 8). VIN (1.05–5.5 V) feeds the IN pin, with a 1 µF input capacitor CIN to ground. EN is the control input, driven high to turn the switch on, with a 1 MΩ resistor R1 to ground so that it does not float. OUT feeds the load at VOUT, with a 1 µF output capacitor COUT to ground. The GND pin is connected to ground.</desc>
+<rect class="sch-ic" x="240" y="70" width="110" height="110" rx="3"/>
+<path class="sch-w" d="M228 100 L240 100"/>
+<text class="sch-pin" x="248" y="104" text-anchor="start">IN</text>
+<path class="sch-w" d="M228 150 L240 150"/>
+<text class="sch-pin" x="248" y="154" text-anchor="start">EN</text>
+<path class="sch-w" d="M350 100 L362 100"/>
+<text class="sch-pin" x="342" y="104" text-anchor="end">OUT</text>
+<path class="sch-w" d="M295 180 L295 192"/>
+<text class="sch-pin" x="295" y="172" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="295" y="129" text-anchor="middle">SY20806A</text>
+<path class="sch-w" d="M295 192 L295 240"/>
+<path class="sch-w" d="M295 240 L295 248"/>
+<path class="sch-w" d="M284 248 L306 248"/>
+<path class="sch-w" d="M288 253 L302 253"/>
+<path class="sch-w" d="M292 258 L298 258"/>
+<path class="sch-flag" d="M54 100 L46 92 L8 92 L8 108 L46 108 Z"/>
+<text class="sch-net" x="27" y="104" text-anchor="middle">VIN</text>
+<text class="sch-net" x="10" y="82" text-anchor="start">1.05–5.5 V</text>
+<path class="sch-w" d="M54 100 L228 100"/>
+<circle class="sch-dot" cx="100" cy="100" r="3"/>
+<path class="sch-w" d="M100 100 L100 166"/>
+<path class="sch-w" d="M100 240 L100 174"/>
+<path class="sch-w" d="M89 166 L111 166"/>
+<path class="sch-w" d="M89 174 L111 174"/>
+<path class="sch-w" d="M100 240 L100 248"/>
+<path class="sch-w" d="M89 248 L111 248"/>
+<path class="sch-w" d="M93 253 L107 253"/>
+<path class="sch-w" d="M97 258 L103 258"/>
+<text class="sch-ref" x="116" y="178" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="116" y="191" text-anchor="start">1 µF</text>
+<path class="sch-flag" d="M160 150 L152 142 L114 142 L114 158 L152 158 Z"/>
+<text class="sch-net" x="133" y="154" text-anchor="middle">EN</text>
+<path class="sch-w" d="M160 150 L228 150"/>
+<circle class="sch-dot" cx="200" cy="150" r="3"/>
+<path class="sch-w" d="M200 150 L200 180 L194 182.5 L206 187.5 L194 192.5 L206 197.5 L194 202.5 L206 207.5 L200 210 L200 240"/>
+<path class="sch-w" d="M200 240 L200 248"/>
+<path class="sch-w" d="M189 248 L211 248"/>
+<path class="sch-w" d="M193 253 L207 253"/>
+<path class="sch-w" d="M197 258 L203 258"/>
+<text class="sch-ref" x="184" y="198" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="184" y="211" text-anchor="end">1 MΩ</text>
+<path class="sch-w" d="M362 100 L500 100"/>
+<circle class="sch-dot" cx="430" cy="100" r="3"/>
+<path class="sch-w" d="M430 100 L430 166"/>
+<path class="sch-w" d="M430 240 L430 174"/>
+<path class="sch-w" d="M419 166 L441 166"/>
+<path class="sch-w" d="M419 174 L441 174"/>
+<path class="sch-w" d="M430 240 L430 248"/>
+<path class="sch-w" d="M419 248 L441 248"/>
+<path class="sch-w" d="M423 253 L437 253"/>
+<path class="sch-w" d="M427 258 L433 258"/>
+<text class="sch-ref" x="446" y="178" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="446" y="191" text-anchor="start">1 µF</text>
+<path class="sch-flag" d="M500 100 L508 92 L546 92 L546 108 L508 108 Z"/>
+<text class="sch-net" x="527" y="104" text-anchor="middle">VOUT</text>
+</svg>

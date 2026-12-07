@@ -99,7 +99,7 @@ export function illustrationBga(pk) {
   const bd = pk.illustration?.ballDigits ?? 2; // `illustration.ballDigits: 3` prints ball diameter and height as the datasheet does when its ranges have three decimals
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">ball ⌀${rng(pk.ball, bd)}, height ${rng(pk.ballHeight, bd)}</text>`);
   // panel B: footprint
-  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (recommended land pattern)</text>`);
+  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">${pk.illustration?.titleB ?? 'Footprint (recommended land pattern)'}</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
   for (const p of pads) {
     o.push(`<circle class="pk-mask" cx="${X(bx, p.x)}" cy="${Y(p.y)}" r="${n(rm)}"/>`);

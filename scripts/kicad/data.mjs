@@ -2077,6 +2077,64 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 85, noteA: 'contacts not drawn (see the footprint)', captionB: ['wide pads 1.70 × 0.55, small pads 0.95 × 0.20', 'small pads at 0.40 pitch, extent 2.20 × 2.70', 'all dimensions printed on the drawing'] },
   },
+  // Four-ball CSPs of the Silergy load switches. Ball A1 top left, rows A-B down the page, columns 1-2 left to right (each datasheet's top view).
+  // CSP0.9x0.9-4: outline and recommended layout from the SY20814 datasheet (Rev. 1.0, page 7). Pads of 0.280 at 0.500 pitch are the datasheet's; mask (0.05 margin) and paste (0.30 square) are ours.
+  'csp0p9x0p9-4': {
+    layout: 'bga',
+    name: 'CSP0.9×0.9-4',
+    file: 'CSP-4_0.9x0.9mm_Layout2x2_P0.5mm',
+    descr: 'CSP0.9x0.9-4 (Silergy WLCSP), 0.5 mm pitch, 2 x 2 ball grid, 0.9 mm square die; pad diameter from the SY20814 datasheet (Rev. 1.0, page 7), mask and paste openings ours',
+    tags: 'CSP0.9x0.9-4 WLCSP-4 CSP-4 BGA-4 SY20814',
+    source: { part: 'SY20814', revision: 'Rev. 1.0', page: 7 },
+    pitch: 0.5,
+    cols: 2,
+    rows: 2,
+    body: { width: { min: 0.85, max: 0.95 }, length: { min: 0.85, max: 0.95 }, height: { min: 0.52, max: 0.63 } },
+    ball: { min: 0.22, max: 0.26 },
+    ballHeight: { min: 0.155, max: 0.195 },
+    pad: { metal: 0.28, maskMargin: 0.05, paste: 0.3, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 130, ballDigits: 3, captionB: ['pads ⌀0.28 (datasheet)', 'mask opening up to ⌀0.38, paste 0.30 square (ours)', 'non-solder-mask-defined pads'] },
+  },
+  // CSP0.79x0.79-4: outline and recommended layout from the SY20815A datasheet (Rev.1.0, page 7); the SY20815B's drawing (page 8) prints the same numbers. Pads of 0.25 at 0.40 pitch are the datasheet's;
+  // mask (0.04 margin, so the opening stays at 0.33) and paste (0.25 square) are ours.
+  'csp0p79x0p79-4': {
+    layout: 'bga',
+    name: 'CSP0.79×0.79-4',
+    file: 'CSP-4_0.79x0.79mm_Layout2x2_P0.4mm',
+    descr: 'CSP0.79x0.79-4 (Silergy WLCSP), 0.4 mm pitch, 2 x 2 ball grid, 0.79 mm square die, 0.3 mm maximum height; pad diameter from the SY20815A datasheet (Rev.1.0, page 7), mask and paste openings ours',
+    tags: 'CSP0.79x0.79-4 WLCSP-4 CSP-4 BGA-4 SY20815A SY20815B',
+    source: { part: 'SY20815A', revision: 'Rev.1.0', page: 7 },
+    pitch: 0.4,
+    cols: 2,
+    rows: 2,
+    body: { width: { min: 0.76, max: 0.82 }, length: { min: 0.76, max: 0.82 }, height: { min: 0.25, max: 0.3 } },
+    ball: { min: 0.19, max: 0.25 },
+    ballHeight: { min: 0.03, max: 0.07 },
+    pad: { metal: 0.25, maskMargin: 0.04, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 140, captionB: ['pads ⌀0.25 (datasheet)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
+  // CSP0.78x0.78-4: outline from the SY20806A datasheet (Rev.1.0a, page 9), which has no land pattern. The pad, mask and paste are ours, the site's usual 0.23 mm ball pad
+  // (also the pad TI recommends for its 0.4 mm four-ball DSBGA).
+  'csp0p78x0p78-4': {
+    layout: 'bga',
+    name: 'CSP0.78×0.78-4',
+    file: 'CSP-4_0.78x0.78mm_Layout2x2_P0.4mm',
+    descr: 'CSP0.78x0.78-4 (Silergy WLCSP), 0.4 mm pitch, 2 x 2 ball grid, 0.78 mm square die; outline from the SY20806A datasheet (Rev.1.0a, page 9), pad, mask and paste openings ours',
+    tags: 'CSP0.78x0.78-4 WLCSP-4 CSP-4 BGA-4 SY20806A',
+    source: { part: 'SY20806A', revision: 'Rev.1.0a', page: 9 },
+    pitch: 0.4,
+    cols: 2,
+    rows: 2,
+    // Overall height is printed as a maximum only.
+    body: { width: { min: 0.748, max: 0.808 }, length: { min: 0.748, max: 0.808 }, height: { max: 0.5 } },
+    ball: { min: 0.19, max: 0.27 },
+    ballHeight: { min: 0.13, max: 0.19 },
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 140, ballDigits: 3, titleB: 'Footprint (our pads)', captionB: ['pads ⌀0.23 (ours, no land pattern given)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
   'csp1p54x0p9-6': {
     layout: 'bga',
     name: 'CSP1.54×0.9-6',
@@ -5932,6 +5990,53 @@ export const SYMBOLS = {
       { numbers: { 'sot23-6-dbv': '5', 'wson6-drv': '2' }, name: 'ILIM', type: 'passive', side: 'right', pos: -2.54 },
       { numbers: { 'sot23-6-dbv': '2', 'wson6-drv': '5' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { numbers: { 'wson6-drv': '7' }, name: 'PowerPAD', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Four-ball load switches: ball names and functions from each datasheet's pin table. Layout and pin types are ours.
+  SY20814: {
+    package: 'csp0p9x0p9-4',
+    description: '1 A load switch, 1.05-1.95 V input, 45 mOhm typical at 1.2 V, output discharge, CSP0.9x0.9-4',
+    keywords: 'load switch power switch low voltage 1.2V 1.8V SY20814PDC SY6811PDC',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=3195&type=product&ftype=note',
+    pins: [
+      { number: 'A2', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: 'B2', name: 'ON', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'A1', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: 'B1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  SY20806A: {
+    package: 'csp0p78x0p78-4',
+    description: '2 A load switch, 1.05-5.5 V input, 37 mOhm typical at 5 V, 0.9 ms rise time at 3.3 V, output discharge, CSP0.78x0.78-4',
+    keywords: 'load switch power switch slew rate SY20806APAC SY6816APAC',
+    datasheet: 'https://www.silergy.com/productsview/sy20806apac',
+    pins: [
+      { number: 'A2', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: 'B2', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'A1', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: 'B1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // SY20815A and SY20815B share a package but their pinouts are mirror images, so the file holds one symbol for each (`versions`). From each datasheet's pin table (page 2).
+  SY20815: {
+    package: 'csp0p79x0p79-4',
+    versions: {
+      SY20815A: {
+        description: '1.5 A load switch, 1.8-5.5 V input, 80 mOhm typical at 5 V, 300 nA maximum quiescent current, CSP0.79x0.79-4. IN is A1: the SY20815B pinout is the mirror image',
+        keywords: 'load switch power switch low quiescent current SY20815APRC SY6829APRC',
+        datasheet: 'https://www.silergy.com/download/downloadFile?id=3210&type=product&ftype=note',
+      },
+      SY20815B: {
+        description: '1.5 A load switch, 1.8-5.5 V input, 80 mOhm typical at 5 V, 100 nA maximum quiescent current, CSP0.79x0.79-4. IN is A2: the SY20815A pinout is the mirror image',
+        keywords: 'load switch power switch low quiescent current SY20815BPRC SY6829BPRC',
+        datasheet: 'https://www.silergy.com/productsview/SY20815BPRC',
+      },
+    },
+    pins: [
+      { numbers: { SY20815A: 'A1', SY20815B: 'A2' }, name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { numbers: { SY20815A: 'B1', SY20815B: 'B2' }, name: 'ON', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { SY20815A: 'A2', SY20815B: 'A1' }, name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { numbers: { SY20815A: 'B2', SY20815B: 'B1' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Ball names and functions from the pin table (Rev0.9A, page 2). Layout and pin types are ours.

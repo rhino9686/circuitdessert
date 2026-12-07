@@ -101,6 +101,7 @@ import { voltageMonitor } from './designs-voltage-monitor.mjs';
 import { ovpSwitch } from './designs-sy6884.mjs';
 import { builtInInductorBuck } from './designs-sq76001.mjs';
 import { boostBypass } from './designs-sy20489c.mjs';
+import { smallLoadSwitch } from './designs-sy208xx.mjs';
 import { fixedBuck } from './designs-sy20111.mjs';
 import { modeSelectBuck } from './designs-sy20213b.mjs';
 
@@ -531,6 +532,9 @@ const designs = {
   'ucc27211-schematic.svg': ucc27211Typical({ id: 'ucc27211' }),
   'sq52912-schematic.svg': sq52912Application({ id: 'sq52912' }),
   'sy20489c-schematic.svg': boostBypass({ id: 'sy20489c' }),
+  'sy20814-schematic.svg': smallLoadSwitch({ id: 'sy20814', part: 'SY20814', ctrl: 'EN', vin: '1.05–1.95 V', cap: '1 µF', r1: '100 kΩ', source: 'the datasheet\'s schematic and parts list (page 6)' }),
+  'sy20806a-schematic.svg': smallLoadSwitch({ id: 'sy20806a', part: 'SY20806A', ctrl: 'EN', vin: '1.05–5.5 V', cap: '1 µF', r1: '1 MΩ', source: 'the datasheet\'s application schematic (page 8)' }),
+  'sy20815-schematic.svg': smallLoadSwitch({ id: 'sy20815', part: 'SY20815A/B', ctrl: 'ON', vin: '1.8–5.5 V', cap: '4.7 µF', source: 'the datasheets\' schematic diagrams' }),
   'sy20111-schematic.svg': fixedBuck({ id: 'sy20111' }),
   'sy80053b-schematic.svg': compactBuck({
     id: 'sy80053b', part: 'SY80053B', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ',
