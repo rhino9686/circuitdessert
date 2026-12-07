@@ -2029,6 +2029,27 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.27 (datasheet)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
   },
+  // CSP1.338x0.838-6 (Silergy WLCSP) from the SQ52912 datasheet (Rev. 1.0, page 42). `layout: 'bga'`. Ball A1 top left, rows A-C down the page, columns 1-2 left to right (the top view's pinout).
+  'csp1p338x0p838-6': {
+    layout: 'bga',
+    name: 'CSP1.338×0.838-6',
+    file: 'CSP-6_1.338x0.838mm_Layout2x3_P0.5mm',
+    descr: 'CSP1.338x0.838-6 (Silergy WLCSP), 0.5 mm pitch, 2 x 3 ball grid, 0.835 x 1.335 mm die; outline from the SQ52912 datasheet (Rev. 1.0, page 42), pad, mask and paste openings ours',
+    tags: 'CSP1.338x0.838-6 WLCSP-6 CSP-6 BGA-6 SQ52912',
+    source: { part: 'SQ52912', revision: 'Rev. 1.0', page: 42 },
+    pitch: 0.5,
+    cols: 2,
+    rows: 3,
+    // Package outline, page 42: die 0.795-0.875 across the two columns and 1.295-1.375 along the three rows, ball diameter 0.200-0.240, ball height 0.110-0.170, overall height 0.400 maximum (no minimum is printed), as printed.
+    body: { width: { min: 0.795, max: 0.875 }, length: { min: 1.295, max: 1.375 }, height: { max: 0.4 } },
+    ball: { min: 0.2, max: 0.24 },
+    ballHeight: { min: 0.11, max: 0.17 },
+    // The datasheet has no land pattern (page 41 is a layout drawing with no dimensions). The pad, mask and paste are ours: copper 0.22 (the middle of the printed ball diameter range), 0.05 mask margin (0.18 mm of mask left between openings
+    // at this 0.5 pitch) and a 0.22 square paste aperture with R0.05 corners, the same shape the other bga footprints use. To be replaced by a community or vendor land pattern when one is available.
+    pad: { metal: 0.22, maskMargin: 0.05, paste: 0.22, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.22 (ours, no land pattern given)', 'mask opening up to ⌀0.32, paste 0.22 square (ours)', 'non-solder-mask-defined pads'] },
+  },
   // QFN2.5x2-8 (Silergy) from the SQ76001 datasheet (Rev 0.9E, page 8; the drawing is titled QFN2.0x2.5-8). `layout: 'pads'`: two wide end pads and two columns of three pads. Seen from above, pin 1 top left:
   // 1-3 down the left column, 4 the wide pad at the bottom, 5-7 up the right column, 8 the wide pad at the top. This is the datasheet's pinout figure (landscape, pin 1 at the bottom left) turned 90 degrees clockwise,
   // which puts pin 1 where the top view's dot is and on the chamfered pad of the mirrored bottom view. Every dimension of the recommended PCB layout is printed: 2.20 x 2.70 overall, wide pads 1.70 x 0.55,
@@ -5681,6 +5702,22 @@ export const SYMBOLS = {
       { number: "A1", name: "OUT", type: "passive", side: "right", pos: 2.54 },
       { number: "B1", name: "OUT", type: "passive", side: "right", pos: 0 },
       { number: "C1", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (CSP1.338x0.838-6, top view); the balls are named by row and column (A1 to C2). SDA is bidirectional (open drain in I2C mode, open drain or push-pull in I3C mode). SA selects the address and is read once at power-up. VDDIO is the 1 V I/O supply and VDDSPD the 1.8 V core supply. Layout and pin types are ours. The footprint is the CSP1.338x0.838-6 package page's, with the same ball names.
+  "SQ52912": {
+    package: "csp1p338x0p838-6",
+    half: 5.08,
+    description: "DDR5 (JESD302-1 Grade B) digital temperature sensor, +/-0.5 C from 75 to 95 C and +/-0.8 C from -40 to 125 C, 11-bit, I2C and I3C Basic, 1.8 V core and 1.0 V I/O, CSP1.338x0.838-6",
+    keywords: "temperature sensor digital i2c i3c ddr5 spd jesd302 SQ52912 CSP1.338x0.838-6",
+    datasheet: "https://www.silergy.com/productsview/SQ52912",
+    pins: [
+      { number: "A1", name: "SCL", type: "input", side: "left", pos: 2.54 },
+      { number: "B1", name: "SDA", type: "bidirectional", side: "left", pos: 0 },
+      { number: "B2", name: "SA", type: "input", side: "left", pos: -2.54 },
+      { number: "A2", name: "VDDIO", type: "power_in", side: "top", pos: -2.54 },
+      { number: "C2", name: "VDDSPD", type: "power_in", side: "top", pos: 2.54 },
+      { number: "C1", name: "VSS", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
   // Pin numbers and names are from the datasheet's pin table and pinout (QFN2.5x2-8, top view: 1 EN, 2 GND, 3 FB down the left side, 4 LX at the bottom, 5 LX, 6 GND, 7 IN up the right side, 8 OUT at the top; the pinout figure is drawn turned 90 degrees, see the package page). GND (2, 6) and LX (4, 5) are each two pads on one net; LX is the built-in inductor's input node, left floating, so it is passive. OUT is the regulator's output, power_out. Layout and pin types are ours. The footprint is the QFN2.5x2-8 package page's, with the same pad numbers.

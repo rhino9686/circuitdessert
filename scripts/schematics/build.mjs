@@ -91,6 +91,7 @@ import { dualPhaseCt } from './designs-sy7m212h.mjs';
 import { essentialConnections as sy7m7xxjConnections } from './designs-sy7m7xxj.mjs';
 import { ap2202Fixed, ap2202Adjustable } from './designs-ap2202.mjs';
 import { sy6340Typical } from './designs-sy6340.mjs';
+import { sq52912Application } from './designs-sq52912.mjs';
 import { sy21664bTypical } from './designs-sy21664b.mjs';
 import { sy28892zTypical } from './designs-sy28892z.mjs';
 import { tps2553UsbSwitch } from './designs-tps2553.mjs';
@@ -525,6 +526,7 @@ const designs = {
   'tps2553-schematic.svg': tps2553UsbSwitch({ id: 'tps2553' }),
   'sq27000sxc-schematic.svg': sq27000sxcBuck({ id: 'sq27000sxc' }),
   'ucc27211-schematic.svg': ucc27211Typical({ id: 'ucc27211' }),
+  'sq52912-schematic.svg': sq52912Application({ id: 'sq52912' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
