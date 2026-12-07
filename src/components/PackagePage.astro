@@ -46,6 +46,10 @@ const headings = buildToc(pre, bodyHeadings.filter((h: { depth: number }) => h.d
       </div>
     </section>
 
+    {!d.footprint && (
+      <p>Drawing: <a class="cd-link" href={d.source.datasheet} target="_blank" rel="noopener noreferrer">{d.source.part} datasheet ↗</a> · {d.source.revision}, page {d.source.page}</p>
+    )}
+
     <Content />
 
     {d.footprint && (
@@ -82,7 +86,7 @@ const headings = buildToc(pre, bodyHeadings.filter((h: { depth: number }) => h.d
               </tbody>
             </table>
           </div>
-          <p>A part marked "Not yet" or "Assumed" names this package, but its own datasheet drawing has not been compared with this page, so check it before using the footprint.</p>
+          <p>A part marked "Not yet" or "Assumed" names this package, but its own datasheet drawing has not been compared with this page, so check it before {d.footprint ? 'using the footprint' : 'relying on these dimensions'}.</p>
         </>
       )}
     </section>

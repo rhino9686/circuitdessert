@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 423" role="img" aria-label="QFN5×5-30 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="50" y="80.1" width="230" height="230" rx="4"/>
+<circle class="pk-dot" cx="70.7" cy="100.8" r="7"/>
+<text class="pk-n" x="78.06" y="105.8">pin 1</text>
+<text class="pk-n" x="165" y="366.2" text-anchor="middle">body 4.90–5.10 × 4.90–5.10</text>
+<text class="pk-n" x="165" y="384.2" text-anchor="middle">height 0.65–0.75</text>
+<text class="pk-n" x="165" y="402.2" text-anchor="middle">contacts not drawn</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="325" y="80.1" width="230" height="230" rx="4"/>
+<rect class="pk-pad" x="308.9" y="127.25" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="308.9" y="147.95" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="308.9" y="168.65" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="308.9" y="189.35" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="308.9" y="210.05" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="308.9" y="230.75" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="308.9" y="251.45" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="361.8" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="382.5" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="403.2" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="423.9" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="444.6" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="465.3" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="486" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="506.7" y="280.2" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="251.45" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="230.75" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="210.05" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="189.35" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="168.65" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="147.95" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="525.1" y="127.25" width="46" height="11.5" rx="2.875"/>
+<rect class="pk-pad" x="506.7" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="486" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="465.3" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="444.6" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="423.9" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="403.2" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="382.5" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="361.8" y="64" width="11.5" height="46" rx="2.875"/>
+<rect class="pk-pad" x="423.9" y="160.6" width="32.2" height="69" rx="8.05"/>
+<text class="pk-t" x="302.9" y="138" text-anchor="end">1</text>
+<text class="pk-t" x="302.9" y="158.7" text-anchor="end">2</text>
+<text class="pk-t" x="302.9" y="179.4" text-anchor="end">3</text>
+<text class="pk-t" x="302.9" y="200.1" text-anchor="end">4</text>
+<text class="pk-t" x="302.9" y="220.8" text-anchor="end">5</text>
+<text class="pk-t" x="302.9" y="241.5" text-anchor="end">6</text>
+<text class="pk-t" x="302.9" y="262.2" text-anchor="end">7</text>
+<text class="pk-t" x="367.55" y="343.2" text-anchor="middle">8</text>
+<text class="pk-t" x="388.25" y="343.2" text-anchor="middle">9</text>
+<text class="pk-t" x="408.95" y="343.2" text-anchor="middle">10</text>
+<text class="pk-t" x="429.65" y="343.2" text-anchor="middle">11</text>
+<text class="pk-t" x="450.35" y="343.2" text-anchor="middle">12</text>
+<text class="pk-t" x="471.05" y="343.2" text-anchor="middle">13</text>
+<text class="pk-t" x="491.75" y="343.2" text-anchor="middle">14</text>
+<text class="pk-t" x="512.45" y="343.2" text-anchor="middle">15</text>
+<text class="pk-t" x="577.1" y="262.2" text-anchor="start">16</text>
+<text class="pk-t" x="577.1" y="241.5" text-anchor="start">17</text>
+<text class="pk-t" x="577.1" y="220.8" text-anchor="start">18</text>
+<text class="pk-t" x="577.1" y="200.1" text-anchor="start">19</text>
+<text class="pk-t" x="577.1" y="179.4" text-anchor="start">20</text>
+<text class="pk-t" x="577.1" y="158.7" text-anchor="start">21</text>
+<text class="pk-t" x="577.1" y="138" text-anchor="start">22</text>
+<text class="pk-t" x="512.45" y="58" text-anchor="middle">23</text>
+<text class="pk-t" x="491.75" y="58" text-anchor="middle">24</text>
+<text class="pk-t" x="471.05" y="58" text-anchor="middle">25</text>
+<text class="pk-t" x="450.35" y="58" text-anchor="middle">26</text>
+<text class="pk-t" x="429.65" y="58" text-anchor="middle">27</text>
+<text class="pk-t" x="408.95" y="58" text-anchor="middle">28</text>
+<text class="pk-t" x="388.25" y="58" text-anchor="middle">29</text>
+<text class="pk-t" x="367.55" y="58" text-anchor="middle">30</text>
+<text class="pk-t" x="462.1" y="200.1" text-anchor="start">31</text>
+<circle class="pk-dot" cx="318.1" cy="73.2" r="4"/>
+<text class="pk-n" x="440" y="366.2" text-anchor="middle">pads 1.0 × 0.25, pitch 0.45</text>
+<text class="pk-n" x="440" y="384.2" text-anchor="middle">centre pad 0.7 × 1.5, pin 31</text>
+<text class="pk-n" x="440" y="402.2" text-anchor="middle">thermal land and vias not included</text>
+</svg>

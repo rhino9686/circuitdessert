@@ -1,4 +1,4 @@
-// Schematic of the Silergy SY20516A four-switch buck-boost converter (DFN33-14), redrawn from the "Application Schematic
+// Schematic of the Silergy SY20516A four-switch buck-boost converter (DFN3×3-14), redrawn from the "Application Schematic
 // (VOUT = 3.3V)" and its BOM list on page 12 of the datasheet (DS_SY20516A Rev 1.0). Figure 1 on page 1 shows the same circuit.
 //
 // Notes on how the drawing follows the datasheet:

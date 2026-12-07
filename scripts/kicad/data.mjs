@@ -2135,6 +2135,73 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 140, ballDigits: 3, titleB: 'Footprint (our pads)', captionB: ['pads ⌀0.23 (ours, no land pattern given)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
   },
+  // CSP0.76x0.76-4 from the SQ52104E datasheet (Rev 1.0A, outline on page 11). No land pattern is given: pad, mask and paste openings are ours.
+  'csp0p76x0p76-4': {
+    layout: 'bga',
+    name: 'CSP0.76×0.76-4',
+    file: 'CSP-4_0.76x0.76mm_Layout2x2_P0.4mm',
+    descr: 'CSP0.76x0.76-4 (Silergy WLCSP), 0.4 mm pitch, 2 x 2 ball grid, 0.76 mm square die; outline from the SQ52104E datasheet (Rev 1.0A, page 11), pad, mask and paste openings ours',
+    tags: 'CSP0.76x0.76-4 WLCSP-4 CSP-4 BGA-4 SQ52104E SQ52104',
+    source: { part: 'SQ52104E', revision: 'Rev 1.0A', page: 11 },
+    pitch: 0.4,
+    cols: 2,
+    rows: 2,
+    // Overall height is printed as a maximum only.
+    body: { width: { min: 0.73, max: 0.79 }, length: { min: 0.73, max: 0.79 }, height: { max: 0.625 } },
+    ball: { min: 0.2, max: 0.3 },
+    ballHeight: { min: 0.12, max: 0.3 },
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.25, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 140, titleB: 'Footprint (our pads)', captionB: ['pads ⌀0.23 (ours, no land pattern given)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
+  },
+  // QFN5x5-30 from the SY2A29311 datasheet (Rev 1.0A, outline and recommended PCB layout on page 14, "Reference only"). In mm from the top-left corner of the 5.7 x 5.7 extent.
+  // The layout's 2.7 mm thermal land and its nine vias are not part of the footprint.
+  'qfn5x5-30': {
+    layout: 'pads',
+    name: 'QFN5×5-30',
+    file: 'QFN-30_5x5mm_P0.45mm_EP0.7x1.5mm',
+    descr: 'QFN5x5-30 (Silergy), 0.45 mm pitch, 5 x 5 mm body, 0.7 x 1.5 mm centre pad; recommended layout from the SY2A29311 datasheet (Rev 1.0A, page 14), thermal land and vias not included',
+    tags: 'QFN5x5-30 QFN-30 SY2A29311',
+    source: { part: 'SY2A29311', revision: 'Rev 1.0A', page: 14 },
+    pitch: 0.45,
+    extent: { width: 5.7, height: 5.7 },
+    body: { width: { min: 4.9, max: 5.1 }, length: { min: 4.9, max: 5.1 }, height: { min: 0.65, max: 0.75 } },
+    pads: [
+      { num: '1', rect: [0, 1.375, 1, 1.625], lab: 'l' },
+      { num: '2', rect: [0, 1.825, 1, 2.075], lab: 'l' },
+      { num: '3', rect: [0, 2.275, 1, 2.525], lab: 'l' },
+      { num: '4', rect: [0, 2.725, 1, 2.975], lab: 'l' },
+      { num: '5', rect: [0, 3.175, 1, 3.425], lab: 'l' },
+      { num: '6', rect: [0, 3.625, 1, 3.875], lab: 'l' },
+      { num: '7', rect: [0, 4.075, 1, 4.325], lab: 'l' },
+      { num: '8', rect: [1.15, 4.7, 1.4, 5.7], lab: 'b' },
+      { num: '9', rect: [1.6, 4.7, 1.85, 5.7], lab: 'b' },
+      { num: '10', rect: [2.05, 4.7, 2.3, 5.7], lab: 'b' },
+      { num: '11', rect: [2.5, 4.7, 2.75, 5.7], lab: 'b' },
+      { num: '12', rect: [2.95, 4.7, 3.2, 5.7], lab: 'b' },
+      { num: '13', rect: [3.4, 4.7, 3.65, 5.7], lab: 'b' },
+      { num: '14', rect: [3.85, 4.7, 4.1, 5.7], lab: 'b' },
+      { num: '15', rect: [4.3, 4.7, 4.55, 5.7], lab: 'b' },
+      { num: '16', rect: [4.7, 4.075, 5.7, 4.325], lab: 'r' },
+      { num: '17', rect: [4.7, 3.625, 5.7, 3.875], lab: 'r' },
+      { num: '18', rect: [4.7, 3.175, 5.7, 3.425], lab: 'r' },
+      { num: '19', rect: [4.7, 2.725, 5.7, 2.975], lab: 'r' },
+      { num: '20', rect: [4.7, 2.275, 5.7, 2.525], lab: 'r' },
+      { num: '21', rect: [4.7, 1.825, 5.7, 2.075], lab: 'r' },
+      { num: '22', rect: [4.7, 1.375, 5.7, 1.625], lab: 'r' },
+      { num: '23', rect: [4.3, 0, 4.55, 1], lab: 't' },
+      { num: '24', rect: [3.85, 0, 4.1, 1], lab: 't' },
+      { num: '25', rect: [3.4, 0, 3.65, 1], lab: 't' },
+      { num: '26', rect: [2.95, 0, 3.2, 1], lab: 't' },
+      { num: '27', rect: [2.5, 0, 2.75, 1], lab: 't' },
+      { num: '28', rect: [2.05, 0, 2.3, 1], lab: 't' },
+      { num: '29', rect: [1.6, 0, 1.85, 1], lab: 't' },
+      { num: '30', rect: [1.15, 0, 1.4, 1], lab: 't' },
+      { num: '31', rect: [2.5, 2.1, 3.2, 3.6], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 46, dotInset: 0.45, noteA: 'contacts not drawn', captionB: ['pads 1.0 × 0.25, pitch 0.45', 'centre pad 0.7 × 1.5, pin 31', 'thermal land and vias not included'] },
+  },
   'csp1p54x0p9-6': {
     layout: 'bga',
     name: 'CSP1.54×0.9-6',
@@ -3724,9 +3791,9 @@ export const SYMBOLS = {
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // One symbol serves the SQ52104EWMS (200 V/V) and the SQ52104WMS (100 V/V), which share a pinout and a package. IN+ is both the supply and the positive sense input. Ball names come from the pin table and the pinout (top view). Layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // One symbol serves the SQ52104EWMS (200 V/V) and the SQ52104WMS (100 V/V), which share a pinout and a package. IN+ is both the supply and the positive sense input. Ball names come from the pin table and the pinout (top view). Layout and pin types are ours. The footprint is the CSP0.76x0.76-4 package page, whose outline is this part's drawing.
   "SQ52104E": {
-    fpFilter: "CSP*0.76*4*",
+    package: "csp0p76x0p76-4",
     half: 5.08,
     description: "Current-sense amplifier with a fixed gain of 200 V/V (SQ52104EWMS; the SQ52104WMS has 100 V/V), supply taken from the sense input, CSP0.76x0.76-4",
     keywords: "current sense amplifier fixed gain SQ52104E SQ52104 CSP",
@@ -3895,7 +3962,7 @@ export const SYMBOLS = {
       { numbers: { 'so8e': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
-  // Pin numbers and names are from the pin table and pinout (Rev 1.0). The table lists the exposed pad as "Paddle", ground, with no number, so EP is 15 (ours). LX1 and LX2 are the two ends of the buck-boost's inductor. Layout and pin types are ours. No footprint is linked: this site has no DFN3x3-14 package page.
+  // Pin numbers and names are from the pin table and pinout (Rev 1.0). The table lists the exposed pad as "Paddle", ground, with no number, so EP is 15 (ours). LX1 and LX2 are the two ends of the buck-boost's inductor. Layout and pin types are ours. No footprint is linked: the DFN3x3-14 package page has none yet.
   'SY20516A': {
     variants: { 'dfn3x3-14': { name: 'DFN3x3-14', fpFilter: 'DFN-14_3x3mm*' } },
     body: { halfW: 7.62, halfH: 10.16 },
@@ -4358,7 +4425,7 @@ export const SYMBOLS = {
       { numbers: { "tssop38": "35", "tssop30": "27" }, name: "BDGND", type: "power_in", side: "bottom", pos: 7.62 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (QFN5x5-34, top view). IN (1, 25), BUS (2, 24), LX (3, 23) and GND (4, 22) are two pins each, shorted internally. BUS and LX are passive (half-bridge nodes), and so are BAT, BST, NTC, KEY/FSW, RCOM, IPEAK, ICHG, GA1/ITERM, GA2/VOCOM and the four LED pins, which are driven or set by resistors; VDD is the 3.3 V LDO output. The pinout draws two unnumbered GND pads under the package and the pin table lists none, so they are EP pins 35 and 36, ours, passive. Layout and pin types are ours. No footprint is linked: this site has no QFN5x5-34 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (QFN5x5-34, top view). IN (1, 25), BUS (2, 24), LX (3, 23) and GND (4, 22) are two pins each, shorted internally. BUS and LX are passive (half-bridge nodes), and so are BAT, BST, NTC, KEY/FSW, RCOM, IPEAK, ICHG, GA1/ITERM, GA2/VOCOM and the four LED pins, which are driven or set by resistors; VDD is the 3.3 V LDO output. The pinout draws two unnumbered GND pads under the package and the pin table lists none, so they are EP pins 35 and 36, ours, passive. Layout and pin types are ours. No footprint is linked: the QFN5x5-34 package page has none yet.
   "SY20757": {
     fpFilter: "QFN-34*5x5mm*",
     body: { halfW: 12.7, halfH: 15.24 },
@@ -4468,9 +4535,9 @@ export const SYMBOLS = {
       { number: "14", name: "PGND", type: "power_in", side: "bottom", pos: 2.54 },
     ],
   },
-  // Pin numbers and names are from the datasheet's pin table and pinout (QFN5x5-30, top view). IN (1 to 4), OUT (19 to 22), LX1 (5, 28, 29), LX2 (18, 24, 25) and GND (12, 26, 27) are several pins each. The table lists the exposed pad as GND without a number, so EP is pin 31, ours, passive. LX1, LX2, BS1, BS2 and OUT are passive (switch nodes, bootstrap pins and the output); PG is open-drain; NC is pin 8. Layout and pin types are ours. No footprint is linked: this site has no QFN5x5-30 package page.
+  // Pin numbers and names are from the datasheet's pin table and pinout (QFN5x5-30, top view). IN (1 to 4), OUT (19 to 22), LX1 (5, 28, 29), LX2 (18, 24, 25) and GND (12, 26, 27) are several pins each. The table lists the exposed pad as GND without a number, so EP is pin 31, ours, passive. LX1, LX2, BS1, BS2 and OUT are passive (switch nodes, bootstrap pins and the output); PG is open-drain; NC is pin 8. Layout and pin types are ours. The footprint is the QFN5x5-30 package page, whose outline and pads are this part's drawing.
   "SY2A29311": {
-    fpFilter: "QFN-30*5x5mm*",
+    package: "qfn5x5-30",
     body: { halfW: 12.7, halfH: 12.7 },
     description: "Four-switch buck-boost converter: 4-36 V input, 3-20 V output, 7 A peak current limit, 200-600 kHz, output current limit by shunt, AEC-Q100, QFN5x5-30",
     keywords: "buck-boost converter four switch automotive current limit shunt SY2A29311 QFN5x5-30",

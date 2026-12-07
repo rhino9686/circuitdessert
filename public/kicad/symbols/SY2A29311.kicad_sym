@@ -2,11 +2,11 @@
   (symbol "SY2A29311" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 16.51 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SY2A29311" (id 1) (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:QFN-30_5x5mm_P0.45mm_EP0.7x1.5mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/download/downloadFile?id=5158&type=product&ftype=note" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "Four-switch buck-boost converter: 4-36 V input, 3-20 V output, 7 A peak current limit, 200-600 kHz, output current limit by shunt, AEC-Q100, QFN5x5-30" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "buck-boost converter four switch automotive current limit shunt SY2A29311 QFN5x5-30" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "QFN-30*5x5mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "QFN-30_5x5mm_P0.45mm_EP0.7x1.5mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SY2A29311_0_1"
       (rectangle (start -12.7 12.7) (end 12.7 -12.7) (stroke (width 0.254) (type default)) (fill (type background)))
     )
