@@ -105,7 +105,9 @@ import { smallLoadSwitch } from './designs-sy208xx.mjs';
 import { fixedBuck } from './designs-sy20111.mjs';
 import { modeSelectBuck } from './designs-sy20213b.mjs';
 import { usbcSuperSpeed, singleLine } from './designs-silergy-tvs.mjs';
+import { tpd1e0b04Usbc, tpd1e0b04Antenna, tpd1e05u06Hdmi, esd752Can } from './designs-ti-tvs.mjs';
 import { sy64912Application, esp32s3I2cWiringSy64912 } from './designs-sy64912.mjs';
+import { tmp139Application, esp32s3I2cWiringTmp139 } from './designs-tmp139.mjs';
 import { gaugeApplication, esp32s3I2cWiringGauge } from './designs-sy-gauge-1s.mjs';
 import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744b.mjs';
 
@@ -555,8 +557,14 @@ const designs = {
   }),
   'sy205280dxd-schematic.svg': usbcSuperSpeed({ id: 'sy205280dxd' }),
   'syt22u05dxd-schematic.svg': singleLine({ id: 'syt22u05dxd' }),
+  'tpd1e0b04-usbc-schematic.svg': tpd1e0b04Usbc({ id: 'tpd1e0b04-usbc' }),
+  'tpd1e0b04-antenna-schematic.svg': tpd1e0b04Antenna({ id: 'tpd1e0b04-antenna' }),
+  'tpd1e05u06-schematic.svg': tpd1e05u06Hdmi({ id: 'tpd1e05u06' }),
+  'esd752-schematic.svg': esd752Can({ id: 'esd752' }),
   'sy64912-schematic.svg': sy64912Application({ id: 'sy64912' }),
   'sy64912-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy64912({ id: 'sy64912-wiring' }),
+  'tmp139-schematic.svg': tmp139Application({ id: 'tmp139' }),
+  'tmp139-esp32s3-i2c-wiring.svg': esp32s3I2cWiringTmp139({ id: 'tmp139-wiring' }),
   'sy24621-csp-schematic.svg': gaugeApplication({ id: 'sy24621-csp', part: 'SY24621', pkg: 'csp', figure: 1, ntc: '103-AT', clamp: 'VSS' }),
   'sy24621-dfn-schematic.svg': gaugeApplication({ id: 'sy24621-dfn', part: 'SY24621', pkg: 'dfn', figure: 2, ntc: '103-AT', clamp: 'VSS', gpio1Pullup: false }),
   'sy24621-esp32s3-i2c-wiring.svg': esp32s3I2cWiringGauge({ id: 'sy24621-w', part: 'SY24621' }),

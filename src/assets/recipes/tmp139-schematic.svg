@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 800 460" role="img" aria-labelledby="tmp139-t tmp139-d">
+<title id="tmp139-t">TMP139 typical connections</title>
+<desc id="tmp139-d">Application schematic of two TMP139 temperature sensors, redrawn from Figure 8-1 of the datasheet. An SPD hub drives the local sideband bus: LSCL goes to the SCL ball (A1) of both sensors and LSDA to the SDA ball (B1) of both. The only pull-up resistor is inside the hub, from LSDA to the 1.0 volt supply, which also feeds both VDDIO balls (A2). Both VDDSPD balls (C2) are on 1.8 volts. The SA ball (B2) of the upper sensor U1 is tied to VDDSPD and that of the lower sensor U2 to ground, which gives them different addresses. Both VSS balls (C1) are grounded. Each supply ball has a 0.01 microfarad capacitor to ground, C1 to C4, taken from the datasheet text.</desc>
+<rect class="sch-ic" x="320" y="70" width="180" height="120" rx="3"/>
+<path class="sch-w" d="M308 95 L320 95"/>
+<text class="sch-pin" x="328" y="99" text-anchor="start">VDDIO (A2)</text>
+<path class="sch-w" d="M308 130 L320 130"/>
+<text class="sch-pin" x="328" y="134" text-anchor="start">SDA (B1)</text>
+<path class="sch-w" d="M308 165 L320 165"/>
+<text class="sch-pin" x="328" y="169" text-anchor="start">SCL (A1)</text>
+<path class="sch-w" d="M500 95 L512 95"/>
+<text class="sch-pin" x="492" y="99" text-anchor="end">VDDSPD (C2)</text>
+<path class="sch-w" d="M500 130 L512 130"/>
+<text class="sch-pin" x="492" y="134" text-anchor="end">SA (B2)</text>
+<path class="sch-w" d="M500 165 L512 165"/>
+<text class="sch-pin" x="492" y="169" text-anchor="end">VSS (C1)</text>
+<text class="sch-ictitle" x="410" y="182" text-anchor="middle">TMP139  U1</text>
+<text class="sch-net" x="410" y="208" text-anchor="middle">SA to VDDSPD: address 0110111</text>
+<rect class="sch-ic" x="320" y="270" width="180" height="120" rx="3"/>
+<path class="sch-w" d="M308 295 L320 295"/>
+<text class="sch-pin" x="328" y="299" text-anchor="start">VDDIO (A2)</text>
+<path class="sch-w" d="M308 330 L320 330"/>
+<text class="sch-pin" x="328" y="334" text-anchor="start">SDA (B1)</text>
+<path class="sch-w" d="M308 365 L320 365"/>
+<text class="sch-pin" x="328" y="369" text-anchor="start">SCL (A1)</text>
+<path class="sch-w" d="M500 295 L512 295"/>
+<text class="sch-pin" x="492" y="299" text-anchor="end">VDDSPD (C2)</text>
+<path class="sch-w" d="M500 330 L512 330"/>
+<text class="sch-pin" x="492" y="334" text-anchor="end">SA (B2)</text>
+<path class="sch-w" d="M500 365 L512 365"/>
+<text class="sch-pin" x="492" y="369" text-anchor="end">VSS (C1)</text>
+<text class="sch-ictitle" x="410" y="382" text-anchor="middle">TMP139  U2</text>
+<text class="sch-net" x="410" y="408" text-anchor="middle">SA to GND: address 0010111</text>
+<rect class="sch-ic" x="20" y="300" width="90" height="110" rx="3"/>
+<path class="sch-w" d="M110 330 L122 330"/>
+<text class="sch-pin" x="102" y="334" text-anchor="end">LSDA</text>
+<path class="sch-w" d="M110 365 L122 365"/>
+<text class="sch-pin" x="102" y="369" text-anchor="end">LSCL</text>
+<text class="sch-ictitle" x="65" y="394" text-anchor="middle">SPD hub</text>
+<text class="sch-net" x="150" y="32" text-anchor="start">VDDIO = 1.0 V</text>
+<path class="sch-w" d="M150 40 L290 40"/>
+<circle class="sch-dot" cx="290" cy="40" r="3"/>
+<path class="sch-w" d="M290 40 L290 295"/>
+<circle class="sch-dot" cx="290" cy="95" r="3"/>
+<path class="sch-w" d="M290 95 L308 95"/>
+<path class="sch-w" d="M290 295 L308 295"/>
+<path class="sch-w" d="M150 40 L150 55 L144 57.5 L156 62.5 L144 67.5 L156 72.5 L144 77.5 L156 82.5 L150 85 L150 100"/>
+<path class="sch-w" d="M150 100 L150 330"/>
+<circle class="sch-dot" cx="150" cy="330" r="3"/>
+<text class="sch-ref" x="134" y="68" text-anchor="end">in hub</text>
+<path class="sch-w" d="M122 330 L220 330 A5 5 0 0 1 230 330 L308 330"/>
+<circle class="sch-dot" cx="255" cy="330" r="3"/>
+<path class="sch-w" d="M122 365 L308 365"/>
+<circle class="sch-dot" cx="225" cy="365" r="3"/>
+<path class="sch-w" d="M255 330 L255 130"/>
+<path class="sch-w" d="M255 130 L285 130 A5 5 0 0 1 295 130 L308 130"/>
+<path class="sch-w" d="M225 365 L225 165"/>
+<path class="sch-w" d="M225 165 L285 165 A5 5 0 0 1 295 165 L308 165"/>
+<text class="sch-net" x="580" y="32" text-anchor="start">VDDSPD = 1.8 V</text>
+<path class="sch-w" d="M540 40 L700 40"/>
+<path class="sch-w" d="M540 40 L540 130"/>
+<circle class="sch-dot" cx="540" cy="95" r="3"/>
+<path class="sch-w" d="M512 95 L540 95"/>
+<path class="sch-w" d="M512 130 L540 130"/>
+<path class="sch-w" d="M700 40 L700 240 L540 240 L540 295"/>
+<path class="sch-w" d="M512 295 L540 295"/>
+<path class="sch-w" d="M512 165 L570 165"/>
+<path class="sch-w" d="M570 165 L570 173"/>
+<path class="sch-w" d="M559 173 L581 173"/>
+<path class="sch-w" d="M563 178 L577 178"/>
+<path class="sch-w" d="M567 183 L573 183"/>
+<path class="sch-w" d="M512 330 L570 330 L570 365"/>
+<path class="sch-w" d="M512 365 L570 365"/>
+<circle class="sch-dot" cx="570" cy="365" r="3"/>
+<path class="sch-w" d="M570 365 L570 373"/>
+<path class="sch-w" d="M559 373 L581 373"/>
+<path class="sch-w" d="M563 378 L577 378"/>
+<path class="sch-w" d="M567 383 L573 383"/>
+<path class="sch-w" d="M610 400 L610 411"/>
+<path class="sch-w" d="M610 430 L610 419"/>
+<path class="sch-w" d="M599 411 L621 411"/>
+<path class="sch-w" d="M599 419 L621 419"/>
+<path class="sch-w" d="M610 430 L610 438"/>
+<path class="sch-w" d="M599 438 L621 438"/>
+<path class="sch-w" d="M603 443 L617 443"/>
+<path class="sch-w" d="M607 448 L613 448"/>
+<text class="sch-ref" x="610" y="392" text-anchor="middle">C1</text>
+<text class="sch-val" x="610" y="465" text-anchor="middle">U1</text>
+<text class="sch-val" x="610" y="477" text-anchor="middle">VDDIO</text>
+<path class="sch-w" d="M662 400 L662 411"/>
+<path class="sch-w" d="M662 430 L662 419"/>
+<path class="sch-w" d="M651 411 L673 411"/>
+<path class="sch-w" d="M651 419 L673 419"/>
+<path class="sch-w" d="M662 430 L662 438"/>
+<path class="sch-w" d="M651 438 L673 438"/>
+<path class="sch-w" d="M655 443 L669 443"/>
+<path class="sch-w" d="M659 448 L665 448"/>
+<text class="sch-ref" x="662" y="392" text-anchor="middle">C2</text>
+<text class="sch-val" x="662" y="465" text-anchor="middle">U1</text>
+<text class="sch-val" x="662" y="477" text-anchor="middle">VDDSPD</text>
+<path class="sch-w" d="M714 400 L714 411"/>
+<path class="sch-w" d="M714 430 L714 419"/>
+<path class="sch-w" d="M703 411 L725 411"/>
+<path class="sch-w" d="M703 419 L725 419"/>
+<path class="sch-w" d="M714 430 L714 438"/>
+<path class="sch-w" d="M703 438 L725 438"/>
+<path class="sch-w" d="M707 443 L721 443"/>
+<path class="sch-w" d="M711 448 L717 448"/>
+<text class="sch-ref" x="714" y="392" text-anchor="middle">C3</text>
+<text class="sch-val" x="714" y="465" text-anchor="middle">U2</text>
+<text class="sch-val" x="714" y="477" text-anchor="middle">VDDIO</text>
+<path class="sch-w" d="M766 400 L766 411"/>
+<path class="sch-w" d="M766 430 L766 419"/>
+<path class="sch-w" d="M755 411 L777 411"/>
+<path class="sch-w" d="M755 419 L777 419"/>
+<path class="sch-w" d="M766 430 L766 438"/>
+<path class="sch-w" d="M755 438 L777 438"/>
+<path class="sch-w" d="M759 443 L773 443"/>
+<path class="sch-w" d="M763 448 L769 448"/>
+<text class="sch-ref" x="766" y="392" text-anchor="middle">C4</text>
+<text class="sch-val" x="766" y="465" text-anchor="middle">U2</text>
+<text class="sch-val" x="766" y="477" text-anchor="middle">VDDSPD</text>
+<text class="sch-net" x="688" y="372" text-anchor="middle">0.01 µF, supply ball to GND</text>
+</svg>

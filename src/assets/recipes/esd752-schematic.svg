@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 720 410" role="img" aria-labelledby="esd752-t esd752-d">
+<title id="esd752-t">ESD752 on a CAN bus</title>
+<desc id="esd752-d">Application circuit of the ESD752, redrawn from Figure 6-1 on page 9 of the datasheet. A CAN transceiver drives CANH and CANL to the bus. Two resistors in series between the lines, each half the termination resistance, have their midpoint taken to ground through capacitor CG. The ESD752 has pin 1 on CANH, pin 2 on CANL and pin 3 to ground, with a bidirectional diode from each line to pin 3.</desc>
+<rect class="sch-ic" x="90" y="40" width="130" height="200" rx="3"/>
+<path class="sch-w" d="M78 110 L90 110"/>
+<text class="sch-pin" x="98" y="114" text-anchor="start">TXD</text>
+<path class="sch-w" d="M78 170 L90 170"/>
+<text class="sch-pin" x="98" y="174" text-anchor="start">RXD</text>
+<path class="sch-w" d="M220 70 L232 70"/>
+<text class="sch-pin" x="212" y="74" text-anchor="end">CANH</text>
+<path class="sch-w" d="M220 210 L232 210"/>
+<text class="sch-pin" x="212" y="214" text-anchor="end">CANL</text>
+<text class="sch-ictitle" x="155" y="138" text-anchor="middle">CAN</text>
+<text class="sch-val" x="155" y="154" text-anchor="middle">transceiver</text>
+<path class="sch-w" d="M30 110 L78 110"/>
+<path class="sch-w" d="M30 170 L78 170"/>
+<text class="sch-net" x="30" y="100" text-anchor="start">from MCU</text>
+<text class="sch-net" x="30" y="190" text-anchor="start">to MCU</text>
+<path class="sch-w" d="M232 70 L640 70"/>
+<path class="sch-w" d="M232 210 L535 210 A5 5 0 0 1 545 210 L640 210"/>
+<text class="sch-net" x="646" y="74" text-anchor="start">CANH</text>
+<text class="sch-net" x="646" y="214" text-anchor="start">CANL</text>
+<path class="sch-w" d="M330 70 L330 90 L324 92.5 L336 97.5 L324 102.5 L336 107.5 L324 112.5 L336 117.5 L330 120 L330 140"/>
+<path class="sch-w" d="M330 140 L330 160 L324 162.5 L336 167.5 L324 172.5 L336 177.5 L324 182.5 L336 187.5 L330 190 L330 210"/>
+<circle class="sch-dot" cx="330" cy="70" r="3"/>
+<circle class="sch-dot" cx="330" cy="140" r="3"/>
+<circle class="sch-dot" cx="330" cy="210" r="3"/>
+<text class="sch-ref" x="346" y="103" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="346" y="116" text-anchor="start">RT/2</text>
+<text class="sch-ref" x="346" y="173" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="346" y="186" text-anchor="start">RT/2</text>
+<path class="sch-w" d="M330 140 L280 140 L280 205"/>
+<path class="sch-w" d="M280 205 A5 5 0 0 1 280 215"/>
+<path class="sch-w" d="M280 215 L280 270"/>
+<path class="sch-w" d="M280 270 L280 286"/>
+<path class="sch-w" d="M280 310 L280 294"/>
+<path class="sch-w" d="M269 286 L291 286"/>
+<path class="sch-w" d="M269 294 L291 294"/>
+<path class="sch-w" d="M280 310 L280 318"/>
+<path class="sch-w" d="M269 318 L291 318"/>
+<path class="sch-w" d="M273 323 L287 323"/>
+<path class="sch-w" d="M277 328 L283 328"/>
+<text class="sch-ref" x="264" y="288" text-anchor="end">C<tspan class="sch-sub" dy="2.5">G</tspan></text>
+<path class="sch-w" d="M540 70 L540 270"/>
+<path class="sch-w" d="M470 210 L470 270"/>
+<circle class="sch-dot" cx="540" cy="70" r="3"/>
+<circle class="sch-dot" cx="470" cy="210" r="3"/>
+<rect class="sch-ic" x="440" y="270" width="130" height="86" rx="3"/>
+<path class="sch-w" d="M470 270 L470 280"/>
+<path class="sch-w" d="M470 296 L470 306"/>
+<path class="sch-w" d="M462 280 L478 280 L470 296 Z"/>
+<path class="sch-w" d="M462 300 L462 296 L478 296 L478 292"/>
+<path class="sch-w" d="M470 342 L470 332"/>
+<path class="sch-w" d="M470 316 L470 306"/>
+<path class="sch-w" d="M462 332 L478 332 L470 316 Z"/>
+<path class="sch-w" d="M462 312 L462 316 L478 316 L478 320"/>
+<path class="sch-w" d="M540 270 L540 280"/>
+<path class="sch-w" d="M540 296 L540 306"/>
+<path class="sch-w" d="M532 280 L548 280 L540 296 Z"/>
+<path class="sch-w" d="M532 300 L532 296 L548 296 L548 292"/>
+<path class="sch-w" d="M540 342 L540 332"/>
+<path class="sch-w" d="M540 316 L540 306"/>
+<path class="sch-w" d="M532 332 L548 332 L540 316 Z"/>
+<path class="sch-w" d="M532 312 L532 316 L548 316 L548 320"/>
+<path class="sch-w" d="M470 342 L540 342"/>
+<circle class="sch-dot" cx="505" cy="342" r="3"/>
+<path class="sch-w" d="M505 342 L505 375"/>
+<path class="sch-w" d="M505 375 L505 383"/>
+<path class="sch-w" d="M494 383 L516 383"/>
+<path class="sch-w" d="M498 388 L512 388"/>
+<path class="sch-w" d="M502 393 L508 393"/>
+<text class="sch-pin" x="463" y="264" text-anchor="end">2</text>
+<text class="sch-pin" x="533" y="264" text-anchor="end">1</text>
+<text class="sch-pin" x="498" y="368" text-anchor="end">3</text>
+<text class="sch-ref" x="586" y="311" text-anchor="start">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="586" y="324" text-anchor="start">ESD752</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 720 220" role="img" aria-labelledby="tpd1e0b04-antenna-t tpd1e0b04-antenna-d">
+<title id="tpd1e0b04-antenna-t">TPD1E0B04 at a Wi-Fi antenna feed</title>
+<desc id="tpd1e0b04-antenna-d">Application circuit of the TPD1E0B04, redrawn from Figure 7-5 on page 13 of the datasheet. A Wi-Fi transceiver feeds a power amplifier, then a filtering network, then the antenna. One TPD1E0B04 connects the feed between the filtering network and the antenna to ground.</desc>
+<rect class="sch-ic" x="20" y="55" width="120" height="70" rx="3"/>
+<text class="sch-ictitle" x="80" y="88" text-anchor="middle">Wi-Fi</text>
+<text class="sch-val" x="80" y="104" text-anchor="middle">transceiver</text>
+<rect class="sch-ic" x="180" y="55" width="120" height="70" rx="3"/>
+<text class="sch-ictitle" x="240" y="88" text-anchor="middle">Power</text>
+<text class="sch-val" x="240" y="104" text-anchor="middle">amplifier</text>
+<rect class="sch-ic" x="340" y="55" width="120" height="70" rx="3"/>
+<text class="sch-ictitle" x="400" y="88" text-anchor="middle">Filtering</text>
+<text class="sch-val" x="400" y="104" text-anchor="middle">network</text>
+<path class="sch-w" d="M140 90 L180 90"/>
+<path class="sch-w" d="M300 90 L340 90"/>
+<path class="sch-w" d="M460 90 L650 90 L650 55"/>
+<path class="sch-w" d="M635 30 L665 30 L650 55 L635 30"/>
+<text class="sch-net" x="650" y="20" text-anchor="middle">Antenna</text>
+<circle class="sch-dot" cx="560" cy="90" r="3"/>
+<path class="sch-w" d="M560 90 L560 100"/>
+<path class="sch-w" d="M560 116 L560 126"/>
+<path class="sch-w" d="M552 100 L568 100 L560 116 Z"/>
+<path class="sch-w" d="M552 120 L552 116 L568 116 L568 112"/>
+<path class="sch-w" d="M560 162 L560 152"/>
+<path class="sch-w" d="M560 136 L560 126"/>
+<path class="sch-w" d="M552 152 L568 152 L560 136 Z"/>
+<path class="sch-w" d="M552 132 L552 136 L568 136 L568 140"/>
+<path class="sch-w" d="M560 162 L560 170"/>
+<path class="sch-w" d="M549 170 L571 170"/>
+<path class="sch-w" d="M553 175 L567 175"/>
+<path class="sch-w" d="M557 180 L563 180"/>
+<text class="sch-ref" x="576" y="124" text-anchor="start">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="576" y="137" text-anchor="start">TPD1E0B04</text>
+</svg>

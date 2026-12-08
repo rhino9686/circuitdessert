@@ -2483,6 +2483,136 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 80, ballDigits: 3, captionB: ['pads ⌀0.23 (datasheet land pattern)', 'mask opening up to ⌀0.33, paste 0.25 square (ours)', 'non-solder-mask-defined pads'] },
   },
+  // TI YAH0006-C01 (DSBGA-6) from the TMP139 datasheet (SNIS217C, outline PDF page 50, board layout page 51, stencil page 52). 2 x 3 balls, A1 top left, columns 1-2 across, rows A-C down.
+  'dsbga-6-yah': {
+    layout: 'bga',
+    name: 'DSBGA-6 (YAH)',
+    file: 'DSBGA-6_YAH0006_0.828x1.328mm_Layout2x3_P0.5mm',
+    descr: 'DSBGA-6 (TI YAH0006-C01), 0.5 mm pitch, 2 x 3 ball grid, 0.828 x 1.328 mm die; land and stencil from the TMP139 datasheet (SNIS217C, PDF pages 51 and 52)',
+    tags: 'DSBGA-6 WLCSP-6 BGA-6 YAH0006 YAH TMP139',
+    source: { part: 'TMP139', revision: 'SNIS217C', page: 51 },
+    pitch: 0.5,
+    cols: 2,
+    rows: 3,
+    // Package outline, PDF page 50: die 0.808-0.848 by 1.308-1.348, 0.4 maximum height, ball diameter 0.20-0.24, ball height 0.11-0.17.
+    body: { width: { min: 0.808, max: 0.848 }, length: { min: 1.308, max: 1.348 }, height: { max: 0.4 } },
+    ball: { min: 0.2, max: 0.24 },
+    ballHeight: { min: 0.11, max: 0.17 },
+    // Page 51: 0.2 mm lands, non-solder-mask-defined preferred, mask margin 0.05 maximum. Page 52: 0.21 mm square apertures with R0.05 corners for a 0.075 mm stencil.
+    pad: { metal: 0.2, maskMargin: 0.05, paste: 0.21, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.2 (datasheet land pattern)', 'mask margin 0.05, paste 0.21 square', 'non-solder-mask-defined pads'] },
+  },
+  // TI DPL (X2SON-2, 0201 size) from the TPD1E0B04 datasheet (SLVSDG9C; outline 4212149/B on PDF page 22, land pattern 4217903/A on page 23).
+  'x2son2-dpl': {
+    layout: 'pads',
+    name: 'X2SON-2 (DPL)',
+    file: 'X2SON-2_DPL_0.6x0.3mm',
+    descr: 'X2SON-2 (TI DPL, 0201 size), 0.6 x 0.3 mm body; land pattern from the TPD1E0B04 datasheet (SLVSDG9C, PDF page 23)',
+    tags: 'X2SON-2 DPL DFN0603 0201 TPD1E0B04',
+    source: { part: 'TPD1E0B04', revision: 'SLVSDG9C', page: 23 },
+    extent: { width: 0.72, height: 0.25 },
+    // Package outline, page 22.
+    body: { width: { min: 0.55, max: 0.65 }, length: { min: 0.25, max: 0.35 }, height: { min: 0.28, max: 0.32 } },
+    // Land pattern, page 23: two pads 0.28 x 0.25, 0.44 between centres, 0.72 over the outer ends. The corner radius is ours.
+    pads: [
+      { num: '1', rect: [0, 0, 0.28, 0.25], lab: 'l' },
+      { num: '2', rect: [0.44, 0, 0.72, 0.25], lab: 'r' },
+    ],
+    maxPadRadius: 0.05,
+    courtyardMargin: 0.25,
+    fabChamfer: 0.1,
+    silkDot: { x: -0.55, y: 0, r: 0.05, width: 0.1 },
+    illustration: { scale: 260, dotInset: 0.07, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.28 × 0.25', '0.44 between centres'] },
+  },
+  // TI DPY0002A (X1SON-2, 0402 size). The TPD1E0B04 (SLVSDG9C, PDF pages 25-27) and TPD1E05U06 (SLVSBO7O, PDF pages 34-36) datasheets print the same drawing, 4224561/C.
+  'x1son2-dpy': {
+    layout: 'pads',
+    name: 'X1SON-2 (DPY)',
+    file: 'X1SON-2_DPY0002A_1x0.6mm',
+    descr: 'X1SON-2 (TI DPY0002A, 0402 size), 1.0 x 0.6 mm body; land pattern from the TPD1E0B04 datasheet (SLVSDG9C, PDF page 26)',
+    tags: 'X1SON-2 DPY0002A DPY DFN1006 0402 TPD1E0B04 TPD1E05U06',
+    source: { part: 'TPD1E0B04', revision: 'SLVSDG9C', page: 26 },
+    extent: { width: 1.0, height: 0.5 },
+    // Package outline, page 25.
+    body: { width: { min: 0.9, max: 1.1 }, length: { min: 0.5, max: 0.7 }, height: { min: 0.3, max: 0.45 } },
+    // Land pattern, page 26: two pads 0.3 x 0.5 with R0.05 corners, 0.7 between centres (exposed metal).
+    pads: [
+      { num: '1', rect: [0, 0, 0.3, 0.5], lab: 'l' },
+      { num: '2', rect: [0.7, 0, 1.0, 0.5], lab: 'r' },
+    ],
+    maxPadRadius: 0.05,
+    courtyardMargin: 0.25,
+    fabChamfer: 0.15,
+    silkDot: { x: -0.72, y: 0, r: 0.05, width: 0.1 },
+    illustration: { scale: 180, dotInset: 0.1, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.3 × 0.5', '0.7 between centres'] },
+  },
+  // TI DYA0002A (SOT, SOD-523) from the TPD1E05U06 datasheet (SLVSBO7O; outline 4224978/B on PDF page 24, land pattern page 25).
+  'sod523-dya': {
+    layout: 'pads',
+    name: 'SOD-523 (DYA)',
+    file: 'SOD-523_DYA0002A',
+    descr: 'SOD-523 (TI DYA0002A), 1.2 x 0.8 mm body; land pattern from the TPD1E05U06 datasheet (SLVSBO7O, PDF page 25)',
+    tags: 'SOD-523 SC-79 DYA0002A DYA TPD1E05U06',
+    source: { part: 'TPD1E05U06', revision: 'SLVSBO7O', page: 25 },
+    extent: { width: 2.15, height: 0.4 },
+    // Package outline, page 24: body 1.1-1.3 along by 0.75-0.85, 0.77 maximum height, 1.5-1.7 over the leads.
+    body: { width: { min: 1.1, max: 1.3 }, length: { min: 0.75, max: 0.85 }, height: { max: 0.77 } },
+    // Land pattern, page 25: two pads 0.67 x 0.4 with R0.05 corners, 1.48 between centres.
+    pads: [
+      { num: '1', rect: [0, 0, 0.67, 0.4], lab: 'l' },
+      { num: '2', rect: [1.48, 0, 2.15, 0.4], lab: 'r' },
+    ],
+    maxPadRadius: 0.05,
+    courtyardMargin: 0.25,
+    fabChamfer: 0.2,
+    silkDot: { x: -1.3, y: 0, r: 0.07, width: 0.14 },
+    illustration: { scale: 100, dotInset: 0.15, noteA: 'leads not drawn (see the footprint)', captionB: ['pads 0.67 × 0.4', '1.48 between centres'] },
+  },
+  // TI DXA0003A (USON-3, called DFN1110 in the data sheet) from the ESD752 datasheet (SLVSJ54A; outline 4231399/A on PDF page 19, land pattern page 20). Pins 1 and 2 on the left, pin 3 the large pad on the right.
+  'uson3-dxa': {
+    layout: 'pads',
+    name: 'USON-3 (DXA)',
+    file: 'USON-3_DXA0003A_1x1.1mm',
+    descr: 'USON-3 (TI DXA0003A, DFN1110), 1.0 x 1.1 mm body; land pattern from the ESD752 datasheet (SLVSJ54A, PDF page 20)',
+    tags: 'USON-3 DFN1110 DXA0003A DXA ESD752',
+    source: { part: 'ESD752', revision: 'SLVSJ54A', page: 20 },
+    extent: { width: 1.4, height: 0.9 },
+    // Package outline, page 19.
+    body: { width: { min: 0.9, max: 1.1 }, length: { min: 1.0, max: 1.2 }, height: { min: 0.45, max: 0.55 } },
+    // Land pattern, page 20: pads 1 and 2 0.5 x 0.25 centred 0.45 left of the middle and 0.65 apart; pad 3 from the middle to 0.4 at 0.9 high, then a 0.25 high tongue out to 0.7. Corners square (the drawing has R0.05).
+    pads: [
+      { num: '1', rect: [0, 0, 0.5, 0.25], lab: 'l' },
+      { num: '2', rect: [0, 0.65, 0.5, 0.9], lab: 'l' },
+      { num: '3', poly: [[0.7, 0], [1.1, 0], [1.1, 0.325], [1.4, 0.325], [1.4, 0.575], [1.1, 0.575], [1.1, 0.9], [0.7, 0.9]], anchor: [0.9, 0.45], lab: 'r' },
+    ],
+    maxPadRadius: 0.05,
+    courtyardMargin: 0.25,
+    fabChamfer: 0.2,
+    illustration: { scale: 130, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 1, 2: 0.5 × 0.25, 0.65 apart', 'pad 3: 0.7 × 0.9, stepped'] },
+  },
+  // TI DCK0003A (SC70-3) from the ESD752 datasheet (SLVSJ54A; outline 4220745/F, board layout). Three-per-side slots: pin 1 top left, pin 2 bottom left (slot 3), pin 3 middle right (slot 5).
+  'sc70-3-dck': {
+    name: 'SC70-3 (DCK)',
+    file: 'SC70-3_DCK0003A',
+    descr: 'SC70-3 (TI DCK0003A), 0.65 mm pitch, 1.3 mm between pins 1 and 2; land pattern from the ESD752 datasheet (SLVSJ54A, PDF page 23)',
+    tags: 'SC70-3 SC-70-3 SOT-323 SOT323 DCK0003A DCK ESD752',
+    source: { part: 'ESD752', revision: 'SLVSJ54A', page: 23 },
+    pitch: 0.65,
+    pinsPerSide: 3,
+    missing: ['2', '4', '6'],
+    padNumbers: { 3: '2', 5: '3' },
+    // Example board layout: rows (2.2) apart centre to centre, 3 pads 0.95 long by 0.4 wide, R0.05, (1.3) between pins 1 and 2.
+    rowCentres: 2.2,
+    pad: { long: 0.95, wide: 0.4, ratio: 0.125 },
+    // Package outline: body 1.85-2.15 by 1.1-1.4, 1.8-2.4 over the leads, leads 0.15-0.30 wide, feet 0.26-0.46, 1.1 maximum height.
+    body: { length: { min: 1.85, max: 2.15 }, width: { min: 1.1, max: 1.4 }, height: { max: 1.1 } },
+    leadSpan: { min: 1.8, max: 2.4 },
+    leadWidth: { min: 0.15, max: 0.3 },
+    footLength: { min: 0.26, max: 0.46 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80, bx: 500, width: 660 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -6533,6 +6663,59 @@ export const SYMBOLS = {
       { number: 'F3', name: 'BATS', type: 'input', side: 'right', pos: -25.4 },
       { number: 'A1', name: 'PGND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: 'B1', name: 'PGND', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Ball names from the pin table (SNIS217C, page 3). Layout and pin types are ours.
+  TMP139: {
+    package: 'dsbga-6-yah',
+    half: 5.08,
+    description: 'DDR5 memory-module temperature sensor, JEDEC JESD302-1 grade B, I2C and I3C basic, 1.8 V and 1.0 V supplies, DSBGA-6',
+    keywords: 'temperature sensor ddr5 dimm i2c i3c jesd302 TMP139AIYAHR',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tmp139.pdf',
+    pins: [
+      { number: 'A1', name: 'SCL', type: 'input', side: 'left', pos: 2.54 },
+      { number: 'B1', name: 'SDA', type: 'bidirectional', side: 'left', pos: 0 },
+      { number: 'B2', name: 'SA', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'A2', name: 'VDDIO', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: 'C2', name: 'VDDSPD', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: 'C1', name: 'VSS', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin table (SLVSDG9C, page 3): both pins are named IO; either one may be the grounded one.
+  TPD1E0B04: {
+    packages: ['x2son2-dpl', 'x1son2-dpy'],
+    description: 'Bidirectional ESD protection diode for one high-speed line or antenna, +/-3.6 V, 0.13 pF (DPL) or 0.15 pF (DPY), IEC 61000-4-2 +/-8 kV contact',
+    keywords: 'tvs esd protection usb type-c thunderbolt antenna low capacitance bidirectional TPD1E0B04DPLR TPD1E0B04DPYR',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tpd1e0b04.pdf',
+    ref: 'D',
+    pins: [
+      { numbers: { 'x2son2-dpl': '1', 'x1son2-dpy': '1' }, name: 'IO', type: 'passive', side: 'left', pos: 0 },
+      { numbers: { 'x2son2-dpl': '2', 'x1son2-dpy': '2' }, name: 'IO', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  // Pin table (SLVSBO7O, page 3), the single-channel DPY and DYA packages.
+  TPD1E05U06: {
+    packages: ['x1son2-dpy', 'sod523-dya'],
+    description: 'Unidirectional ESD protection diode for one high-speed line, 5.5 V, 0.42 pF, IEC 61000-4-2 +/-12 kV contact, +/-15 kV air',
+    keywords: 'tvs esd protection hdmi usb low capacitance unidirectional TPD1E05U06DPYR TPD1E05U06DYAR',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf',
+    ref: 'D',
+    pins: [
+      { numbers: { 'x1son2-dpy': '1', 'sod523-dya': '1' }, name: 'I/O', type: 'passive', side: 'left', pos: 0 },
+      { numbers: { 'x1son2-dpy': '2', 'sod523-dya': '2' }, name: 'GND', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  // Pin table (SLVSJ54A, page 3). The same numbering in all three packages.
+  ESD752: {
+    packages: ['sot23-3-dbz', 'sc70-3-dck', 'uson3-dxa'],
+    description: 'Dual bidirectional ESD protection diode for CAN bus lines, +/-24 V, 3 pF, IEC 61000-4-2 +/-30 kV',
+    keywords: 'tvs esd protection can can-fd automotive industrial bidirectional ESD752DBZR ESD752DCKR ESD752DXAR',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/esd752.pdf',
+    ref: 'D',
+    pins: [
+      { numbers: { 'sot23-3-dbz': '1', 'sc70-3-dck': '1', 'uson3-dxa': '1' }, name: 'IO', type: 'passive', side: 'left', pos: 2.54 },
+      { numbers: { 'sot23-3-dbz': '2', 'sc70-3-dck': '2', 'uson3-dxa': '2' }, name: 'IO', type: 'passive', side: 'left', pos: -2.54 },
+      { numbers: { 'sot23-3-dbz': '3', 'sc70-3-dck': '3', 'uson3-dxa': '3' }, name: 'GND', type: 'passive', side: 'right', pos: 0 },
     ],
   },
 };

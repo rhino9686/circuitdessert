@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 720 630" role="img" aria-labelledby="tpd1e05u06-t tpd1e05u06-d">
+<title id="tpd1e05u06-t">TPD1E05U06 on the eight TMDS lines of an HDMI port</title>
+<desc id="tpd1e05u06-d">Application circuit of the TPD1E05U06, redrawn from Figure 7-10 on page 15 of the datasheet. Eight parts, D1 to D8, each connect one TMDS line between the HDMI controller and the connector to ground, pin 1 on the line and pin 2 to ground: D0+, D0-, D1+, D1-, D2+, D2-, CLK+ and CLK-.</desc>
+<rect class="sch-ic" x="30" y="25" width="150" height="560" rx="3"/>
+<path class="sch-w" d="M180 55 L192 55"/>
+<text class="sch-pin" x="172" y="59" text-anchor="end">D0+</text>
+<path class="sch-w" d="M180 125 L192 125"/>
+<text class="sch-pin" x="172" y="129" text-anchor="end">D0-</text>
+<path class="sch-w" d="M180 195 L192 195"/>
+<text class="sch-pin" x="172" y="199" text-anchor="end">D1+</text>
+<path class="sch-w" d="M180 265 L192 265"/>
+<text class="sch-pin" x="172" y="269" text-anchor="end">D1-</text>
+<path class="sch-w" d="M180 335 L192 335"/>
+<text class="sch-pin" x="172" y="339" text-anchor="end">D2+</text>
+<path class="sch-w" d="M180 405 L192 405"/>
+<text class="sch-pin" x="172" y="409" text-anchor="end">D2-</text>
+<path class="sch-w" d="M180 475 L192 475"/>
+<text class="sch-pin" x="172" y="479" text-anchor="end">CLK+</text>
+<path class="sch-w" d="M180 545 L192 545"/>
+<text class="sch-pin" x="172" y="549" text-anchor="end">CLK-</text>
+<text class="sch-ictitle" x="105" y="303" text-anchor="middle">HDMI</text>
+<text class="sch-val" x="105" y="319" text-anchor="middle">controller</text>
+<rect class="sch-ic" x="540" y="25" width="150" height="560" rx="3"/>
+<path class="sch-w" d="M528 55 L540 55"/>
+<text class="sch-pin" x="548" y="59" text-anchor="start">D0+</text>
+<path class="sch-w" d="M528 125 L540 125"/>
+<text class="sch-pin" x="548" y="129" text-anchor="start">D0-</text>
+<path class="sch-w" d="M528 195 L540 195"/>
+<text class="sch-pin" x="548" y="199" text-anchor="start">D1+</text>
+<path class="sch-w" d="M528 265 L540 265"/>
+<text class="sch-pin" x="548" y="269" text-anchor="start">D1-</text>
+<path class="sch-w" d="M528 335 L540 335"/>
+<text class="sch-pin" x="548" y="339" text-anchor="start">D2+</text>
+<path class="sch-w" d="M528 405 L540 405"/>
+<text class="sch-pin" x="548" y="409" text-anchor="start">D2-</text>
+<path class="sch-w" d="M528 475 L540 475"/>
+<text class="sch-pin" x="548" y="479" text-anchor="start">CLK+</text>
+<path class="sch-w" d="M528 545 L540 545"/>
+<text class="sch-pin" x="548" y="549" text-anchor="start">CLK-</text>
+<text class="sch-ictitle" x="615" y="303" text-anchor="middle">HDMI</text>
+<text class="sch-val" x="615" y="319" text-anchor="middle">connector</text>
+<path class="sch-w" d="M192 55 L528 55"/>
+<circle class="sch-dot" cx="360" cy="55" r="3"/>
+<path class="sch-w" d="M360 93 L360 82"/>
+<path class="sch-w" d="M360 66 L360 55"/>
+<path class="sch-w" d="M352 82 L368 82 L360 66 Z"/>
+<path class="sch-w" d="M352 62 L352 66 L368 66 L368 70"/>
+<path class="sch-w" d="M360 93 L360 101"/>
+<path class="sch-w" d="M349 101 L371 101"/>
+<path class="sch-w" d="M353 106 L367 106"/>
+<path class="sch-w" d="M357 111 L363 111"/>
+<text class="sch-ref" x="376" y="75" text-anchor="start">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<path class="sch-w" d="M192 125 L528 125"/>
+<circle class="sch-dot" cx="360" cy="125" r="3"/>
+<path class="sch-w" d="M360 163 L360 152"/>
+<path class="sch-w" d="M360 136 L360 125"/>
+<path class="sch-w" d="M352 152 L368 152 L360 136 Z"/>
+<path class="sch-w" d="M352 132 L352 136 L368 136 L368 140"/>
+<path class="sch-w" d="M360 163 L360 171"/>
+<path class="sch-w" d="M349 171 L371 171"/>
+<path class="sch-w" d="M353 176 L367 176"/>
+<path class="sch-w" d="M357 181 L363 181"/>
+<text class="sch-ref" x="376" y="145" text-anchor="start">D<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<path class="sch-w" d="M192 195 L528 195"/>
+<circle class="sch-dot" cx="360" cy="195" r="3"/>
+<path class="sch-w" d="M360 233 L360 222"/>
+<path class="sch-w" d="M360 206 L360 195"/>
+<path class="sch-w" d="M352 222 L368 222 L360 206 Z"/>
+<path class="sch-w" d="M352 202 L352 206 L368 206 L368 210"/>
+<path class="sch-w" d="M360 233 L360 241"/>
+<path class="sch-w" d="M349 241 L371 241"/>
+<path class="sch-w" d="M353 246 L367 246"/>
+<path class="sch-w" d="M357 251 L363 251"/>
+<text class="sch-ref" x="376" y="215" text-anchor="start">D<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-w" d="M192 265 L528 265"/>
+<circle class="sch-dot" cx="360" cy="265" r="3"/>
+<path class="sch-w" d="M360 303 L360 292"/>
+<path class="sch-w" d="M360 276 L360 265"/>
+<path class="sch-w" d="M352 292 L368 292 L360 276 Z"/>
+<path class="sch-w" d="M352 272 L352 276 L368 276 L368 280"/>
+<path class="sch-w" d="M360 303 L360 311"/>
+<path class="sch-w" d="M349 311 L371 311"/>
+<path class="sch-w" d="M353 316 L367 316"/>
+<path class="sch-w" d="M357 321 L363 321"/>
+<text class="sch-ref" x="376" y="285" text-anchor="start">D<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<path class="sch-w" d="M192 335 L528 335"/>
+<circle class="sch-dot" cx="360" cy="335" r="3"/>
+<path class="sch-w" d="M360 373 L360 362"/>
+<path class="sch-w" d="M360 346 L360 335"/>
+<path class="sch-w" d="M352 362 L368 362 L360 346 Z"/>
+<path class="sch-w" d="M352 342 L352 346 L368 346 L368 350"/>
+<path class="sch-w" d="M360 373 L360 381"/>
+<path class="sch-w" d="M349 381 L371 381"/>
+<path class="sch-w" d="M353 386 L367 386"/>
+<path class="sch-w" d="M357 391 L363 391"/>
+<text class="sch-ref" x="376" y="355" text-anchor="start">D<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<path class="sch-w" d="M192 405 L528 405"/>
+<circle class="sch-dot" cx="360" cy="405" r="3"/>
+<path class="sch-w" d="M360 443 L360 432"/>
+<path class="sch-w" d="M360 416 L360 405"/>
+<path class="sch-w" d="M352 432 L368 432 L360 416 Z"/>
+<path class="sch-w" d="M352 412 L352 416 L368 416 L368 420"/>
+<path class="sch-w" d="M360 443 L360 451"/>
+<path class="sch-w" d="M349 451 L371 451"/>
+<path class="sch-w" d="M353 456 L367 456"/>
+<path class="sch-w" d="M357 461 L363 461"/>
+<text class="sch-ref" x="376" y="425" text-anchor="start">D<tspan class="sch-sub" dy="2.5">6</tspan></text>
+<path class="sch-w" d="M192 475 L528 475"/>
+<circle class="sch-dot" cx="360" cy="475" r="3"/>
+<path class="sch-w" d="M360 513 L360 502"/>
+<path class="sch-w" d="M360 486 L360 475"/>
+<path class="sch-w" d="M352 502 L368 502 L360 486 Z"/>
+<path class="sch-w" d="M352 482 L352 486 L368 486 L368 490"/>
+<path class="sch-w" d="M360 513 L360 521"/>
+<path class="sch-w" d="M349 521 L371 521"/>
+<path class="sch-w" d="M353 526 L367 526"/>
+<path class="sch-w" d="M357 531 L363 531"/>
+<text class="sch-ref" x="376" y="495" text-anchor="start">D<tspan class="sch-sub" dy="2.5">7</tspan></text>
+<path class="sch-w" d="M192 545 L528 545"/>
+<circle class="sch-dot" cx="360" cy="545" r="3"/>
+<path class="sch-w" d="M360 583 L360 572"/>
+<path class="sch-w" d="M360 556 L360 545"/>
+<path class="sch-w" d="M352 572 L368 572 L360 556 Z"/>
+<path class="sch-w" d="M352 552 L352 556 L368 556 L368 560"/>
+<path class="sch-w" d="M360 583 L360 591"/>
+<path class="sch-w" d="M349 591 L371 591"/>
+<path class="sch-w" d="M353 596 L367 596"/>
+<path class="sch-w" d="M357 601 L363 601"/>
+<text class="sch-ref" x="376" y="565" text-anchor="start">D<tspan class="sch-sub" dy="2.5">8</tspan></text>
+<text class="sch-val" x="360" y="625" text-anchor="middle">D1 to D8: TPD1E05U06</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" role="img" aria-label="SOD-523 (DYA) package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="105" y="64" width="120" height="80" rx="4"/>
+<circle class="pk-dot" cx="120" cy="79" r="7"/>
+<text class="pk-n" x="136" y="84">pin 1</text>
+<text class="pk-n" x="165" y="184" text-anchor="middle">body 1.10–1.30 × 0.75–0.85</text>
+<text class="pk-n" x="165" y="202" text-anchor="middle">height 0.77 max</text>
+<text class="pk-n" x="165" y="220" text-anchor="middle">leads not drawn (see the footprint)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="380" y="64" width="120" height="80" rx="4"/>
+<rect class="pk-pad" x="332.5" y="84" width="67" height="40" rx="5"/>
+<rect class="pk-pad" x="480.5" y="84" width="67" height="40" rx="5"/>
+<text class="pk-t" x="326.5" y="109" text-anchor="end">1</text>
+<text class="pk-t" x="553.5" y="109" text-anchor="start">2</text>
+<circle class="pk-dot" cx="310" cy="104" r="4"/>
+<text class="pk-n" x="440" y="184" text-anchor="middle">pads 0.67 × 0.4</text>
+<text class="pk-n" x="440" y="202" text-anchor="middle">1.48 between centres</text>
+</svg>
