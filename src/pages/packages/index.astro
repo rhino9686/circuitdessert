@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getPackages, packageUrl, partsUsing } from '../../lib/packages';
+import { heightText } from '../../lib/height';
 
 const packages = await getPackages();
 const rows = await Promise.all(packages.map(async (p) => ({ p, n: (await partsUsing(p)).length })));
@@ -18,12 +19,13 @@ const rows = await Promise.all(packages.map(async (p) => ({ p, n: (await partsUs
   </p>
   <div class="cd-table-wrap">
     <table class="cd-table">
-      <thead><tr><th>Package</th><th>Pins</th><th>Pitch</th><th>Parts</th><th>KiCad footprint</th></tr></thead>
+      <thead><tr><th>Package</th><th>Pins</th><th>Height</th><th>Pitch</th><th>Parts</th><th>KiCad footprint</th></tr></thead>
       <tbody>
         {rows.map(({ p, n }) => (
           <tr>
             <td><a href={packageUrl(p.id)}>{p.data.name}</a></td>
             <td>{p.data.pins}</td>
+            <td>{heightText(p.data.dimensions)}</td>
             <td>{p.data.pitch_mm} mm</td>
             <td>{n}</td>
             <td>{p.data.footprint ? 'Yes' : '–'}</td>
