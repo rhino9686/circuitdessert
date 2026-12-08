@@ -208,7 +208,7 @@ function illustration(pk) {
   o.push(`<text class="pk-n" x="${ax}" y="${n(by + 36)}" text-anchor="middle">lead tip to tip ${rng(pk.leadSpan)}</text>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(by + 54)}" text-anchor="middle">lead width ${rng(pk.leadWidth)}</text>`);
   // panel B: footprint
-  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (recommended pads)</text>`);
+  o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">${il.titleB ?? 'Footprint (recommended pads)'}</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -bw)}" y="${Y(-bl)}" width="${n(bw * 2 * S)}" height="${n(bl * 2 * S)}" rx="4"/>`);
   for (const p of pads) {
     o.push(`<rect class="pk-pad" x="${X(bx, p.x - p.w / 2)}" y="${Y(p.y - p.h / 2)}" width="${n(p.w * S)}" height="${n(p.h * S)}" rx="${n(Math.min(p.w, p.h) * S * (p.ratio ?? 0.25))}"/>`);

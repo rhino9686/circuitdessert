@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" role="img" aria-labelledby="ncv8871-t ncv8871-d">
+<title id="ncv8871-t">NCV8871 boost application circuit</title>
+<desc id="ncv8871-d">Boost converter around the NCV8871 controller, redrawn from Figure 1 of the datasheet, with designators only. The input Vg has the capacitor Cg and feeds the VIN pin and the inductor L. The N-channel MOSFET Q switches the other end of L to ground through the sense resistor RSNS, and the diode D feeds the output Vo, which has Co. GDRV drives the gate of Q, ISNS reads the voltage on RSNS, and CDRV bypasses VDRV. The divider RF1 and RF2 sets VFB from Vo. RC and CC in series run from VC to ground. EN/SYNC is the enable and synchronization input.</desc>
+<rect class="sch-ic" x="210" y="150" width="160" height="220" rx="3"/>
+<path class="sch-w" d="M198 190 L210 190"/>
+<text class="sch-pin" x="218" y="194" text-anchor="start">EN/SYNC</text>
+<path class="sch-w" d="M198 300 L210 300"/>
+<text class="sch-pin" x="218" y="304" text-anchor="start">VC</text>
+<path class="sch-w" d="M370 190 L382 190"/>
+<text class="sch-pin" x="362" y="194" text-anchor="end">GDRV</text>
+<path class="sch-w" d="M370 250 L382 250"/>
+<text class="sch-pin" x="362" y="254" text-anchor="end">ISNS</text>
+<path class="sch-w" d="M370 340 L382 340"/>
+<text class="sch-pin" x="362" y="344" text-anchor="end">VFB</text>
+<path class="sch-w" d="M250 138 L250 150"/>
+<text class="sch-pin" x="250" y="166" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M330 138 L330 150"/>
+<text class="sch-pin" x="330" y="166" text-anchor="middle">VDRV</text>
+<path class="sch-w" d="M290 370 L290 382"/>
+<text class="sch-pin" x="290" y="362" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="290" y="258" text-anchor="middle">NCV8871</text>
+<text class="sch-val" x="290" y="274" text-anchor="middle">boost controller</text>
+<path class="sch-flag" d="M54 40 L46 32 L8 32 L8 48 L46 48 Z"/>
+<text class="sch-net" x="27" y="44" text-anchor="middle">Vg</text>
+<path class="sch-w" d="M54 40 L400 40"/>
+<circle class="sch-dot" cx="130" cy="40" r="3"/>
+<path class="sch-w" d="M130 40 L130 66"/>
+<path class="sch-w" d="M130 100 L130 74"/>
+<path class="sch-w" d="M119 66 L141 66"/>
+<path class="sch-w" d="M119 74 L141 74"/>
+<path class="sch-w" d="M130 100 L130 108"/>
+<path class="sch-w" d="M119 108 L141 108"/>
+<path class="sch-w" d="M123 113 L137 113"/>
+<path class="sch-w" d="M127 118 L133 118"/>
+<text class="sch-ref" x="146" y="74" text-anchor="start">C<tspan class="sch-sub" dy="2.5">g</tspan></text>
+<circle class="sch-dot" cx="250" cy="40" r="3"/>
+<path class="sch-w" d="M250 40 L250 138"/>
+<path class="sch-w" d="M400 40 L416 40 A6 6 0 0 1 428 40 A6 6 0 0 1 440 40 A6 6 0 0 1 452 40 A6 6 0 0 1 464 40 L480 40"/>
+<path class="sch-w" d="M480 40 L500 40"/>
+<text class="sch-ref" x="440" y="26" text-anchor="middle">L</text>
+<circle class="sch-dot" cx="500" cy="40" r="3"/>
+<path class="sch-w" d="M500 40 L527 40"/>
+<path class="sch-w" d="M543 40 L570 40"/>
+<path class="sch-w" d="M527 32 L527 48 L543 40 Z"/>
+<path class="sch-w" d="M543 32 L543 48"/>
+<text class="sch-ref" x="535" y="26" text-anchor="middle">D</text>
+<path class="sch-w" d="M570 40 L716 40"/>
+<path class="sch-flag" d="M716 40 L724 32 L762 32 L762 48 L724 48 Z"/>
+<text class="sch-net" x="743" y="44" text-anchor="middle">Vo</text>
+<circle class="sch-dot" cx="610" cy="40" r="3"/>
+<path class="sch-w" d="M610 40 L610 71"/>
+<path class="sch-w" d="M610 110 L610 79"/>
+<path class="sch-w" d="M599 71 L621 71"/>
+<path class="sch-w" d="M599 79 L621 79"/>
+<path class="sch-w" d="M610 110 L610 118"/>
+<path class="sch-w" d="M599 118 L621 118"/>
+<path class="sch-w" d="M603 123 L617 123"/>
+<path class="sch-w" d="M607 128 L613 128"/>
+<text class="sch-ref" x="626" y="80" text-anchor="start">C<tspan class="sch-sub" dy="2.5">o</tspan></text>
+<path class="sch-w" d="M330 138 L330 100"/>
+<path class="sch-w" d="M330 100 L356 100"/>
+<path class="sch-w" d="M390 100 L364 100"/>
+<path class="sch-w" d="M356 89 L356 111"/>
+<path class="sch-w" d="M364 89 L364 111"/>
+<path class="sch-w" d="M390 100 L410 100"/>
+<path class="sch-w" d="M410 100 L410 108"/>
+<path class="sch-w" d="M399 108 L421 108"/>
+<path class="sch-w" d="M403 113 L417 113"/>
+<path class="sch-w" d="M407 118 L413 118"/>
+<text class="sch-ref" x="360" y="82" text-anchor="middle">C<tspan class="sch-sub" dy="2.5">DRV</tspan></text>
+<path class="sch-w" d="M500 40 L500 160"/>
+<path class="sch-w" d="M500 160 L500 178 L492 178"/>
+<path class="sch-w" d="M500 220 L500 190"/>
+<path class="sch-w" d="M500 202 L492 202"/>
+<path class="sch-w" d="M500 190 L492 190"/>
+<path class="sch-w" d="M493 190 L498 187 L498 193 Z"/>
+<path class="sch-w" d="M492 176 L492 181"/>
+<path class="sch-w" d="M492 186 L492 194"/>
+<path class="sch-w" d="M492 199 L492 204"/>
+<path class="sch-w" d="M487 176 L487 204"/>
+<path class="sch-w" d="M487 190 L478 190"/>
+<path class="sch-w" d="M382 190 L478 190"/>
+<text class="sch-ref" x="514" y="194" text-anchor="start">Q</text>
+<path class="sch-w" d="M500 220 L500 250"/>
+<path class="sch-w" d="M500 250 L500 265 L494 267.5 L506 272.5 L494 277.5 L506 282.5 L494 287.5 L506 292.5 L500 295 L500 310"/>
+<path class="sch-w" d="M500 310 L500 318"/>
+<path class="sch-w" d="M489 318 L511 318"/>
+<path class="sch-w" d="M493 323 L507 323"/>
+<path class="sch-w" d="M497 328 L503 328"/>
+<text class="sch-ref" x="514" y="284" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SNS</tspan></text>
+<circle class="sch-dot" cx="500" cy="250" r="3"/>
+<path class="sch-w" d="M382 250 L500 250"/>
+<circle class="sch-dot" cx="660" cy="40" r="3"/>
+<path class="sch-w" d="M660 40 L660 175 L654 177.5 L666 182.5 L654 187.5 L666 192.5 L654 197.5 L666 202.5 L660 205 L660 340"/>
+<text class="sch-ref" x="674" y="194" text-anchor="start">R<tspan class="sch-sub" dy="2.5">F1</tspan></text>
+<path class="sch-w" d="M382 340 L660 340"/>
+<circle class="sch-dot" cx="660" cy="340" r="3"/>
+<path class="sch-w" d="M660 340 L660 365 L654 367.5 L666 372.5 L654 377.5 L666 382.5 L654 387.5 L666 392.5 L660 395 L660 420"/>
+<path class="sch-w" d="M660 420 L660 428"/>
+<path class="sch-w" d="M649 428 L671 428"/>
+<path class="sch-w" d="M653 433 L667 433"/>
+<path class="sch-w" d="M657 438 L663 438"/>
+<text class="sch-ref" x="674" y="384" text-anchor="start">R<tspan class="sch-sub" dy="2.5">F2</tspan></text>
+<path class="sch-flag" d="M54 190 L46 182 L8 182 L8 198 L46 198 Z"/>
+<text class="sch-net" x="27" y="194" text-anchor="middle">EN</text>
+<path class="sch-w" d="M54 190 L198 190"/>
+<path class="sch-w" d="M198 300 L130 300"/>
+<path class="sch-w" d="M130 300 L130 320 L124 322.5 L136 327.5 L124 332.5 L136 337.5 L124 342.5 L136 347.5 L130 350 L130 370"/>
+<path class="sch-w" d="M130 370 L130 391"/>
+<path class="sch-w" d="M130 420 L130 399"/>
+<path class="sch-w" d="M119 391 L141 391"/>
+<path class="sch-w" d="M119 399 L141 399"/>
+<path class="sch-w" d="M130 420 L130 428"/>
+<path class="sch-w" d="M119 428 L141 428"/>
+<path class="sch-w" d="M123 433 L137 433"/>
+<path class="sch-w" d="M127 438 L133 438"/>
+<text class="sch-ref" x="146" y="339" text-anchor="start">R<tspan class="sch-sub" dy="2.5">C</tspan></text>
+<text class="sch-ref" x="146" y="400" text-anchor="start">C<tspan class="sch-sub" dy="2.5">C</tspan></text>
+<path class="sch-w" d="M290 382 L290 420"/>
+<path class="sch-w" d="M290 420 L290 428"/>
+<path class="sch-w" d="M279 428 L301 428"/>
+<path class="sch-w" d="M283 433 L297 433"/>
+<path class="sch-w" d="M287 438 L293 438"/>
+</svg>

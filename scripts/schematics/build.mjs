@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { chargerBoost, compactBuck, modePinBuck, usbPowerBank, vccBuck } from './designs.mjs';
 import { pfcLlc } from './designs-sy23505.mjs';
 import { hBridge } from './designs-sy2a58215.mjs';
+import { mpq8633bApplication } from './designs-mpq8633b.mjs';
+import { vnh7070asApplication } from './designs-vnh7070as.mjs';
+import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { boostConverter } from './designs-sy26533.mjs';
 import { buckBoost } from './designs-sy2a29311.mjs';
 import { inInHBridge } from './designs-sy67134.mjs';
@@ -575,6 +578,9 @@ const designs = {
   'sy62510-esp32s3-i2c-wiring.svg': esp32s3I2cWiringGauge({ id: 'sy62510-w', part: 'SY62510' }),
   'sy20744b-schematic.svg': sy20744bApplication({ id: 'sy20744b' }),
   'sy20744b-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy20744b({ id: 'sy20744b-w' }),
+  'mpq8633b-schematic.svg': mpq8633bApplication({ id: 'mpq8633b' }),
+  'vnh7070as-schematic.svg': vnh7070asApplication({ id: 'vnh7070as' }),
+  'ncv8871-schematic.svg': ncv8871Boost({ id: 'ncv8871' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
