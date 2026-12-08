@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 475" role="img" aria-labelledby="sy26180-t sy26180-d">
+<title id="sy26180-t">SY26180 application schematic</title>
+<desc id="sy26180-d">Application circuit of the SY26180 synchronous buck converter for a 1.2 V output at 600 kHz, redrawn from Figure 1 of the datasheet. VIN feeds the IN pin, with 100 µF (CIN), 22 µF ×2 (CIN), 0.1 µF ×2 (CIN) to ground. PG has a 10 kΩ pull-up RPG to the VCC node; the VCC pin has a 1 µF capacitor CVCC and an optional external supply. EN is an on/off input. ILMT has a 5.6 kΩ resistor RILMT, MODE a 0 Ω resistor RMODE and SS a 0.22 µF capacitor CSS, each to analog ground. A 0.1 µF capacitor CBS connects BS to LX. LX drives a 0.22 µH inductor L to the output, which is also the positive remote-sense point VSENSE+. Five 47 µF capacitors (COUT) and the load sit between VSENSE+ and VSENSE−. R1 (100 kΩ) from VSENSE+ to FBS, with RFF (1 kΩ) and CFF (220 pF) in series across it, and R2 (100 kΩ) from FBS to GNDS set the output. GNDS connects to VSENSE−. GND and AGND are joined.</desc>
+<rect class="sch-ic" x="340" y="90" width="180" height="305" rx="3"/>
+<path class="sch-w" d="M328 120 L340 120"/>
+<text class="sch-pin" x="348" y="124" text-anchor="start">IN</text>
+<path class="sch-w" d="M328 190 L340 190"/>
+<text class="sch-pin" x="348" y="194" text-anchor="start">PG</text>
+<path class="sch-w" d="M328 250 L340 250"/>
+<text class="sch-pin" x="348" y="254" text-anchor="start">VCC</text>
+<path class="sch-w" d="M328 305 L340 305"/>
+<text class="sch-pin" x="348" y="309" text-anchor="start">EN</text>
+<path class="sch-w" d="M328 355 L340 355"/>
+<text class="sch-pin" x="348" y="359" text-anchor="start">ILMT</text>
+<path class="sch-w" d="M520 120 L532 120"/>
+<text class="sch-pin" x="512" y="124" text-anchor="end">LX</text>
+<path class="sch-w" d="M520 220 L532 220"/>
+<text class="sch-pin" x="512" y="224" text-anchor="end">FBS</text>
+<path class="sch-w" d="M520 280 L532 280"/>
+<text class="sch-pin" x="512" y="284" text-anchor="end">GNDS</text>
+<path class="sch-w" d="M520 335 L532 335"/>
+<text class="sch-pin" x="512" y="339" text-anchor="end">MODE</text>
+<path class="sch-w" d="M520 370 L532 370"/>
+<text class="sch-pin" x="512" y="374" text-anchor="end">SS</text>
+<path class="sch-w" d="M380 78 L380 90"/>
+<text class="sch-pin" x="380" y="106" text-anchor="middle">BS</text>
+<path class="sch-w" d="M390 395 L390 407"/>
+<text class="sch-pin" x="390" y="387" text-anchor="middle">GND</text>
+<path class="sch-w" d="M470 395 L470 407"/>
+<text class="sch-pin" x="470" y="387" text-anchor="middle">AGND</text>
+<text class="sch-ictitle" x="430" y="246.5" text-anchor="middle">SY26180</text>
+<path class="sch-w" d="M390 407 L390 425 L470 425 L470 407"/>
+<circle class="sch-dot" cx="390" cy="425" r="3"/>
+<circle class="sch-dot" cx="470" cy="425" r="3"/>
+<path class="sch-w" d="M390 425 L390 433"/>
+<path class="sch-w" d="M379 433 L401 433"/>
+<path class="sch-w" d="M383 438 L397 438"/>
+<path class="sch-w" d="M387 443 L393 443"/>
+<path class="sch-w" d="M470 425 L470 433"/>
+<path class="sch-w" d="M460 433 L480 433 L470 445 Z"/>
+<path class="sch-flag" d="M54 120 L46 112 L8 112 L8 128 L46 128 Z"/>
+<text class="sch-net" x="27" y="124" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M54 120 L328 120"/>
+<circle class="sch-dot" cx="95" cy="120" r="3"/>
+<path class="sch-w" d="M95 120 L95 146"/>
+<path class="sch-w" d="M95 180 L95 154"/>
+<path class="sch-w" d="M84 146 L106 146"/>
+<path class="sch-w" d="M84 158 Q95 149 106 158"/>
+<text class="sch-ref" x="80" y="142" text-anchor="end">+</text>
+<path class="sch-w" d="M95 180 L95 188"/>
+<path class="sch-w" d="M84 188 L106 188"/>
+<path class="sch-w" d="M88 193 L102 193"/>
+<path class="sch-w" d="M92 198 L98 198"/>
+<text class="sch-ref" x="107" y="145" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="107" y="158" text-anchor="start">100 µF</text>
+<circle class="sch-dot" cx="170" cy="120" r="3"/>
+<path class="sch-w" d="M170 120 L170 146"/>
+<path class="sch-w" d="M170 180 L170 154"/>
+<path class="sch-w" d="M159 146 L181 146"/>
+<path class="sch-w" d="M159 154 L181 154"/>
+<path class="sch-w" d="M170 180 L170 188"/>
+<path class="sch-w" d="M159 188 L181 188"/>
+<path class="sch-w" d="M163 193 L177 193"/>
+<path class="sch-w" d="M167 198 L173 198"/>
+<text class="sch-ref" x="182" y="145" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="182" y="158" text-anchor="start">22 µF ×2</text>
+<circle class="sch-dot" cx="255" cy="120" r="3"/>
+<path class="sch-w" d="M255 120 L255 146"/>
+<path class="sch-w" d="M255 180 L255 154"/>
+<path class="sch-w" d="M244 146 L266 146"/>
+<path class="sch-w" d="M244 154 L266 154"/>
+<path class="sch-w" d="M255 180 L255 188"/>
+<path class="sch-w" d="M244 188 L266 188"/>
+<path class="sch-w" d="M248 193 L262 193"/>
+<path class="sch-w" d="M252 198 L258 198"/>
+<text class="sch-ref" x="267" y="145" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="267" y="158" text-anchor="start">0.1 µF ×2</text>
+<path class="sch-flag" d="M54 250 L46 242 L8 242 L8 258 L46 258 Z"/>
+<text class="sch-net" x="27" y="254" text-anchor="middle">VCC</text>
+<text class="sch-net" x="8" y="274" text-anchor="start">external supply (opt.)</text>
+<path class="sch-w" d="M54 250 L328 250"/>
+<circle class="sch-dot" cx="150" cy="250" r="3"/>
+<path class="sch-w" d="M150 250 L150 278.5"/>
+<path class="sch-w" d="M150 315 L150 286.5"/>
+<path class="sch-w" d="M139 278.5 L161 278.5"/>
+<path class="sch-w" d="M139 286.5 L161 286.5"/>
+<path class="sch-w" d="M150 315 L150 323"/>
+<path class="sch-w" d="M140 323 L160 323 L150 335 Z"/>
+<text class="sch-ref" x="164" y="281" text-anchor="start">C<tspan class="sch-sub" dy="2.5">VCC</tspan></text>
+<text class="sch-val" x="164" y="294" text-anchor="start">1 µF</text>
+<path class="sch-w" d="M328 190 L295 190"/>
+<path class="sch-w" d="M295 190 L295 205 L289 207.5 L301 212.5 L289 217.5 L301 222.5 L289 227.5 L301 232.5 L295 235 L295 250"/>
+<circle class="sch-dot" cx="295" cy="250" r="3"/>
+<text class="sch-ref" x="280" y="216" text-anchor="end">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<text class="sch-val" x="280" y="229" text-anchor="end">10 kΩ</text>
+<path class="sch-flag" d="M250 305 L242 297 L204 297 L204 313 L242 313 Z"/>
+<text class="sch-net" x="223" y="309" text-anchor="middle">EN</text>
+<path class="sch-w" d="M250 305 L328 305"/>
+<path class="sch-w" d="M328 355 L300 355"/>
+<path class="sch-w" d="M300 355 L300 375 L294 377.5 L306 382.5 L294 387.5 L306 392.5 L294 397.5 L306 402.5 L300 405 L300 425"/>
+<path class="sch-w" d="M300 425 L300 433"/>
+<path class="sch-w" d="M290 433 L310 433 L300 445 Z"/>
+<text class="sch-ref" x="285" y="390" text-anchor="end">R<tspan class="sch-sub" dy="2.5">ILMT</tspan></text>
+<text class="sch-val" x="285" y="403" text-anchor="end">5.6 kΩ</text>
+<path class="sch-w" d="M380 78 L380 48 L430 48"/>
+<path class="sch-w" d="M430 48 L461 48"/>
+<path class="sch-w" d="M500 48 L469 48"/>
+<path class="sch-w" d="M461 37 L461 59"/>
+<path class="sch-w" d="M469 37 L469 59"/>
+<path class="sch-w" d="M500 48 L560 48 L560 120"/>
+<text class="sch-ref" x="465" y="17" text-anchor="middle">C<tspan class="sch-sub" dy="2.5">BS</tspan></text>
+<text class="sch-val" x="465" y="30" text-anchor="middle">0.1 µF</text>
+<path class="sch-w" d="M532 120 L575 120"/>
+<circle class="sch-dot" cx="560" cy="120" r="3"/>
+<path class="sch-w" d="M575 120 L596 120 A6 6 0 0 1 608 120 A6 6 0 0 1 620 120 A6 6 0 0 1 632 120 A6 6 0 0 1 644 120 L665 120"/>
+<text class="sch-ref" x="620" y="89" text-anchor="middle">L</text>
+<text class="sch-val" x="620" y="102" text-anchor="middle">0.22 µH</text>
+<path class="sch-w" d="M665 120 L880 120"/>
+<path class="sch-flag" d="M880 120 L888 112 L926 112 L926 128 L888 128 Z"/>
+<text class="sch-net" x="907" y="124" text-anchor="middle">VOUT</text>
+<text class="sch-net" x="926" y="144" text-anchor="end">1.2 V</text>
+<path class="sch-w" d="M532 220 L572 220"/>
+<circle class="sch-dot" cx="572" cy="220" r="3"/>
+<path class="sch-w" d="M572 220 L630 220 L632.5 214 L637.5 226 L642.5 214 L647.5 226 L652.5 214 L657.5 226 L660 220 L718 220"/>
+<text class="sch-ref" x="645" y="240" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="645" y="253" text-anchor="middle">100 kΩ</text>
+<path class="sch-w" d="M572 220 L572 175"/>
+<path class="sch-w" d="M572 175 L593.5 175 L596 169 L601 181 L606 169 L611 181 L616 169 L621 181 L623.5 175 L645 175"/>
+<path class="sch-w" d="M645 175 L677.5 175"/>
+<path class="sch-w" d="M718 175 L685.5 175"/>
+<path class="sch-w" d="M677.5 164 L677.5 186"/>
+<path class="sch-w" d="M685.5 164 L685.5 186"/>
+<path class="sch-w" d="M718 175 L718 220"/>
+<text class="sch-ref" x="608" y="152" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">FF</tspan></text>
+<text class="sch-val" x="608" y="165" text-anchor="middle">1 kΩ</text>
+<text class="sch-ref" x="682" y="148" text-anchor="middle">C<tspan class="sch-sub" dy="2.5">FF</tspan></text>
+<text class="sch-val" x="682" y="161" text-anchor="middle">220 pF</text>
+<circle class="sch-dot" cx="718" cy="175" r="3"/>
+<path class="sch-w" d="M718 175 L780 175"/>
+<path class="sch-w" d="M572 220 L572 235 L566 237.5 L578 242.5 L566 247.5 L578 252.5 L566 257.5 L578 262.5 L572 265 L572 280"/>
+<circle class="sch-dot" cx="572" cy="280" r="3"/>
+<text class="sch-ref" x="586" y="252" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="586" y="265" text-anchor="start">100 kΩ</text>
+<circle class="sch-dot" cx="780" cy="120" r="3"/>
+<path class="sch-w" d="M780 120 L780 175"/>
+<circle class="sch-dot" cx="780" cy="175" r="3"/>
+<path class="sch-w" d="M780 175 L780 223.5"/>
+<path class="sch-w" d="M780 280 L780 231.5"/>
+<path class="sch-w" d="M769 223.5 L791 223.5"/>
+<path class="sch-w" d="M769 231.5 L791 231.5"/>
+<text class="sch-ref" x="766" y="240" text-anchor="end">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="766" y="253" text-anchor="end">47 µF ×5</text>
+<circle class="sch-dot" cx="780" cy="195" r="3"/>
+<path class="sch-w" d="M780 195 L880 195 L880 210"/>
+<rect class="sch-w" x="850" y="210" width="60" height="40" rx="3"/>
+<text class="sch-val" x="880" y="234" text-anchor="middle">Load</text>
+<path class="sch-w" d="M880 250 L880 265 L780 265"/>
+<circle class="sch-dot" cx="780" cy="265" r="3"/>
+<path class="sch-w" d="M532 280 L780 280"/>
+<circle class="sch-dot" cx="780" cy="280" r="3"/>
+<path class="sch-w" d="M780 280 L780 288"/>
+<path class="sch-w" d="M769 288 L791 288"/>
+<path class="sch-w" d="M773 293 L787 293"/>
+<path class="sch-w" d="M777 298 L783 298"/>
+<text class="sch-net" x="788" y="168" text-anchor="start">VSENSE+</text>
+<text class="sch-net" x="762" y="298" text-anchor="end">VSENSE−</text>
+<path class="sch-w" d="M532 335 L660 335"/>
+<path class="sch-w" d="M660 335 L660 365 L654 367.5 L666 372.5 L654 377.5 L666 382.5 L654 387.5 L666 392.5 L660 395 L660 425"/>
+<path class="sch-w" d="M660 425 L660 433"/>
+<path class="sch-w" d="M650 433 L670 433 L660 445 Z"/>
+<text class="sch-ref" x="676" y="380" text-anchor="start">R<tspan class="sch-sub" dy="2.5">MODE</tspan></text>
+<text class="sch-val" x="676" y="393" text-anchor="start">0 Ω</text>
+<path class="sch-w" d="M532 370 L570 370"/>
+<path class="sch-w" d="M570 370 L570 393.5"/>
+<path class="sch-w" d="M570 425 L570 401.5"/>
+<path class="sch-w" d="M559 393.5 L581 393.5"/>
+<path class="sch-w" d="M559 401.5 L581 401.5"/>
+<path class="sch-w" d="M570 425 L570 433"/>
+<path class="sch-w" d="M560 433 L580 433 L570 445 Z"/>
+<text class="sch-ref" x="586" y="400" text-anchor="start">C<tspan class="sch-sub" dy="2.5">SS</tspan></text>
+<text class="sch-val" x="586" y="413" text-anchor="start">0.22 µF</text>
+<text class="sch-val" x="40" y="465" text-anchor="start">Bars: GND. Triangles: AGND.</text>
+</svg>

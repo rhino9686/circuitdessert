@@ -27,6 +27,8 @@ import { highVoltageAsyncBuck } from './designs-sy21034.mjs';
 import { buckTps54560 } from './designs-tps54560.mjs';
 import { asyncBuckSq27693 } from './designs-sq27693.mjs';
 import { syncBuckSy26105 } from './designs-sy26105.mjs';
+import { syncBuckSy26180, syncBuckSy26190 } from './designs-sy26180.mjs';
+import { chargerSy20762e1 } from './designs-sy20762e1.mjs';
 import { syncBuckLm5145 } from './designs-lm5145.mjs';
 import { syncBuckSq33065 } from './designs-sq33065.mjs';
 import { boostLedDriver } from './designs-sy22101a.mjs';
@@ -172,6 +174,9 @@ const designs = {
   'tps54560-schematic.svg': buckTps54560({ id: 'tps54560', part: 'TPS54560' }),
   'sq27693-schematic.svg': asyncBuckSq27693({ id: 'sq27693', part: 'SQ27693' }),
   'sy26105-schematic.svg': syncBuckSy26105({ id: 'sy26105', part: 'SY26105' }),
+  'sy26180-schematic.svg': syncBuckSy26180({ id: 'sy26180', part: 'SY26180' }),
+  'sy26190-schematic.svg': syncBuckSy26190({ id: 'sy26190', part: 'SY26190' }),
+  'sy20762e1-schematic.svg': chargerSy20762e1({ id: 'sy20762e1', part: 'SY20762E1' }),
   'lm5145-schematic.svg': syncBuckLm5145({ id: 'lm5145', part: 'LM5145' }),
   'sq33065-schematic.svg': syncBuckSq33065({ id: 'sq33065', part: 'SQ33065' }),
   'sy22101a-schematic.svg': boostLedDriver({ id: 'sy22101a', part: 'SY22101A' }),

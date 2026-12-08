@@ -3,6 +3,7 @@
 //
 // Pad coordinates in data.mjs are in mm from the top-left corner of the land pattern's overall extent (`extent`), x to the right and y down,
 // as the datasheet draws it (a view from above, pin 1 top left). The footprint puts the middle of the extent at the origin; the body is centred on it (ours).
+// Where the datasheet shows the body off the middle of the land pattern, `origin: { x, y }` gives the body centre in the same coordinates and goes to the origin instead.
 // A pad is `rect: [x0, y0, x1, y1]` or `poly: [[x, y], ...]` with an `anchor: [x, y]` inside it. `stacked: true` marks a numbered pad that lies inside
 // another pad's copper (the pins the datasheet merges into one shape): it has copper and mask but no paste of its own.
 // `lab` (l, r, t or b) says on which side of the pad its number is written in the illustration.
@@ -15,7 +16,7 @@ const rng = (r, d = 2) => `${r.min.toFixed(d)}–${r.max.toFixed(d)}`;
 const ratio = (pk, p) => Math.min(0.25, (pk.maxPadRadius ?? Infinity) / Math.min(p.w, p.h));
 
 export function padListPads(pk) {
-  const cx = pk.extent.width / 2, cy = pk.extent.height / 2;
+  const cx = pk.origin?.x ?? pk.extent.width / 2, cy = pk.origin?.y ?? pk.extent.height / 2;
   return pk.pads.map((p) => {
     if (p.poly) {
       const poly = p.poly.map(([x, y]) => [x - cx, y - cy]);
@@ -73,7 +74,8 @@ export function illustrationPads(pk) {
   const S = pk.illustration?.scale ?? 70; // px per mm
   const pads = padListPads(pk);
   const bw = mid(pk.body.width) / 2, bl = mid(pk.body.length) / 2;
-  const hh = Math.max(pk.extent.height / 2, bl);
+  const oy = pk.origin?.y ?? pk.extent.height / 2;
+  const hh = Math.max(oy, pk.extent.height - oy, bl);
   const ax = 165, bx = 440, cy = 50 + hh * S + 14; // panel centres
   const H = Math.ceil(cy + hh * S + 96);
   const X = (c, v) => n(c + v * S), Y = (v) => n(cy + v * S);
