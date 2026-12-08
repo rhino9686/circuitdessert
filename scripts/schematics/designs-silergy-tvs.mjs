@@ -1,10 +1,14 @@
-// Application circuits for two Silergy single-line TVS diodes in DFN0.6x0.3-2.
+// Application circuits for Silergy single-line TVS diodes in DFN0.6x0.3-2.
 //
 // usbcSuperSpeed: SY205280DXD (Rev.1.0), Figure 4 on page 6. One part from each of the eight SuperSpeed contacts of a USB Type-C
 // receptacle to ground. The figure draws all 24 contacts; only the eight that carry a TVS are drawn here, in the same positions
 // (A2, A3 and A10, A11 down the left side; B11, B10 and B3, B2 down the right side).
 //
 // singleLine: SYT22U05DXD (Rev.1.0), Figure 2 on page 5. Pin 1 on the line to be protected, pin 2 to ground, cathode on the line.
+//
+// usbcAllData: SY205213DXD (Rev.0.9), Figure 4 on page 5. Twelve parts: the eight SuperSpeed contacts and the four D+/D- contacts,
+// each to ground. The contact numbers are added (the figure names the contacts but does not number them). The figure labels
+// B7 and B6 "D-1" and "D+1"; they are drawn as Dn2 and Dp2, the names those contacts have in the USB Type-C pinout.
 import { Sheet } from './lib.mjs';
 
 /** Two Zener diodes back to back from (x, y) down to (x, y + 72), cathodes toward the middle. */
@@ -43,6 +47,39 @@ export function usbcSuperSpeed({ id, part = 'SY205280DXD' }) {
     }
   });
   s.text(360, 530, `D1 to D8: ${part}`, { cls: 'sch-val', anchor: 'middle' });
+  return s;
+}
+
+export function usbcAllData({ id, part = 'SY205213DXD' }) {
+  const s = new Sheet(720, 760, {
+    id,
+    top: 10,
+    title: `${part} on the data lines of a USB Type-C receptacle`,
+    desc:
+      `Application circuit of the ${part} TVS, redrawn from Figure 4 on page 5 of the datasheet. Twelve parts, D1 to D12, each connect one contact of a USB Type-C ` +
+      `receptacle to ground: A2 SSTXp1, A3 SSTXn1, A6 Dp1, A7 Dn1, A10 SSRXn2, A11 SSRXp2 on the A side and ` +
+      `B11 SSRXp1, B10 SSRXn1, B7 Dn2, B6 Dp2, B3 SSTXn2, B2 SSTXp2 on the B side. The other receptacle contacts are not drawn.`,
+  });
+  const ys = [60, 170, 280, 390, 500, 610];
+  const left = ['A2 SSTXp1', 'A3 SSTXn1', 'A6 Dp1', 'A7 Dn1', 'A10 SSRXn2', 'A11 SSRXp2'];
+  const right = ['B11 SSRXp1', 'B10 SSRXn1', 'B7 Dn2', 'B6 Dp2', 'B3 SSTXn2', 'B2 SSTXp2'];
+  const ic = { x: 240, y: 30, w: 240, h: 660 };
+  s.ic(ic.x, ic.y, ic.w, ic.h, {
+    left: left.map((name, i) => ({ name, y: ys[i] })),
+    right: right.map((name, i) => ({ name, y: ys[i] })),
+  }, { title: 'USB Type-C', subtitle: 'receptacle' });
+  ys.forEach((y, i) => {
+    for (const side of [-1, 1]) {
+      const pinX = side < 0 ? ic.x - 12 : ic.x + ic.w + 12;
+      const endX = side < 0 ? 40 : 680;
+      const x = side < 0 ? 140 : 580;
+      s.wire([endX, y], [pinX, y]).dot(x, y);
+      biTvs(s, x, y);
+      s.ground(x, y + 72);
+      s.label(x, y + 36, `D${side < 0 ? i + 1 : i + 7}`, '', side < 0 ? 'left' : 'right');
+    }
+  });
+  s.text(360, 725, `D1 to D12: ${part}`, { cls: 'sch-val', anchor: 'middle' });
   return s;
 }
 

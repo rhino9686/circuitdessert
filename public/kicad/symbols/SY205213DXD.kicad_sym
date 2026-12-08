@@ -1,0 +1,18 @@
+(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)
+  (symbol "SY205213DXD" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "D" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SY205213DXD" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "circuitdessert:DFN-2_0.6x0.3mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.silergy.com/productsview/SY205213DXD" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Bi-directional ultra-low capacitance TVS for one high-speed data line, 1.5 V working voltage, 0.17 pF, IEC 61000-4-2 +/-15 kV, DFN0.6x0.3-2" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "tvs esd protection usb type-c thunderbolt displayport low capacitance bidirectional SYT31A01DXD" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "DFN-2_0.6x0.3mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "SY205213DXD_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "SY205213DXD_1_1"
+      (pin passive line (at -7.62 0 0) (length 2.54) (name "IO1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 7.62 0 180) (length 2.54) (name "IO2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+)

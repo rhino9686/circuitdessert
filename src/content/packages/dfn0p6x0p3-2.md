@@ -21,14 +21,14 @@ source:
   revision: "Rev.1.0"
   page: 7
   datasheet: https://www.silergy.com/productsview/SY205280DXD
-checked_against: [SY205280DXD, SYT22U05DXD]
+checked_against: [SY205280DXD, SYT22U05DXD, SY205213DXD (SYT31A01DXD)]
 opened_in_kicad: false
 draft: true
 ---
 
 ## How the footprint was made
 
-The package outline and the recommended PCB layout are on PDF page 7 of the SY205280DXD datasheet (Rev.1.0). The SYT22U05DXD datasheet (page 6) gives the same pads. The drawing marks the layout "reference only".
+The package outline and the recommended PCB layout are on PDF page 7 of the SY205280DXD datasheet (Rev.1.0). The SYT22U05DXD datasheet (page 6) gives the same pads. So does the SY205213DXD datasheet (Rev.0.9, page 6): body 0.590–0.640 × 0.290–0.340 mm, 0.280–0.340 mm tall, contacts 0.155–0.205 × 0.215–0.265 mm with centres 0.360 mm apart (BSC), all within the ranges above; it prints no standoff. The drawing marks the layout "reference only".
 
 Everything else is ours: the body centred on the pads, the 0.25 mm courtyard, the pad corner radius, the silkscreen pin 1 dot beside pad 1 and the fab outline. Mask and paste are KiCad's defaults.
 

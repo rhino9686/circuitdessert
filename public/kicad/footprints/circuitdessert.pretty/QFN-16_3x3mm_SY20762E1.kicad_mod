@@ -1,7 +1,7 @@
 (footprint "QFN-16_3x3mm_SY20762E1" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
   (descr "QFN-16 (Silergy), 3 x 3 mm body, three-sided pads, numbered clockwise; land pattern from the SY20762E1 datasheet (Rev. 0.9, PDF page 11)")
-  (tags "QFN3x3-16 QFN-16 SY20762E1 SY20762E1QDC SY6982E1 SY6982E1QDC")
+  (tags "QFN3x3-16 QFN-16 SY20762E1 SY20762E1QDC SY6982E1 SY6982E1QDC SY6982Q SY6982QQDQ")
   (attr smd)
   (fp_text reference "REF**" (at 0 -2.6) (layer "F.SilkS")
     (effects (font (size 1 1) (thickness 0.15)))

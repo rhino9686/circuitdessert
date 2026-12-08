@@ -182,18 +182,19 @@ Transmission-line pulse curves in both directions, ±8 kV discharge waveforms, t
 
 ## Equivalent parts
 
-Silergy lists the SYT31A01DXD and SYT51A05DXD as BOM equivalents for this part and the TPD1E01B04, without saying which goes with which.
+Silergy lists the SYT31A01DXD and SYT51A05DXD as BOM equivalents for this part and the TPD1E01B04, without saying which goes with which. The SYT31A01DXD is the [SY205213DXD (SYT31A01DXD)](site:parts/silergy/sy205213dxd-syt31a01dxd/).
 
-| | TPD1E0B04 | SYT31A01DXD (also SY205213DXD) |
+| | TPD1E0B04 | SY205213DXD (SYT31A01DXD) |
 | --- | --- | --- |
 | Direction | Bidirectional | Bidirectional |
 | Working voltage | **±3.6 V** | **1.5 V** |
-| Capacitance | 0.13 pF (DPL) | 0.17 pF |
-| ESD | ±8 kV contact | ±15 kV |
-| Surge (8/20 µs) | 1.7 A, 15 W | 6 A, 24 W |
+| Capacitance, typical | 0.13 pF (DPL) | 0.17 pF |
+| ESD | ±8 kV contact | ±15 kV contact |
+| Surge (8/20 µs) | 1.7 A | 6 A |
+| Clamping, 16 A pulse | 19 V | 4.8 V |
 | Package | 0.6 × 0.3 mm or 1.0 × 0.6 mm | DFN0.6×0.3-2 only |
 
-The Silergy figures are from [Silergy's product page](https://www.silergy.com/productsview/SY205213DXD) and product catalog; we have not read a datasheet. **It is not a drop-in for a line that swings beyond ±1.5 V**, including the 3.6 V range of the antenna example above. Its pads may differ too: compare the site's DFN0.6×0.3-2 page with the DPL land pattern. We found no specifications for the SYT51A05DXD.
+The Silergy figures are from its datasheet (Rev.0.9). **It is not a drop-in for a line that swings beyond ±1.5 V**, including the 3.6 V range of the antenna example above. The pads differ too: 0.25 × 0.30 mm at 0.40 mm centres on the site's DFN0.6×0.3-2 page, against 0.28 × 0.25 mm at 0.44 mm centres for the DPL. We found no specifications for the SYT51A05DXD.
 
 ## Things to watch
 
