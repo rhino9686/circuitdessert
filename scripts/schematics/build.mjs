@@ -100,6 +100,7 @@ import { ucc27211Typical } from './designs-ucc27211.mjs';
 import { voltageMonitor } from './designs-voltage-monitor.mjs';
 import { ovpSwitch } from './designs-sy6884.mjs';
 import { builtInInductorBuck } from './designs-sq76001.mjs';
+import { sq76101Application } from './designs-sq76101.mjs';
 import { boostBypass } from './designs-sy20489c.mjs';
 import { smallLoadSwitch } from './designs-sy208xx.mjs';
 import { fixedBuck } from './designs-sy20111.mjs';
@@ -531,6 +532,7 @@ const designs = {
   'sq24370f-schematic.svg': voltageMonitor({ id: 'sq24370f', part: 'SQ24370F', pullup: true }),
   'sy6884-schematic.svg': ovpSwitch({ id: 'sy6884' }),
   'sq76001-schematic.svg': builtInInductorBuck({ id: 'sq76001' }),
+  'sq76101-schematic.svg': sq76101Application({ id: 'sq76101' }),
   'sy21664b-schematic.svg': sy21664bTypical({ id: 'sy21664b' }),
   'sy28892z-schematic.svg': sy28892zTypical({ id: 'sy28892z' }),
   'tps2553-schematic.svg': tps2553UsbSwitch({ id: 'tps2553' }),

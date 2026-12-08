@@ -2077,6 +2077,33 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 85, noteA: 'contacts not drawn (see the footprint)', captionB: ['wide pads 1.70 × 0.55, small pads 0.95 × 0.20', 'small pads at 0.40 pitch, extent 2.20 × 2.70', 'all dimensions printed on the drawing'] },
   },
+  // QFN2.5x2.5-8 (Silergy) from the SQ76101 datasheet (DS_SQ76101 Rev. 1.0A, outline on PDF page 9, recommended PCB layout on page 10). `layout: 'pads'`: two wide end pads and two columns of three pads, like the QFN2.5x2-8 but a
+  // different pattern. Seen from above, pin 1 top left, which is the datasheet's pinout figure as drawn: 1-3 down the left column, 4 the wide pad at the bottom, 5-7 up the right column, 8 the wide pad at the top.
+  // The layout's printed numbers: 2.95 x 2.85 overall, wide pads 1.80 x 0.65, small pads 0.75 x 0.20 at 0.45 pitch. The 0.65 is the wide pads' height (it spans the bottom pad on the drawing) and the 0.20 the small pads' height,
+  // and the two 0.225 gaps between the wide pads and the nearest small pad are printed once; 2.85 = 0.65 + 0.225 + (0.45 + 0.45 + 0.20) + 0.225 + 0.65 closes. The pads are centred horizontally (the drawing does not print the wide pads' x position).
+  'qfn2p5x2p5-8': {
+    layout: 'pads',
+    name: 'QFN2.5×2.5-8',
+    file: 'QFN-8_2.5x2.5mm_P0.45mm',
+    descr: 'QFN2.5x2.5-8 (Silergy), 0.45 mm pitch, 2.5 x 2.5 mm body, two wide end pads and two columns of three pads, no exposed pad; land pattern from the SQ76101 datasheet (Rev. 1.0A, PDF page 10)',
+    tags: 'QFN2.5x2.5-8 QFN-8 SQ76101',
+    source: { part: 'SQ76101', revision: 'Rev. 1.0A', page: 10 },
+    extent: { width: 2.95, height: 2.85 },
+    // Package outline, page 9: body 2.40-2.60 by 2.40-2.60 (top view). The side view is drawn turned a quarter turn (its contacts are along the right edge) and its 1.90-2.10 is the thickness, matching the first page's 2.5 x 2.5 x 2 mm. Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 2.4, max: 2.6 }, length: { min: 2.4, max: 2.6 }, height: { min: 1.9, max: 2.1 } },
+    pads: [
+      { num: '8', rect: [0.575, 0, 2.375, 0.65], lab: 't' },
+      { num: '1', rect: [0, 0.875, 0.75, 1.075], lab: 'l' },
+      { num: '2', rect: [0, 1.325, 0.75, 1.525], lab: 'l' },
+      { num: '3', rect: [0, 1.775, 0.75, 1.975], lab: 'l' },
+      { num: '7', rect: [2.2, 0.875, 2.95, 1.075], lab: 'r' },
+      { num: '6', rect: [2.2, 1.325, 2.95, 1.525], lab: 'r' },
+      { num: '5', rect: [2.2, 1.775, 2.95, 1.975], lab: 'r' },
+      { num: '4', rect: [0.575, 2.2, 2.375, 2.85], lab: 'b' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 85, noteA: 'contacts not drawn (see the footprint)', captionB: ['wide pads 1.80 × 0.65, small pads 0.75 × 0.20', 'small pads at 0.45 pitch, extent 2.95 × 2.85', 'all dimensions printed on the drawing'] },
+  },
   // Four-ball CSPs of the Silergy load switches. Ball A1 top left, rows A-B down the page, columns 1-2 left to right (each datasheet's top view).
   // CSP0.9x0.9-4: outline and recommended layout from the SY20814 datasheet (Rev. 1.0, page 7). Pads of 0.280 at 0.500 pitch are the datasheet's; mask (0.05 margin) and paste (0.30 square) are ours.
   'csp0p9x0p9-4': {
@@ -6287,6 +6314,26 @@ export const SYMBOLS = {
       { number: "5", name: "LX", type: "passive", side: "right", pos: -2.54 },
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
       { number: "6", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (DS_SQ76101 Rev. 1.0A, page 2; QFN2.5x2.5-8 top view, pin 1 top left: 1 BS, 2 IN, 3 GND down the left side, 4 OUT at the bottom, 5 FB, 6 EN, 7 PG up the right side, 8 LX at the top).
+  // The footprint is the QFN2.5x2.5-8 package page's, with the same pad numbers. LX is the switch node (the built-in inductor's input), which only the bootstrap capacitor uses, so it is passive; OUT is the inductor's far end and the regulator's output, power_out;
+  // PG is open drain, so open_collector. Layout and pin types are ours.
+  "SQ76101": {
+    package: "qfn2p5x2p5-8",
+    half: 7.62,
+    description: "1 A synchronous buck regulator with built-in 2.2 uH inductor, 4.5-18 V input, 2 MHz, adjustable output, power good, QFN2.5x2.5-8",
+    keywords: "buck converter step-down synchronous inductor built-in module 1A 2MHz 18V power good SQ76101 QFN2.5x2.5-8",
+    datasheet: "https://www.silergy.com/",
+    pins: [
+      { number: "2", name: "IN", type: "power_in", side: "top", pos: 0 },
+      { number: "6", name: "EN", type: "input", side: "left", pos: 2.54 },
+      { number: "5", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "7", name: "PG", type: "open_collector", side: "right", pos: 5.08 },
+      { number: "4", name: "OUT", type: "power_out", side: "right", pos: 2.54 },
+      { number: "1", name: "BS", type: "passive", side: "right", pos: -2.54 },
+      { number: "8", name: "LX", type: "passive", side: "right", pos: -5.08 },
+      { number: "3", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
   // Pin numbers and names are from the pin table and pinout (DS_SA21340PDAD Rev1.0, page 2): 1 OUT, 5 GND, 7 EN, 8 IN, and NC on 2, 3, 4 and 6. The exposed pad is listed without a number, so EP is 9 (ours, the footprint's exposed pad);

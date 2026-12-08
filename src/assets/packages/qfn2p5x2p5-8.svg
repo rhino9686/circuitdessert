@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 403" role="img" aria-label="QFN2.5×2.5-8 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="58.75" y="78.875" width="212.5" height="212.5" rx="4"/>
+<circle class="pk-dot" cx="80" cy="100.125" r="7"/>
+<text class="pk-n" x="93.6" y="105.125">pin 1</text>
+<text class="pk-n" x="165" y="346.25" text-anchor="middle">body 2.40–2.60 × 2.40–2.60</text>
+<text class="pk-n" x="165" y="364.25" text-anchor="middle">height 1.90–2.10</text>
+<text class="pk-n" x="165" y="382.25" text-anchor="middle">contacts not drawn (see the footprint)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="333.75" y="78.875" width="212.5" height="212.5" rx="4"/>
+<rect class="pk-pad" x="363.5" y="64" width="153" height="55.25" rx="13.8125"/>
+<rect class="pk-pad" x="314.625" y="138.375" width="63.75" height="17" rx="4.25"/>
+<rect class="pk-pad" x="314.625" y="176.625" width="63.75" height="17" rx="4.25"/>
+<rect class="pk-pad" x="314.625" y="214.875" width="63.75" height="17" rx="4.25"/>
+<rect class="pk-pad" x="501.625" y="138.375" width="63.75" height="17" rx="4.25"/>
+<rect class="pk-pad" x="501.625" y="176.625" width="63.75" height="17" rx="4.25"/>
+<rect class="pk-pad" x="501.625" y="214.875" width="63.75" height="17" rx="4.25"/>
+<rect class="pk-pad" x="363.5" y="251" width="153" height="55.25" rx="13.8125"/>
+<text class="pk-t" x="440" y="58" text-anchor="middle">8</text>
+<text class="pk-t" x="308.625" y="151.875" text-anchor="end">1</text>
+<text class="pk-t" x="308.625" y="190.125" text-anchor="end">2</text>
+<text class="pk-t" x="308.625" y="228.375" text-anchor="end">3</text>
+<text class="pk-t" x="571.375" y="151.875" text-anchor="start">7</text>
+<text class="pk-t" x="571.375" y="190.125" text-anchor="start">6</text>
+<text class="pk-t" x="571.375" y="228.375" text-anchor="start">5</text>
+<text class="pk-t" x="440" y="323.25" text-anchor="middle">4</text>
+<circle class="pk-dot" cx="321" cy="66.125" r="4"/>
+<text class="pk-n" x="440" y="346.25" text-anchor="middle">wide pads 1.80 × 0.65, small pads 0.75 × 0.20</text>
+<text class="pk-n" x="440" y="364.25" text-anchor="middle">small pads at 0.45 pitch, extent 2.95 × 2.85</text>
+<text class="pk-n" x="440" y="382.25" text-anchor="middle">all dimensions printed on the drawing</text>
+</svg>
