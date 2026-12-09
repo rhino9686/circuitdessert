@@ -7320,4 +7320,36 @@ export const SYMBOLS = {
       { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names are from the pin table and pinout (DS_SY20019 Rev. 1.0, page 2). Pin 6 is PG on the SY20019ARC and EARC and NC on the BARC and FARC, so the file holds one symbol for each (`versions`). Layout and pin types are ours.
+  SY20019: {
+    package: 'sot563',
+    versions: {
+      SY20019_PG: {
+        description: '1 A synchronous buck regulator, 2.5-5.5 V input, 1.5 MHz, power good, SOT563. SY20019ARC (PFM) and SY20019EARC (forced PWM); Silergy also lists them as SY8891ARC and SY8891EARC',
+        keywords: 'buck converter synchronous step-down regulator SY20019ARC SY20019EARC SY8891ARC SY8891EARC SY8891',
+        datasheet: 'https://www.silergy.com/download/downloadFile?id=3705&type=product&ftype=note',
+        pins: [
+          { numbers: { SY20019_PG: '3' }, name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+          { numbers: { SY20019_PG: '5' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+          { numbers: { SY20019_PG: '4' }, name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+          { numbers: { SY20019_PG: '1' }, name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+          { numbers: { SY20019_PG: '6' }, name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+          { numbers: { SY20019_PG: '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+        ],
+      },
+      SY20019_NC: {
+        description: '1 A synchronous buck regulator, 2.5-5.5 V input, 1.5 MHz, no power good (pin 6 NC), SOT563. SY20019BARC (PFM) and SY20019FARC (forced PWM)',
+        keywords: 'buck converter synchronous step-down regulator SY20019BARC SY20019FARC',
+        datasheet: 'https://www.silergy.com/download/downloadFile?id=3705&type=product&ftype=note',
+        pins: [
+          { numbers: { SY20019_NC: '3' }, name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+          { numbers: { SY20019_NC: '5' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+          { numbers: { SY20019_NC: '4' }, name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+          { numbers: { SY20019_NC: '1' }, name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+          { numbers: { SY20019_NC: '6' }, name: 'NC', type: 'passive', side: 'left', pos: 0 },
+          { numbers: { SY20019_NC: '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+        ],
+      },
+    },
+  },
 };
