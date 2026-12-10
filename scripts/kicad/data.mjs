@@ -277,6 +277,31 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40 },
   },
+  // TI NGU0008B (WSON, 4 x 4 mm, 8 pins, exposed pad) from the LM5017 datasheet (SNVS783K, outline PDF page 38, example board layout page 39, stencil page 40). Pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
+  // The drawing numbers the exposed pad 9; the pin table gives it no number and says to connect it to RTN (pin 1, ground).
+  'wson8-ngu': {
+    kind: 'dual-nolead',
+    name: 'WSON-8 (NGU)',
+    file: 'WSON-8_4x4mm_P0.8mm_EP1.98x3mm_NGU0008B',
+    descr: 'WSON-8 (TI NGU0008B), 0.8 mm pitch, 4 x 4 mm body, 1.98 x 3 mm exposed pad (pad 9); land pattern from the LM5017 datasheet (SNVS783K, PDF page 39, example board layout)',
+    tags: 'WSON-8 SON-8 NGU0008B NGU LM5017',
+    source: { part: 'LM5017', revision: 'SNVS783K', page: 39 },
+    pitch: 0.8,
+    pinsPerSide: 4,
+    // Example board layout, PDF page 39, checked on the rendered page: pads 0.6 long (across) by 0.3 wide, R0.05, at 0.8 pitch; (3.8) runs between the pad centre lines of the two rows.
+    rowCentres: 3.8,
+    pad: { long: 0.6, wide: 0.3 },
+    padRadius: 0.05,
+    // Package outline, PDF page 38. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: 1.98 across by 3 along on the land pattern; the package's own pad is 1.98 +/- 0.05 by 3 +/- 0.05 with one corner chamfered (not drawn). The land pattern's three optional vias are not placed (ours, see the package page).
+    thermal: { num: '9', along: 3.0, across: 1.98, centre: 3.0, finger: 1.98, gap: 0, fingers: 1 },
+    thermalPkg: { along: 3.0, across: 1.98 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40 },
+  },
   // TI DPR0010A (WSON, 4 x 4 mm, R-PWSON-N10) from the UCC27211 datasheet (SLUSAT7H, outline PDF page 45, example board layout page 46). Pin 1 top left, pins 1-5 down the left side, 6-10 up the right side.
   // The drawing numbers the exposed pad 11.
   'wson10-dpr': {
@@ -6815,6 +6840,25 @@ export const SYMBOLS = {
       { number: '6', name: 'VCC', type: 'passive', side: 'right', pos: -2.54 },
       { number: '7', name: 'BS', type: 'passive', side: 'top', pos: 0 },
       { number: '1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from Table 5-1 and Figures 5-1 and 5-2 (SNVS783K, page 3): the DDA (SO PowerPAD, the 'so8e' footprint) and the NGU (WSON, the 'wson8-ngu' footprint) use the same numbers. The pin table gives the exposed pad no number;
+  // both TI drawings number it 9, and the datasheet says to connect it to RTN, so it is a passive EP pin. RON, VCC, BST and SW are passive: RON and BST connect to passives, VCC takes a decoupling capacitor and may be driven through a diode from VOUT, SW is a switching node. Layout and pin types are ours.
+  LM5017: {
+    packages: ['so8e', 'wson8-ngu'],
+    description: '100 V, 600 mA synchronous buck regulator, 7.5-100 V input, constant on-time with no loop compensation, 1.225 V reference, frequency set by one resistor up to 1 MHz, also for isolated Fly-Buck, SO PowerPAD-8 and WSON-8',
+    keywords: 'buck converter step-down high voltage 100V synchronous constant on-time Fly-Buck isolated bias LM5017 telecom PoE',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/lm5017.pdf',
+    pins: [
+      { numbers: { so8e: '2', 'wson8-ngu': '2' }, name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+      { numbers: { so8e: '3', 'wson8-ngu': '3' }, name: 'UVLO', type: 'input', side: 'left', pos: 0 },
+      { numbers: { so8e: '4', 'wson8-ngu': '4' }, name: 'RON', type: 'passive', side: 'left', pos: -2.54 },
+      { numbers: { so8e: '8', 'wson8-ngu': '8' }, name: 'SW', type: 'passive', side: 'right', pos: 2.54 },
+      { numbers: { so8e: '5', 'wson8-ngu': '5' }, name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { numbers: { so8e: '6', 'wson8-ngu': '6' }, name: 'VCC', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { so8e: '7', 'wson8-ngu': '7' }, name: 'BST', type: 'passive', side: 'top', pos: 0 },
+      { numbers: { so8e: '1', 'wson8-ngu': '1' }, name: 'RTN', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { so8e: '9', 'wson8-ngu': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
   // Pin numbers and names from Table 4-1 (SLUSAT7H, page 4): D, DDA and DRM share the numbers; the DPR has two N/C pins (5 and 6) and renumbers HI, LI, VSS and LO as 7, 8, 9 and 10. The PowerPAD (DDA, DRM, DPR) has no pin number

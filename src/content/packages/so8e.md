@@ -37,7 +37,7 @@ source:
   revision: "Rev. B"
   page: 26
   datasheet: https://www.ti.com/lit/ds/symlink/drv8870.pdf
-checked_against: [UCC27624, TPS54560, UCC27211]
+checked_against: [UCC27624, TPS54560, UCC27211, LM5017]
 assumed_for: [SY67134]
 opened_in_kicad: false
 draft: true
@@ -61,6 +61,7 @@ The footprint uses KiCad's usual orientation: pin 1 at top left, pins 1 to 4 dow
 
 ## Things to watch
 
+- **TI's own DDA0008B drawings agree.** The LM5017 datasheet's DDA0008B (SNVS783K, drawing dated 09/2025, outline on PDF page 35, example board layout on page 36, stencil on page 37) was compared with this page, number by number from the drawing pages' text layer: the same body, lead and exposed-pad ranges, the same eight 1.55 × 0.60 mm pads on rows 5.40 mm apart, the same 2.71 × 3.40 mm exposed pad, numbered 9, and the same stencil table. It sits in the page's `checked_against` list.
 - **The SY67134's own drawing has not been compared.** Silergy's SO8E outline and recommended pads could differ from TI's, especially the exposed pad. Check them before ordering boards.
 - **The other parts listed below are not compared either.** They name the same package, but their drawings have not been compared with this page.
 - **The exposed pad is at the large end of the range.** The package's own pad is printed as 2.11–2.71 × 2.80–3.40 mm, and the footprint pad is 2.71 × 3.40 mm, the drawing's recommended size.

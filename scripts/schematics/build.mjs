@@ -14,6 +14,7 @@ import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { tps61288Application } from './designs-tps61288.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
 import { drv883xApplication } from './designs-drv883x.mjs';
+import { lm5017Application } from './designs-lm5017.mjs';
 import { tpa313xd2Application } from './designs-tpa313xd2.mjs';
 import { boostConverter } from './designs-sy26533.mjs';
 import { buckBoost } from './designs-sy2a29311.mjs';
@@ -601,6 +602,7 @@ const designs = {
   'tps61288-schematic.svg': tps61288Application({ id: 'tps61288' }),
   'sy20019-schematic.svg': sy20019Application({ id: 'sy20019' }),
   'drv883x-schematic.svg': drv883xApplication({ id: 'drv883x' }),
+  'lm5017-schematic.svg': lm5017Application({ id: 'lm5017' }),
   'tpa313xd2-schematic.svg': tpa313xd2Application({ id: 'tpa313xd2' }),
 };
 
