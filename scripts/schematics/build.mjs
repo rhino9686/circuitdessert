@@ -65,6 +65,7 @@ import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { sq52210Application } from './designs-sq52210.mjs';
 import { tps3808Application } from './designs-tps3808.mjs';
+import { syncBuck1A } from './designs-sy21036.mjs';
 import { adapter2w } from './designs-lnk362.mjs';
 import { lowSideDriverTypical, srDriverPart, interleavedBoostDriver } from './designs-gatedrv.mjs';
 import { buck5V } from './designs-sa24406.mjs';
@@ -507,6 +508,7 @@ const designs = {
   'sq52210-schematic.svg': sq52210Application({ id: 'sq52210', part: 'SQ52210' }),
   'tps3808g33-schematic.svg': tps3808Application({ id: 'tps3808g33', part: 'TPS3808G33-Q1' }),
   'tps3808g01-schematic.svg': tps3808Application({ id: 'tps3808g01', part: 'TPS3808G01-Q1', adjustable: true }),
+  'sy21036-schematic.svg': syncBuck1A({ id: 'sy21036', part: 'SY21036' }),
   'ads1018-schematic.svg': thermocoupleTwoChannel({ id: 'ads1018', part: 'ADS1018' }),
   'lnk362dn-schematic.svg': adapter2w({ id: 'lnk362dn', part: 'LNK362' }),
   'lnk562dn-schematic.svg': linearReplace6v({ id: 'lnk562dn' }),

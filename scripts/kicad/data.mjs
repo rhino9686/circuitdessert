@@ -7674,4 +7674,20 @@ export const SYMBOLS = {
       { numbers: { 'wson6-drv': '7' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from the pin table and pinout (DS_SY21036 Rev. 1.0A, page 2). The SOT23-6 package has no exposed pad. Layout and pin types are ours (the same arrangement as the SY21034 symbol).
+  // The footprint is the site's SOT23-6 page (SY26533 drawing); the SY21036 drawing (page 15) has the same numbers.
+  SY21036: {
+    package: 'sot23-6',
+    description: '1 A synchronous buck converter, 4.5-40 V input, 2 MHz, 0.8 V reference, adjustable output, enable, SOT23-6. Also listed as SY8301',
+    keywords: 'buck converter dc-dc synchronous step-down 40V 1A 2MHz SY8301',
+    datasheet: 'https://us1.silergy.com/download/downloadFile?id=3186&type=product&ftype=note',
+    pins: [
+      { number: '1', name: 'BS', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'left', pos: -2.54 },
+      { number: '4', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
 };
