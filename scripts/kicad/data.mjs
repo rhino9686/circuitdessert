@@ -882,8 +882,8 @@ export const PACKAGES = {
     layout: 'to-tab',
     name: 'TO263-5',
     file: 'TO-263-5_Tab_P1.7mm',
-    descr: 'TO263-5 (Silergy), 1.7 mm lead pitch, metal tab as pin 3; land pattern from the SY6103 datasheet (Rev. 1.0A, PDF page 11), checked against the SQ24333 datasheet',
-    tags: 'TO263-5 TO-263-5 D2PAK-5 SY6103 SQ24333',
+    descr: 'TO263-5 (Silergy), 1.7 mm lead pitch, metal tab as pin 3; land pattern from the SY6103 datasheet (Rev. 1.0A, PDF page 11), checked against the SQ24333 and SY20728 datasheets',
+    tags: 'TO263-5 TO-263-5 D2PAK-5 SY6103 SY20728 SQ24333',
     source: { part: 'SY6103', revision: 'Rev. 1.0A', page: 11 },
     // Recommended PCB layout (reference only), checked on the rendered page: 15.9 from the tab end to the lead-pad ends, five pads 1.05 wide by 2.85 long at 1.7 pitch, and a tab pad 10.8 wide with a 8.2 wide stem, 8.12 high. Pin 1 at the left, the tab at the top.
     overall: 15.9,
@@ -903,8 +903,8 @@ export const PACKAGES = {
     layout: 'to-tab',
     name: 'TO252-5',
     file: 'TO-252-5_Tab_P1.27mm',
-    descr: 'TO252-5 (Silergy), 1.27 mm lead pitch, metal tab as pin 3; land pattern from the SY6103 datasheet (Rev. 1.0A, PDF page 12)',
-    tags: 'TO252-5 TO-252-5 DPAK-5 SY6103',
+    descr: 'TO252-5 (Silergy), 1.27 mm lead pitch, metal tab as pin 3; land pattern from the SY6103 datasheet (Rev. 1.0A, PDF page 12), checked against the SY20728 datasheet',
+    tags: 'TO252-5 TO-252-5 DPAK-5 SY6103 SY20728',
     source: { part: 'SY6103', revision: 'Rev. 1.0A', page: 12 },
     // Recommended PCB layout (reference only), checked on the rendered page: 10.2 from the tab end to the lead-pad ends, five pads 0.7 wide by 2.3 long at 1.27 pitch, and a tab pad 5.3 wide, 4.93 high. Pin 1 at the left, the tab at the top.
     overall: 10.2,
@@ -3391,12 +3391,12 @@ export const SYMBOLS = {
     ],
   },
   // Pin numbers and names are from the pin table (Rev. 1.0A); both packages number the pins the same way. The tab is pin 3 (GND). Layout and pin types are ours.
-  'SY6103': {
+  'SY20728': {
     packages: ['to263-5', 'to252-5'],
     half: 5.08,
     description: '3 A adjustable low-dropout regulator, 3-18 V input, 1.24 V reference, enable, 4.5 A current limit, TO263-5 and TO252-5',
-    keywords: 'ldo linear regulator adjustable 3A',
-    datasheet: 'https://us1.silergy.com/download/downloadFile?id=3965&type=product&ftype=note',
+    keywords: 'ldo linear regulator adjustable 3A SY20728 SY6103 SY20728MAC SY20728JBC SY6103MAC SY6103JBC',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=3517&type=product&ftype=note',
     pins: [
       { numbers: { 'to263-5': '1', 'to252-5': '1' }, name: 'EN', type: 'input', side: 'left', pos: 0 },
       { numbers: { 'to263-5': '2', 'to252-5': '2' }, name: 'IN', type: 'power_in', side: 'top', pos: 0 },

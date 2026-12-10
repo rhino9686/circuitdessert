@@ -96,6 +96,7 @@ import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
 import { meterBasics as meter71m6511Basics } from './designs-71m6511.mjs';
 import { ldoNoiseReduction } from './designs-tps7a8101.mjs';
 import { ldoThreePin, ldoEnablePg, ldoAdjustable, ldoLowNoise } from './designs-ldo-basic.mjs';
+import { sy20728Application } from './designs-sy20728.mjs';
 import { biasLdoApplication } from './designs-sy20733b.mjs';
 import { ldoSwitchEnableApplication } from './designs-sy20725.mjs';
 import { buckSy8388b } from './designs-batch3.mjs';
@@ -331,12 +332,7 @@ const designs = {
     cin: { ref: 'CIN', val: '1 µF' }, cout: { ref: 'COUT', val: '2.2 µF' }, r1: { ref: 'RH', val: '100 kΩ' }, r2: { ref: 'RL', val: '20 kΩ' },
     desc: 'Typical application circuit of the SA21308A adjustable 500 mA LDO, redrawn from Figure 1 of the datasheet, which gives 3.3 V out. The input VIN feeds the IN pin with a 1 µF capacitor CIN to ground, and the EN pin is wired to the input so the regulator is always on. The OUT pin is the output VOUT with a 2.2 µF capacitor COUT to ground. The feedback divider is RH (100 kilohms) from VOUT to the FB pin and RL (20 kilohms) from FB to ground. The GND pin goes to ground. The datasheet figure also shows the optional 100 pF feedforward capacitor CFF across RH, the power-good pull-up RPG (100 kilohms) and an enable resistor REN (1 megohm) with a jumper; none of these is drawn here.',
   }),
-  'sy6103-schematic.svg': ldoAdjustable({
-    id: 'sy6103', part: 'SY6103',
-    pins: { in: 'IN', out: 'OUT', adj: 'FB', en: 'EN', gnd: 'GND' }, ports: { in: 'VIN', out: 'VOUT' }, en: 'EN',
-    cin: { ref: 'CIN', val: '' }, cout: { ref: 'COUT', val: '' }, r1: { ref: 'R1', val: '' }, r2: { ref: 'R2', val: '' },
-    desc: 'Adjustable-output application circuit of the SY6103 3 A LDO, redrawn from Figure 1 of the datasheet. The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the FB pin and R2 from FB to ground, which set VOUT = 1.24 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.',
-  }),
+  'sy20728-schematic.svg': sy20728Application({ id: 'sy20728', part: 'SY20728' }),
   'sq24333-schematic.svg': ldoAdjustable({
     id: 'sq24333', part: 'SQ24333',
     pins: { in: 'IN', out: 'OUT', adj: 'FB', en: 'EN', gnd: 'GND' }, ports: { in: 'VIN', out: 'VOUT' }, en: 'EN',
