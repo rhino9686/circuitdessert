@@ -12,6 +12,7 @@ import { mpq8633bApplication } from './designs-mpq8633b.mjs';
 import { vnh7070asApplication } from './designs-vnh7070as.mjs';
 import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
+import { drv883xApplication } from './designs-drv883x.mjs';
 import { boostConverter } from './designs-sy26533.mjs';
 import { buckBoost } from './designs-sy2a29311.mjs';
 import { inInHBridge } from './designs-sy67134.mjs';
@@ -596,6 +597,7 @@ const designs = {
   'vnh7070as-schematic.svg': vnh7070asApplication({ id: 'vnh7070as' }),
   'ncv8871-schematic.svg': ncv8871Boost({ id: 'ncv8871' }),
   'sy20019-schematic.svg': sy20019Application({ id: 'sy20019' }),
+  'drv883x-schematic.svg': drv883xApplication({ id: 'drv883x' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

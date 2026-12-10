@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 800 310" role="img" aria-labelledby="drv883x-t drv883x-d">
+<title id="drv883x-t">DRV8837 and DRV8838 typical application</title>
+<desc id="drv883x-d">Typical application of the DRV8837 and DRV8838 H-bridge motor drivers, redrawn from Figure 8-1 of the DRV883x datasheet. The motor supply VM, 0 to 11 volts, goes to pin 1 with a 0.1 microfarad capacitor to ground. The logic supply VCC, 1.8 to 7 volts, goes to pin 8 with a 0.1 microfarad capacitor to ground. A brushed DC motor is connected between OUT1 and OUT2. The GND pin and the thermal pad go to ground. The nSLEEP, IN1 or PH, and IN2 or EN pins are driven by the controller.</desc>
+<rect class="sch-ic" x="300" y="70" width="200" height="180" rx="3"/>
+<path class="sch-w" d="M288 100 L300 100"/>
+<text class="sch-pin" x="308" y="104" text-anchor="start">VM</text>
+<path class="sch-w" d="M288 140 L300 140"/>
+<text class="sch-pin" x="308" y="144" text-anchor="start">OUT1</text>
+<path class="sch-w" d="M288 180 L300 180"/>
+<text class="sch-pin" x="308" y="184" text-anchor="start">OUT2</text>
+<path class="sch-w" d="M288 220 L300 220"/>
+<text class="sch-pin" x="308" y="224" text-anchor="start">GND</text>
+<path class="sch-w" d="M500 100 L512 100"/>
+<text class="sch-pin" x="492" y="104" text-anchor="end">VCC</text>
+<path class="sch-w" d="M500 140 L512 140"/>
+<text class="sch-pin" x="492" y="144" text-anchor="end">nSLEEP</text>
+<path class="sch-w" d="M500 180 L512 180"/>
+<text class="sch-pin" x="492" y="184" text-anchor="end">IN1/PH</text>
+<path class="sch-w" d="M500 220 L512 220"/>
+<text class="sch-pin" x="492" y="224" text-anchor="end">IN2/EN</text>
+<path class="sch-w" d="M400 250 L400 262"/>
+<text class="sch-pin" x="400" y="242" text-anchor="middle">PAD</text>
+<text class="sch-ictitle" x="400" y="164" text-anchor="middle">DRV8837 / DRV8838</text>
+<circle class="sch-w" cx="106" cy="100" r="3.5"/>
+<text class="sch-net" x="96" y="104" text-anchor="end">VM</text>
+<text class="sch-val" x="96" y="122" text-anchor="end">0–11 V</text>
+<path class="sch-w" d="M110 100 L288 100"/>
+<circle class="sch-dot" cx="210" cy="100" r="3"/>
+<path class="sch-w" d="M210 100 L210 84"/>
+<path class="sch-w" d="M210 60 L210 76"/>
+<path class="sch-w" d="M199 84 L221 84"/>
+<path class="sch-w" d="M199 76 L221 76"/>
+<path class="sch-w" d="M210 60 L210 52"/>
+<path class="sch-w" d="M199 52 L221 52"/>
+<path class="sch-w" d="M203 47 L217 47"/>
+<path class="sch-w" d="M207 42 L213 42"/>
+<text class="sch-ref" x="194" y="78" text-anchor="end"></text>
+<text class="sch-val" x="194" y="91" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M288 140 L150 140"/>
+<circle class="sch-w" cx="150" cy="160" r="20"/>
+<text class="sch-ref" x="150" y="164" text-anchor="middle">M</text>
+<path class="sch-w" d="M150 180 L288 180"/>
+<path class="sch-w" d="M288 220 L230 220"/>
+<path class="sch-w" d="M230 220 L230 228"/>
+<path class="sch-w" d="M219 228 L241 228"/>
+<path class="sch-w" d="M223 233 L237 233"/>
+<path class="sch-w" d="M227 238 L233 238"/>
+<path class="sch-w" d="M400 262 L400 300"/>
+<path class="sch-w" d="M400 300 L400 308"/>
+<path class="sch-w" d="M389 308 L411 308"/>
+<path class="sch-w" d="M393 313 L407 313"/>
+<path class="sch-w" d="M397 318 L403 318"/>
+<path class="sch-w" d="M512 100 L680 100"/>
+<circle class="sch-w" cx="684" cy="100" r="3.5"/>
+<text class="sch-net" x="694" y="104" text-anchor="start">VCC</text>
+<text class="sch-val" x="694" y="122" text-anchor="start">1.8–7 V</text>
+<circle class="sch-dot" cx="600" cy="100" r="3"/>
+<path class="sch-w" d="M600 100 L600 84"/>
+<path class="sch-w" d="M600 60 L600 76"/>
+<path class="sch-w" d="M589 84 L611 84"/>
+<path class="sch-w" d="M589 76 L611 76"/>
+<path class="sch-w" d="M600 60 L600 52"/>
+<path class="sch-w" d="M589 52 L611 52"/>
+<path class="sch-w" d="M593 47 L607 47"/>
+<path class="sch-w" d="M597 42 L603 42"/>
+<text class="sch-ref" x="616" y="78" text-anchor="start"></text>
+<text class="sch-val" x="616" y="91" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M512 140 L680 140"/>
+<circle class="sch-w" cx="684" cy="140" r="3.5"/>
+<text class="sch-net" x="694" y="144" text-anchor="start">nSLEEP</text>
+<path class="sch-w" d="M512 180 L680 180"/>
+<circle class="sch-w" cx="684" cy="180" r="3.5"/>
+<text class="sch-net" x="694" y="184" text-anchor="start">IN1 or PH</text>
+<path class="sch-w" d="M512 220 L680 220"/>
+<circle class="sch-w" cx="684" cy="220" r="3.5"/>
+<text class="sch-net" x="694" y="224" text-anchor="start">IN2 or EN</text>
+</svg>

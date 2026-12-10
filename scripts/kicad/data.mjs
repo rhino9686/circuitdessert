@@ -5837,6 +5837,26 @@ export const SYMBOLS = {
       { numbers: { 'so8e': '1', 'wson8-dsg': '1' }, name: 'IPROPI', type: 'output', side: 'right', pos: -2.54 },
     ],
   },
+  // Pin numbers and names from the pin table and the two top views (SLVSBA4F, pages 4 and 5). One file for the DRV8837 and the DRV8838, which differ only in pins 5 and 6: IN2 and IN1 on the DRV8837,
+  // EN and PH on the DRV8838. The pins carry the datasheet's own combined names (IN1/PH, IN2/EN, as in Figure 8-1); set the Value to the device name. The thermal pad has no number in the pin table;
+  // 9 is the number the DSG0008A drawing gives it. Layout and pin types are ours.
+  DRV883x: {
+    package: 'wson8-dsg',
+    description: 'Low-voltage brushed DC motor driver, H-bridge, VM 0-11 V, VCC 1.8-7 V, 1.8 A, WSON-8 (DSG): PWM (IN1/IN2) interface on the DRV8837, PH/EN on the DRV8838. Set the Value to the device name',
+    keywords: 'motor driver h-bridge brushed dc DRV8837 DRV8838 DRV883x PWM PH EN low voltage',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/drv8837.pdf',
+    pins: [
+      { number: '1', name: 'VM', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '8', name: 'VCC', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'PAD', type: 'passive', side: 'bottom', pos: 2.54 },
+      { number: '7', name: 'nSLEEP', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'IN1/PH', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'IN2/EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '2', name: 'OUT1', type: 'output', side: 'right', pos: 2.54 },
+      { number: '3', name: 'OUT2', type: 'output', side: 'right', pos: 0 },
+    ],
+  },
   // Pin numbers and names from the pin table and pinout (DS_SA21340PFCP Rev1.0, page 2). The pin table lists the exposed pad without a number ("/"), so EP is 9 (ours, as on the other SO8E
   // parts). /RESET is open drain, active low. NC pins 3 and 5 are passive. Layout and pin types are ours.
   SA21340PFCP: {
