@@ -7690,4 +7690,18 @@ export const SYMBOLS = {
       { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
     ],
   },
+  SY21031: {
+    package: 'sot23-6',
+    description: '0.8 A asynchronous buck converter, 4.5-55 V input, 1.2 MHz, 0.6 V reference, adjustable output, enable, SOT23-6. Also listed as SY8401',
+    keywords: 'buck converter dc-dc asynchronous step-down 55V 0.8A 1.2MHz SY8401',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=2879&type=product&ftype=note',
+    pins: [
+      { number: '1', name: 'BS', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'left', pos: -2.54 },
+      { number: '4', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
 };
