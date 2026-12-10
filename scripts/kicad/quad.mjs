@@ -54,7 +54,7 @@ export function footprintQuad(pk) {
   for (const q of pads) {
     L.push(`  (pad "${q.num}" smd roundrect (at ${n(q.x)} ${n(q.y)}) (size ${n(q.w)} ${n(q.h)}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))`);
   }
-  const ep = String(4 * k + 1);
+  const ep = String(pk.ep.num ?? 4 * k + 1);
   L.push(`  (pad "${ep}" smd roundrect (at 0 0) (size ${n(pk.ep.size)} ${n(pk.ep.size)}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.05))`);
   L.push(')');
   return L.join('\n') + '\n';
@@ -117,10 +117,10 @@ export function illustrationQuad(pk) {
   }
   const e = pk.ep.size / 2;
   o.push(`<rect class="pk-pad" x="${X(bx, -e)}" y="${Y(-e)}" width="${n(e * 2 * S)}" height="${n(e * 2 * S)}" rx="${n(0.05 * e * 2 * S)}"/>`);
-  o.push(`<text class="pk-t" x="${bx}" y="${n(cy + 5)}" text-anchor="middle" style="fill:var(--cd-on-accent)">${4 * k + 1}</text>`);
+  o.push(`<text class="pk-t" x="${bx}" y="${n(cy + 5)}" text-anchor="middle" style="fill:var(--cd-on-accent)">${pk.ep.num ?? 4 * k + 1}</text>`);
   labels(bx, pk.pad.centre + pk.pad.long / 2);
   o.push(`<text class="pk-n" x="${bx}" y="${n(ty)}" text-anchor="middle">pads ${pk.pad.long.toFixed(2)} × ${pk.pad.wide.toFixed(2)} mm</text>`);
-  o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18)}" text-anchor="middle">exposed pad ${pk.ep.size.toFixed(2)} square, number ${4 * k + 1}</text>`);
+  o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18)}" text-anchor="middle">exposed pad ${pk.ep.size.toFixed(2)} square, number ${pk.ep.num ?? 4 * k + 1}</text>`);
   o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 36)}" text-anchor="middle">${pk.padNote ?? "pad sizes are ours, not ADI's"}</text>`);
   o.push('</svg>');
   return o.join('\n') + '\n';

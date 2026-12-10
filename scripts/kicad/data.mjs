@@ -1957,6 +1957,30 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 50 },
   },
+  // Silergy QFN4x4-16 from the SQ52210 datasheet (DS_SQ52210 Rev. 1.0, page 28): outline and recommended PCB layout (reference only). `layout: 'quad'`; the pinout figure runs counter-clockwise from pin 1 at the top left, as the footprint does.
+  // The datasheet numbers the exposed pad 0 (pinout figure and pin table, "0, 3 GND"), so `ep.num` is '0'; the other QFN pages number it after the last lead.
+  'qfn4x4-16': {
+    layout: 'quad',
+    name: 'QFN4×4-16',
+    file: 'QFN-16_4x4mm_P0.65mm_EP2.1x2.1mm',
+    descr: 'QFN4x4-16 (Silergy), 0.65 mm pitch, 4 x 4 mm body, 2.1 x 2.1 mm exposed pad numbered 0; land pattern from the SQ52210 datasheet (Rev. 1.0, page 28)',
+    tags: 'QFN4x4-16 QFN-16 SQ52210',
+    source: { part: 'SQ52210', revision: 'Rev. 1.0', page: 28 },
+    pitch: 0.65,
+    padsPerSide: 4,
+    // Package outline, page 28 (read on a 200 dpi render): body 3.90-4.10 square, 0.65-0.85 high, leads 0.25-0.35 wide and 0.45-0.65 long, exposed pad 2.00-2.20 square with a chamfered corner.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0.65, max: 0.85 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.45, max: 0.65 },
+    epSquare: { min: 2.0, max: 2.2 },
+    // Recommended PCB layout (reference only), page 28: 4.70 overall, pads 0.95 long by 0.35 wide at 0.65 pitch (so their centres are 1.875 from the middle), exposed pad 2.10 square.
+    pad: { long: 0.95, wide: 0.35, centre: 1.875 },
+    ep: { size: 2.1, num: '0' },
+    padNote: 'pad corners R0.09, exposed pad R0.11 (ours)',
+    padsFromDatasheet: true,
+    courtyardMargin: 0.25,
+    illustration: { scale: 50 },
+  },
   // Power Integrations SO-8C (D package, drawing D07C) from the LNK362-364 datasheet (Rev. I, 12/21; outline and "Reference Solder Pad Dimensions" on PDF page 16). Seven leads: the DRAIN
   // pin is pin 4, pin 3 is absent (`missing`), and 5 to 8 are SOURCE. Pads 2.00 mm long by 0.60 wide on a 1.27 mm pitch, 4.90 mm between the pad centre lines (read on the rendered page).
   // The footprint orientation is KiCad's (pin 1 top left, 1-4 down the left side, 5-8 up the right side); the datasheet draws pin 1 at the bottom left.
@@ -6306,6 +6330,33 @@ export const SYMBOLS = {
       { number: '16', name: 'VPU', type: 'power_in', side: 'top', pos: 2.54 },
       { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '17', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and the top view (DS_SQ52210 Rev. 1.0, page 2). The exposed pad is pin 0 in both ("0, 3  GND", analog); the symbol's `EP` pin is that 0, passive, and the page says to connect it to ground. Layout and pin types are ours.
+  SQ52210: {
+    package: 'qfn4x4-16',
+    body: { halfW: 7.62, halfH: 12.7 },
+    description: 'Triple-channel I2C/SMBus current, bus-voltage and power monitor with critical, warning, power-valid and timing-control alerts, 70 V common mode, 0-32.76 V bus, 13-bit, 2.7-5.5 V supply, QFN4x4-16',
+    keywords: 'power monitor current sense shunt i2c smbus alert triple channel power',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=6179&type=product&ftype=note',
+    pins: [
+      { number: '12', name: 'IN+1', type: 'input', side: 'left', pos: 10.16 },
+      { number: '11', name: 'IN-1', type: 'input', side: 'left', pos: 7.62 },
+      { number: '15', name: 'IN+2', type: 'input', side: 'left', pos: 2.54 },
+      { number: '14', name: 'IN-2', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'IN+3', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'IN-3', type: 'input', side: 'left', pos: -7.62 },
+      { number: '7', name: 'SDA', type: 'bidirectional', side: 'right', pos: 10.16 },
+      { number: '6', name: 'SCL', type: 'input', side: 'right', pos: 7.62 },
+      { number: '5', name: 'A0', type: 'input', side: 'right', pos: 5.08 },
+      { number: '10', name: 'PV', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '9', name: 'Critical', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '8', name: 'Warning', type: 'open_collector', side: 'right', pos: -5.08 },
+      { number: '13', name: 'TC', type: 'open_collector', side: 'right', pos: -7.62 },
+      { number: '4', name: 'VS', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '16', name: 'VPU', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '0', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
   // Same pins and footprints as the ADS1118 (SBAS526D, page 3): 1 SCLK, 2 CS, 3 GND, 4-7 AIN0-AIN3, 8 VDD, 9 DOUT/DRDY, 10 DIN. Layout and pin types are ours.

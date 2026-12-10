@@ -63,6 +63,7 @@ import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
 import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator, loadSwitchBasic } from './designs-ti-batch3.mjs';
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
+import { sq52210Application } from './designs-sq52210.mjs';
 import { adapter2w } from './designs-lnk362.mjs';
 import { lowSideDriverTypical, srDriverPart, interleavedBoostDriver } from './designs-gatedrv.mjs';
 import { buck5V } from './designs-sa24406.mjs';
@@ -502,6 +503,7 @@ const designs = {
   'lm4050-n-q1-schematic.svg': shuntRegulator({ id: 'lm4050-n-q1', part: 'LM4050-N-Q1', fig: 'Figure 8-1', cout: true }),
   'ina2227-schematic.svg': dualMonitorYbj({ id: 'ina2227', part: 'INA2227' }),
   'ina3221-schematic.svg': tripleMonitorRgv({ id: 'ina3221', part: 'INA3221' }),
+  'sq52210-schematic.svg': sq52210Application({ id: 'sq52210', part: 'SQ52210' }),
   'ads1018-schematic.svg': thermocoupleTwoChannel({ id: 'ads1018', part: 'ADS1018' }),
   'lnk362dn-schematic.svg': adapter2w({ id: 'lnk362dn', part: 'LNK362' }),
   'lnk562dn-schematic.svg': linearReplace6v({ id: 'lnk562dn' }),
