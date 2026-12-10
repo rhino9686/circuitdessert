@@ -1711,6 +1711,35 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 60, width: 640, captionB: ['example board layout from the datasheet', 'pins 1, 5, 9 and 11 are L-shaped pads', 'extent 4.40 × 3.90'] },
   },
+  // TI RQQ0011A (VQFN-HR, 11 pins, no exposed pad, 'HotRod') from the TPS61288 datasheet (SLVSFP3C, outline PDF page 27, example board layout page 28, stencil page 29).
+  // Pin 1 is the L-shaped pad at the top left; pins 1-3 run down the left side, 4 is a pad in the middle, 5-7 run up the right side and 8-11 back along the top (right to left), as in Figure 6-1.
+  // Coordinates are mm from the top-left of the land pattern (3.4 x 2.9), read from the page-28 drawing and checked against every dimension it prints (0.575, 0.7, 0.225, 0.25, 0.55, 0.4, 1.25, 1.45, 0.375, 0.5 pitch and others).
+  'vqfn-hr11-rqq': {
+    layout: 'pads',
+    name: 'VQFN-HR-11 (RQQ)',
+    file: 'VQFN-HR-11_2.5x3mm_RQQ0011A',
+    descr: 'VQFN-HR-11 (TI RQQ0011A, HotRod), 2.5 x 3 mm body, no exposed pad, irregular pads (L-shaped pads 1, 3, 5 and 7); land pattern from the TPS61288 datasheet (SLVSFP3C, PDF page 28, example board layout)',
+    tags: 'VQFN-HR-11 VQFN-HR RQQ0011A RQQ HotRod TPS61288 TPS61288L',
+    source: { part: 'TPS61288', revision: 'SLVSFP3C', page: 28 },
+    extent: { width: 3.4, height: 2.9 },
+    // Package outline, PDF page 27: body 2.9-3.1 x 2.4-2.6, 0.8-1.0 high (1.0 max), stand-off 0.00-0.05. The body is drawn at the midpoints, centred on the land pattern (ours; the drawing centres it on the same lines).
+    body: { width: { min: 2.9, max: 3.1 }, length: { min: 2.4, max: 2.6 }, height: { min: 0.8, max: 1.0 } },
+    pads: [
+      { num: '1', poly: [[0.35, 0], [0.575, 0], [0.575, 0.7], [0, 0.7], [0, 0.45], [0.35, 0.45]], anchor: [0.46, 0.55], lab: 't' },
+      { num: '2', rect: [0, 0.95, 0.55, 1.2], lab: 'l' },
+      { num: '3', poly: [[0, 1.45], [1.25, 1.45], [1.25, 2.9], [0.85, 2.9], [0.85, 1.85], [0, 1.85]], anchor: [0.3, 1.65], lab: 'l' },
+      { num: '4', rect: [1.5, 1.2, 1.9, 2.2], lab: 'b' },
+      { num: '5', poly: [[2.15, 1.45], [3.4, 1.45], [3.4, 1.85], [2.55, 1.85], [2.55, 2.9], [2.15, 2.9]], anchor: [3.1, 1.65], lab: 'r' },
+      { num: '6', rect: [2.85, 0.95, 3.4, 1.2], lab: 'r' },
+      { num: '7', poly: [[2.825, 0], [3.05, 0], [3.05, 0.45], [3.4, 0.45], [3.4, 0.7], [2.825, 0.7]], anchor: [2.94, 0.55], lab: 't' },
+      { num: '8', rect: [2.325, 0, 2.575, 0.55], lab: 't' },
+      { num: '9', rect: [1.825, 0, 2.075, 0.55], lab: 't' },
+      { num: '10', rect: [1.325, 0, 1.575, 0.55], lab: 't' },
+      { num: '11', rect: [0.825, 0, 1.075, 0.55], lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 75, captionB: ['example board layout from the datasheet', 'pins 1, 3, 5 and 7 are L-shaped pads', 'extent 3.40 × 2.90'] },
+  },
   // TI DBV0006A (SOT-23-6) from the INA181 datasheet (SBOS793H, outline PDF page 50, board layout page 51). Pin 1 top left, pins 1-3 down the left side and 4-6 up the right side.
   'sot23-6-dbv': {
     name: 'SOT-23-6 (DBV)',
@@ -4499,6 +4528,28 @@ export const SYMBOLS = {
       { numbers: { 'sot23-5': '3' }, name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
       { numbers: { 'sot23-5': '5' }, name: 'FB', type: 'input', side: 'right', pos: -2.54 },
       { numbers: { 'sot23-5': '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin table and top view (SLVSFP3C, page 4; Table 6-1, Figure 6-1). One symbol for the TPS61288 and the TPS61288L (HotRod and HotRod Lite, the same pins): set the Value to the device name.
+  // SW is two pins (4 and 9), both passive. The pin table gives AGND no type ("-"). There is no exposed pad. Layout and pin types are ours.
+  TPS61288: {
+    package: 'vqfn-hr11-rqq',
+    body: { halfW: 7.62, halfH: 7.62 },
+    description: '18 V 15 A synchronous boost converter, VIN 2-18 V, VOUT 4.5-18 V, 500 kHz peak current mode, external compensation, VQFN-HR-11 (RQQ): TPS61288 (HotRod) and TPS61288L (HotRod Lite). Set the Value to the device name',
+    keywords: 'boost converter synchronous step-up TPS61288 TPS61288L HotRod 15 A 18 V single cell two cell lithium',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps61288.pdf',
+    pins: [
+      { number: '7', name: 'VIN', type: 'power_in', side: 'left', pos: 5.08 },
+      { number: '6', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'FB', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'COMP', type: 'output', side: 'left', pos: -2.54 },
+      { number: '4', name: 'SW', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '9', name: 'SW', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '8', name: 'BST', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'VOUT', type: 'power_out', side: 'right', pos: -2.54 },
+      { number: '11', name: 'VCC', type: 'power_out', side: 'bottom', pos: -2.54 },
+      { number: '10', name: 'AGND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '3', name: 'PGND', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
   // Pin numbers and names are from the pin table and pinout (Rev 1.0). Layout and pin types are ours. No footprint is linked: the SOT-23-5 pages on this site are built from other parts' drawings.

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 55 920 365" role="img" aria-labelledby="tps61288-t tps61288-d">
+<title id="tps61288-t">TPS61288 and TPS61288L typical application</title>
+<desc id="tps61288-d">Typical application of the TPS61288 and TPS61288L synchronous boost converters, redrawn from Figure 9-1 of the datasheet: a 2.7 to 4.4 volt input boosted to 13 volts at 2.3 amperes. The input has a 10 microfarad capacitor C1 to ground, and a 2.2 microhenry inductor L1 runs from the input to the SW pins. The VIN pin has a 0.1 microfarad capacitor C2 to ground, and the EN pin is switched on or off. A 0.1 microfarad capacitor C5 goes from BST to SW and a 2.2 microfarad capacitor C3 from VCC to ground. The output has six 22 microfarad capacitors C4 to ground and a feedback divider, R1 294 kilohms from the output to FB and R2 14.3 kilohms from FB to ground, with a 27 picofarad capacitor C6 across R2. The COMP pin has a 36.5 kilohm resistor Rc in series with a 1 nanofarad capacitor Cc to ground, and a 30 picofarad capacitor Cp to ground. PGND and AGND go to ground.</desc>
+<rect class="sch-ic" x="340" y="70" width="200" height="300" rx="3"/>
+<path class="sch-w" d="M328 110 L340 110"/>
+<text class="sch-pin" x="348" y="114" text-anchor="start">SW</text>
+<path class="sch-w" d="M328 150 L340 150"/>
+<text class="sch-pin" x="348" y="154" text-anchor="start">BST</text>
+<path class="sch-w" d="M328 200 L340 200"/>
+<text class="sch-pin" x="348" y="204" text-anchor="start">VIN</text>
+<path class="sch-w" d="M328 270 L340 270"/>
+<text class="sch-pin" x="348" y="274" text-anchor="start">EN</text>
+<path class="sch-w" d="M328 320 L340 320"/>
+<text class="sch-pin" x="348" y="324" text-anchor="start">VCC</text>
+<path class="sch-w" d="M540 110 L552 110"/>
+<text class="sch-pin" x="532" y="114" text-anchor="end">VOUT</text>
+<path class="sch-w" d="M540 200 L552 200"/>
+<text class="sch-pin" x="532" y="204" text-anchor="end">FB</text>
+<path class="sch-w" d="M540 330 L552 330"/>
+<text class="sch-pin" x="532" y="334" text-anchor="end">COMP</text>
+<path class="sch-w" d="M420 370 L420 382"/>
+<text class="sch-pin" x="420" y="362" text-anchor="middle">PGND</text>
+<path class="sch-w" d="M500 370 L500 382"/>
+<text class="sch-pin" x="500" y="362" text-anchor="middle">AGND</text>
+<text class="sch-ictitle" x="440" y="224" text-anchor="middle">TPS61288</text>
+<path class="sch-flag" d="M50 110 L42 102 L4 102 L4 118 L42 118 Z"/>
+<text class="sch-net" x="23" y="114" text-anchor="middle">VIN</text>
+<text class="sch-net" x="14" y="94" text-anchor="start">2.7–4.4 V</text>
+<path class="sch-w" d="M50 110 L150 110"/>
+<circle class="sch-dot" cx="90" cy="110" r="3"/>
+<path class="sch-w" d="M90 110 L90 136"/>
+<path class="sch-w" d="M90 170 L90 144"/>
+<path class="sch-w" d="M79 136 L101 136"/>
+<path class="sch-w" d="M79 144 L101 144"/>
+<path class="sch-w" d="M90 170 L90 178"/>
+<path class="sch-w" d="M79 178 L101 178"/>
+<path class="sch-w" d="M83 183 L97 183"/>
+<path class="sch-w" d="M87 188 L93 188"/>
+<text class="sch-ref" x="74" y="138" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="74" y="151" text-anchor="end">10 µF</text>
+<circle class="sch-dot" cx="130" cy="110" r="3"/>
+<path class="sch-w" d="M130 110 L130 200 L328 200"/>
+<circle class="sch-dot" cx="190" cy="200" r="3"/>
+<path class="sch-w" d="M190 200 L190 216"/>
+<path class="sch-w" d="M190 240 L190 224"/>
+<path class="sch-w" d="M179 216 L201 216"/>
+<path class="sch-w" d="M179 224 L201 224"/>
+<path class="sch-w" d="M190 240 L190 248"/>
+<path class="sch-w" d="M179 248 L201 248"/>
+<path class="sch-w" d="M183 253 L197 253"/>
+<path class="sch-w" d="M187 258 L193 258"/>
+<text class="sch-ref" x="206" y="218" text-anchor="start">C<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="206" y="231" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M150 110 L176 110 A6 6 0 0 1 188 110 A6 6 0 0 1 200 110 A6 6 0 0 1 212 110 A6 6 0 0 1 224 110 L250 110"/>
+<text class="sch-ref" x="200" y="79" text-anchor="middle">L<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="200" y="92" text-anchor="middle">2.2 µH</text>
+<path class="sch-w" d="M250 110 L328 110"/>
+<circle class="sch-dot" cx="290" cy="110" r="3"/>
+<path class="sch-w" d="M290 110 L290 126"/>
+<path class="sch-w" d="M290 150 L290 134"/>
+<path class="sch-w" d="M279 126 L301 126"/>
+<path class="sch-w" d="M279 134 L301 134"/>
+<path class="sch-w" d="M290 150 L328 150"/>
+<text class="sch-ref" x="274" y="128" text-anchor="end">C<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<text class="sch-val" x="274" y="141" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M250 270 L328 270"/>
+<circle class="sch-w" cx="246" cy="270" r="3.5"/>
+<text class="sch-net" x="236" y="274" text-anchor="end">ON / OFF</text>
+<path class="sch-w" d="M328 320 L290 320"/>
+<circle class="sch-dot" cx="290" cy="320" r="3"/>
+<path class="sch-w" d="M290 320 L290 336"/>
+<path class="sch-w" d="M290 360 L290 344"/>
+<path class="sch-w" d="M279 336 L301 336"/>
+<path class="sch-w" d="M279 344 L301 344"/>
+<path class="sch-w" d="M290 360 L290 368"/>
+<path class="sch-w" d="M279 368 L301 368"/>
+<path class="sch-w" d="M283 373 L297 373"/>
+<path class="sch-w" d="M287 378 L293 378"/>
+<text class="sch-ref" x="274" y="338" text-anchor="end">C<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="274" y="351" text-anchor="end">2.2 µF</text>
+<path class="sch-w" d="M420 382 L420 382"/>
+<path class="sch-w" d="M420 382 L420 390"/>
+<path class="sch-w" d="M409 390 L431 390"/>
+<path class="sch-w" d="M413 395 L427 395"/>
+<path class="sch-w" d="M417 400 L423 400"/>
+<path class="sch-w" d="M500 382 L500 382"/>
+<path class="sch-w" d="M500 382 L500 390"/>
+<path class="sch-w" d="M489 390 L511 390"/>
+<path class="sch-w" d="M493 395 L507 395"/>
+<path class="sch-w" d="M497 400 L503 400"/>
+<path class="sch-w" d="M552 110 L800 110"/>
+<circle class="sch-w" cx="804" cy="110" r="3.5"/>
+<text class="sch-net" x="814" y="114" text-anchor="start">VOUT = 13 V</text>
+<circle class="sch-dot" cx="620" cy="110" r="3"/>
+<path class="sch-w" d="M620 110 L620 140 L614 142.5 L626 147.5 L614 152.5 L626 157.5 L614 162.5 L626 167.5 L620 170 L620 200"/>
+<text class="sch-ref" x="636" y="153" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="636" y="166" text-anchor="start">294 kΩ</text>
+<circle class="sch-dot" cx="620" cy="200" r="3"/>
+<path class="sch-w" d="M552 200 L620 200"/>
+<path class="sch-w" d="M620 200 L620 220 L614 222.5 L626 227.5 L614 232.5 L626 237.5 L614 242.5 L626 247.5 L620 250 L620 270"/>
+<text class="sch-ref" x="604" y="233" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="604" y="246" text-anchor="end">14.3 kΩ</text>
+<path class="sch-w" d="M620 270 L620 278"/>
+<path class="sch-w" d="M609 278 L631 278"/>
+<path class="sch-w" d="M613 283 L627 283"/>
+<path class="sch-w" d="M617 288 L623 288"/>
+<circle class="sch-dot" cx="680" cy="200" r="3"/>
+<path class="sch-w" d="M620 200 L680 200"/>
+<path class="sch-w" d="M680 200 L680 231"/>
+<path class="sch-w" d="M680 270 L680 239"/>
+<path class="sch-w" d="M669 231 L691 231"/>
+<path class="sch-w" d="M669 239 L691 239"/>
+<path class="sch-w" d="M680 270 L620 270"/>
+<circle class="sch-dot" cx="620" cy="270" r="3"/>
+<text class="sch-ref" x="696" y="233" text-anchor="start">C6*</text>
+<text class="sch-val" x="696" y="246" text-anchor="start">27 pF</text>
+<circle class="sch-dot" cx="740" cy="110" r="3"/>
+<path class="sch-w" d="M740 110 L740 136"/>
+<path class="sch-w" d="M740 170 L740 144"/>
+<path class="sch-w" d="M729 136 L751 136"/>
+<path class="sch-w" d="M729 144 L751 144"/>
+<path class="sch-w" d="M740 170 L740 178"/>
+<path class="sch-w" d="M729 178 L751 178"/>
+<path class="sch-w" d="M733 183 L747 183"/>
+<path class="sch-w" d="M737 188 L743 188"/>
+<text class="sch-ref" x="756" y="138" text-anchor="start">C<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="756" y="151" text-anchor="start">6 × 22 µF</text>
+<text class="sch-val" x="900" y="412" text-anchor="end">* C6 is recommended when R2 is above 15 kΩ</text>
+<path class="sch-w" d="M552 330 L610 330"/>
+<circle class="sch-dot" cx="610" cy="330" r="3"/>
+<path class="sch-w" d="M610 330 L610 351"/>
+<path class="sch-w" d="M610 380 L610 359"/>
+<path class="sch-w" d="M599 351 L621 351"/>
+<path class="sch-w" d="M599 359 L621 359"/>
+<path class="sch-w" d="M610 380 L610 388"/>
+<path class="sch-w" d="M599 388 L621 388"/>
+<path class="sch-w" d="M603 393 L617 393"/>
+<path class="sch-w" d="M607 398 L613 398"/>
+<text class="sch-ref" x="626" y="353" text-anchor="start">C<tspan class="sch-sub" dy="2.5">p</tspan></text>
+<text class="sch-val" x="626" y="366" text-anchor="start">30 pF</text>
+<path class="sch-w" d="M610 330 L640 330 L642.5 324 L647.5 336 L652.5 324 L657.5 336 L662.5 324 L667.5 336 L670 330 L700 330"/>
+<text class="sch-ref" x="655" y="299" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">c</tspan></text>
+<text class="sch-val" x="655" y="312" text-anchor="middle">36.5 kΩ</text>
+<path class="sch-w" d="M700 330 L710 330"/>
+<path class="sch-w" d="M710 330 L710 351"/>
+<path class="sch-w" d="M710 380 L710 359"/>
+<path class="sch-w" d="M699 351 L721 351"/>
+<path class="sch-w" d="M699 359 L721 359"/>
+<path class="sch-w" d="M710 380 L710 388"/>
+<path class="sch-w" d="M699 388 L721 388"/>
+<path class="sch-w" d="M703 393 L717 393"/>
+<path class="sch-w" d="M707 398 L713 398"/>
+<text class="sch-ref" x="726" y="353" text-anchor="start">C<tspan class="sch-sub" dy="2.5">c</tspan></text>
+<text class="sch-val" x="726" y="366" text-anchor="start">1 nF</text>
+</svg>

@@ -11,6 +11,7 @@ import { hBridge } from './designs-sy2a58215.mjs';
 import { mpq8633bApplication } from './designs-mpq8633b.mjs';
 import { vnh7070asApplication } from './designs-vnh7070as.mjs';
 import { ncv8871Boost } from './designs-ncv8871.mjs';
+import { tps61288Application } from './designs-tps61288.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
 import { drv883xApplication } from './designs-drv883x.mjs';
 import { tpa313xd2Application } from './designs-tpa313xd2.mjs';
@@ -597,6 +598,7 @@ const designs = {
   'mpq8633b-schematic.svg': mpq8633bApplication({ id: 'mpq8633b' }),
   'vnh7070as-schematic.svg': vnh7070asApplication({ id: 'vnh7070as' }),
   'ncv8871-schematic.svg': ncv8871Boost({ id: 'ncv8871' }),
+  'tps61288-schematic.svg': tps61288Application({ id: 'tps61288' }),
   'sy20019-schematic.svg': sy20019Application({ id: 'sy20019' }),
   'drv883x-schematic.svg': drv883xApplication({ id: 'drv883x' }),
   'tpa313xd2-schematic.svg': tpa313xd2Application({ id: 'tpa313xd2' }),
