@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="tps3808g01-t tps3808g01-d">
+<title id="tps3808g01-t">TPS3808G01-Q1 typical application</title>
+<desc id="tps3808g01-d">Typical application of the TPS3808G01-Q1 supervisory circuit, redrawn from Figure 15 of the datasheet. A 3.3 V rail feeds the VDD pin and the processor's VDD pin. A divider, R1 from the rail to the SENSE pin and R2 from SENSE to ground, with a 1 nF capacitor from SENSE to ground, sets the threshold at (1 + R1/R2) x 0.405 V; the figure gives no values for R1 and R2. A 50 kilohm pull-up resistor connects the open-drain RESET pin, which is active low, to the rail, and RESET drives the processor's reset input. A capacitor CT from the CT pin to ground sets the reset delay; the figure gives no value. The MR pin is drawn with a short open stub, left unconnected. GND is grounded.</desc>
+<rect class="sch-ic" x="250" y="90" width="130" height="120" rx="3"/>
+<path class="sch-w" d="M238 120 L250 120"/>
+<text class="sch-pin" x="258" y="124" text-anchor="start">SENSE</text>
+<path class="sch-w" d="M238 180 L250 180"/>
+<text class="sch-pin" x="258" y="184" text-anchor="start">CT</text>
+<path class="sch-w" d="M380 120 L392 120"/>
+<text class="sch-pin" x="372" y="124" text-anchor="end">MR</text>
+<path class="sch-w" d="M380 180 L392 180"/>
+<text class="sch-pin" x="372" y="184" text-anchor="end">RESET</text>
+<path class="sch-w" d="M315 78 L315 90"/>
+<text class="sch-pin" x="315" y="106" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M315 210 L315 222"/>
+<text class="sch-pin" x="315" y="202" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="315" y="148" text-anchor="middle">TPS3808G01-Q1</text>
+<text class="sch-val" x="315" y="164" text-anchor="middle">U1</text>
+<path class="sch-w" d="M315 222 L315 250"/>
+<path class="sch-w" d="M315 250 L315 258"/>
+<path class="sch-w" d="M304 258 L326 258"/>
+<path class="sch-w" d="M308 263 L322 263"/>
+<path class="sch-w" d="M312 268 L318 268"/>
+<path class="sch-flag" d="M54 50 L46 42 L8 42 L8 58 L46 58 Z"/>
+<text class="sch-net" x="27" y="54" text-anchor="middle">3.3 V</text>
+<path class="sch-w" d="M54 50 L665 50"/>
+<circle class="sch-dot" cx="315" cy="50" r="3"/>
+<path class="sch-w" d="M315 50 L315 78"/>
+<circle class="sch-dot" cx="90" cy="50" r="3"/>
+<path class="sch-w" d="M90 50 L90 70 L84 72.5 L96 77.5 L84 82.5 L96 87.5 L84 92.5 L96 97.5 L90 100 L90 120"/>
+<text class="sch-ref" x="74" y="83" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<circle class="sch-dot" cx="90" cy="120" r="3"/>
+<path class="sch-w" d="M90 120 L90 170 L84 172.5 L96 177.5 L84 182.5 L96 187.5 L84 192.5 L96 197.5 L90 200 L90 250"/>
+<path class="sch-w" d="M90 250 L90 258"/>
+<path class="sch-w" d="M79 258 L101 258"/>
+<path class="sch-w" d="M83 263 L97 263"/>
+<path class="sch-w" d="M87 268 L93 268"/>
+<text class="sch-ref" x="74" y="183" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<path class="sch-w" d="M90 120 L238 120"/>
+<circle class="sch-dot" cx="170" cy="120" r="3"/>
+<path class="sch-w" d="M170 120 L170 181"/>
+<path class="sch-w" d="M170 250 L170 189"/>
+<path class="sch-w" d="M159 181 L181 181"/>
+<path class="sch-w" d="M159 189 L181 189"/>
+<path class="sch-w" d="M170 250 L170 258"/>
+<path class="sch-w" d="M159 258 L181 258"/>
+<path class="sch-w" d="M163 263 L177 263"/>
+<path class="sch-w" d="M167 268 L173 268"/>
+<text class="sch-ref" x="154" y="183" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="154" y="196" text-anchor="end">1 nF</text>
+<path class="sch-w" d="M238 180 L215 180"/>
+<circle class="sch-dot" cx="215" cy="180" r="3"/>
+<path class="sch-w" d="M215 180 L215 211"/>
+<path class="sch-w" d="M215 250 L215 219"/>
+<path class="sch-w" d="M204 211 L226 211"/>
+<path class="sch-w" d="M204 219 L226 219"/>
+<path class="sch-w" d="M215 250 L215 258"/>
+<path class="sch-w" d="M204 258 L226 258"/>
+<path class="sch-w" d="M208 263 L222 263"/>
+<path class="sch-w" d="M212 268 L218 268"/>
+<text class="sch-ref" x="231" y="213" text-anchor="start">C<tspan class="sch-sub" dy="2.5">T</tspan></text>
+<path class="sch-w" d="M392 120 L414 120"/>
+<circle class="sch-w" cx="416.5" cy="120" r="2.5"/>
+<text class="sch-net" x="426" y="124" text-anchor="start">not used</text>
+<path class="sch-w" d="M392 180 L618 180"/>
+<circle class="sch-dot" cx="540" cy="50" r="3"/>
+<path class="sch-w" d="M540 50 L540 100 L534 102.5 L546 107.5 L534 112.5 L546 117.5 L534 122.5 L546 127.5 L540 130 L540 180"/>
+<circle class="sch-dot" cx="540" cy="180" r="3"/>
+<text class="sch-ref" x="556" y="116" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU</tspan></text>
+<text class="sch-val" x="556" y="129" text-anchor="start">50 kΩ</text>
+<rect class="sch-ic" x="630" y="90" width="70" height="120" rx="3"/>
+<path class="sch-w" d="M618 180 L630 180"/>
+<text class="sch-pin" x="638" y="184" text-anchor="start">RESET</text>
+<path class="sch-w" d="M665 78 L665 90"/>
+<text class="sch-pin" x="665" y="106" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M665 210 L665 222"/>
+<text class="sch-pin" x="665" y="202" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="665" y="154" text-anchor="middle">Processor</text>
+<path class="sch-w" d="M665 50 L665 78"/>
+<circle class="sch-dot" cx="665" cy="50" r="3"/>
+<path class="sch-w" d="M665 222 L665 250"/>
+<path class="sch-w" d="M665 250 L665 258"/>
+<path class="sch-w" d="M654 258 L676 258"/>
+<path class="sch-w" d="M658 263 L672 263"/>
+<path class="sch-w" d="M662 268 L668 268"/>
+</svg>

@@ -7655,4 +7655,23 @@ export const SYMBOLS = {
       { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from the pin tables and pinouts (SBVS085J, section 6 on page 3, which lists both packages): SOT-23 (DBV) 1 RESET, 2 GND, 3 MR, 4 CT, 5 SENSE, 6 VDD; WSON (DRV, G01 only) 1 VDD, 2 SENSE, 3 CT, 4 MR, 5 GND, 6 RESET.
+  // The WSON's thermal pad has no number in the pin table, only "Pad"; its package drawing numbers it 7, so the symbol has a passive pad 7 for the WSON footprint only (the datasheet says to connect it to ground).
+  // One symbol serves all eight device types (G01, G12, G125, G15, G18, G30, G33, G50): set the Value field to the one in use. Layout and pin types are ours; RESET is open drain and MR and RESET are active low.
+  'TPS3808Gxx-Q1': {
+    packages: ['sot23-6-dbv', 'wson6-drv'],
+    half: 5.08,
+    description: 'Automotive (AEC-Q100) supervisory circuit, 1.8-6.5 V supply, 0.4 V adjustable (G01) or fixed 1.2-5 V thresholds, 0.5% typical accuracy, 2.4 uA, programmable reset delay 1.25 ms to 10 s, manual reset, open-drain active-low RESET, SOT-23-6 or WSON-6',
+    keywords: 'supervisor voltage monitor reset generator power-on reset undervoltage automotive AEC-Q100 TPS3808G01-Q1 TPS3808G12-Q1 TPS3808G125-Q1 TPS3808G15-Q1 TPS3808G18-Q1 TPS3808G30-Q1 TPS3808G33-Q1 TPS3808G50-Q1',
+    datasheet: 'https://www.ti.com/lit/gpn/tps3808-q1',
+    pins: [
+      { numbers: { 'sot23-6-dbv': '6', 'wson6-drv': '1' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'sot23-6-dbv': '5', 'wson6-drv': '2' }, name: 'SENSE', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'sot23-6-dbv': '3', 'wson6-drv': '4' }, name: '~{MR}', type: 'input', side: 'left', pos: 0 },
+      { numbers: { 'sot23-6-dbv': '4', 'wson6-drv': '3' }, name: 'CT', type: 'passive', side: 'left', pos: -2.54 },
+      { numbers: { 'sot23-6-dbv': '1', 'wson6-drv': '6' }, name: '~{RESET}', type: 'open_collector', side: 'right', pos: 0 },
+      { numbers: { 'sot23-6-dbv': '2', 'wson6-drv': '5' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { 'wson6-drv': '7' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
 };
