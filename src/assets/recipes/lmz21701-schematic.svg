@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 900 364" role="img" aria-labelledby="lmz21701-t lmz21701-d">
+<title id="lmz21701-t">LMZ21701 reference circuit, 3.3 V output</title>
+<desc id="lmz21701-d">Typical application of the LMZ21701 step-down module, redrawn from Figure 14 of the datasheet with the 3.3 V values of Figure 18. The input VIN (3 to 17 V) feeds the VIN pin, with a 22 microfarad capacitor CIN to ground, and the EN pin is tied to VIN. A 3300 picofarad capacitor CSS from the SS pin to ground sets the soft-start time. The 2.2 microhenry inductor is inside the module, so the VOUT pin is the output: it feeds VOUT (3.3 V) with a 22 microfarad output capacitor COUT to ground. The VOS pin is wired to the output. A divider sets the output voltage: RFBT (1.21 megohms) from the output to the FB pin and RFBB (383 kilohms) from FB to ground. PG is an open-drain output with a 10 kilohm pull-up RPG to VOUT and a flag terminal. The GND pin and the two exposed pads go to ground.</desc>
+<rect class="sch-ic" x="360" y="90" width="170" height="230" rx="3"/>
+<path class="sch-w" d="M348 120 L360 120"/>
+<text class="sch-pin" x="368" y="124" text-anchor="start">VIN</text>
+<path class="sch-w" d="M348 170 L360 170"/>
+<text class="sch-pin" x="368" y="174" text-anchor="start">EN</text>
+<path class="sch-w" d="M348 240 L360 240"/>
+<text class="sch-pin" x="368" y="244" text-anchor="start">SS</text>
+<path class="sch-w" d="M348 290 L360 290"/>
+<text class="sch-pin" x="368" y="294" text-anchor="start">GND</text>
+<path class="sch-w" d="M530 120 L542 120"/>
+<text class="sch-pin" x="522" y="124" text-anchor="end">VOUT</text>
+<path class="sch-w" d="M530 170 L542 170"/>
+<text class="sch-pin" x="522" y="174" text-anchor="end">PG</text>
+<path class="sch-w" d="M530 240 L542 240"/>
+<text class="sch-pin" x="522" y="244" text-anchor="end">VOS</text>
+<path class="sch-w" d="M530 290 L542 290"/>
+<text class="sch-pin" x="522" y="294" text-anchor="end">FB</text>
+<text class="sch-ictitle" x="445" y="203" text-anchor="middle">LMZ21701</text>
+<text class="sch-val" x="445" y="219" text-anchor="middle">2.2 µH inside</text>
+<path class="sch-flag" d="M60 120 L52 112 L14 112 L14 128 L52 128 Z"/>
+<text class="sch-net" x="33" y="124" text-anchor="middle">VIN</text>
+<text class="sch-net" x="14" y="146" text-anchor="start">3–17 V</text>
+<path class="sch-w" d="M60 120 L348 120"/>
+<circle class="sch-dot" cx="120" cy="120" r="3"/>
+<path class="sch-w" d="M120 120 L120 201"/>
+<path class="sch-w" d="M120 290 L120 209"/>
+<path class="sch-w" d="M109 201 L131 201"/>
+<path class="sch-w" d="M109 209 L131 209"/>
+<text class="sch-ref" x="104" y="203" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="104" y="216" text-anchor="end">22 µF</text>
+<circle class="sch-dot" cx="300" cy="120" r="3"/>
+<path class="sch-w" d="M348 170 L300 170 L300 120"/>
+<path class="sch-w" d="M348 240 L250 240"/>
+<path class="sch-w" d="M250 240 L250 261"/>
+<path class="sch-w" d="M250 290 L250 269"/>
+<path class="sch-w" d="M239 261 L261 261"/>
+<path class="sch-w" d="M239 269 L261 269"/>
+<text class="sch-ref" x="234" y="263" text-anchor="end">C<tspan class="sch-sub" dy="2.5">SS</tspan></text>
+<text class="sch-val" x="234" y="276" text-anchor="end">3300 pF</text>
+<path class="sch-w" d="M120 290 L348 290"/>
+<circle class="sch-dot" cx="120" cy="290" r="3"/>
+<circle class="sch-dot" cx="250" cy="290" r="3"/>
+<path class="sch-w" d="M120 290 L120 298"/>
+<path class="sch-w" d="M109 298 L131 298"/>
+<path class="sch-w" d="M113 303 L127 303"/>
+<path class="sch-w" d="M117 308 L123 308"/>
+<path class="sch-w" d="M542 120 L820 120"/>
+<circle class="sch-dot" cx="580" cy="120" r="3"/>
+<path class="sch-w" d="M580 120 L580 130 L574 132.5 L586 137.5 L574 142.5 L586 147.5 L574 152.5 L586 157.5 L580 160 L580 170"/>
+<text class="sch-ref" x="596" y="143" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<text class="sch-val" x="596" y="156" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M542 170 L630 170"/>
+<circle class="sch-dot" cx="580" cy="170" r="3"/>
+<path class="sch-flag" d="M630 170 L638 162 L676 162 L676 178 L638 178 Z"/>
+<text class="sch-net" x="657" y="174" text-anchor="middle">PG</text>
+<circle class="sch-dot" cx="720" cy="120" r="3"/>
+<path class="sch-w" d="M720 120 L720 290"/>
+<path class="sch-w" d="M542 240 L720 240"/>
+<circle class="sch-dot" cx="720" cy="240" r="3"/>
+<path class="sch-w" d="M542 290 L600 290"/>
+<circle class="sch-dot" cx="600" cy="290" r="3"/>
+<path class="sch-w" d="M600 290 L645 290 L647.5 284 L652.5 296 L657.5 284 L662.5 296 L667.5 284 L672.5 296 L675 290 L720 290"/>
+<text class="sch-ref" x="660" y="259" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">FBT</tspan></text>
+<text class="sch-val" x="660" y="272" text-anchor="middle">1.21 MΩ</text>
+<path class="sch-w" d="M600 290 L600 310 L594 312.5 L606 317.5 L594 322.5 L606 327.5 L594 332.5 L606 337.5 L600 340 L600 360"/>
+<path class="sch-w" d="M600 360 L600 368"/>
+<path class="sch-w" d="M589 368 L611 368"/>
+<path class="sch-w" d="M593 373 L607 373"/>
+<path class="sch-w" d="M597 378 L603 378"/>
+<text class="sch-ref" x="616" y="323" text-anchor="start">R<tspan class="sch-sub" dy="2.5">FBB</tspan></text>
+<text class="sch-val" x="616" y="336" text-anchor="start">383 kΩ</text>
+<circle class="sch-dot" cx="770" cy="120" r="3"/>
+<path class="sch-w" d="M770 120 L770 201"/>
+<path class="sch-w" d="M770 290 L770 209"/>
+<path class="sch-w" d="M759 201 L781 201"/>
+<path class="sch-w" d="M759 209 L781 209"/>
+<path class="sch-w" d="M770 290 L770 298"/>
+<path class="sch-w" d="M759 298 L781 298"/>
+<path class="sch-w" d="M763 303 L777 303"/>
+<path class="sch-w" d="M767 308 L773 308"/>
+<text class="sch-ref" x="786" y="203" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="786" y="216" text-anchor="start">22 µF</text>
+<path class="sch-flag" d="M820 120 L828 112 L866 112 L866 128 L828 128 Z"/>
+<text class="sch-net" x="847" y="124" text-anchor="middle">VOUT</text>
+<text class="sch-net" x="822" y="146" text-anchor="start">3.3 V</text>
+</svg>

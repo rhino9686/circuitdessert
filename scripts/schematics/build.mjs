@@ -15,6 +15,7 @@ import { tps61288Application } from './designs-tps61288.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
 import { drv883xApplication } from './designs-drv883x.mjs';
 import { lm5017Application } from './designs-lm5017.mjs';
+import { lmz21701Application } from './designs-lmz21701.mjs';
 import { tpa313xd2Application } from './designs-tpa313xd2.mjs';
 import { boostConverter } from './designs-sy26533.mjs';
 import { buckBoost } from './designs-sy2a29311.mjs';
@@ -496,6 +497,7 @@ const designs = {
   'sy2a27352i-schematic.svg': ldoFixedWithReset({ id: 'sy2a27352i', part: 'SY2A27352I' }),
   'ina226-schematic.svg': powerMonitor1Ch({ id: 'ina226', part: 'INA226', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
   'ina231-schematic.svg': powerMonitor1Ch({ id: 'ina231', part: 'INA231', figs: 'Figure 9-3', cbypass: '0.1 µF', busPin: 'BUS', busRange: '0–28 V', ncNote: 'NC (balls B2 and C2) are left floating, as the pin table says' }),
+  'ina233-schematic.svg': powerMonitor1Ch({ id: 'ina233', part: 'INA233', figs: 'Figure 7-1', cbypass: '0.1 µF', busName: 'BUS', busDesc: "the bus supply (the figure labels it '5 - Bus Supply'; the design example uses 5 V)", vsText: 'VS = 2.7–5.5 V (3.3 V in the figure)' }),
   'tps22915c-schematic.svg': loadSwitchBasic({ id: 'tps22915c', part: 'TPS22915C' }),
   'lm4050-n-q1-schematic.svg': shuntRegulator({ id: 'lm4050-n-q1', part: 'LM4050-N-Q1', fig: 'Figure 8-1', cout: true }),
   'ina2227-schematic.svg': dualMonitorYbj({ id: 'ina2227', part: 'INA2227' }),
@@ -603,6 +605,7 @@ const designs = {
   'sy20019-schematic.svg': sy20019Application({ id: 'sy20019' }),
   'drv883x-schematic.svg': drv883xApplication({ id: 'drv883x' }),
   'lm5017-schematic.svg': lm5017Application({ id: 'lm5017' }),
+  'lmz21701-schematic.svg': lmz21701Application({ id: 'lmz21701' }),
   'tpa313xd2-schematic.svg': tpa313xd2Application({ id: 'tpa313xd2' }),
 };
 

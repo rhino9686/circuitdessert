@@ -2976,6 +2976,35 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
   },
+  // TI SIL0008E (MicroSiP-8, 3.5 x 3.5 mm module with the inductor inside) from the LMZ21701 datasheet (SNVS853E, outline PDF page 34, example board layout page 35, stencil page 36; drawing 4221554/B). `layout: 'pads'`,
+  // pin 1 top left as the land pattern draws it: pins 1-4 down the left column, 5-8 up the right column, and two exposed pads between them. Read from the rendered page (the mechanical pages have no text layer) against the
+  // printed numbers: lead pads 0.45 x 0.4 on a 0.8 pitch, the columns 2.95 apart centre to centre, the exposed pads 0.8 x 1.9 with a 0.3 gap. Coordinates from the top-left of the 3.4 x 2.8 extent.
+  // Both exposed pads are pin "PAD" in the datasheet, and both are ground; here both carry number 9 (the datasheet gives none), so they are one net. The datasheet's example vias and its 85% paste apertures are
+  // not modelled: paste is the footprint's own, mask is default.
+  'microsip8-sil': {
+    layout: 'pads',
+    name: 'MicroSiP-8 (SIL)',
+    file: 'MicroSiP-8_3.5x3.5mm_SIL0008E',
+    descr: 'MicroSiP-8 (TI SIL0008E), 3.5 x 3.5 mm module, 1.75 mm maximum height, eight lead pads and two exposed ground pads; land pattern from the LMZ21701 datasheet (SNVS853E, PDF page 35)',
+    tags: 'MicroSiP-8 SIL0008E SIL uSIP LMZ21701',
+    source: { part: 'LMZ21701', revision: 'SNVS853E', page: 35 },
+    extent: { width: 3.4, height: 2.8 },
+    body: { width: { min: 3.4, max: 3.6 }, length: { min: 3.4, max: 3.6 }, height: { max: 1.75 } },
+    pads: [
+      { num: '1', rect: [0, 0, 0.45, 0.4], lab: 'l' },
+      { num: '2', rect: [0, 0.8, 0.45, 1.2], lab: 'l' },
+      { num: '3', rect: [0, 1.6, 0.45, 2.0], lab: 'l' },
+      { num: '4', rect: [0, 2.4, 0.45, 2.8], lab: 'l' },
+      { num: '5', rect: [2.95, 2.4, 3.4, 2.8], lab: 'r' },
+      { num: '6', rect: [2.95, 1.6, 3.4, 2.0], lab: 'r' },
+      { num: '7', rect: [2.95, 0.8, 3.4, 1.2], lab: 'r' },
+      { num: '8', rect: [2.95, 0, 3.4, 0.4], lab: 'r' },
+      { num: '9', rect: [0.75, 0.45, 1.55, 2.35], lab: 'b' },
+      { num: '9', rect: [1.85, 0.45, 2.65, 2.35], lab: 'b' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 70, captionB: ['lead pads 0.45 × 0.4 at 0.8 pitch', 'two exposed pads 0.8 × 1.9, both pin 9', 'extent 3.4 × 2.8'] },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -7534,5 +7563,45 @@ export const SYMBOLS = {
         ],
       },
     },
+  },
+  // Pin numbers and names from the pin table and pinout (SBOS790A, page 3); the same pinout as the INA226 in the VSSOP. ALERT and SDA are open drain. Layout and pin types are ours (the same arrangement as the INA226).
+  INA233: {
+    package: 'vssop-10',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: 'I2C/PMBus current, voltage, power and energy monitor with alert, 0-36 V bus, 16-bit, 2.7-5.5 V supply, 16 addresses, VSSOP-10',
+    keywords: 'power monitor current sense shunt i2c smbus pmbus alert energy',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina233.pdf',
+    pins: [
+      { number: '10', name: 'IN+', type: 'input', side: 'left', pos: 7.62 },
+      { number: '9', name: 'IN-', type: 'input', side: 'left', pos: 5.08 },
+      { number: '8', name: 'VBUS', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'A0', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'A1', type: 'input', side: 'left', pos: -7.62 },
+      { number: '4', name: 'SDA', type: 'bidirectional', side: 'right', pos: 7.62 },
+      { number: '5', name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { number: '3', name: 'ALERT', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'VS', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (SNVS853E, page 3; top view, pin 1 top left: 1 SS, 2 FB, 3 PG, 4 VOUT down the left side, 5 GND, 6 VOS, 7 EN, 8 VIN up the right side). The datasheet's "PAD" is two exposed pads, both
+  // ground, that must be soldered to the ground plane; the footprint numbers both 9 (ours), so the symbol has one passive EP pin 9. PG is open drain. SS is a soft-start capacitor (or a tracking input), so passive. Layout and pin types are ours.
+  LMZ21701: {
+    package: 'microsip8-sil',
+    half: 7.62,
+    description: '1 A step-down module with 2.2 uH inductor inside, 3-17 V input, 0.9-6 V output, power good, soft start, MicroSiP-8',
+    keywords: 'buck converter step-down module inductor built-in MicroSiP uSIP 17V 1A power good soft start',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/lmz21701.pdf',
+    pins: [
+      { number: '8', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '7', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '1', name: 'SS', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'VOUT', type: 'power_out', side: 'right', pos: 5.08 },
+      { number: '6', name: 'VOS', type: 'input', side: 'right', pos: 2.54 },
+      { number: '3', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '2', name: 'FB', type: 'input', side: 'right', pos: -5.08 },
+      { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
   },
 };

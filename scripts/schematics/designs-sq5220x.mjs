@@ -5,13 +5,13 @@
 import { Sheet } from './lib.mjs';
 
 /** SQ52201QDQ: one channel, high-side shunt, VBUS pin on the load side of the shunt (the datasheet's Figure 4: 12 V, 2 mΩ, 10 A). */
-export function powerMonitor1Ch({ id, part = 'SQ52201QDQ', figs = 'Figures 1 and 4', cbypass = '', busPin = 'VBUS', busRange = '0–36 V', ncNote = '' }) {
+export function powerMonitor1Ch({ id, part = 'SQ52201QDQ', figs = 'Figures 1 and 4', cbypass = '', busPin = 'VBUS', busRange = '0–36 V', ncNote = '', busName = '+12 V', busDesc = 'a +12 V supply', vsText = 'VS = 2.7–5.5 V' }) {
   const s = new Sheet(1000, 470, {
     top: 30,
     id,
     title: `${part} reference circuit`,
     desc:
-      `Typical application of the ${part} I2C power monitor, redrawn from the datasheet (${figs}). A high-side shunt resistor RSHUNT, 2 mΩ in the datasheet's example, sits between a +12 V supply and the load. ` +
+      `Typical application of the ${part} I2C power monitor, redrawn from the datasheet (${figs}). A high-side shunt resistor RSHUNT, 2 mΩ in the datasheet's example, sits between ${busDesc} and the load. ` +
       `The supply side of the shunt goes to the IN+ pin and the load side to the IN- pin, and the ${busPin} pin is tied to the load side as well, so the bus voltage is read at the load. ` +
       `The VS pin takes 2.7 to 5.5 V and has a bypass capacitor CBYPASS${cbypass ? ` (${cbypass})` : ''} to ground. SDA, SCL and ALERT are open-drain lines that each have a pull-up resistor (RSDA, RSCL, RALERT) to the VS rail and go to the host microcontroller. ` +
       `The A0 and A1 address pins and the GND pin are tied to ground, which gives the I2C address 1000000.${ncNote ? ` ${ncNote}.` : ''}`,
@@ -34,7 +34,7 @@ export function powerMonitor1Ch({ id, part = 'SQ52201QDQ', figs = 'Figures 1 and
 
   // ---- high-side shunt between the +12 V bus and the load
   const xs = 180;
-  s.port(60, yP, '+12 V', 'in').wire([60, yP], [xs, yP]).text(66, yP - 14, `bus ${busRange}`, { cls: 'sch-net', anchor: 'start' });
+  s.port(60, yP, busName, 'in').wire([60, yP], [xs, yP]).text(66, yP - 14, `bus ${busRange}`, { cls: 'sch-net', anchor: 'start' });
   s.port(60, yN, 'LOAD', 'in').wire([60, yN], [xs, yN]);
   s.dot(xs, yP).dot(xs, yN).resistor(xs, yP, xs, yN).label(xs, 205, 'RSHUNT', '2 mΩ', 'right');
   s.wire([xs, yP], [lx, yP]).wire([xs, yN], [lx, yN]);
@@ -47,7 +47,7 @@ export function powerMonitor1Ch({ id, part = 'SQ52201QDQ', figs = 'Figures 1 and
   s.wire([515, ic.y - 12], [515, rail]).wire([360, rail], [xR - 20, rail]).dot(515, rail);
   s.dot(360, rail).capacitor(360, rail, 360, 100).ground(360, 100);
   s.label(360, 84, 'CBYPASS', cbypass, 'left');
-  s.text(560, rail - 10, 'VS = 2.7–5.5 V', { cls: 'sch-net', anchor: 'start' });
+  s.text(560, rail - 10, vsText, { cls: 'sch-net', anchor: 'start' });
   const xp = [700, 760, 820];
   s.hwire(ySda, rx, xR, [xp[1], xp[2]]);
   s.hwire(ySc, rx, xR, [xp[2]]);
