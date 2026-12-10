@@ -1077,6 +1077,92 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 34, cy: 105, bx: 450, width: 640 },
   },
+  // TI PW0016A (TSSOP-16, 4.4 x 5 mm, 0.65 mm pitch) from the DRV8847 datasheet (SLVSE65C): outline PDF page 82, example board layout page 83. Same pad rows as the 'tssop-8' entry.
+  // Pin 1 top left, pins 1-8 down the left side, 9-16 up the right side. x is across the body, y along it.
+  'tssop-16': {
+    name: 'TSSOP-16',
+    file: 'TSSOP-16_4.4x5mm_P0.65mm_PW0016A',
+    descr: 'TSSOP-16 (TI PW0016A, JEDEC MO-153), 0.65 mm pitch, 4.4 x 5 mm body, no exposed pad; pad layout from the DRV8847 datasheet (SLVSE65C, PDF page 83)',
+    tags: 'TSSOP-16 TSSOP16 PW0016A PW DRV8847',
+    source: { part: 'DRV8847', revision: 'SLVSE65C', page: 83 },
+    pinsPerSide: 8,
+    pitch: 0.65,
+    // Example board layout, PDF page 83 (pads read from the vector paths): rows 5.8 apart centre to centre, sixteen pads 1.5 long (across the body) by 0.45 wide.
+    rowCentres: 5.8,
+    pad: { long: 1.5, wide: 0.45 },
+    // Package outline, PDF page 82. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 4.9, max: 5.1 }, width: { min: 4.3, max: 4.5 }, height: { max: 1.2 } },
+    leadSpan: { min: 6.2, max: 6.6 },
+    leadWidth: { min: 0.17, max: 0.3 },
+    footLength: { min: 0.5, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 34, cy: 160, bx: 450, width: 640 },
+  },
+  // TI PWP0016A (HTSSOP-16 PowerPAD) from the DRV8847 datasheet (SLVSE65C): outline PDF page 86, example board layout page 87. The pads of 'tssop-16' plus the exposed pad, numbered 17 in the drawing.
+  'htssop-16': {
+    name: 'HTSSOP-16',
+    file: 'HTSSOP-16_4.4x5mm_P0.65mm_EP3.3x3.3mm_PWP0016A',
+    descr: 'HTSSOP-16 PowerPAD (TI PWP0016A, JEDEC MO-153), 0.65 mm pitch, 4.4 x 5 mm body, 3.3 x 3.3 mm exposed pad (pad 17); land pattern from the DRV8847 datasheet (SLVSE65C, PDF page 87), vias omitted',
+    tags: 'HTSSOP-16 TSSOP-16 PowerPAD PWP0016A PWP DRV8847',
+    source: { part: 'DRV8847', revision: 'SLVSE65C', page: 87 },
+    pinsPerSide: 8,
+    pitch: 0.65,
+    rowCentres: 5.8,
+    pad: { long: 1.5, wide: 0.45 },
+    // Exposed pad: the 3.3 x 3.3 solder mask opening (also the 0.125 mm stencil's aperture, page 88). The drawing's metal under mask is 3.4 across by about 5 along, a creepage-dependent size (its note 9); we use the opening.
+    thermalPad: { num: '17', across: 3.3, along: 3.3 },
+    body: { length: { min: 4.9, max: 5.1 }, width: { min: 4.3, max: 4.5 }, height: { max: 1.2 } },
+    leadSpan: { min: 6.2, max: 6.6 },
+    leadWidth: { min: 0.19, max: 0.3 },
+    footLength: { min: 0.5, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 34, cy: 160, bx: 450, width: 640 },
+  },
+  // TI RTE0016C (WQFN-16, 3 x 3 mm) from the DRV8847 datasheet (SLVSE65C): outline PDF page 79, example board layout page 80. The land pattern has the same numbers as the RGT0016C ('vqfn16-rgt'); the body is thinner.
+  // `layout: 'quad'`, exposed pad 17 (the drawing's number).
+  'wqfn-16': {
+    layout: 'quad',
+    name: 'WQFN-16',
+    file: 'WQFN-16_3x3mm_P0.5mm_EP1.68x1.68mm_RTE0016C',
+    descr: 'WQFN-16 (TI RTE0016C), 0.5 mm pitch, 3 x 3 mm body, 1.68 x 1.68 mm exposed pad; land pattern from the DRV8847 datasheet (SLVSE65C, PDF page 80), optional vias omitted',
+    tags: 'WQFN-16 QFN-16 RTE0016C RTE DRV8847',
+    source: { part: 'DRV8847', revision: 'SLVSE65C', page: 80 },
+    pitch: 0.5,
+    padsPerSide: 4,
+    // Package outline, PDF page 79: body 2.9-3.1 square, 0.8 maximum height, leads 0.18-0.30 wide and 0.3-0.5 long, exposed pad 1.68 +/- 0.07.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { max: 0.8 } },
+    leadWidth: { min: 0.18, max: 0.3 },
+    leadLength: { min: 0.3, max: 0.5 },
+    epSquare: { min: 1.61, max: 1.75 },
+    // Example board layout, page 80, read from the vector paths: sixteen pads 0.6 long by 0.24 wide on a 0.5 pitch, centred 1.4 from the middle, exposed pad 1.68 square, R0.05 corners.
+    pad: { long: 0.6, wide: 0.24, centre: 1.4 },
+    ep: { size: 1.68 },
+    padNote: 'pad corners R0.06, exposed pad R0.08 (TI R0.05)',
+    padsFromDatasheet: true,
+    courtyardMargin: 0.25,
+    illustration: { scale: 60 },
+  },
+  // Silergy TSSOP16 from the SY21621 datasheet (Rev 1.0, outline and "Recommended PCB Layout" on PDF page 17). Same pitch as 'tssop-16' but different pads: 1.00 x 0.35 against TI's 1.5 x 0.45, 6.90 overall (5.90 between row centres).
+  // Pin 1 top left, pins 1-8 down the left side, 9-16 up the right side. The pad numbers are read from the printed dimensions (0.35, 1.00, 6.90, 0.65), not measured in the vector paths.
+  'tssop-16-sy21621': {
+    name: 'TSSOP-16',
+    file: 'TSSOP-16_4.4x5mm_P0.65mm_SY21621',
+    descr: 'TSSOP-16 (Silergy TSSOP16), 0.65 mm pitch, 4.4 x 5 mm body, no exposed pad; pad layout from the SY21621 datasheet (Rev 1.0, PDF page 17, recommended PCB layout)',
+    tags: 'TSSOP-16 TSSOP16 SY21621 SY67221',
+    source: { part: 'SY21621', revision: 'Rev 1.0', page: 17 },
+    pinsPerSide: 8,
+    pitch: 0.65,
+    // Recommended PCB layout: 6.90 is the overall extent, with 1.00 long pads, so the row centres are 5.90 apart; each pad is 0.35 wide.
+    rowCentres: 5.9,
+    pad: { long: 1.0, wide: 0.35 },
+    // Package outline, page 17. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 4.85, max: 5.15 }, width: { min: 4.25, max: 4.55 }, height: { max: 1.25 } },
+    leadSpan: { min: 6.15, max: 6.65 },
+    leadWidth: { min: 0.18, max: 0.32 },
+    footLength: { min: 0.45, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 34, cy: 160, bx: 450, width: 640 },
+  },
   // Four-sided leadless package (QFN family) with an exposed pad. KiCad orientation: pin 1 top left, pins 1-10 down the left side,
   // 11-20 along the bottom left to right, 21-30 up the right side, 31-40 along the top right to left, exposed pad numbered 41 (ours).
   'lfcsp-40': {
@@ -7702,6 +7788,70 @@ export const SYMBOLS = {
       { number: '4', name: 'EN', type: 'input', side: 'left', pos: 0 },
       { number: '5', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
       { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+
+  // One file for the whole DRV8847 datasheet (SLVSE65C): DRV8847 in TSSOP, HTSSOP and WQFN, the I2C DRV8847S in TSSOP and the DRV88471 in WQFN (`symbols`, see build.mjs). Pin numbers and names are from Table 5-1 and
+  // Table 5-2 (pages 5 and 6). The DRV8847S has SDA and SCL where the DRV8847 has MODE and TRQ (pins 14 and 11); the DRV88471 has no MODE or TRQ, pins 12 and 9 are no-connects. The thermal pad has no number in the pin tables;
+  // 17 is the number TI's HTSSOP and WQFN drawings give it. Layout and pin types are ours.
+  DRV8847: {
+    body: { halfW: 7.62, halfH: 10.16 },
+    datasheet: 'https://www.ti.com/lit/ds/symlink/drv8847.pdf',
+    symbols: {
+      t: { name: 'DRV8847_TSSOP-16', value: 'DRV8847', package: 'tssop-16', description: 'Dual H-bridge motor driver, 2.7-18 V, 1 A RMS per bridge, 4-pin/2-pin/parallel/independent interfaces, current regulation, TSSOP-16', keywords: 'motor driver dual h-bridge stepper brushed dc solenoid current regulation DRV8847' },
+      h: { name: 'DRV8847_HTSSOP-16', value: 'DRV8847', package: 'htssop-16', description: 'Dual H-bridge motor driver, 2.7-18 V, 1 A RMS per bridge, 4-pin/2-pin/parallel/independent interfaces, current regulation, HTSSOP-16 PowerPAD', keywords: 'motor driver dual h-bridge stepper brushed dc solenoid current regulation DRV8847' },
+      w: { name: 'DRV8847_WQFN-16', value: 'DRV8847', package: 'wqfn-16', description: 'Dual H-bridge motor driver, 2.7-18 V, 1 A RMS per bridge, 4-pin/2-pin/parallel/independent interfaces, current regulation, WQFN-16', keywords: 'motor driver dual h-bridge stepper brushed dc solenoid current regulation DRV8847' },
+      s: { name: 'DRV8847S_TSSOP-16', value: 'DRV8847S', package: 'tssop-16', description: 'I2C dual H-bridge motor driver, 2.7-18 V, 1 A RMS per bridge, current regulation, diagnostics in registers, address 0x60, TSSOP-16', keywords: 'motor driver dual h-bridge stepper i2c DRV8847S SY21621' },
+      n: { name: 'DRV88471_WQFN-16', value: 'DRV88471', package: 'wqfn-16', description: 'Dual H-bridge motor driver, 2.7-18 V, 1 A RMS per bridge, fixed 4-pin interface and 100% torque scalar, current regulation, WQFN-16', keywords: 'motor driver dual h-bridge stepper brushed dc DRV88471' },
+    },
+    pins: [
+      { numbers: { t: '1', h: '1', w: '15', s: '1', n: '15' }, name: 'nSLEEP', type: 'input', side: 'left', pos: 7.62 },
+      { numbers: { t: '16', h: '16', w: '14', s: '16', n: '14' }, name: 'IN1', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { t: '15', h: '15', w: '13', s: '15', n: '13' }, name: 'IN2', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { t: '9', h: '9', w: '7', s: '9', n: '7' }, name: 'IN3', type: 'input', side: 'left', pos: 0 },
+      { numbers: { t: '10', h: '10', w: '8', s: '10', n: '8' }, name: 'IN4', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { t: '14', h: '14', w: '12' }, name: 'MODE', type: 'input', side: 'left', pos: -5.08 },
+      { numbers: { s: '14' }, name: 'SDA', type: 'bidirectional', side: 'left', pos: -5.08 },
+      { numbers: { n: '12' }, name: 'NC', type: 'passive', side: 'left', pos: -5.08 },
+      { numbers: { t: '11', h: '11', w: '9' }, name: 'TRQ', type: 'input', side: 'left', pos: -7.62 },
+      { numbers: { s: '11' }, name: 'SCL', type: 'input', side: 'left', pos: -7.62 },
+      { numbers: { n: '9' }, name: 'NC', type: 'passive', side: 'left', pos: -7.62 },
+      { numbers: { t: '2', h: '2', w: '16', s: '2', n: '16' }, name: 'OUT1', type: 'output', side: 'right', pos: 7.62 },
+      { numbers: { t: '4', h: '4', w: '2', s: '4', n: '2' }, name: 'OUT2', type: 'output', side: 'right', pos: 5.08 },
+      { numbers: { t: '3', h: '3', w: '1', s: '3', n: '1' }, name: 'ISEN12', type: 'passive', side: 'right', pos: 2.54 },
+      { numbers: { t: '8', h: '8', w: '6', s: '8', n: '6' }, name: 'nFAULT', type: 'open_collector', side: 'right', pos: 0 },
+      { numbers: { t: '6', h: '6', w: '4', s: '6', n: '4' }, name: 'ISEN34', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { t: '7', h: '7', w: '5', s: '7', n: '5' }, name: 'OUT3', type: 'output', side: 'right', pos: -5.08 },
+      { numbers: { t: '5', h: '5', w: '3', s: '5', n: '3' }, name: 'OUT4', type: 'output', side: 'right', pos: -7.62 },
+      { numbers: { t: '12', h: '12', w: '10', s: '12', n: '10' }, name: 'VM', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { t: '13', h: '13', w: '11', s: '13', n: '11' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { h: '17', w: '17', n: '17' }, name: 'PAD', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (Rev 1.0, page 2). The package has no exposed pad. Silergy lists the part as SY21621HKP (SY67221HKP). Layout and pin types are ours.
+  SY21621: {
+    package: 'tssop-16-sy21621',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: 'I2C dual H-bridge motor driver, 2.7-18 V, 1.5 A RMS per bridge, four operating modes, current regulation, open-circuit detection, TSSOP-16. Silergy lists it as SY21621HKP (SY67221HKP)',
+    keywords: 'motor driver dual h-bridge stepper brushed dc solenoid i2c current regulation SY21621HKP SY67221',
+    datasheet: 'https://www.silergy.com/productsview/SY21621HKP',
+    pins: [
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: 7.62 },
+      { number: '16', name: 'IN1', type: 'input', side: 'left', pos: 5.08 },
+      { number: '15', name: 'IN2', type: 'input', side: 'left', pos: 2.54 },
+      { number: '9', name: 'IN3', type: 'input', side: 'left', pos: 0 },
+      { number: '10', name: 'IN4', type: 'input', side: 'left', pos: -2.54 },
+      { number: '14', name: 'SDA', type: 'bidirectional', side: 'left', pos: -5.08 },
+      { number: '11', name: 'SCL', type: 'input', side: 'left', pos: -7.62 },
+      { number: '2', name: 'OUT1', type: 'output', side: 'right', pos: 7.62 },
+      { number: '4', name: 'OUT2', type: 'output', side: 'right', pos: 5.08 },
+      { number: '3', name: 'ISEN1', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '8', name: 'nFAULT', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'ISEN2', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '7', name: 'OUT3', type: 'output', side: 'right', pos: -5.08 },
+      { number: '5', name: 'OUT4', type: 'output', side: 'right', pos: -7.62 },
+      { number: '12', name: 'VM', type: 'power_in', side: 'top', pos: 0 },
+      { number: '13', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
 };

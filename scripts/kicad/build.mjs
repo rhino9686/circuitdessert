@@ -139,6 +139,10 @@ function symbol(name, s) {
     for (const [key, v] of Object.entries(s.variants ?? {})) {
       L.push(...symbolBlock(`${name}_${v.name}`, name, { ...s, fpFilter: v.fpFilter }, null, (p) => p.numbers[key]));
     }
+  } else if (s.symbols) {
+    // `symbols`: one file with several explicit symbols, for part numbers that differ in package and pinout (DRV8847, DRV8847S, DRV88471). Each entry gives its symbol `name`, `value`,
+    // `package`, `description` and `keywords`; each pin has `numbers: { <entry key>: '<pin number>' }`, and a pin with no number for an entry is left out of that symbol.
+    for (const [key, own] of Object.entries(s.symbols)) L.push(...symbolBlock(own.name, own.value, { ...s, ...own }, PACKAGES[own.package], (p) => p.numbers[key]));
   } else if (s.versions) {
     // `versions`: part numbers that share one package but number the balls differently. One symbol per version, named for it, with its own description,
     // keywords and datasheet; each pin has `numbers: { <version>: '<pin number>' }`.

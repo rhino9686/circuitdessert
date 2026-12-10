@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 860 520" role="img" aria-labelledby="drv8847-bdc-t drv8847-bdc-d">
+<title id="drv8847-bdc-t">DRV8847 driving two brushed DC motors</title>
+<desc id="drv8847-bdc-d">Typical application of the DRV8847 dual H-bridge driver, redrawn from Figure 8-17 of the datasheet (SLVSE65C). One brushed DC motor is connected between OUT1 and OUT2 and a second between OUT4 and OUT3. A 330 milliohm sense resistor goes from ISEN12 to ground and another from ISEN34 to ground. The nSLEEP, IN1 to IN4, MODE and TRQ pins are logic inputs from a controller. The nFAULT pin is open drain, with a pull-up resistor to the logic supply VEXT and a line to the controller. VM has a 10 microfarad and a 0.1 microfarad capacitor to ground, and goes to the motor supply, 2.7 to 18 volts. The figure draws no ground symbol on GND and no supply on VM; both are added here.</desc>
+<rect class="sch-ic" x="330" y="70" width="220" height="410" rx="3"/>
+<path class="sch-w" d="M318 100 L330 100"/>
+<text class="sch-pin" x="338" y="104" text-anchor="start">nSLEEP</text>
+<path class="sch-w" d="M318 150 L330 150"/>
+<text class="sch-pin" x="338" y="154" text-anchor="start">OUT1</text>
+<path class="sch-w" d="M318 200 L330 200"/>
+<text class="sch-pin" x="338" y="204" text-anchor="start">ISEN12</text>
+<path class="sch-w" d="M318 250 L330 250"/>
+<text class="sch-pin" x="338" y="254" text-anchor="start">OUT2</text>
+<path class="sch-w" d="M318 300 L330 300"/>
+<text class="sch-pin" x="338" y="304" text-anchor="start">OUT4</text>
+<path class="sch-w" d="M318 350 L330 350"/>
+<text class="sch-pin" x="338" y="354" text-anchor="start">ISEN34</text>
+<path class="sch-w" d="M318 400 L330 400"/>
+<text class="sch-pin" x="338" y="404" text-anchor="start">OUT3</text>
+<path class="sch-w" d="M318 450 L330 450"/>
+<text class="sch-pin" x="338" y="454" text-anchor="start">nFAULT</text>
+<path class="sch-w" d="M550 100 L562 100"/>
+<text class="sch-pin" x="542" y="104" text-anchor="end">IN1</text>
+<path class="sch-w" d="M550 150 L562 150"/>
+<text class="sch-pin" x="542" y="154" text-anchor="end">IN2</text>
+<path class="sch-w" d="M550 200 L562 200"/>
+<text class="sch-pin" x="542" y="204" text-anchor="end">MODE</text>
+<path class="sch-w" d="M550 250 L562 250"/>
+<text class="sch-pin" x="542" y="254" text-anchor="end">GND</text>
+<path class="sch-w" d="M550 300 L562 300"/>
+<text class="sch-pin" x="542" y="304" text-anchor="end">VM</text>
+<path class="sch-w" d="M550 350 L562 350"/>
+<text class="sch-pin" x="542" y="354" text-anchor="end">TRQ</text>
+<path class="sch-w" d="M550 400 L562 400"/>
+<text class="sch-pin" x="542" y="404" text-anchor="end">IN4</text>
+<path class="sch-w" d="M550 450 L562 450"/>
+<text class="sch-pin" x="542" y="454" text-anchor="end">IN3</text>
+<text class="sch-ictitle" x="440" y="279" text-anchor="middle">DRV8847</text>
+<path class="sch-dot" d="M318 100 L309 96 L309 104 Z"/>
+<path class="sch-w" d="M250 100 L309 100"/>
+<path class="sch-w" d="M622 100 L571 100"/>
+<path class="sch-dot" d="M562 100 L571 96 L571 104 Z"/>
+<path class="sch-w" d="M622 150 L571 150"/>
+<path class="sch-dot" d="M562 150 L571 146 L571 154 Z"/>
+<path class="sch-w" d="M622 200 L571 200"/>
+<path class="sch-dot" d="M562 200 L571 196 L571 204 Z"/>
+<path class="sch-w" d="M622 350 L571 350"/>
+<path class="sch-dot" d="M562 350 L571 346 L571 354 Z"/>
+<path class="sch-w" d="M622 400 L571 400"/>
+<path class="sch-dot" d="M562 400 L571 396 L571 404 Z"/>
+<path class="sch-w" d="M622 450 L571 450"/>
+<path class="sch-dot" d="M562 450 L571 446 L571 454 Z"/>
+<text class="sch-val" x="632" y="104" text-anchor="start">from the controller</text>
+<path class="sch-w" d="M318 200 L289 200 L286.5 194 L281.5 206 L276.5 194 L271.5 206 L266.5 194 L261.5 206 L259 200 L230 200"/>
+<path class="sch-w" d="M230 200 L230 208"/>
+<path class="sch-w" d="M219 208 L241 208"/>
+<path class="sch-w" d="M223 213 L237 213"/>
+<path class="sch-w" d="M227 218 L233 218"/>
+<text class="sch-ref" x="274" y="169" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">SENSE12</tspan></text>
+<text class="sch-val" x="274" y="182" text-anchor="middle">330 mΩ</text>
+<path class="sch-w" d="M318 350 L289 350 L286.5 344 L281.5 356 L276.5 344 L271.5 356 L266.5 344 L261.5 356 L259 350 L230 350"/>
+<path class="sch-w" d="M230 350 L230 358"/>
+<path class="sch-w" d="M219 358 L241 358"/>
+<path class="sch-w" d="M223 363 L237 363"/>
+<path class="sch-w" d="M227 368 L233 368"/>
+<text class="sch-ref" x="274" y="319" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">SENSE34</tspan></text>
+<text class="sch-val" x="274" y="332" text-anchor="middle">330 mΩ</text>
+<path class="sch-w" d="M318 150 L110 150 L110 176"/>
+<path class="sch-w" d="M318 250 L110 250 L110 224"/>
+<circle class="sch-w" cx="110" cy="200" r="24"/>
+<text class="sch-ref" x="110" y="204" text-anchor="middle">BDC</text>
+<path class="sch-w" d="M318 300 L110 300 L110 326"/>
+<path class="sch-w" d="M318 400 L110 400 L110 374"/>
+<circle class="sch-w" cx="110" cy="350" r="24"/>
+<text class="sch-ref" x="110" y="354" text-anchor="middle">BDC</text>
+<path class="sch-w" d="M562 250 L780 250"/>
+<path class="sch-w" d="M780 250 L780 258"/>
+<path class="sch-w" d="M769 258 L791 258"/>
+<path class="sch-w" d="M773 263 L787 263"/>
+<path class="sch-w" d="M777 268 L783 268"/>
+<path class="sch-w" d="M562 300 L800 300"/>
+<path class="sch-flag" d="M800 300 L808 292 L846 292 L846 308 L808 308 Z"/>
+<text class="sch-net" x="827" y="304" text-anchor="middle">VM</text>
+<text class="sch-net" x="800" y="326" text-anchor="start">2.7–18 V</text>
+<circle class="sch-dot" cx="650" cy="250" r="3"/>
+<circle class="sch-dot" cx="650" cy="300" r="3"/>
+<path class="sch-w" d="M650 300 L650 279"/>
+<path class="sch-w" d="M650 250 L650 271"/>
+<path class="sch-w" d="M639 279 L661 279"/>
+<path class="sch-w" d="M639 271 L661 271"/>
+<text class="sch-ref" x="634" y="273" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="634" y="286" text-anchor="end">10 µF</text>
+<circle class="sch-dot" cx="710" cy="250" r="3"/>
+<circle class="sch-dot" cx="710" cy="300" r="3"/>
+<path class="sch-w" d="M710 300 L710 279"/>
+<path class="sch-w" d="M710 250 L710 271"/>
+<path class="sch-w" d="M699 279 L721 279"/>
+<path class="sch-w" d="M699 271 L721 271"/>
+<text class="sch-ref" x="726" y="273" text-anchor="start">C<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="726" y="286" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M318 450 L260 450"/>
+<circle class="sch-dot" cx="260" cy="450" r="3"/>
+<path class="sch-w" d="M260 450 L230 450 L227.5 444 L222.5 456 L217.5 444 L212.5 456 L207.5 444 L202.5 456 L200 450 L170 450"/>
+<text class="sch-ref" x="215" y="419" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">PU</tspan></text>
+<path class="sch-w" d="M170 450 L130 450"/>
+<path class="sch-flag" d="M130 450 L122 442 L84 442 L84 458 L122 458 Z"/>
+<text class="sch-net" x="103" y="454" text-anchor="middle">VEXT</text>
+<text class="sch-val" x="84" y="472" text-anchor="start">(logic supply)</text>
+<path class="sch-w" d="M260 450 L260 515"/>
+<path class="sch-dot" d="M260 520 L256 511 L264 511 Z"/>
+<text class="sch-val" x="260" y="540" text-anchor="middle">To controller</text>
+</svg>

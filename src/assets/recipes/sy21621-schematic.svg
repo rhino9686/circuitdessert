@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 860 480" role="img" aria-labelledby="sy21621-t sy21621-d">
+<title id="sy21621-t">SY21621 typical application</title>
+<desc id="sy21621-d">Typical application circuit of the SY21621 dual H-bridge motor driver, redrawn from Figure 1 of the datasheet (DS_S21621 Rev 1.0). The motor supply VM, 2.7 to 18 volts, has a polarized capacitor to ground and goes to the VM pin; the GND pin goes to ground. A controller drives the SCL, IN1, IN2, IN3, IN4 and EN pins, and the SDA pin carries data both ways. The nFAULT pin is an open-drain output to the controller. One brushed DC motor is connected between OUT1 and OUT2 and a second between OUT3 and OUT4; the datasheet's figure also shows a stepper motor on the same outputs. A sense resistor goes from ISEN1 to ground and another from ISEN2 to ground. The datasheet gives no component values.</desc>
+<rect class="sch-ic" x="330" y="70" width="220" height="410" rx="3"/>
+<path class="sch-w" d="M318 100 L330 100"/>
+<text class="sch-pin" x="338" y="104" text-anchor="start">VM</text>
+<path class="sch-w" d="M318 140 L330 140"/>
+<text class="sch-pin" x="338" y="144" text-anchor="start">GND</text>
+<path class="sch-w" d="M318 200 L330 200"/>
+<text class="sch-pin" x="338" y="204" text-anchor="start">SCL</text>
+<path class="sch-w" d="M318 230 L330 230"/>
+<text class="sch-pin" x="338" y="234" text-anchor="start">SDA</text>
+<path class="sch-w" d="M318 270 L330 270"/>
+<text class="sch-pin" x="338" y="274" text-anchor="start">IN1</text>
+<path class="sch-w" d="M318 300 L330 300"/>
+<text class="sch-pin" x="338" y="304" text-anchor="start">IN2</text>
+<path class="sch-w" d="M318 330 L330 330"/>
+<text class="sch-pin" x="338" y="334" text-anchor="start">IN3</text>
+<path class="sch-w" d="M318 360 L330 360"/>
+<text class="sch-pin" x="338" y="364" text-anchor="start">IN4</text>
+<path class="sch-w" d="M318 390 L330 390"/>
+<text class="sch-pin" x="338" y="394" text-anchor="start">EN</text>
+<path class="sch-w" d="M318 420 L330 420"/>
+<text class="sch-pin" x="338" y="424" text-anchor="start">nFAULT</text>
+<path class="sch-w" d="M550 100 L562 100"/>
+<text class="sch-pin" x="542" y="104" text-anchor="end">OUT1</text>
+<path class="sch-w" d="M550 150 L562 150"/>
+<text class="sch-pin" x="542" y="154" text-anchor="end">OUT2</text>
+<path class="sch-w" d="M550 200 L562 200"/>
+<text class="sch-pin" x="542" y="204" text-anchor="end">ISEN1</text>
+<path class="sch-w" d="M550 250 L562 250"/>
+<text class="sch-pin" x="542" y="254" text-anchor="end">OUT3</text>
+<path class="sch-w" d="M550 300 L562 300"/>
+<text class="sch-pin" x="542" y="304" text-anchor="end">OUT4</text>
+<path class="sch-w" d="M550 350 L562 350"/>
+<text class="sch-pin" x="542" y="354" text-anchor="end">ISEN2</text>
+<text class="sch-ictitle" x="440" y="279" text-anchor="middle">SY21621</text>
+<path class="sch-w" d="M318 100 L110 100"/>
+<path class="sch-flag" d="M110 100 L102 92 L64 92 L64 108 L102 108 Z"/>
+<text class="sch-net" x="83" y="104" text-anchor="middle">VM</text>
+<text class="sch-net" x="8" y="124" text-anchor="start">2.7–18 V</text>
+<path class="sch-w" d="M318 140 L150 140"/>
+<path class="sch-w" d="M150 140 L150 148"/>
+<path class="sch-w" d="M139 148 L161 148"/>
+<path class="sch-w" d="M143 153 L157 153"/>
+<path class="sch-w" d="M147 158 L153 158"/>
+<circle class="sch-dot" cx="250" cy="100" r="3"/>
+<circle class="sch-dot" cx="250" cy="140" r="3"/>
+<path class="sch-w" d="M250 100 L250 116"/>
+<path class="sch-w" d="M250 140 L250 124"/>
+<path class="sch-w" d="M239 116 L261 116"/>
+<path class="sch-w" d="M239 128 Q250 119 261 128"/>
+<text class="sch-ref" x="235" y="112" text-anchor="end">+</text>
+<text class="sch-ref" x="234" y="118" text-anchor="end">C<tspan class="sch-sub" dy="2.5">VM</tspan></text>
+<path class="sch-w" d="M200 200 L309 200"/>
+<path class="sch-dot" d="M318 200 L309 196 L309 204 Z"/>
+<path class="sch-w" d="M200 270 L309 270"/>
+<path class="sch-dot" d="M318 270 L309 266 L309 274 Z"/>
+<path class="sch-w" d="M200 300 L309 300"/>
+<path class="sch-dot" d="M318 300 L309 296 L309 304 Z"/>
+<path class="sch-w" d="M200 330 L309 330"/>
+<path class="sch-dot" d="M318 330 L309 326 L309 334 Z"/>
+<path class="sch-w" d="M200 360 L309 360"/>
+<path class="sch-dot" d="M318 360 L309 356 L309 364 Z"/>
+<path class="sch-w" d="M200 390 L309 390"/>
+<path class="sch-dot" d="M318 390 L309 386 L309 394 Z"/>
+<path class="sch-w" d="M200 230 L309 230"/>
+<path class="sch-dot" d="M318 230 L309 226 L309 234 Z"/>
+<path class="sch-dot" d="M200 230 L209 226 L209 234 Z"/>
+<path class="sch-w" d="M318 420 L209 420"/>
+<path class="sch-dot" d="M200 420 L209 416 L209 424 Z"/>
+<text class="sch-val" x="190" y="184" text-anchor="end">from the controller</text>
+<path class="sch-w" d="M562 100 L650 100"/>
+<path class="sch-w" d="M562 150 L650 150"/>
+<circle class="sch-w" cx="650" cy="125" r="25"/>
+<text class="sch-ref" x="650" y="129" text-anchor="middle">M</text>
+<path class="sch-w" d="M562 250 L650 250"/>
+<path class="sch-w" d="M562 300 L650 300"/>
+<circle class="sch-w" cx="650" cy="275" r="25"/>
+<text class="sch-ref" x="650" y="279" text-anchor="middle">M</text>
+<text class="sch-val" x="700" y="130" text-anchor="start">or one stepper motor</text>
+<text class="sch-val" x="700" y="143" text-anchor="start">on OUT1 to OUT4</text>
+<path class="sch-w" d="M562 200 L586 200 L588.5 194 L593.5 206 L598.5 194 L603.5 206 L608.5 194 L613.5 206 L616 200 L640 200"/>
+<path class="sch-w" d="M640 200 L640 208"/>
+<path class="sch-w" d="M629 208 L651 208"/>
+<path class="sch-w" d="M633 213 L647 213"/>
+<path class="sch-w" d="M637 218 L643 218"/>
+<text class="sch-ref" x="601" y="169" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">SENSE1</tspan></text>
+<path class="sch-w" d="M562 350 L586 350 L588.5 344 L593.5 356 L598.5 344 L603.5 356 L608.5 344 L613.5 356 L616 350 L640 350"/>
+<path class="sch-w" d="M640 350 L640 358"/>
+<path class="sch-w" d="M629 358 L651 358"/>
+<path class="sch-w" d="M633 363 L647 363"/>
+<path class="sch-w" d="M637 368 L643 368"/>
+<text class="sch-ref" x="601" y="319" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">SENSE2</tspan></text>
+</svg>

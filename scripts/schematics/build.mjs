@@ -40,6 +40,8 @@ import { syncBuckSq33065 } from './designs-sq33065.mjs';
 import { boostLedDriver } from './designs-sy22101a.mjs';
 import { bypassBoostApplication, esp32s3I2cWiringSy87004a } from './designs-sy87004a.mjs';
 import { bypassBoostFigure1 } from './designs-sy87004.mjs';
+import { drv8847Application, esp32s3I2cWiringMotorDriver } from './designs-drv8847.mjs';
+import { sy21621Application } from './designs-sy21621.mjs';
 import { buckBoost1MHz } from './designs-sy20516a.mjs';
 import { lowVoltageBoostFixed } from './designs-sy7070b.mjs';
 import { ldoWithReset } from './designs-sy2a27352.mjs';
@@ -197,6 +199,11 @@ const designs = {
   'sy87004a-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy87004a({ id: 'sy87004a-esp32s3-i2c', part: 'SY87004A' }),
   'sy87004-schematic.svg': bypassBoostFigure1({ id: 'sy87004', part: 'SY87004' }),
   'sy87004-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy87004a({ id: 'sy87004-esp32s3-i2c', part: 'SY87004' }),
+  'drv8847-stepper-schematic.svg': drv8847Application({ id: 'drv8847-stepper', part: 'DRV8847', motor: 'stepper', fig: 'Figure 8-1' }),
+  'drv8847-bdc-schematic.svg': drv8847Application({ id: 'drv8847-bdc', part: 'DRV8847', motor: 'bdc', fig: 'Figure 8-17' }),
+  'drv8847-esp32s3-i2c-wiring.svg': esp32s3I2cWiringMotorDriver({ id: 'drv8847-esp32s3-i2c', part: 'DRV8847S', enPin: 'nSLEEP' }),
+  'sy21621-schematic.svg': sy21621Application({ id: 'sy21621', part: 'SY21621' }),
+  'sy21621-esp32s3-i2c-wiring.svg': esp32s3I2cWiringMotorDriver({ id: 'sy21621-esp32s3-i2c', part: 'SY21621', enPin: 'EN' }),
   'sy20516a-schematic.svg': buckBoost1MHz({ id: 'sy20516a', part: 'SY20516A' }),
   'sy7070b-schematic.svg': lowVoltageBoostFixed({ id: 'sy7070b', part: 'SY7070B' }),
   'sy2a27352-schematic.svg': ldoWithReset({ id: 'sy2a27352', part: 'SY2A27352' }),
