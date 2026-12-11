@@ -1936,6 +1936,31 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 80 },
   },
+  // TI DSS0012 (WSON-12, 2 x 3 mm) from the TPS62745 / TPS627451 datasheet (SLVSC68A). The datasheet prints two revisions of the drawing, DSS0012A (4222684/A, 02/2016, PDF pages 32-34)
+  // and DSS0012D (4231945/A, 06/2025, PDF pages 35-37), with the same land pattern; this entry follows the newer one (outline PDF page 35, example board layout page 36, stencil page 37).
+  // Pins 1-6 down the left side, 7-12 up the right side; the drawings number the exposed pad 13 (the pin table lists it without a number).
+  'wson12-dss': {
+    kind: 'dual-nolead',
+    name: 'WSON-12 (DSS)',
+    file: 'WSON-12_2x3mm_P0.5mm_EP0.9x2mm_DSS0012',
+    descr: 'WSON-12 (TI DSS0012), 0.5 mm pitch, 2 x 3 mm body, 0.9 x 2 mm exposed pad (pad 13); land pattern from the TPS62745 datasheet (SLVSC68A, PDF page 36), optional vias omitted',
+    tags: 'WSON-12 DSS0012 DSS DSS0012A DSS0012D TPS62745 TPS627451',
+    source: { part: 'TPS62745', revision: 'SLVSC68A', page: 36 },
+    pitch: 0.5,
+    pinsPerSide: 6,
+    // Example board layout, PDF page 36 (DSS0012D; page 33 for DSS0012A is the same): (1.9) between the pad centre lines, 12 pads 0.5 long by 0.25 wide, R0.05; exposed pad (0.9) across by (2) along.
+    rowCentres: 1.9,
+    pad: { long: 0.5, wide: 0.25 },
+    padRadius: 0.05,
+    // Package outline, PDF page 35: body 1.9-2.1 across by 2.9-3.1 along the pin rows, 0.7-0.8 high (DSS0012A: 0.8 max), contacts 0.2-0.3 wide and 0.25-0.35 long, exposed pad 0.9 +/- 0.1 by 2 +/- 0.1.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 1.9, max: 2.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.25, max: 0.35 },
+    thermal: { num: '13', along: 2, across: 0.9, centre: 2, finger: 0.9, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2, across: 0.9 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80, dimAlong: 1.7 }, // pads 6 and 7 reach 1.375 mm from the centre, past the 1.0 mm half length of the exposed pad
+  },
   // SO8E as drawn in the SA21340PFCP datasheet (Silergy Rev1.0, outline and layout on PDF page 10, "Reference Only"). The same pads as the 'so8e' entry (TI DDA0008B: rows 5.4 apart,
   // 1.55 x 0.6 pads at 1.27 pitch) but a different exposed pad (3.81 along the pad rows by 2.29 across, against TI's 3.40 by 2.71), so it has its own page.
   'so8e-sa21340pfcp': {
@@ -7857,6 +7882,28 @@ export const SYMBOLS = {
       { number: '4', name: 'EN', type: 'input', side: 'left', pos: 0 },
       { number: '5', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
       { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  TPS62745: {
+    package: 'wson12-dss',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: 'Dual-cell ultra-low-IQ synchronous buck converter, VIN 3.3-10 V, 300 mA, 400 nA quiescent, VSEL1-4 output select, input-voltage switch, power good, WSON-12 (DSS): TPS62745 (1.8-3.3 V) and TPS627451 (1.3-2.8 V). Set the Value to the device name',
+    keywords: 'buck converter step-down ultra low quiescent current nano power TPS62745 TPS627451 DCS-Control dual cell Bluetooth low energy energy harvesting',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps62745.pdf',
+    pins: [
+      { number: '1', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '12', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '4', name: 'EN_VIN_SW', type: 'input', side: 'left', pos: 2.54 },
+      { number: '11', name: 'VSEL1', type: 'input', side: 'left', pos: 0 },
+      { number: '10', name: 'VSEL2', type: 'input', side: 'left', pos: -2.54 },
+      { number: '9', name: 'VSEL3', type: 'input', side: 'left', pos: -5.08 },
+      { number: '8', name: 'VSEL4', type: 'input', side: 'left', pos: -7.62 },
+      { number: '2', name: 'SW', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '5', name: 'VOUT', type: 'input', side: 'right', pos: 2.54 },
+      { number: '7', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '6', name: 'VIN_SW', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '13', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
 

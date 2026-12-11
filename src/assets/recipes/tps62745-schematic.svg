@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-labelledby="tps62745-t tps62745-d">
+<title id="tps62745-t">TPS62745 reference circuit (fixed-1v8)</title>
+<desc id="tps62745-d">Typical application of the TPS62745 buck converter, redrawn from the datasheet. Figure 5: all four VSEL pins are grounded, which selects 1.8 V. VIN (3.3–10 V) feeds the VIN pin with a 10 µF input capacitor CIN to ground, and EN is tied to VIN. SW drives a 4.7 µH inductor L to the 1.8 V output, which has a 10 µF capacitor COUT to ground and goes back to the VOUT pin. EN_VIN_SW is tied to ground, GND is grounded, and PG and VIN_SW are left open.</desc>
+<rect class="sch-ic" x="250" y="66" width="150" height="290" rx="3"/>
+<path class="sch-w" d="M238 100 L250 100"/>
+<text class="sch-pin" x="258" y="104" text-anchor="start">VIN</text>
+<path class="sch-w" d="M238 140 L250 140"/>
+<text class="sch-pin" x="258" y="144" text-anchor="start">EN</text>
+<path class="sch-w" d="M238 180 L250 180"/>
+<text class="sch-pin" x="258" y="184" text-anchor="start">EN_VIN_SW</text>
+<path class="sch-w" d="M238 240 L250 240"/>
+<text class="sch-pin" x="258" y="244" text-anchor="start">VSEL1</text>
+<path class="sch-w" d="M238 270 L250 270"/>
+<text class="sch-pin" x="258" y="274" text-anchor="start">VSEL2</text>
+<path class="sch-w" d="M238 300 L250 300"/>
+<text class="sch-pin" x="258" y="304" text-anchor="start">VSEL3</text>
+<path class="sch-w" d="M238 330 L250 330"/>
+<text class="sch-pin" x="258" y="334" text-anchor="start">VSEL4</text>
+<path class="sch-w" d="M400 100 L412 100"/>
+<text class="sch-pin" x="392" y="104" text-anchor="end">SW</text>
+<path class="sch-w" d="M400 140 L412 140"/>
+<text class="sch-pin" x="392" y="144" text-anchor="end">VOUT</text>
+<path class="sch-w" d="M400 180 L412 180"/>
+<text class="sch-pin" x="392" y="184" text-anchor="end">PG</text>
+<path class="sch-w" d="M400 220 L412 220"/>
+<text class="sch-pin" x="392" y="224" text-anchor="end">VIN_SW</text>
+<path class="sch-w" d="M400 330 L412 330"/>
+<text class="sch-pin" x="392" y="334" text-anchor="end">GND</text>
+<text class="sch-ictitle" x="325" y="56" text-anchor="middle">TPS62745</text>
+<path class="sch-flag" d="M54 100 L46 92 L8 92 L8 108 L46 108 Z"/>
+<text class="sch-net" x="27" y="104" text-anchor="middle">VIN</text>
+<text class="sch-net" x="10" y="126" text-anchor="start">3.3–10 V</text>
+<path class="sch-w" d="M54 100 L238 100"/>
+<circle class="sch-dot" cx="120" cy="100" r="3"/>
+<path class="sch-w" d="M120 100 L120 126"/>
+<path class="sch-w" d="M120 160 L120 134"/>
+<path class="sch-w" d="M109 126 L131 126"/>
+<path class="sch-w" d="M109 134 L131 134"/>
+<path class="sch-w" d="M120 160 L120 168"/>
+<path class="sch-w" d="M109 168 L131 168"/>
+<path class="sch-w" d="M113 173 L127 173"/>
+<path class="sch-w" d="M117 178 L123 178"/>
+<text class="sch-ref" x="104" y="128" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="104" y="141" text-anchor="end">10 µF</text>
+<circle class="sch-dot" cx="218" cy="100" r="3"/>
+<path class="sch-w" d="M218 100 L218 140 L238 140"/>
+<path class="sch-w" d="M412 100 L432 100 A6 6 0 0 1 444 100 A6 6 0 0 1 456 100 A6 6 0 0 1 468 100 A6 6 0 0 1 480 100 L500 100"/>
+<text class="sch-ref" x="456" y="69" text-anchor="middle">L</text>
+<text class="sch-val" x="456" y="82" text-anchor="middle">4.7 µH</text>
+<path class="sch-w" d="M500 100 L640 100"/>
+<circle class="sch-dot" cx="500" cy="100" r="3"/>
+<path class="sch-flag" d="M640 100 L648 92 L686 92 L686 108 L648 108 Z"/>
+<text class="sch-net" x="667" y="104" text-anchor="middle">VOUT</text>
+<text class="sch-net" x="710" y="126" text-anchor="end">1.8 V</text>
+<circle class="sch-dot" cx="570" cy="100" r="3"/>
+<path class="sch-w" d="M570 100 L570 121"/>
+<path class="sch-w" d="M570 150 L570 129"/>
+<path class="sch-w" d="M559 121 L581 121"/>
+<path class="sch-w" d="M559 129 L581 129"/>
+<path class="sch-w" d="M570 150 L570 158"/>
+<path class="sch-w" d="M559 158 L581 158"/>
+<path class="sch-w" d="M563 163 L577 163"/>
+<path class="sch-w" d="M567 168 L573 168"/>
+<text class="sch-ref" x="586" y="128" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="586" y="141" text-anchor="start">10 µF</text>
+<path class="sch-w" d="M412 140 L500 140"/>
+<path class="sch-w" d="M500 100 L500 140"/>
+<path class="sch-w" d="M412 330 L432 330"/>
+<path class="sch-w" d="M432 330 L432 338"/>
+<path class="sch-w" d="M421 338 L443 338"/>
+<path class="sch-w" d="M425 343 L439 343"/>
+<path class="sch-w" d="M429 348 L435 348"/>
+<text class="sch-val" x="432" y="184" text-anchor="start">open</text>
+<text class="sch-val" x="432" y="224" text-anchor="start">open</text>
+<path class="sch-w" d="M238 180 L196 180 L196 356"/>
+<path class="sch-w" d="M196 356 L196 364"/>
+<path class="sch-w" d="M185 364 L207 364"/>
+<path class="sch-w" d="M189 369 L203 369"/>
+<path class="sch-w" d="M193 374 L199 374"/>
+<path class="sch-w" d="M238 240 L196 240"/>
+<path class="sch-w" d="M238 270 L196 270"/>
+<path class="sch-w" d="M238 300 L196 300"/>
+<path class="sch-w" d="M238 330 L196 330"/>
+<circle class="sch-dot" cx="196" cy="240" r="3"/>
+<circle class="sch-dot" cx="196" cy="270" r="3"/>
+<circle class="sch-dot" cx="196" cy="300" r="3"/>
+<circle class="sch-dot" cx="196" cy="330" r="3"/>
+<text class="sch-val" x="188" y="288" text-anchor="end">VSEL = 0000</text>
+</svg>

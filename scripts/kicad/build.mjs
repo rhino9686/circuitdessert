@@ -373,7 +373,8 @@ function illustrationDualNoLead(pk) {
     const side = p.x < 0 ? -1 : 1;
     o.push(`<text class="pk-t" x="${X(bx, p.x + side * (p.w / 2 + 0.12))}" y="${n(cy + p.y * S + 4.5)}" text-anchor="${side < 0 ? 'end' : 'start'}">${p.num}</text>`);
   }
-  const rx = pk.rowCentres / 2, ry = cy + (t.along / 2 + 0.3) * S;
+  // `illustration.dimAlong` (mm from the centre) moves the row-spacing dimension and its captions down when the pad rows reach further than the exposed pad (WSON-12 (DSS)); unset, it is the exposed pad's half length plus 0.3
+  const rx = pk.rowCentres / 2, ry = cy + (pk.illustration?.dimAlong ?? t.along / 2 + 0.3) * S;
   o.push(`<path class="pk-dim" d="M${X(bx, -rx)} ${n(ry)}H${X(bx, rx)}M${X(bx, -rx)} ${n(ry - 5)}v10M${X(bx, rx)} ${n(ry - 5)}v10"/>`);
   o.push(`<text class="pk-n" x="${bx}" y="${n(ry + 18)}" text-anchor="middle">${pk.rowCentres.toFixed(2)} between pad rows</text>`);
   o.push(`<text class="pk-n" x="${bx}" y="${n(ry + 36)}" text-anchor="middle">pads ${pk.pad.long.toFixed(2)} × ${pk.pad.wide.toFixed(2)}, pitch ${pk.pitch.toFixed(2)}</text>`);
