@@ -7854,6 +7854,23 @@ export const SYMBOLS = {
       { numbers: { 'wson6-drv': '7' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from Table 5-1 and Figure 5-1 (SLUSFS7, September 2024, page 3): 1 CB, 2 GND, 3 FB, 4 EN, 5 VIN, 6 SW. The SOT-23-6 (DBV) package has no exposed pad.
+  // One symbol serves both orderable versions (LMR51603XQDBVRQ1 with PFM and LMR51603XFQDBVRQ1 with FPWM): they differ only in light-load behaviour, not in pinout. Layout and pin types are ours.
+  // The footprint is the site's SOT-23-6 (DBV) page (TI DBV0006A); this datasheet's example board layout (page 29) shows the same pads.
+  'LMR51603-Q1': {
+    package: 'sot23-6-dbv',
+    description: 'Automotive (AEC-Q100) 65 V, 300 mA synchronous buck converter, 4-65 V input, fixed 400 kHz, 0.8 V reference, adjustable output, precision enable, PFM or FPWM version, SOT-23-6',
+    keywords: 'buck converter dc-dc synchronous step-down 65V 300mA 400kHz automotive AEC-Q100 LMR51603XQDBVRQ1 LMR51603XFQDBVRQ1',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/lmr51603-q1.pdf',
+    pins: [
+      { number: '5', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '4', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '3', name: 'FB', type: 'input', side: 'left', pos: -2.54 },
+      { number: '1', name: 'CB', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '6', name: 'SW', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin numbers and names from the pin table and pinout (DS_SY21036 Rev. 1.0A, page 2). The SOT23-6 package has no exposed pad. Layout and pin types are ours (the same arrangement as the SY21034 symbol).
   // The footprint is the site's SOT23-6 page (SY26533 drawing); the SY21036 drawing (page 15) has the same numbers.
   SY21036: {

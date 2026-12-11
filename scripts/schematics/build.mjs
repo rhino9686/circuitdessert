@@ -76,6 +76,7 @@ import { lowSideDriverTypical, srDriverPart, interleavedBoostDriver } from './de
 import { buck5V } from './designs-sa24406.mjs';
 import { buck5V as buck5VSa24506 } from './designs-sa24506.mjs';
 import { buck5V as buck5VLm61460 } from './designs-lm61460.mjs';
+import { buck5VLmr51603 } from './designs-lmr51603.mjs';
 import { alsApplication, esp32s3I2cWiringAls } from './designs-sa88137.mjs';
 import { monitorBusAtSupply } from './designs-ti-batch6.mjs';
 import { linearReplace6v } from './designs-lnk562.mjs';
@@ -533,6 +534,7 @@ const designs = {
   'sa24406-schematic.svg': buck5V({ id: 'sa24406', part: 'SA24406' }),
   'sa24506-schematic.svg': buck5VSa24506({ id: 'sa24506', part: 'SA24506' }),
   'lm61460-schematic.svg': buck5VLm61460({ id: 'lm61460', part: 'LM61460' }),
+  'lmr51603-q1-schematic.svg': buck5VLmr51603({ id: 'lmr51603-q1', part: 'LMR51603-Q1' }),
   'sa88137-schematic.svg': alsApplication({
     id: 'sa88137',
     part: 'SA88137AS22-J00',
