@@ -3201,8 +3201,11 @@ export const SYMBOLS = {
   },
   // Pin numbers and names are from the pin table (Rev 0.9), and match the DRV8870's. The exposed pad is listed there as "Thermal Pad"
   // with no number; 9 is ours (the same number as the footprint's exposed pad). Pin types and layout are ours.
+  // half 7.62 (body 15.24 mm square; the default is 10.16): at 10.16 the left and right pin names on the same rows (IN1/OUT1, IN2/OUT2, VREF/ISEN) ran into each other (a user's test board, Dec 2026).
+  // Footprint: Silergy's own SO8E land pattern (SY21634 datasheet Rev 1.0, page 11), which equals the SQ27693 drawing's; it used the TI DDA0008B 'so8e' entry until Dec 2026.
   SY67134: {
-    package: 'so8e',
+    package: 'so8e-sq27693',
+    half: 7.62,
     description: 'H-bridge motor driver for one brushed DC motor, 5-32 V, 3.6 A, PWM inputs, current chopping, SO8E',
     keywords: 'motor driver h-bridge brushed dc',
     datasheet: 'https://www.silergy.com/productsview/SY21634FCC',
@@ -4761,9 +4764,10 @@ export const SYMBOLS = {
   },
   // Pin numbers and names from the pin table and top view (SLVSFP3C, page 4; Table 6-1, Figure 6-1). One symbol for the TPS61288 and the TPS61288L (HotRod and HotRod Lite, the same pins): set the Value to the device name.
   // SW is two pins (4 and 9), both passive. The pin table gives AGND no type ("-"). There is no exposed pad. Layout and pin types are ours.
+  // halfH 10.16 (was 7.62) so the bottom pin names (VCC, AGND, PGND) end below the COMP and VOUT row instead of running into it (seen on a user's test board, Dec 2026).
   TPS61288: {
     package: 'vqfn-hr11-rqq',
-    body: { halfW: 7.62, halfH: 7.62 },
+    body: { halfW: 7.62, halfH: 10.16 },
     description: '18 V 15 A synchronous boost converter, VIN 2-18 V, VOUT 4.5-18 V, 500 kHz peak current mode, external compensation, VQFN-HR-11 (RQQ): TPS61288 (HotRod) and TPS61288L (HotRod Lite). Set the Value to the device name',
     keywords: 'boost converter synchronous step-up TPS61288 TPS61288L HotRod 15 A 18 V single cell two cell lithium',
     datasheet: 'https://www.ti.com/lit/ds/symlink/tps61288.pdf',
@@ -6085,8 +6089,10 @@ export const SYMBOLS = {
   },
   // Pin numbers and names from the pin table (SLVSCY8B, page 3); the same pinout as the SY67134 entry. The thermal pad has no number in the pin table; 9 is the number TI's
   // DDA0008B drawing gives it. Layout and pin types are ours.
+  // half 7.62 for the same reason as the SY67134 (same pin layout): the default 10.16 body let IN1/OUT1, IN2/OUT2 and VREF/ISEN run together.
   DRV8870: {
     package: 'so8e',
+    half: 7.62,
     description: 'Brushed DC motor driver, H-bridge, 6.5-45 V, 3.6 A peak, PWM (IN/IN) control, current regulation, HSOP-8 PowerPAD',
     keywords: 'motor driver h-bridge brushed dc pwm current regulation',
     datasheet: 'https://www.ti.com/lit/ds/symlink/drv8870.pdf',
@@ -6315,9 +6321,11 @@ export const SYMBOLS = {
   },
   // Pin numbers and names from the pin description and pinout (SY21225 Rev. 1.0A, page 2). OUT (1, 9), BD (2, 8), LX (6, 7) and PGND (3, 4, 5) are several separate pads each and are drawn as separate pins. No exposed pad.
   // LX and BS are passive (switching node, floating supply); COMP, FS and ILIM are passive because each takes a resistor or an RC network; PG is open drain. BD is the drain of the disconnect FET, so it is the boost output before the disconnect switch (passive here). Layout and pin types are ours.
+  // OUT: pin 1 is the one power_out and pin 9 is passive, so the two pins on one net don't trip KiCad's "power output connected to power output" ERC error (found on a user's test board, Dec 2026).
+  // halfH 12.7 (was 10.16) so the bottom pin names (SGND, PGND) end below the ILIM and LX rows instead of running into them.
   SY21225: {
     package: 'qfn4x4-18',
-    body: { halfW: 7.62, halfH: 10.16 },
+    body: { halfW: 7.62, halfH: 12.7 },
     description: '4.5-30 V synchronous boost regulator, 15 A peak switch limit, programmable 1-4 A output current limit, 200 kHz-1 MHz, disconnect FET, power good, true shutdown, QFN4x4-18',
     keywords: 'boost step-up synchronous regulator 30V output current limit disconnect power-bank SY21225 SY21225RDC QFN4x4-18',
     datasheet: 'https://www.silergy.com/productsview/SY21225RDC',
@@ -6329,7 +6337,7 @@ export const SYMBOLS = {
       { number: '16', name: 'FS', type: 'passive', side: 'left', pos: -2.54 },
       { number: '15', name: 'ILIM', type: 'passive', side: 'left', pos: -5.08 },
       { number: '1', name: 'OUT', type: 'power_out', side: 'right', pos: 7.62 },
-      { number: '9', name: 'OUT', type: 'power_out', side: 'right', pos: 5.08 },
+      { number: '9', name: 'OUT', type: 'passive', side: 'right', pos: 5.08 },
       { number: '2', name: 'BD', type: 'passive', side: 'right', pos: 2.54 },
       { number: '8', name: 'BD', type: 'passive', side: 'right', pos: 0 },
       { number: '10', name: 'BS', type: 'passive', side: 'right', pos: -2.54 },

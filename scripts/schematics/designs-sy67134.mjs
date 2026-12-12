@@ -1,10 +1,10 @@
-// Schematic of the Silergy SY67134 H-bridge motor driver, redrawn from the "Typical Application Circuit" (Figure 1)
-// in its datasheet. Figure 1 has no component values. The only values drawn here are the ones the pin table states
-// (10 µF ceramic on VM, at least 0.1 µF on VREF) and the limit on RSENSE from the recommended operating conditions.
+// Schematic of the Silergy SY67134 (SY21634) H-bridge motor driver. The defaults are the pin table's values (10 µF
+// ceramic on VM, at least 0.1 µF on VREF) and the RSENSE limit; the part page passes the values of the SY21634
+// datasheet's application example (Figure 7, Table 2, Rev 1.0). Its E1, C3 and C2 are drawn as CBULK, CVM and CREF.
 import { Sheet, refMarkup } from './lib.mjs';
 
 export function inInHBridge({ id, part, v = {} }) {
-  const val = { vm: '5–32 V', cbulk: 'electrolytic', cvm: '10 µF', cref: '≥ 0.1 µF', vref: '0.1–3 V', rsense: '< 100 mΩ', ...v };
+  const val = { vm: '5–32 V', cbulk: 'electrolytic', cvm: '10 µF', cref: '≥ 0.1 µF', vref: '0.1–3 V', rsense: '≤ 100 mΩ', ...v };
   const s = new Sheet(760, 410, {
     top: 60,
     id,

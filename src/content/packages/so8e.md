@@ -38,16 +38,14 @@ source:
   page: 26
   datasheet: https://www.ti.com/lit/ds/symlink/drv8870.pdf
 checked_against: [UCC27624, TPS54560, UCC27211, LM5017]
-assumed_for: [SY67134]
-opened_in_kicad: false
+assumed_for: []
+opened_in_kicad: true
 draft: true
 ---
 
 ## Where this drawing comes from
 
-The numbers on this page are from the package drawing of the Texas Instruments DRV8870, which TI calls DDA0008B, "PowerPAD SOIC, 1.7 mm max height" (outline on page 25 of the Rev. B datasheet PDF, example board layout and stencil on pages 26 and 27, JEDEC MS-012). We used it because the Silergy SY67134 is pin-compatible with the DRV8870: the two pin tables agree pin for pin (1 GND, 2 IN2, 3 IN1, 4 VREF, 5 VM, 6 OUT1, 7 ISEN, 8 OUT2, with the exposed pad connected to ground), and both parts are eight-lead packages with an exposed pad.
-
-That is an assumption about the package, not a check of it. Pin-compatible parts often share a footprint, but the SY67134 is not listed here as compared: the SO8E drawing in its own datasheet could not be read from the text copy we had, so it is marked "Assumed".
+The numbers on this page are from the package drawing of the Texas Instruments DRV8870, which TI calls DDA0008B, "PowerPAD SOIC, 1.7 mm max height" (outline on page 25 of the Rev. B datasheet PDF, example board layout and stencil on pages 26 and 27, JEDEC MS-012). The page was first made for the Silergy SY67134, which is pin-compatible with the DRV8870, at a time when the SY67134's own SO8E drawing couldn't be read; it was listed here as "Assumed". In December 2026 that drawing was read from the SY21634 datasheet (the SY67134's current name, Rev 1.0, page 11): its land pattern has a smaller exposed pad (3.40 × 2.55 mm) and matches the Silergy drawing on the SO8E (SQ27693) page, so the SY67134 now uses that footprint and is no longer listed here.
 
 ## How the footprint was made
 
@@ -62,7 +60,8 @@ The footprint uses KiCad's usual orientation: pin 1 at top left, pins 1 to 4 dow
 ## Things to watch
 
 - **TI's own DDA0008B drawings agree.** The LM5017 datasheet's DDA0008B (SNVS783K, drawing dated 09/2025, outline on PDF page 35, example board layout on page 36, stencil on page 37) was compared with this page, number by number from the drawing pages' text layer: the same body, lead and exposed-pad ranges, the same eight 1.55 × 0.60 mm pads on rows 5.40 mm apart, the same 2.71 × 3.40 mm exposed pad, numbered 9, and the same stencil table. It sits in the page's `checked_against` list.
-- **The SY67134's own drawing has not been compared.** Silergy's SO8E outline and recommended pads could differ from TI's, especially the exposed pad. Check them before ordering boards.
+- **The SY67134 moved to Silergy's own land pattern.** Its SY21634 datasheet (Rev 1.0, page 11) draws the same eight signal pads and a 3.40 × 2.55 mm exposed pad (package pad 2.80–3.30 × 1.95–2.45 mm), so it now links the footprint of the SO8E (SQ27693) page. This footprint's 2.71 mm wide exposed pad would still fit it: 0.16 mm wider than Silergy's, with 0.57 mm left to the signal pads (a user's test board used it that way and passed DRC).
+- **Opened in KiCad 10 on a test board (December 2026).** A user's two-motor test board with two SY67134s used this file unmodified: KiCad 10 loaded it and the board passed a full DRC. The file on the site is still in KiCad 7 format. It has not been printed at 1:1, and no board built with it has been reported yet.
 - **The other parts listed below are not compared either.** They name the same package, but their drawings have not been compared with this page.
 - **The exposed pad is at the large end of the range.** The package's own pad is printed as 2.11–2.71 × 2.80–3.40 mm, and the footprint pad is 2.71 × 3.40 mm, the drawing's recommended size.
 - **The footprint has no thermal vias.** The drawing shows optional 0.2 mm vias on a 1.3 mm grid under the pad and recommends filled, plugged or tented vias under the paste. Add them for your board if you need them.

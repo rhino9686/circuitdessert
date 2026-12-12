@@ -170,7 +170,7 @@ const designs = {
   'sy2a58215-schematic.svg': hBridge({ id: 'sy2a58215', part: 'SY2A58215' }),
   'sy26533-schematic.svg': boostConverter({ id: 'sy26533', part: 'SY26533' }),
   'sy2a29311-schematic.svg': buckBoost({ id: 'sy2a29311', part: 'SY2A29311' }),
-  'sy67134-schematic.svg': inInHBridge({ id: 'sy67134', part: 'SY67134' }),
+  'sy67134-schematic.svg': inInHBridge({ id: 'sy67134', part: 'SY67134', v: { vm: '24 V', cbulk: '100 µF 50 V', cvm: '100 nF 50 V', cref: '1 µF', vref: '2 V', rsense: '0.1 Ω' } }), // SY21634 datasheet Table 2
   'sy67134-tank-drive-schematic.svg': sy67134TankDrive({ id: 'sy67134-tank-drive', part: 'SY67134' }),
   'esp32-s3-test-board-schematic.svg': esp32s3BoardModule({ id: 'esp32-s3-test-board' }),
   'esp32-s3-test-board-power-schematic.svg': esp32s3BoardPower({ id: 'esp32-s3-test-board-power' }),
