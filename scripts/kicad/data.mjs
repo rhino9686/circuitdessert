@@ -333,13 +333,13 @@ export const PACKAGES = {
   'wson10-dpr': {
     kind: 'dual-nolead',
     name: 'WSON-10 (DPR)',
-    file: 'WSON-10_4x4mm_P0.5mm_EP2.6x3mm_DPR0010A',
-    descr: 'WSON-10 (TI DPR0010A), 0.5 mm pitch, 4 x 4 mm body, 2.6 x 3 mm exposed pad (pad 11); land pattern from the UCC27211 datasheet (SLUSAT7H, PDF page 46)',
-    tags: 'WSON-10 SON-10 DPR0010A DPR UCC27211',
+    file: 'WSON-10_4x4mm_P0.8mm_EP2.6x3mm_DPR0010A',
+    descr: 'WSON-10 (TI DPR0010A), 0.8 mm pitch, 4 x 4 mm body, 2.6 x 3 mm exposed pad (pad 11); land pattern from the UCC27211 datasheet (SLUSAT7H, PDF page 46) and the TPS54561 datasheet (SLVSBO1G, PDF page 54)',
+    tags: 'WSON-10 SON-10 DPR0010A DPR UCC27211 TPS54561',
     source: { part: 'UCC27211', revision: 'SLUSAT7H', page: 46 },
-    pitch: 0.5,
+    pitch: 0.8,
     pinsPerSide: 5,
-    // Example board layout, PDF page 46, checked on the rendered page: pads 0.6 long (across) by 0.3 wide, R0.05, at 0.5 pitch; (3.8) runs between the pad centre lines of the two rows.
+    // Example board layout, PDF page 46 (UCC27211) and page 54 (TPS54561), checked on the rendered TPS54561 page: pads 0.6 long (across) by 0.3 wide, R0.05, at 0.8 pitch (8X 0.8, 3.2 over the outer pads); (3.8) runs between the pad centre lines of the two rows.
     rowCentres: 3.8,
     pad: { long: 0.6, wide: 0.3 },
     padRadius: 0.05,

@@ -2,11 +2,11 @@
   (symbol "TPS54561" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 11.43 0) (effects (font (size 1.27 1.27))))
     (property "Value" "TPS54561" (id 1) (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "circuitdessert:WSON-10_4x4mm_P0.5mm_EP2.6x3mm_DPR0010A" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:WSON-10_4x4mm_P0.8mm_EP2.6x3mm_DPR0010A" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps54561.pdf" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "60 V, 5 A step-down converter with Eco-mode, soft-start/tracking pin and power good, 4.5-60 V input, peak current mode, adjustable 100 kHz to 2.5 MHz switching, 0.8 V reference, WSON-10" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "buck converter step-down high voltage 60V asynchronous eco-mode power good TPS54561 WSON10 DPR" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "WSON-10_4x4mm_P0.5mm_EP2.6x3mm_DPR0010A*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "WSON-10_4x4mm_P0.8mm_EP2.6x3mm_DPR0010A*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "TPS54561_0_1"
       (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
     )

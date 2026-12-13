@@ -70,11 +70,11 @@
   (symbol "UCC27211_WSON-10 (DPR)" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 11.43 0) (effects (font (size 1.27 1.27))))
     (property "Value" "UCC27211" (id 1) (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "circuitdessert:WSON-10_4x4mm_P0.5mm_EP2.6x3mm_DPR0010A" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:WSON-10_4x4mm_P0.8mm_EP2.6x3mm_DPR0010A" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc27211.pdf" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "120 V half-bridge gate driver, 3.7 A source and 4.5 A sink, 8-17 V VDD, on-chip bootstrap diode, TTL inputs, independent HI and LI, four packages; same functions as the SY21664B but with the diode inside" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "gate driver half-bridge high-side low-side bootstrap 120V TTL SY21664B SQ55664BSXD UCC27211" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "WSON-10_4x4mm_P0.5mm_EP2.6x3mm_DPR0010A*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "WSON-10_4x4mm_P0.8mm_EP2.6x3mm_DPR0010A*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "UCC27211_WSON-10 (DPR)_0_1"
       (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
     )
