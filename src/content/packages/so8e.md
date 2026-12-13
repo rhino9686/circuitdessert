@@ -37,7 +37,7 @@ source:
   revision: "Rev. B"
   page: 26
   datasheet: https://www.ti.com/lit/ds/symlink/drv8870.pdf
-checked_against: [UCC27624, TPS54560, UCC27211, LM5017]
+checked_against: [UCC27624, TPS54560, UCC27211, LM5017, TPS2421-2]
 assumed_for: []
 opened_in_kicad: true
 draft: true
@@ -60,6 +60,7 @@ The footprint uses KiCad's usual orientation: pin 1 at top left, pins 1 to 4 dow
 ## Things to watch
 
 - **TI's own DDA0008B drawings agree.** The LM5017 datasheet's DDA0008B (SNVS783K, drawing dated 09/2025, outline on PDF page 35, example board layout on page 36, stencil on page 37) was compared with this page, number by number from the drawing pages' text layer: the same body, lead and exposed-pad ranges, the same eight 1.55 × 0.60 mm pads on rows 5.40 mm apart, the same 2.71 × 3.40 mm exposed pad, numbered 9, and the same stencil table. It sits in the page's `checked_against` list.
+- **The TPS2421-x datasheet draws the same DDA0008B.** SLUS907K (drawing 4214849/B 09/2025, outline on PDF page 32, example board layout on page 33, stencil on page 34) was compared with this page from its text layer: the same body, lead and exposed-pad ranges (2.11–2.71 mm across × 2.80–3.40 mm along), the same eight 1.55 × 0.60 mm pads on rows 5.40 mm apart, the same 2.71 × 3.40 mm exposed pad numbered 9, and the 2.71 × 3.40 mm opening for a 0.125 mm stencil. The same datasheet also prints an older DDA0008J drawing (4221637/B 03/2016, PDF pages 29 to 31) with a smaller exposed pad (package pad 2.0–2.6 mm across × 2.5–3.1 mm along, example pad 2.6 × 3.1 mm); the datasheet does not say which version a given part is made in. The 2.71 × 3.40 mm pad here is larger than that example pad; the J drawing was not compared further.
 - **The SY67134 moved to Silergy's own land pattern.** Its SY21634 datasheet (Rev 1.0, page 11) draws the same eight signal pads and a 3.40 × 2.55 mm exposed pad (package pad 2.80–3.30 × 1.95–2.45 mm), so it now links the footprint of the SO8E (SQ27693) page. This footprint's 2.71 mm wide exposed pad would still fit it: 0.16 mm wider than Silergy's, with 0.57 mm left to the signal pads (a user's test board used it that way and passed DRC).
 - **Opened in KiCad 10 on a test board (December 2026).** A user's two-motor test board with two SY67134s used this file unmodified: KiCad 10 loaded it and the board passed a full DRC. The file on the site is still in KiCad 7 format. It has not been printed at 1:1, and no board built with it has been reported yet.
 - **The other parts listed below are not compared either.** They name the same package, but their drawings have not been compared with this page.

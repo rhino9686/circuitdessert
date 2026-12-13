@@ -69,6 +69,11 @@ import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { sq52210Application } from './designs-sq52210.mjs';
 import { tps3808Application } from './designs-tps3808.mjs';
+import { tps3106Application } from './designs-tps3106.mjs';
+import { buck5VLmr16006y } from './designs-lmr16006y.mjs';
+import { buck5VRt6365 } from './designs-rt6365.mjs';
+import { tps65218Application } from './designs-tps65218.mjs';
+import { tps2421Application } from './designs-tps2421.mjs';
 import { syncBuck1A } from './designs-sy21036.mjs';
 import { asyncBuck55V } from './designs-sy21031.mjs';
 import { tps62745Application } from './designs-tps62745.mjs';
@@ -458,6 +463,24 @@ const designs = {
       'The layout text says to keep the SDA and ALERT pull-up current small, to avoid self-heating.',
     ],
   }),
+  'sy24696-schematic.svg': temperatureSensor({
+    id: 'sy24696',
+    part: 'SY24696',
+    addrName: 'ADDr',
+    vccName: 'VCC',
+    supply: '1.62 V to 3.6 V',
+    pullup: '5 kΩ',
+    bypass: '10 nF',
+    addrNote: 'ADDr to GND: address 1001000',
+    desc:
+      'Application schematic of the SY24696 redrawn from Figure 1 of the datasheet. The SDA, SCL and ALERT pins are open drain, and each has a 5 kilohm pull-up resistor to the supply rail, which is 1.62 V to 3.6 V. ' +
+      'A 10 nanofarad capacitor CBYPASS connects the VCC pin to ground. The GND pin and the ADDr pin are connected to ground, which selects the two-wire address 1001000. SDA, SCL and ALERT go out to the host controller.',
+    notes: [
+      'Figure 1 of the datasheet labels one pull-up 5 kΩ and the supply capacitor 10 nF; it gives no part numbers or ratings.',
+      'The datasheet has no bill of materials; the SY24697 datasheet, for the same pinout, lists 2 kΩ and 100 nF.',
+      'The drawing ties ADDr to ground; the address table also allows ADDr on VCC, SDA or SCL.',
+    ],
+  }),
   'sy24697-schematic.svg': temperatureSensor({
     id: 'sy24697',
     part: 'SY24697',
@@ -520,6 +543,11 @@ const designs = {
   'ina2227-schematic.svg': dualMonitorYbj({ id: 'ina2227', part: 'INA2227' }),
   'ina3221-schematic.svg': tripleMonitorRgv({ id: 'ina3221', part: 'INA3221' }),
   'sq52210-schematic.svg': sq52210Application({ id: 'sq52210', part: 'SQ52210' }),
+  'lmr16006y-schematic.svg': buck5VLmr16006y({ id: 'lmr16006y' }),
+  'rt6365-schematic.svg': buck5VRt6365({ id: 'rt6365' }),
+  'tps65218d0-schematic.svg': tps65218Application({ id: 'tps65218d0' }),
+  'tps2421-2-schematic.svg': tps2421Application({ id: 'tps2421-2' }),
+  'tps3106k33-schematic.svg': tps3106Application({ id: 'tps3106k33' }),
   'tps3808g33-schematic.svg': tps3808Application({ id: 'tps3808g33', part: 'TPS3808G33-Q1' }),
   'tps3808g01-schematic.svg': tps3808Application({ id: 'tps3808g01', part: 'TPS3808G01-Q1', adjustable: true }),
   'sy21036-schematic.svg': syncBuck1A({ id: 'sy21036', part: 'SY21036' }),

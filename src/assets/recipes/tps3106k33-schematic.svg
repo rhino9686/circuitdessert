@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 296" role="img" aria-labelledby="tps3106k33-t tps3106k33-d">
+<title id="tps3106k33-t">TPS3106K33 typical application</title>
+<desc id="tps3106k33-d">Typical application of the TPS3106K33 supervisory circuit, redrawn from the figure on the first page of the datasheet. A 3.3 V rail feeds the VDD pin and the DSP's VIO pin, and a 1.6 V rail feeds the DSP's VCORE pin. A divider, R1 from the 1.6 V rail to the SENSE pin and R2 from SENSE to ground, sets the voltage at which RSTSENSE asserts; the figure gives no values. The open-drain outputs RSTVDD and RSTSENSE are joined, and a pull-up resistor R3 from 3.3 V to that node feeds the DSP's active-low RESET input. The MR pin is drawn with a short open stub, left unconnected. GND is grounded.</desc>
+<rect class="sch-ic" x="240" y="100" width="180" height="120" rx="3"/>
+<path class="sch-w" d="M228 130 L240 130"/>
+<text class="sch-pin" x="248" y="134" text-anchor="start">MR</text>
+<path class="sch-w" d="M228 170 L240 170"/>
+<text class="sch-pin" x="248" y="174" text-anchor="start">SENSE</text>
+<path class="sch-w" d="M420 130 L432 130"/>
+<text class="sch-pin" x="412" y="134" text-anchor="end">RSTVDD</text>
+<path class="sch-w" d="M420 170 L432 170"/>
+<text class="sch-pin" x="412" y="174" text-anchor="end">RSTSENSE</text>
+<path class="sch-w" d="M330 88 L330 100"/>
+<text class="sch-pin" x="330" y="116" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M330 220 L330 232"/>
+<text class="sch-pin" x="330" y="212" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="330" y="158" text-anchor="middle">TPS3106K33DBV</text>
+<text class="sch-val" x="330" y="174" text-anchor="middle">U1</text>
+<path class="sch-w" d="M330 232 L330 262"/>
+<path class="sch-w" d="M330 262 L330 270"/>
+<path class="sch-w" d="M319 270 L341 270"/>
+<path class="sch-w" d="M323 275 L337 275"/>
+<path class="sch-w" d="M327 280 L333 280"/>
+<path class="sch-flag" d="M54 50 L46 42 L8 42 L8 58 L46 58 Z"/>
+<text class="sch-net" x="27" y="54" text-anchor="middle">3.3 V</text>
+<path class="sch-w" d="M54 50 L715 50"/>
+<path class="sch-flag" d="M54 78 L46 70 L8 70 L8 86 L46 86 Z"/>
+<text class="sch-net" x="27" y="82" text-anchor="middle">1.6 V</text>
+<path class="sch-w" d="M54 78 L670 78"/>
+<circle class="sch-dot" cx="330" cy="50" r="3"/>
+<path class="sch-w" d="M330 50 L330 88"/>
+<circle class="sch-dot" cx="120" cy="78" r="3"/>
+<path class="sch-w" d="M120 78 L120 109 L114 111.5 L126 116.5 L114 121.5 L126 126.5 L114 131.5 L126 136.5 L120 139 L120 170"/>
+<text class="sch-ref" x="104" y="116" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<circle class="sch-dot" cx="120" cy="170" r="3"/>
+<path class="sch-w" d="M120 170 L120 201 L114 203.5 L126 208.5 L114 213.5 L126 218.5 L114 223.5 L126 228.5 L120 231 L120 262"/>
+<path class="sch-w" d="M120 262 L120 270"/>
+<path class="sch-w" d="M109 270 L131 270"/>
+<path class="sch-w" d="M113 275 L127 275"/>
+<path class="sch-w" d="M117 280 L123 280"/>
+<text class="sch-ref" x="104" y="208" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<path class="sch-w" d="M120 170 L228 170"/>
+<path class="sch-w" d="M228 130 L196 130"/>
+<circle class="sch-w" cx="193.5" cy="130" r="2.5"/>
+<text class="sch-net" x="186" y="134" text-anchor="end">not used</text>
+<path class="sch-w" d="M432 130 L460 130"/>
+<path class="sch-w" d="M432 170 L460 170 L460 130"/>
+<circle class="sch-dot" cx="460" cy="130" r="3"/>
+<path class="sch-w" d="M460 130 L628 130"/>
+<circle class="sch-dot" cx="560" cy="50" r="3"/>
+<path class="sch-w" d="M560 50 L560 75 L554 77.5 L566 82.5 L554 87.5 L566 92.5 L554 97.5 L566 102.5 L560 105 L560 130"/>
+<circle class="sch-dot" cx="560" cy="130" r="3"/>
+<text class="sch-ref" x="576" y="98" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<rect class="sch-ic" x="640" y="100" width="100" height="120" rx="3"/>
+<path class="sch-w" d="M628 130 L640 130"/>
+<text class="sch-pin" x="648" y="134" text-anchor="start">RESET</text>
+<path class="sch-w" d="M720 88 L720 100"/>
+<text class="sch-pin" x="720" y="116" text-anchor="middle">VIO</text>
+<path class="sch-w" d="M668 88 L668 100"/>
+<text class="sch-pin" x="668" y="116" text-anchor="middle">VCORE</text>
+<path class="sch-w" d="M690 220 L690 232"/>
+<text class="sch-pin" x="690" y="212" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="690" y="164" text-anchor="middle">DSP</text>
+<path class="sch-w" d="M720 50 L720 88"/>
+<circle class="sch-dot" cx="720" cy="50" r="3"/>
+<path class="sch-w" d="M668 78 L668 88"/>
+<circle class="sch-dot" cx="668" cy="78" r="3"/>
+<path class="sch-w" d="M690 232 L690 262"/>
+<path class="sch-w" d="M690 262 L690 270"/>
+<path class="sch-w" d="M679 270 L701 270"/>
+<path class="sch-w" d="M683 275 L697 275"/>
+<path class="sch-w" d="M687 280 L693 280"/>
+</svg>

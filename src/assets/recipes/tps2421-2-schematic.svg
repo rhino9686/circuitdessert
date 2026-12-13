@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" role="img" aria-labelledby="tps2421-2-t tps2421-2-d">
+<title id="tps2421-2-t">TPS2421-2 design example</title>
+<desc id="tps2421-2-d">Figure 14 of the TPS2421 datasheet redrawn: a hot-swap switch on a 12 V bus. The 12 V bus feeds the VIN pin. The VOUT pin feeds the load, with the load capacitance CLOAD to ground. The EN pin and the GND pin are tied to ground, so the device is always enabled. The ISET pin goes to ground through an 80.6 kilohm resistor RRSET, which sets the fault current, and the CT pin goes to ground through a 0.56 microfarad capacitor CCT, which sets the fault time. The FLT and PG pins are open-drain outputs, drawn as optional connections to a system monitor.</desc>
+<rect class="sch-ic" x="270" y="70" width="230" height="130" rx="3"/>
+<path class="sch-w" d="M258 108 L270 108"/>
+<text class="sch-pin" x="278" y="112" text-anchor="start">VIN</text>
+<path class="sch-w" d="M258 160 L270 160"/>
+<text class="sch-pin" x="278" y="164" text-anchor="start">EN</text>
+<path class="sch-w" d="M500 108 L512 108"/>
+<text class="sch-pin" x="492" y="112" text-anchor="end">VOUT</text>
+<path class="sch-w" d="M500 148 L512 148"/>
+<text class="sch-pin" x="492" y="152" text-anchor="end">FLT</text>
+<path class="sch-w" d="M500 188 L512 188"/>
+<text class="sch-pin" x="492" y="192" text-anchor="end">PG</text>
+<path class="sch-w" d="M330 200 L330 212"/>
+<text class="sch-pin" x="330" y="192" text-anchor="middle">GND</text>
+<path class="sch-w" d="M385 200 L385 212"/>
+<text class="sch-pin" x="385" y="192" text-anchor="middle">ISET</text>
+<path class="sch-w" d="M440 200 L440 212"/>
+<text class="sch-pin" x="440" y="192" text-anchor="middle">CT</text>
+<text class="sch-ictitle" x="385" y="133" text-anchor="middle">TPS2421-2</text>
+<text class="sch-val" x="385" y="149" text-anchor="middle">U1</text>
+<path class="sch-flag" d="M54 108 L46 100 L8 100 L8 116 L46 116 Z"/>
+<text class="sch-net" x="27" y="112" text-anchor="middle">VIN</text>
+<text class="sch-net" x="10" y="134" text-anchor="start">12 V bus</text>
+<path class="sch-w" d="M54 108 L258 108"/>
+<path class="sch-w" d="M258 160 L200 160 L200 292"/>
+<path class="sch-w" d="M200 292 L200 300"/>
+<path class="sch-w" d="M189 300 L211 300"/>
+<path class="sch-w" d="M193 305 L207 305"/>
+<path class="sch-w" d="M197 310 L203 310"/>
+<path class="sch-w" d="M330 212 L330 292"/>
+<path class="sch-w" d="M330 292 L330 300"/>
+<path class="sch-w" d="M319 300 L341 300"/>
+<path class="sch-w" d="M323 305 L337 305"/>
+<path class="sch-w" d="M327 310 L333 310"/>
+<path class="sch-w" d="M385 212 L385 214"/>
+<path class="sch-w" d="M385 214 L385 238 L379 240.5 L391 245.5 L379 250.5 L391 255.5 L379 260.5 L391 265.5 L385 268 L385 292"/>
+<path class="sch-w" d="M385 292 L385 300"/>
+<path class="sch-w" d="M374 300 L396 300"/>
+<path class="sch-w" d="M378 305 L392 305"/>
+<path class="sch-w" d="M382 310 L388 310"/>
+<text class="sch-ref" x="369" y="250" text-anchor="end">R<tspan class="sch-sub" dy="2.5">RSET</tspan></text>
+<text class="sch-val" x="369" y="263" text-anchor="end">80.6 kΩ</text>
+<path class="sch-w" d="M440 212 L440 214"/>
+<path class="sch-w" d="M440 214 L440 249"/>
+<path class="sch-w" d="M440 292 L440 257"/>
+<path class="sch-w" d="M429 249 L451 249"/>
+<path class="sch-w" d="M429 257 L451 257"/>
+<path class="sch-w" d="M440 292 L440 300"/>
+<path class="sch-w" d="M429 300 L451 300"/>
+<path class="sch-w" d="M433 305 L447 305"/>
+<path class="sch-w" d="M437 310 L443 310"/>
+<text class="sch-ref" x="456" y="250" text-anchor="start">C<tspan class="sch-sub" dy="2.5">CT</tspan></text>
+<text class="sch-val" x="456" y="263" text-anchor="start">0.56 µF</text>
+<path class="sch-w" d="M512 108 L880 108"/>
+<circle class="sch-dot" cx="840" cy="108" r="3"/>
+<path class="sch-flag" d="M880 108 L888 100 L926 100 L926 116 L888 116 Z"/>
+<text class="sch-net" x="907" y="112" text-anchor="middle">VOUT</text>
+<path class="sch-w" d="M840 108 L840 196"/>
+<path class="sch-w" d="M840 292 L840 204"/>
+<path class="sch-w" d="M829 196 L851 196"/>
+<path class="sch-w" d="M829 204 L851 204"/>
+<path class="sch-w" d="M840 292 L840 300"/>
+<path class="sch-w" d="M829 300 L851 300"/>
+<path class="sch-w" d="M833 305 L847 305"/>
+<path class="sch-w" d="M837 310 L843 310"/>
+<text class="sch-ref" x="824" y="203" text-anchor="end">C<tspan class="sch-sub" dy="2.5">LOAD</tspan></text>
+<path class="sch-w" d="M512 148 L582 148"/>
+<path class="sch-flag" d="M582 148 L590 140 L628 140 L628 156 L590 156 Z"/>
+<text class="sch-net" x="609" y="152" text-anchor="middle">FLT</text>
+<path class="sch-w" d="M512 188 L582 188"/>
+<path class="sch-flag" d="M582 188 L590 180 L628 180 L628 196 L590 196 Z"/>
+<text class="sch-net" x="609" y="192" text-anchor="middle">PG</text>
+<text class="sch-net" x="582" y="222" text-anchor="start">Optional: to system monitor</text>
+</svg>
