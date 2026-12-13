@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="tps6594-q1-t tps6594-q1-d">
+<title id="tps6594-q1-t">TPS6594-Q1 example power map</title>
+<desc id="tps6594-q1-d">The TPS6594-Q1 example power map redrawn. A 3.3 volt supply feeds VCCA. BUCK1 and BUCK2 each give 0.8 volts and are joined in a two-phase output for the VDD CORE rail, BUCK3 gives 0.85 volts for the MCU rail, BUCK4 gives 0.8 volts with adaptive voltage scaling for the CPU rail, and BUCK5 gives 1.1 volts for the VDD DDR rail and the 1.1 volt LPDDR4 supply. LDO1 gives 1.8 volts for the LPDDR4 1.8 volt supply, LDO2 gives 1.8 volts for the 1.8 volt PHYs, LDO3 gives 0.8 volts for the 0.8 volt PLLs and DLLs and LDO4 gives 1.8 volts for the VDDA rail. No inductors or capacitors are drawn because the datasheet figure does not show them.</desc>
+<rect class="sch-ic" x="200" y="30" width="230" height="460" rx="3"/>
+<path class="sch-w" d="M188 60 L200 60"/>
+<text class="sch-pin" x="208" y="64" text-anchor="start">VCCA</text>
+<path class="sch-w" d="M430 60 L442 60"/>
+<text class="sch-pin" x="422" y="64" text-anchor="end">BUCK1</text>
+<path class="sch-w" d="M430 100 L442 100"/>
+<text class="sch-pin" x="422" y="104" text-anchor="end">BUCK2</text>
+<path class="sch-w" d="M430 150 L442 150"/>
+<text class="sch-pin" x="422" y="154" text-anchor="end">BUCK3</text>
+<path class="sch-w" d="M430 200 L442 200"/>
+<text class="sch-pin" x="422" y="204" text-anchor="end">BUCK4</text>
+<path class="sch-w" d="M430 250 L442 250"/>
+<text class="sch-pin" x="422" y="254" text-anchor="end">BUCK5</text>
+<path class="sch-w" d="M430 320 L442 320"/>
+<text class="sch-pin" x="422" y="324" text-anchor="end">LDO1</text>
+<path class="sch-w" d="M430 360 L442 360"/>
+<text class="sch-pin" x="422" y="364" text-anchor="end">LDO2</text>
+<path class="sch-w" d="M430 400 L442 400"/>
+<text class="sch-pin" x="422" y="404" text-anchor="end">LDO3</text>
+<path class="sch-w" d="M430 440 L442 440"/>
+<text class="sch-pin" x="422" y="444" text-anchor="end">LDO4</text>
+<text class="sch-ictitle" x="315" y="258" text-anchor="middle">TPS6594-Q1</text>
+<text class="sch-val" x="315" y="274" text-anchor="middle">U1</text>
+<path class="sch-flag" d="M60 60 L52 52 L14 52 L14 68 L52 68 Z"/>
+<text class="sch-net" x="33" y="64" text-anchor="middle">VIN</text>
+<text class="sch-net" x="14" y="86" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M60 60 L188 60"/>
+<path class="sch-w" d="M442 60 L580 60 L580 100 L442 100"/>
+<path class="sch-w" d="M580 80 L720 80"/>
+<circle class="sch-dot" cx="580" cy="80" r="3"/>
+<path class="sch-flag" d="M720 80 L728 72 L766 72 L766 88 L728 88 Z"/>
+<text class="sch-net" x="747" y="84" text-anchor="middle">CORE</text>
+<text class="sch-net" x="782" y="84" text-anchor="start">VDD CORE</text>
+<text class="sch-net" x="456" y="52" text-anchor="start">0.8 V</text>
+<text class="sch-net" x="456" y="92" text-anchor="start">0.8 V</text>
+<text class="sch-net" x="594" y="70" text-anchor="start">two phases</text>
+<path class="sch-w" d="M442 150 L720 150"/>
+<path class="sch-flag" d="M720 150 L728 142 L766 142 L766 158 L728 158 Z"/>
+<text class="sch-net" x="747" y="154" text-anchor="middle">MCU</text>
+<text class="sch-net" x="782" y="154" text-anchor="start">MCU rail</text>
+<text class="sch-net" x="456" y="142" text-anchor="start">0.85 V</text>
+<path class="sch-w" d="M442 200 L720 200"/>
+<path class="sch-flag" d="M720 200 L728 192 L766 192 L766 208 L728 208 Z"/>
+<text class="sch-net" x="747" y="204" text-anchor="middle">CPU</text>
+<text class="sch-net" x="782" y="204" text-anchor="start">CPU (AVS) rail</text>
+<text class="sch-net" x="456" y="192" text-anchor="start">0.8 V</text>
+<path class="sch-w" d="M442 250 L720 250"/>
+<circle class="sch-dot" cx="660" cy="250" r="3"/>
+<path class="sch-w" d="M660 250 L660 285 L720 285"/>
+<path class="sch-flag" d="M720 250 L728 242 L766 242 L766 258 L728 258 Z"/>
+<text class="sch-net" x="747" y="254" text-anchor="middle">DDR</text>
+<text class="sch-net" x="782" y="254" text-anchor="start">VDD DDR</text>
+<path class="sch-flag" d="M720 285 L728 277 L766 277 L766 293 L728 293 Z"/>
+<text class="sch-net" x="747" y="289" text-anchor="middle">LP1V1</text>
+<text class="sch-net" x="782" y="289" text-anchor="start">LPDDR4 1.1 V</text>
+<text class="sch-net" x="456" y="242" text-anchor="start">1.1 V</text>
+<path class="sch-w" d="M442 320 L720 320"/>
+<path class="sch-flag" d="M720 320 L728 312 L766 312 L766 328 L728 328 Z"/>
+<text class="sch-net" x="747" y="324" text-anchor="middle">LP1V8</text>
+<text class="sch-net" x="782" y="324" text-anchor="start">LPDDR4 1.8 V</text>
+<text class="sch-net" x="456" y="312" text-anchor="start">1.8 V</text>
+<path class="sch-w" d="M442 360 L720 360"/>
+<path class="sch-flag" d="M720 360 L728 352 L766 352 L766 368 L728 368 Z"/>
+<text class="sch-net" x="747" y="364" text-anchor="middle">PHY</text>
+<text class="sch-net" x="782" y="364" text-anchor="start">1.8 V PHYs</text>
+<text class="sch-net" x="456" y="352" text-anchor="start">1.8 V</text>
+<path class="sch-w" d="M442 400 L720 400"/>
+<path class="sch-flag" d="M720 400 L728 392 L766 392 L766 408 L728 408 Z"/>
+<text class="sch-net" x="747" y="404" text-anchor="middle">PLL</text>
+<text class="sch-net" x="782" y="404" text-anchor="start">0.8 V PLLs and DLLs</text>
+<text class="sch-net" x="456" y="392" text-anchor="start">0.8 V</text>
+<path class="sch-w" d="M442 440 L720 440"/>
+<path class="sch-flag" d="M720 440 L728 432 L766 432 L766 448 L728 448 Z"/>
+<text class="sch-net" x="747" y="444" text-anchor="middle">VDDA</text>
+<text class="sch-net" x="782" y="444" text-anchor="start">VDDA</text>
+<text class="sch-net" x="456" y="432" text-anchor="start">1.8 V</text>
+</svg>

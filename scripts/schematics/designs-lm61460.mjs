@@ -13,14 +13,14 @@ function lab(s, x, y, ref, vals = [], side = 'right') {
   vals.forEach((v, i) => s.text(x + dx, y0 + 13 * (i + 1), v, { cls: 'sch-val', anchor }));
 }
 
-export function buck5V({ id, part = 'LM61460' }) {
+export function buck5V({ id, part = 'LM61460', fig = 'Figure 9-1', l = '4.7 µH', lWords = '4.7 microhenry', cout = '2 × 47 µF', coutWords = 'two 47 microfarad capacitors' }) {
   const s = new Sheet(1130, 580, {
     top: 10,
     id,
     title: `${part} application schematic, 5 V output at 400 kHz`,
     desc:
-      `Application schematic of the ${part} synchronous buck converter for a 5 V output at 400 kHz, redrawn from Figure 9-1 of the datasheet with the values of Table 9-2 and Section 9.2.2. The input VIN (5 to 36 V in the figure) feeds the VIN1 and VIN2 pins, each with a ceramic capacitor to ground at its own PGND pin (CIN_HF1 and CIN_HF2, 4.7 microfarads with a 100 nanofarad capacitor beside each) and a bulk capacitor CIN-BLK on the rail. ` +
-      `RENT connects EN/SYNC to VIN. RRT (33.2 kilohms) from RT to ground sets 400 kHz. VCC has a 1 microfarad capacitor CVCC to ground. SW feeds the 4.7 microhenry inductor L1 to the output, which has COUT (two 47 microfarad capacitors). ` +
+      `Application schematic of the ${part} synchronous buck converter for a 5 V output at 400 kHz, redrawn from ${fig} of the datasheet with the values of Table 9-2 and Section 9.2.2. The input VIN (5 to 36 V in the figure) feeds the VIN1 and VIN2 pins, each with a ceramic capacitor to ground at its own PGND pin (CIN_HF1 and CIN_HF2, 4.7 microfarads with a 100 nanofarad capacitor beside each) and a bulk capacitor CIN-BLK on the rail. ` +
+      `RENT connects EN/SYNC to VIN. RRT (33.2 kilohms) from RT to ground sets 400 kHz. VCC has a 1 microfarad capacitor CVCC to ground. SW feeds the ${lWords} inductor L1 to the output, which has COUT (${coutWords}). ` +
       `The bootstrap capacitor CBT (100 nanofarads) goes between SW and the CBOOT pin, and the RBOOT pin connects to the CBOOT pin side of that capacitor (the figure draws a plain wire; Table 9-2 gives RBOOT as 0 ohms). The BIAS pin is wired to the output. PGOOD is an open-drain output with a pull-up RPG to the output and a flag terminal. ` +
       `The feedback divider RFBT (100 kilohms) and RFBB (24.9 kilohms) sets 5 V at FB, with CFF (22 picofarads) in series with RFF (1 kilohm) across RFBT. AGND goes to ground.`,
   });
@@ -76,10 +76,10 @@ export function buck5V({ id, part = 'LM61460' }) {
   s.wire([rx, 415], [640, 415]).resistor(640, 415, 720, 415).wire([720, 415], [740, 415], [740, 370]);
   lab(s, 680, 415, 'RBOOT', ['0 Ω'], 'above');
   s.inductor(750, 310, 830, 310).wire([830, 310], [1070, 310]);
-  lab(s, 790, 310, 'L1', ['4.7 µH'], 'above');
+  lab(s, 790, 310, 'L1', [l], 'above');
   s.port(1070, 310, 'Output', 'out').text(1034, 294, '5 V', { cls: 'sch-net' });
   s.dot(1030, 310).capacitor(1030, 310, 1030, 380).ground(1030, 380);
-  lab(s, 1030, 345, 'COUT', ['2 × 47 µF'], 'left');
+  lab(s, 1030, 345, 'COUT', [cout], 'left');
 
   // feedback: RFF + CFF in series across RFBT, divider to FB
   s.dot(860, 310).resistor(860, 310, 860, 370).capacitor(860, 370, 860, 460).wire([860, 460], [900, 460]);

@@ -33,6 +33,8 @@ import { ap431sShuntRegulator, ap431sHighCurrentShunt, ap431sCurrentSource, ap43
 import { lowIqBuckStb } from './designs-sy20011.mjs';
 import { highVoltageAsyncBuck } from './designs-sy21034.mjs';
 import { buckTps54560 } from './designs-tps54560.mjs';
+import { buckTps54561 } from './designs-tps54561.mjs';
+import { powerMapTps6594 } from './designs-tps6594.mjs';
 import { asyncBuckSq27693 } from './designs-sq27693.mjs';
 import { syncBuckSy26105 } from './designs-sy26105.mjs';
 import { syncBuckSy26180, syncBuckSy26190 } from './designs-sy26180.mjs';
@@ -202,6 +204,8 @@ const designs = {
   'sy20011-schematic.svg': lowIqBuckStb({ id: 'sy20011', part: 'SY20011' }),
   'sy21034-schematic.svg': highVoltageAsyncBuck({ id: 'sy21034', part: 'SY21034' }),
   'tps54560-schematic.svg': buckTps54560({ id: 'tps54560', part: 'TPS54560' }),
+  'tps54561-schematic.svg': buckTps54561({ id: 'tps54561', part: 'TPS54561' }),
+  'tps6594-q1-schematic.svg': powerMapTps6594({ id: 'tps6594-q1', part: 'TPS6594-Q1' }),
   'sq27693-schematic.svg': asyncBuckSq27693({ id: 'sq27693', part: 'SQ27693' }),
   'sy26105-schematic.svg': syncBuckSy26105({ id: 'sy26105', part: 'SY26105' }),
   'sy26180-schematic.svg': syncBuckSy26180({ id: 'sy26180', part: 'SY26180' }),
@@ -571,6 +575,7 @@ const designs = {
   'sy26425tod-schematic.svg': asyncBuck60V({ id: 'sy26425tod', part: 'SY26425TOD' }),
   'tps82130-schematic.svg': tps82130Application({ id: 'tps82130', part: 'TPS82130' }),
   'lm61460-schematic.svg': buck5VLm61460({ id: 'lm61460', part: 'LM61460' }),
+  'lm61440-schematic.svg': buck5VLm61460({ id: 'lm61440', part: 'LM61440', l: '8.2 µH', lWords: '8.2 microhenry', cout: '3 × 22 µF', coutWords: 'three 22 microfarad capacitors' }),
   'lmr51603-q1-schematic.svg': buck5VLmr51603({ id: 'lmr51603-q1', part: 'LMR51603-Q1' }),
   'sa88137-schematic.svg': alsApplication({
     id: 'sa88137',
@@ -632,6 +637,10 @@ const designs = {
   'sy26023-schematic.svg': compactBuck({
     id: 'sy26023', part: 'SY26023', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ', enPort: 'EN',
     cin1: null, cin2: '4.7 µF', couts: ['22 µF'], cff: '120 pF', l: '0.47 µH', rh: '200 kΩ', rl: '100 kΩ',
+  }),
+  'sy26084-schematic.svg': compactBuck({
+    id: 'sy26084', part: 'SY26084', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ', enPort: 'EN',
+    cin1: null, cin2: '4.7 µF', couts: ['22 µF'], cff: '120 pF', l: '0.33 µH', rh: '200 kΩ', rl: '100 kΩ',
   }),
   'sy205280dxd-schematic.svg': usbcSuperSpeed({ id: 'sy205280dxd' }),
   'syt22u05dxd-schematic.svg': singleLine({ id: 'syt22u05dxd' }),

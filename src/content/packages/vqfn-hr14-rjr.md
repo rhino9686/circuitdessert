@@ -29,6 +29,7 @@ source:
   datasheet: https://www.ti.com/lit/ds/symlink/lm61460.pdf
 checked_against:
 - LM61460
+- LM61440
 opened_in_kicad: false
 draft: true
 ---
@@ -36,6 +37,8 @@ draft: true
 ## How the footprint was made
 
 The numbers are from TI's RJR0014A drawings in the LM61460 datasheet (SNVSBD5D): the package outline and the example board layout (PDF page 56). The outline prints the body (3.9 to 4.1 by 3.4 to 3.6 mm), the height of 0.8 to 1.0 mm, the stand-off and the 0.5 mm pitch. The board layout is a vector drawing, so the pad corners were read from its paths rather than from a raster image, and then compared with every dimension the drawing prints (0.45, 0.625, 1.85, 3.2, 2.9, 2.4, 0.525 and others). All fourteen pads are listed one by one in the footprint, in the datasheet's orientation. The pad corner radii (0.05 mm typical, 0.12 mm on the inside of the L-shaped pads) are not modelled; the pads have square corners.
+
+The LM61440 datasheet (SNVSBD6C) has the same RJR0014A drawings, with the example board layout on its PDF page 55. They were compared by text only: the values 0.45, 0.525, 0.55, 0.625, 1.85, 2.4, 2.9 and 3.2 print in them, but the pads were not compared one by one, so the footprint still rests on the LM61460 drawing.
 
 The datasheet's notes say that non-solder-mask-defined pads are preferred, with the mask opening 0.07 mm at most larger all around, and its stencil example is 0.1 mm thick with pins 1, 5, 9 and 11 at 90% paste coverage. The footprint does not add a paste or mask layout beyond the default pad openings.
 
