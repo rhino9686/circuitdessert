@@ -252,6 +252,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40 },
   },
+  // DFN4x4-10 (Silergy) from the SY26425TOD datasheet (Rev. 1.0A, "DFN4x4-10 Package Outline and PCB Layout" on PDF page 15). Pin 1 top left, pins 1-5 down the left side, 6-10 up the right side, as in the pinout on page 2
+  // (the layout drawing is already in that orientation). The pin table lists the exposed pad as "Thermal Pad" with "/" for its number, so it is numbered after the last lead (11, ours).
+  'dfn4x4-10': {
+    kind: 'dual-nolead',
+    name: 'DFN4×4-10',
+    file: 'DFN-10_4x4mm_P0.8mm_EP2.6x3mm_SY26425TOD',
+    descr: 'DFN4x4-10 (Silergy), 0.8 mm pitch, 4 x 4 mm body, 2.6 x 3 mm exposed pad (pad 11); land pattern from the SY26425TOD datasheet (Rev. 1.0A, PDF page 15, reference only)',
+    tags: 'DFN4x4-10 DFN-10 exposed pad SY26425TOD SQ27695TOD',
+    source: { part: 'SY26425TOD', revision: 'Rev. 1.0A', page: 15 },
+    pitch: 0.8,
+    pinsPerSide: 5,
+    // Recommended PCB layout (reference only), read on a 100 dpi render against the printed numbers: 4.4 over the outer edges of the two pad rows, 3.6 over the outer pad edges along a row, pads 0.6 long (across the body)
+    // by 0.4 wide (along the row) at 0.8 pitch, 0.3 between a pad and the exposed pad, exposed pad 2.6 across the rows by 3 along them (0.3 between its ends and the outer pad edges). Rows 3.8 apart centre to centre = 4.4 less one pad length (ours).
+    rowCentres: 3.8,
+    pad: { long: 0.6, wide: 0.4 },
+    padRadius: 0.1, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, PDF page 15. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0.65, max: 0.85 } },
+    leadWidth: { min: 0.25, max: 0.35 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: a plain rectangle on the land pattern (3 along the rows by 2.6 across), the same size as the package's own pad (2.50-2.70 by 2.90-3.10, one corner chamfered, not drawn).
+    thermal: { num: '11', along: 3.0, across: 2.6, centre: 3.0, finger: 2.6, gap: 0, fingers: 1 },
+    thermalPkg: { along: 3.0, across: 2.6 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40 },
+  },
   // TI DRM0008A (VSON, 4 x 4 mm, R-PVSON-N8) from the UCC27211 datasheet (SLUSAT7H, outline PDF page 41, example board layout page 42). Pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
   // The drawing numbers the exposed pad 9; the pin table says it is not connected to any lead but to the substrate (ground).
   'vson8-drm': {
@@ -3220,6 +3246,33 @@ export const PACKAGES = {
     ],
     courtyardMargin: 0.25,
     illustration: { scale: 70, captionB: ['lead pads 0.45 × 0.4 at 0.8 pitch', 'two exposed pads 0.8 × 1.9, both pin 9', 'extent 3.4 × 2.8'] },
+  },
+  // TI SIL0008D (MicroSiP-8, 2.8 x 3.0 mm module with the inductor inside, drawing 4221520/A 07/2015) from the TPS82130 datasheet (SLVSCY5F, outline PDF page 21, example board layout page 22, stencil page 23). `layout: 'pads'`,
+  // pin 1 top left as the land pattern draws it: pins 1-4 down the left column, 5-8 up the right column, and one exposed pad between them. Read from the rendered pages (the mechanical pages have no text layer) against the printed numbers:
+  // lead pads 0.5 x 0.4 on a 0.65 pitch, the columns 2.1 apart centre to centre, the exposed pad 1.1 x 1.9 centred between them. Coordinates from the top-left of the 2.6 x 2.35 extent. The datasheet's three 0.2 mm vias, its
+  // solder-mask-defined pads and its 85% paste apertures (two of 1.04 x 0.85) are not modelled: paste is the footprint's own, mask is default. The exposed pad is "thermal pad" in the pin table with no number; 9 is ours.
+  'microsip8-sil0008d': {
+    layout: 'pads',
+    name: 'MicroSiP-8 (SIL0008D)',
+    file: 'MicroSiP-8_2.8x3mm_SIL0008D',
+    descr: 'MicroSiP-8 (TI SIL0008D), 2.8 x 3.0 mm module, 1.53 mm maximum height, eight lead pads and one exposed ground pad; land pattern from the TPS82130 datasheet (SLVSCY5F, PDF page 22)',
+    tags: 'MicroSiP-8 SIL0008D SIL uSIP TPS82130',
+    source: { part: 'TPS82130', revision: 'SLVSCY5F', page: 22 },
+    extent: { width: 2.6, height: 2.35 },
+    body: { width: { min: 2.7, max: 2.9 }, length: { min: 2.9, max: 3.1 }, height: { max: 1.53 } },
+    pads: [
+      { num: '1', rect: [0, 0, 0.5, 0.4], lab: 'l' },
+      { num: '2', rect: [0, 0.65, 0.5, 1.05], lab: 'l' },
+      { num: '3', rect: [0, 1.3, 0.5, 1.7], lab: 'l' },
+      { num: '4', rect: [0, 1.95, 0.5, 2.35], lab: 'l' },
+      { num: '5', rect: [2.1, 1.95, 2.6, 2.35], lab: 'r' },
+      { num: '6', rect: [2.1, 1.3, 2.6, 1.7], lab: 'r' },
+      { num: '7', rect: [2.1, 0.65, 2.6, 1.05], lab: 'r' },
+      { num: '8', rect: [2.1, 0, 2.6, 0.4], lab: 'r' },
+      { num: '9', rect: [0.75, 0.225, 1.85, 2.125], lab: 'b' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, captionB: ['lead pads 0.5 × 0.4 at 0.65 pitch', 'exposed pad 1.1 × 1.9, pad 9 (ours)', 'extent 2.6 × 2.35'] },
   },
 };
 
@@ -6868,6 +6921,31 @@ export const SYMBOLS = {
       { number: '11', name: 'PGND2', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from the pin description and pinout (SA24404 Rev. 1.0B, page 2): 1 BIAS, 2 VCC, 3 AGND, 4 FB, 5 PG, 6 FS, 7 EN_SYNC, 8 VIN1, 9 PGND1, 10 LX, 11 PGND2, 12 VIN2, 13 RBS, 14 CBS.
+  // Same pins and layout as the SA24406 symbol, which the datasheet says it is pin-to-pin with. The datasheet's pin table lists no exposed pad. Layout and pin types are ours.
+  SA24404: {
+    package: 'qfn3p5x4-14',
+    body: { halfW: 7.62, halfH: 10.16 },
+    description: '4-36 V input, 4 A synchronous step-down regulator, 300 kHz-2.2 MHz, spread spectrum, PFM light load, AEC-Q100 Grade 1, QFN3.5x4-14; pin-to-pin with the SA24406 and the LM61440',
+    keywords: 'buck converter step-down synchronous automotive aec-q100 pin-to-pin lm61440 sa24406',
+    datasheet: 'https://www.silergy.com/productsview/SA24404XNQ',
+    pins: [
+      { number: '7', name: 'EN_SYNC', type: 'input', side: 'left', pos: 7.62 },
+      { number: '6', name: 'FS', type: 'passive', side: 'left', pos: 5.08 },
+      { number: '4', name: 'FB', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'PG', type: 'open_collector', side: 'left', pos: -2.54 },
+      { number: '10', name: 'LX', type: 'output', side: 'right', pos: 7.62 },
+      { number: '14', name: 'CBS', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '13', name: 'RBS', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '1', name: 'BIAS', type: 'power_in', side: 'right', pos: -2.54 },
+      { number: '2', name: 'VCC', type: 'power_out', side: 'right', pos: -5.08 },
+      { number: '8', name: 'VIN1', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '12', name: 'VIN2', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '9', name: 'PGND1', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '3', name: 'AGND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '11', name: 'PGND2', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
   // Pin numbers and names from the pin description (SA88137AS22-J00 Rev. 1.0B, page 2): 1 VDD, 2 ADDR, 3 GND, 4 SCL, 5 INTn, 6 SDA. The table lists no centre pad; the package drawings number it 7 and the datasheet doesn't say what it connects to, so EP is passive here (ours). Layout and pin types are ours.
   'SA88137AS22-J00': {
     package: 'lga2x2-6-sa88137',
@@ -7979,6 +8057,49 @@ export const SYMBOLS = {
       { number: '4', name: 'EN', type: 'input', side: 'left', pos: 0 },
       { number: '5', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
       { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin description and pinout (SY26425TOD Rev. 1.0A, page 2; top view, pin 1 top left): 1 BS, 2 IN, 3 EN, 4 SS, 5 FS down the left side, 6 FB, 7 COMP, 8 GND, 9 LX, 10 PG up the right side.
+  // The pin table lists the exposed pad as "Thermal Pad" with "/" for its number and says it must be connected to GND; 11 is ours (the footprint's exposed pad), passive. The part has an external catch diode from ground to LX.
+  // BS and LX are passive as on the SY21031 symbol; FS, SS and COMP take passive parts. PG is open drain. Layout and pin types are ours.
+  SY26425TOD: {
+    package: 'dfn4x4-10',
+    description: '5 A asynchronous buck converter, 4.5-60 V input, 100 kHz-2.5 MHz programmable, 0.8 V reference, external compensation, power good, DFN4x4-10. Also listed as SQ27695TOD',
+    keywords: 'buck converter dc-dc asynchronous step-down 60V 5A SQ27695TOD TPS54561 pulse skipping',
+    datasheet: 'https://www.silergy.com/productsview/SY26425TOD',
+    pins: [
+      { number: '2', name: 'IN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '3', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '4', name: 'SS', type: 'passive', side: 'left', pos: 2.54 },
+      { number: '5', name: 'FS', type: 'passive', side: 'left', pos: 0 },
+      { number: '7', name: 'COMP', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '6', name: 'FB', type: 'input', side: 'left', pos: -5.08 },
+      { number: '1', name: 'BS', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '9', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '10', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '8', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '11', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (SLVSCY5F, page 3; top view, pin 1 top left: 1 EN, 2 VIN, 3 GND, 4 VOUT down the left side, 5 VOUT, 6 FB, 7 PG, 8 SS/TR up the right side). The datasheet's thermal pad has no pin number
+  // and must be connected to GND; 9 is ours (the footprint's exposed pad), passive. The two VOUT pins are both outputs of the same node, passive as for other repeated outputs. SS/TR is a soft-start capacitor or a tracking input, so passive.
+  // PG is open drain. The inductor is inside the module. Layout and pin types are ours.
+  TPS82130: {
+    package: 'microsip8-sil0008d',
+    half: 7.62,
+    description: '3 A step-down converter module with inductor inside, 3-17 V input, 0.9-6 V output, DCS-Control, 2 MHz, power good, soft start/tracking, MicroSiP-8 (SIL0008D)',
+    keywords: 'buck converter step-down module inductor built-in MicroSiP uSIP 17V 3A DCS-Control power good tracking',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps82130.pdf',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '8', name: 'SS/TR', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'VOUT', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '5', name: 'VOUT', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '7', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '6', name: 'FB', type: 'input', side: 'right', pos: -5.08 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
   TPS62745: {

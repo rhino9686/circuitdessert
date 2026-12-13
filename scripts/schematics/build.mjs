@@ -76,6 +76,9 @@ import { adapter2w } from './designs-lnk362.mjs';
 import { lowSideDriverTypical, srDriverPart, interleavedBoostDriver } from './designs-gatedrv.mjs';
 import { buck5V } from './designs-sa24406.mjs';
 import { buck5V as buck5VSa24506 } from './designs-sa24506.mjs';
+import { buck5V as buck5VSa24404 } from './designs-sa24404.mjs';
+import { asyncBuck60V } from './designs-sy26425tod.mjs';
+import { tps82130Application } from './designs-tps82130.mjs';
 import { buck5V as buck5VLm61460 } from './designs-lm61460.mjs';
 import { buck5VLmr51603 } from './designs-lmr51603.mjs';
 import { alsApplication, esp32s3I2cWiringAls } from './designs-sa88137.mjs';
@@ -534,6 +537,9 @@ const designs = {
   'sy24655-schematic.svg': monitorBusAtSupply({ id: 'sy24655', part: 'SY24655', supplyPort: 'IN+', loadPort: 'IN−', rshunt: '10 mΩ', rref: 'RSENSE', cbypass: '100 nF', pulls: ['1 kΩ', '1 kΩ', '10 kΩ'], busText: 'VBUS = 0–36 V', desc: `Application schematic of the SY24655 I2C power monitor, redrawn from the Application Schematic of the datasheet. A high-side shunt RSENSE (10 milliohms) lies between the IN+ and IN- terminals; the IN+ side goes to the IN+ pin and to the VBUS pin (0 to 36 V), and the IN- side to the IN- pin. `+`The VS pin takes 2.7 to 5.5 V and has a 100 nanofarad bypass capacitor CBYPASS to ground. SDA and SCL have 1 kilohm pull-ups RSDA and RSCL and the ALERT pin a 10 kilohm pull-up RALERT, all to VS. The A0 and A1 address pins are tied together and to the GND pin, which gives the I2C address 1000000.` }),
   'sa24406-schematic.svg': buck5V({ id: 'sa24406', part: 'SA24406' }),
   'sa24506-schematic.svg': buck5VSa24506({ id: 'sa24506', part: 'SA24506' }),
+  'sa24404-schematic.svg': buck5VSa24404({ id: 'sa24404', part: 'SA24404' }),
+  'sy26425tod-schematic.svg': asyncBuck60V({ id: 'sy26425tod', part: 'SY26425TOD' }),
+  'tps82130-schematic.svg': tps82130Application({ id: 'tps82130', part: 'TPS82130' }),
   'lm61460-schematic.svg': buck5VLm61460({ id: 'lm61460', part: 'LM61460' }),
   'lmr51603-q1-schematic.svg': buck5VLmr51603({ id: 'lmr51603-q1', part: 'LMR51603-Q1' }),
   'sa88137-schematic.svg': alsApplication({
