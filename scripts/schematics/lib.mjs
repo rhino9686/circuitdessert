@@ -45,8 +45,11 @@ export class Sheet {
   /** Junction dot where wires connect. */
   dot(x, y) { return this.add(`<circle class="sch-dot" cx="${n(x)}" cy="${n(y)}" r="3"/>`); }
 
+  /** A name written ~{PG} is drawn with a bar over it (an active-low pin); `raw` text is passed through as it is. */
   text(x, y, s, { cls = 'sch-val', anchor = 'start', raw = false } = {}) {
-    return this.add(`<text class="${cls}" x="${n(x)}" y="${n(y)}" text-anchor="${anchor}">${raw ? s : esc(s)}</text>`);
+    const bar = !raw && /^~\{(.+)\}$/.exec(s);
+    if (bar) s = bar[1];
+    return this.add(`<text class="${cls}" x="${n(x)}" y="${n(y)}" text-anchor="${anchor}"${bar ? ' text-decoration="overline"' : ''}>${raw ? s : esc(s)}</text>`);
   }
   /** Reference designator plus value, stacked. side: 'right' | 'left' | 'above' (horizontal parts). */
   label(x, y, ref, val, side = 'right') {

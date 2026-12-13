@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 487" role="img" aria-label="TO263-5 (KTT) package top view and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-lead{fill:var(--cd-muted)}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dim{stroke:var(--cd-muted);stroke-width:1.2;fill:none}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="175" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-lead" x="106.58" y="46.4" width="136.84" height="31.02"/>
+<rect class="pk-body" x="63.24" y="77.42" width="223.52" height="196.35" rx="3"/>
+<rect class="pk-lead" x="91.565" y="273.88" width="17.27" height="107.8"/>
+<text class="pk-t" x="100.2" y="397.68" text-anchor="middle">1</text>
+<rect class="pk-lead" x="128.965" y="273.88" width="17.27" height="107.8"/>
+<text class="pk-t" x="137.6" y="397.68" text-anchor="middle">2</text>
+<rect class="pk-lead" x="166.365" y="273.88" width="17.27" height="107.8"/>
+<text class="pk-t" x="175" y="397.68" text-anchor="middle">3</text>
+<rect class="pk-lead" x="203.765" y="273.88" width="17.27" height="107.8"/>
+<text class="pk-t" x="212.4" y="397.68" text-anchor="middle">4</text>
+<rect class="pk-lead" x="241.165" y="273.88" width="17.27" height="107.8"/>
+<text class="pk-t" x="249.8" y="397.68" text-anchor="middle">5</text>
+<text class="pk-n" x="175" y="179.595" text-anchor="middle">tab = pin 3</text>
+<text class="pk-h" x="470" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<polygon class="pk-pad" points="352.3,46.4 587.7,46.4 587.7,235.6 352.3,235.6"/>
+<text class="pk-t" x="470" y="146" text-anchor="middle" style="fill:var(--cd-on-accent)">3</text>
+<rect class="pk-pad" x="384.2" y="336.8" width="22" height="74.8" rx="5.5"/>
+<text class="pk-t" x="395.2" y="379.2" text-anchor="middle" style="fill:var(--cd-on-accent)">1</text>
+<rect class="pk-pad" x="421.6" y="336.8" width="22" height="74.8" rx="5.5"/>
+<text class="pk-t" x="432.6" y="379.2" text-anchor="middle" style="fill:var(--cd-on-accent)">2</text>
+<rect class="pk-pad" x="459" y="336.8" width="22" height="74.8" rx="5.5"/>
+<text class="pk-t" x="470" y="379.2" text-anchor="middle" style="fill:var(--cd-on-accent)">3</text>
+<rect class="pk-pad" x="496.4" y="336.8" width="22" height="74.8" rx="5.5"/>
+<text class="pk-t" x="507.4" y="379.2" text-anchor="middle" style="fill:var(--cd-on-accent)">4</text>
+<rect class="pk-pad" x="533.8" y="336.8" width="22" height="74.8" rx="5.5"/>
+<text class="pk-t" x="544.8" y="379.2" text-anchor="middle" style="fill:var(--cd-on-accent)">5</text>
+<text class="pk-n" x="470" y="435.6" text-anchor="middle">pads 1.00 × 3.40, pitch 1.70</text>
+<text class="pk-n" x="470" y="453.6" text-anchor="middle">tab pad 10.70 wide, 8.60 high, 16.60 overall</text>
+<text class="pk-n" x="175" y="435.6" text-anchor="middle">body 9.65–10.67 × 8.20–9.65</text>
+<text class="pk-n" x="175" y="453.6" text-anchor="middle">leads 0.66–0.91 wide, pitch 1.70</text>
+</svg>

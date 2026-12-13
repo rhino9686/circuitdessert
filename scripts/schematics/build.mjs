@@ -105,6 +105,7 @@ import { ldoThreePin, ldoEnablePg, ldoAdjustable, ldoLowNoise } from './designs-
 import { sy20728Application } from './designs-sy20728.mjs';
 import { biasLdoApplication } from './designs-sy20733b.mjs';
 import { ldoSwitchEnableApplication } from './designs-sy20725.mjs';
+import { tps75533Typical } from './designs-tps75533.mjs';
 import { buckSy8388b } from './designs-batch3.mjs';
 import { ddrTps51200, ddrRt2568, ddrTps51206, ldoBypass, chargerBq25171, buckTps5139x, ldoUserSet } from './designs-batch2.mjs';
 import { fuelGaugeHighSide } from './designs-bq27426.mjs';
@@ -251,6 +252,7 @@ const designs = {
       'Pin 3 (REG) is the 5 V output VREG with a 10 µF capacitor C2 to ground. Pins 2 and 4 are both ground and are drawn once.',
   }),
   'tps74512-q1-schematic.svg': ldoEnablePg({ id: 'tps74512-q1', part: 'TPS74512-Q1' }),
+  'tps75533-schematic.svg': tps75533Typical(),
   'tps7a92-schematic.svg': ldoLowNoise({ id: 'tps7a92', part: 'TPS7A92' }),
   'mic29302a-schematic.svg': ldoAdjustable({
     id: 'mic29302a', part: 'MIC29302A',

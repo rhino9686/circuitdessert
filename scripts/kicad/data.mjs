@@ -925,6 +925,30 @@ export const PACKAGES = {
     leadWidth: { min: 0.71, max: 0.91 },
     courtyardMargin: 0.25,
   },
+  // TI KTT (R-PSFM-G5), the TO-263-5 of the TPS755xx datasheet (SLVS293D): mechanical data on PDF page 28, land pattern on PDF page 29. `layout: 'to-tab'`, tab at the top as drawn.
+  'to263-5-ktt': {
+    layout: 'to-tab',
+    name: 'TO263-5 (KTT)',
+    file: 'TO-263-5_Tab_P1.7mm_KTT_TPS75533',
+    descr: 'TO-263-5 (TI KTT, R-PSFM-G5), 1.7 mm lead pitch, metal tab is GND and is numbered 3 here (ours); land pattern from the TPS755xx datasheet (SLVS293D, PDF page 29)',
+    tags: 'TO263-5 TO-263-5 D2PAK-5 DDPAK KTT R-PSFM-G5 TPS75533',
+    source: { part: 'TPS75533', revision: 'SLVS293D', page: 29 },
+    // Example board layout (page 29), checked on the rendered page: copper area 10.7 wide by 8.6 high, five pads 1.0 wide by 3.4 long at 1.7 pitch, 4.6 between the copper and the pads, so 8.6 + 4.6 + 3.4 = 16.6 overall (ours).
+    // (10.6 from the middle of the copper to the middle of the pads is the same drawing: 4.3 + 4.6 + 1.7.) The copper is a plain rectangle; the drawing calls it a thermal pad that may be made larger.
+    overall: 16.6,
+    pad: { w: 1.0, l: 3.4 },
+    leads: { count: 5, pitch: 1.7 },
+    tab: { num: '3', top: { w: 10.7, h: 8.6 }, height: 8.6 },
+    // Package outline (page 28), ranges as printed; the midpoint is used for drawing only (ours). The drawing prints the tab width as "6.22 Min" and gives no lead length:
+    // leadLength is overall length - tab above the body - body length (3.27 to 6.54 over the printed extremes; the midpoints give 4.9, which is what is drawn, ours).
+    body: { width: { min: 9.65, max: 10.67 }, length: { min: 8.2, max: 9.65 } },
+    tabWidth: { min: 6.22, max: 6.22 },
+    tabExt: { min: 1.14, max: 1.68 },
+    packageLength: { min: 14.6, max: 15.88 },
+    leadLength: { min: 4.9, max: 4.9 },
+    leadWidth: { min: 0.66, max: 0.91 },
+    courtyardMargin: 0.25,
+  },
   'to252-5': {
     layout: 'to-tab',
     name: 'TO252-5',
@@ -3525,6 +3549,22 @@ export const SYMBOLS = {
       { numbers: { 'to263-5': '3', 'to252-5': '3' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
       { numbers: { 'to263-5': '4', 'to252-5': '4' }, name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
       { numbers: { 'to263-5': '5', 'to252-5': '5' }, name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from the terminal functions table (SLVS293D, page 3, which names pin 4 OUTPUT) and Figure 1 (page 2, which names it OUT). EN is active low (the datasheet draws it with a bar) and PG is an active-low, open-drain output;
+  // on the fixed versions pin 5 is PG, on the adjustable TPS75501 it is FB. The tab is GND and has no pin number in the datasheet (the footprint numbers its pad 3, ours). Same five pin positions as the SY20728 symbol. Layout and pin types are ours.
+  'TPS75533': {
+    package: 'to263-5-ktt',
+    half: 5.08,
+    description: '5 A low-dropout regulator, fixed 3.3 V output, 2.8-5.5 V input, active-low enable, active-low power-good, TO263-5 (KTT)',
+    keywords: 'ldo linear regulator fixed 3.3V 5A power-good TPS755xx TPS75533KTT',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps755.pdf',
+    pins: [
+      { number: '1', name: '~{EN}', type: 'input', side: 'left', pos: 0 },
+      { number: '2', name: 'IN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '4', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
+      { number: '5', name: '~{PG}', type: 'open_collector', side: 'right', pos: -2.54 },
     ],
   },
   // Pin numbers and names are from the pin table (Rev. 1.0A). The tab is pin 3 (GND). Layout and pin types are ours.

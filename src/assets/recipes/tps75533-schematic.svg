@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 800 290" role="img" aria-labelledby="tps75533-t tps75533-d">
+<title id="tps75533-t">TPS75533 typical application circuit</title>
+<desc id="tps75533-d">Typical application circuit of the TPS75533 fixed 3.3 V, 5 A LDO, redrawn from Figure 1 of the TPS755xx datasheet. The input VIN feeds the IN pin (pin 2), with a 1 microfarad input capacitor CIN to ground. The active-low enable pin EN (pin 1) is wired to ground, so the regulator is always on. The OUT pin (pin 4) is the output VOUT with a 47 microfarad polarised output capacitor COUT to ground, drawn inside a dashed box that points to the datasheet's capacitor selection section. The open-drain, active-low PG pin (pin 5) has a pull-up resistor RPG to VOUT, with no value given in the datasheet, and is also brought out as the power-good signal PG. The GND pin (pin 3) goes to ground.</desc>
+<rect class="sch-ic" x="260" y="110" width="150" height="170" rx="3"/>
+<path class="sch-w" d="M248 150 L260 150"/>
+<text class="sch-pin" x="268" y="154" text-anchor="start">IN</text>
+<path class="sch-w" d="M248 230 L260 230"/>
+<text class="sch-pin" x="268" y="234" text-anchor="start" text-decoration="overline">EN</text>
+<path class="sch-w" d="M410 150 L422 150"/>
+<text class="sch-pin" x="402" y="154" text-anchor="end" text-decoration="overline">PG</text>
+<path class="sch-w" d="M410 230 L422 230"/>
+<text class="sch-pin" x="402" y="234" text-anchor="end">OUT</text>
+<path class="sch-w" d="M335 280 L335 292"/>
+<text class="sch-pin" x="335" y="272" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="335" y="199" text-anchor="middle">TPS75533</text>
+<path class="sch-flag" d="M50 150 L42 142 L4 142 L4 158 L42 158 Z"/>
+<text class="sch-net" x="23" y="154" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M50 150 L248 150"/>
+<circle class="sch-dot" cx="130" cy="150" r="3"/>
+<path class="sch-w" d="M130 150 L130 231"/>
+<path class="sch-w" d="M130 320 L130 239"/>
+<path class="sch-w" d="M119 231 L141 231"/>
+<path class="sch-w" d="M119 239 L141 239"/>
+<text class="sch-ref" x="114" y="203" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="114" y="216" text-anchor="end">1 µF</text>
+<path class="sch-w" d="M248 230 L215 230 L215 320"/>
+<circle class="sch-dot" cx="215" cy="320" r="3"/>
+<path class="sch-w" d="M335 292 L335 320"/>
+<circle class="sch-dot" cx="335" cy="320" r="3"/>
+<path class="sch-w" d="M422 230 L740 230"/>
+<path class="sch-flag" d="M740 230 L748 222 L786 222 L786 238 L748 238 Z"/>
+<text class="sch-net" x="767" y="234" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="510" cy="230" r="3"/>
+<circle class="sch-dot" cx="630" cy="230" r="3"/>
+<rect class="sch-w" x="592" y="248" width="112" height="56" rx="3" stroke-dasharray="4 3" fill="none"/>
+<path class="sch-w" d="M630 230 L630 271"/>
+<path class="sch-w" d="M630 320 L630 279"/>
+<path class="sch-w" d="M619 271 L641 271"/>
+<path class="sch-w" d="M619 283 Q630 274 641 283"/>
+<text class="sch-ref" x="615" y="267" text-anchor="end">+</text>
+<text class="sch-ref" x="646" y="280" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="646" y="293" text-anchor="start">47 µF</text>
+<path class="sch-w" d="M510 150 L510 175 L504 177.5 L516 182.5 L504 187.5 L516 192.5 L504 197.5 L516 202.5 L510 205 L510 230"/>
+<text class="sch-ref" x="494" y="188" text-anchor="end">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<circle class="sch-dot" cx="510" cy="150" r="3"/>
+<path class="sch-w" d="M422 150 L740 150"/>
+<path class="sch-flag" d="M740 150 L748 142 L786 142 L786 158 L748 158 Z"/>
+<text class="sch-net" x="767" y="154" text-anchor="middle" text-decoration="overline">PG</text>
+<path class="sch-w" d="M130 320 L630 320"/>
+<circle class="sch-dot" cx="630" cy="320" r="3"/>
+<path class="sch-w" d="M630 320 L630 328"/>
+<path class="sch-w" d="M619 328 L641 328"/>
+<path class="sch-w" d="M623 333 L637 333"/>
+<path class="sch-w" d="M627 338 L633 338"/>
+</svg>
