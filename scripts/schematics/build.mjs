@@ -12,6 +12,7 @@ import { mpq8633bApplication } from './designs-mpq8633b.mjs';
 import { vnh7070asApplication } from './designs-vnh7070as.mjs';
 import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { tps61288Application } from './designs-tps61288.mjs';
+import { tps552872Application } from './designs-tps552872.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
 import { drv883xApplication } from './designs-drv883x.mjs';
 import { lm5017Application } from './designs-lm5017.mjs';
@@ -622,6 +623,7 @@ const designs = {
   'vnh7070as-schematic.svg': vnh7070asApplication({ id: 'vnh7070as' }),
   'ncv8871-schematic.svg': ncv8871Boost({ id: 'ncv8871' }),
   'tps61288-schematic.svg': tps61288Application({ id: 'tps61288' }),
+  'tps552872-schematic.svg': tps552872Application({ id: 'tps552872' }),
   'sy20019-schematic.svg': sy20019Application({ id: 'sy20019' }),
   'drv883x-schematic.svg': drv883xApplication({ id: 'drv883x' }),
   'lm5017-schematic.svg': lm5017Application({ id: 'lm5017' }),
