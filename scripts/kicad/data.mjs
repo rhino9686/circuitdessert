@@ -5517,6 +5517,25 @@ export const SYMBOLS = {
       { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
+  // As SY20109 above, checked against the pin table and pinout of the SY20109B datasheet, Rev. 1.0.
+  "SY20109B": {
+    package: "dfn2x2-8",
+    half: 5.08,
+    description: "1 A synchronous buck converter, 2.4-6.0 V input, 1 MHz, 400 nA deep standby, power-good, DFN2x2-8 (also sold as SY8871B)",
+    keywords: "buck converter step-down synchronous low quiescent current standby SY20109B SY8871B SY20109BDFC SY8871BDFC DFN2x2-8",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=3619&type=product&ftype=note",
+    pins: [
+      { number: "1", name: "VIN", type: "power_in", side: "top", pos: 0 },
+      { number: "6", name: "EN", type: "input", side: "left", pos: 2.54 },
+      { number: "5", name: "STB", type: "input", side: "left", pos: 0 },
+      { number: "4", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "8", name: "LX", type: "passive", side: "right", pos: 2.54 },
+      { number: "3", name: "OUT", type: "passive", side: "right", pos: 0 },
+      { number: "2", name: "PG", type: "open_collector", side: "right", pos: -2.54 },
+      { number: "7", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
+    ],
+  },
   // Pin numbers and names are from the datasheet's pin table and pinout (QFN2x3-14, top view). The table lists no exposed pad; pins 11 to 14 are all GND and pins 4 and 8 are NC, each drawn as its own pin. VCC is the internal 3.3 V LDO output. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. AGND and GND are separate pins. Layout and pin types are ours. The footprint is the QFN2x3-14 package page's, with the same pad numbers (pins 11 to 14 are one merged pad there).
   "SY21219": {
     package: "qfn2x3-14",

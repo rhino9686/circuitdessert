@@ -207,6 +207,7 @@ const designs = {
   'ap431s-pwm-schematic.svg': ap431sPwmConverter({ id: 'ap431s-pwm', part: 'AP431S' }),
   'sy20011-schematic.svg': lowIqBuckStb({ id: 'sy20011', part: 'SY20011' }),
   'sy20109-schematic.svg': lowIqBuck65({ id: 'sy20109' }),
+  'sy20109b-schematic.svg': lowIqBuck65({ id: 'sy20109b', part: 'SY20109B', vin: '2.4–6.0 V' }),
   'sy21034-schematic.svg': highVoltageAsyncBuck({ id: 'sy21034', part: 'SY21034' }),
   'tps54560-schematic.svg': buckTps54560({ id: 'tps54560', part: 'TPS54560' }),
   'tps54561-schematic.svg': buckTps54561({ id: 'tps54561', part: 'TPS54561' }),

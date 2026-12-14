@@ -1,14 +1,14 @@
-// Drawing for the Silergy SY20109 (SY8871) 400 nA buck converter: Figure 1 of the datasheet (VOUT = 1.8 V), with its values.
+// Drawing for the Silergy SY20109 (SY8871) and SY20109B 400 nA buck converters: Figure 1 of each datasheet (VOUT = 1.8 V), with its values.
 // EN and STB are control inputs; the OUT pin senses the output separately from the inductor path.
 import { Sheet } from './lib.mjs';
 
-export function lowIqBuck65({ id }) {
+export function lowIqBuck65({ id, part = 'SY20109', vin = '2.2–6.5 V' }) {
   const GY = 300;
   const s = new Sheet(850, 330, {
     id,
-    title: 'SY20109 reference circuit',
+    title: `${part} reference circuit`,
     desc:
-      'Figure 1 of the SY20109 datasheet for a 1.8 V output. VIN (2.2 to 6.5 V) feeds the VIN pin, with a 10 µF capacitor CIN to ground. ' +
+      `Figure 1 of the ${part} datasheet for a 1.8 V output. VIN (${vin.replace('–', ' to ')}) feeds the VIN pin, with a 10 µF capacitor CIN to ground. ` +
       'The open-drain PG output is pulled up to VIN through 100 kΩ (RPG). EN and STB are control inputs. LX drives a 2.2 µH inductor to the 1.8 V output, ' +
       'which has a 10 µF capacitor COUT. The OUT pin connects to the output. RH (10 MΩ) from the output to FB and RL (20 MΩ) from FB to ground set the voltage, with a 10 pF capacitor CFF across RH.',
   });
@@ -20,11 +20,11 @@ export function lowIqBuck65({ id }) {
     left: [{ name: 'VIN', y: pin.in }, { name: 'PG', y: pin.pg }, { name: 'EN', y: pin.en }, { name: 'STB', y: pin.stb }],
     right: [{ name: 'LX', y: pin.lx }, { name: 'OUT', y: pin.out }, { name: 'FB', y: pin.fb }],
     bottom: [{ name: 'GND', x: 385 }],
-  }, { title: 'SY20109' });
+  }, { title: part });
   s.wire([385, ic.y + ic.h + 12], [385, GY]).ground(385, GY);
 
   // input side and PG pull-up
-  s.port(54, pin.in, 'VIN', 'in').text(10, pin.in + 26, '2.2–6.5 V', { cls: 'sch-net', anchor: 'start' });
+  s.port(54, pin.in, 'VIN', 'in').text(10, pin.in + 26, vin, { cls: 'sch-net', anchor: 'start' });
   s.wire([54, pin.in], [L, pin.in]);
   s.dot(120, pin.in).capacitor(120, pin.in, 120, GY).ground(120, GY).label(120, 215, 'CIN', '10 µF');
   s.dot(220, pin.in).resistor(220, pin.in, 220, pin.pg).wire([220, pin.pg], [L, pin.pg]).label(220, 138, 'RPG', '100 kΩ', 'left');
