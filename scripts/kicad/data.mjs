@@ -8844,4 +8844,43 @@ export const SYMBOLS = {
       { number: '9', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names from the pin table and the two top views (SLVSCX5B, pages 3 and 4; RGE package, 24-pin VQFN). One file for the DRV8701E and the DRV8701P, which differ only in pins 14 and 15:
+  // EN and PH on the E, IN2 and IN1 on the P. The pins carry the datasheet's own combined names (EN/IN2 and PH/IN1, as in Figures 13 and 20); set the Value to the device name. The thermal pad is
+  // listed in the pin table as a GND pin ("PPAD") with no number; 25 is ours (24 pins plus one), a passive EP pin. No footprint is linked: the site has no page for the RGE package, and the datasheet
+  // PDF holds only TI's generic package view (4204104/H), not the outline or land-pattern drawings. Pin types and layout are ours: the phase nodes SH1 and SH2, the shunt inputs SP and SN, the charge
+  // pump pins and IDRIVE (a programming pin) are passive, the two open-drain outputs are open collector, AVDD and DVDD are power outputs.
+  DRV8701: {
+    fpFilter: 'VQFN*RGE*',
+    half: 12.7,
+    description: 'Brushed DC motor full-bridge gate driver, 5.9-45 V, four external N-channel FETs, 6-150 mA adjustable gate drive, 20 V/V shunt amplifier with current chopping, VQFN-24 (RGE): PH/EN on the DRV8701E, PWM (IN1/IN2) on the DRV8701P. Set the Value to the device name',
+    keywords: 'motor driver gate driver h-bridge brushed dc DRV8701 DRV8701E DRV8701P PH EN PWM current chopping shunt amplifier IDRIVE',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/drv8701.pdf',
+    pins: [
+      { number: '1', name: 'VM', type: 'power_in', side: 'top', pos: 0 },
+      { number: '2', name: 'VCP', type: 'passive', side: 'top', pos: -2.54 },
+      { number: '3', name: 'CPH', type: 'passive', side: 'top', pos: -5.08 },
+      { number: '4', name: 'CPL', type: 'passive', side: 'top', pos: -7.62 },
+      { number: '7', name: 'AVDD', type: 'power_out', side: 'top', pos: 5.08 },
+      { number: '8', name: 'DVDD', type: 'power_out', side: 'top', pos: 7.62 },
+      { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '16', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '25', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+      { number: '15', name: 'PH/IN1', type: 'input', side: 'left', pos: 7.62 },
+      { number: '14', name: 'EN/IN2', type: 'input', side: 'left', pos: 5.08 },
+      { number: '13', name: 'nSLEEP', type: 'input', side: 'left', pos: 2.54 },
+      { number: '12', name: 'IDRIVE', type: 'passive', side: 'left', pos: 0 },
+      { number: '6', name: 'VREF', type: 'input', side: 'left', pos: -2.54 },
+      { number: '11', name: 'SO', type: 'output', side: 'left', pos: -5.08 },
+      { number: '10', name: 'SNSOUT', type: 'open_collector', side: 'left', pos: -7.62 },
+      { number: '9', name: 'nFAULT', type: 'open_collector', side: 'left', pos: -10.16 },
+      { number: '17', name: 'GH1', type: 'output', side: 'right', pos: 10.16 },
+      { number: '18', name: 'SH1', type: 'passive', side: 'right', pos: 7.62 },
+      { number: '19', name: 'GL1', type: 'output', side: 'right', pos: 5.08 },
+      { number: '24', name: 'GH2', type: 'output', side: 'right', pos: 2.54 },
+      { number: '23', name: 'SH2', type: 'passive', side: 'right', pos: 0 },
+      { number: '22', name: 'GL2', type: 'output', side: 'right', pos: -2.54 },
+      { number: '21', name: 'SP', type: 'passive', side: 'right', pos: -7.62 },
+      { number: '20', name: 'SN', type: 'passive', side: 'right', pos: -10.16 },
+    ],
+  },
 };
