@@ -516,6 +516,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 80 },
   },
+  // Silergy DFN2x2-8 (Type C) from the SY21602 datasheet (Rev.1.0A; package outline on PDF page 8, "Recommended PCB layout (Reference only)" on page 9). Same body, pitch and pads as 'dfn2x2-8'
+  // (SY20011), but the exposed pad is 1.80 x 0.90 on the land pattern (1.70 x 0.90 there) and 1.60-1.80 x 0.80-1.00 on the package, so it has its own page.
+  'dfn2x2-8-sy21602': {
+    kind: 'dual-nolead',
+    name: 'DFN2×2-8',
+    file: 'DFN-8_2x2mm_P0.5mm_EP1.8x0.9mm_SY21602',
+    descr: 'DFN2x2-8 (Silergy, Type C), 0.5 mm pitch, 2 x 2 mm body, 1.8 x 0.9 mm exposed pad; land pattern from the SY21602 datasheet (Rev.1.0A, page 9)',
+    tags: 'DFN2x2-8 DFN-8 SY21602 SY6702',
+    source: { part: 'SY21602', revision: 'Rev.1.0A', page: 9 },
+    pitch: 0.5,
+    pinsPerSide: 4,
+    // Page 9: 2.40 over the outer edges of the two pad rows, pads 0.50 long (across the body) by 0.30 wide at 0.50 pitch (1.80 over the outer edges of a row), exposed pad 1.80 along the
+    // rows by 0.90 across, 0.25 from the exposed pad to each pad row. Rows 1.90 apart centre to centre = 2.40 less one pad length (ours); 1.90 / 2 - 0.25 - 0.45 = 0.25, which checks.
+    rowCentres: 1.9,
+    pad: { long: 0.5, wide: 0.3 },
+    padRadius: 0.075, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline (Type C), page 8. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 }, height: { min: 0.45, max: 0.65 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.2, max: 0.4 },
+    // Exposed pad: 1.80 x 0.90 on the land pattern; 1.60-1.80 along the rows by 0.80-1.00 across on the package, with a pin 1 mark on one corner (two options shown); drawn as a plain rectangle at the midpoints (ours).
+    thermal: { num: '9', along: 1.8, across: 0.9, centre: 1.8, finger: 0.9, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.7, across: 0.9 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80 },
+  },
   // QFN2x3-14 from the SY21219 datasheet (Silergy Rev. 1.0). `layout: 'pads'` (pads.mjs): the recommended land pattern is irregular, so its pads are listed one by one, in mm from the
   // top-left corner of the 2.7 x 3.7 extent, x right and y down, as the datasheet draws it (a view from above, pin 1 top left): pins 1-4 down the left side (1 and 10 are 1.6 long), 5-7 along the bottom,
   // 8-11 up the right side and 12-14 back along the top; pins 11 to 14 (all GND) are one merged copper shape. Dimensions printed on the drawing: 2.7, 3.7, 0.4 pitch, 0.2 pad width, 0.8 and 1.6 pad length,
@@ -6636,6 +6662,25 @@ export const SYMBOLS = {
       { number: '7', name: 'nSLEEP', type: 'input', side: 'left', pos: 2.54 },
       { number: '6', name: 'IN1/PH', type: 'input', side: 'left', pos: 0 },
       { number: '5', name: 'IN2/EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '2', name: 'OUT1', type: 'output', side: 'right', pos: 2.54 },
+      { number: '3', name: 'OUT2', type: 'output', side: 'right', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (DS_SY21602 Rev.1.0A, page 2). Silergy lists the part as SY21602DFC (SY6702DFC). The pin table numbers the thermal pad 9. SLEEP is
+  // active low (drawn with a bar). The pin order is the DRV8837's. Layout and pin types are ours.
+  SY21602: {
+    package: 'dfn2x2-8-sy21602',
+    description: 'Low-voltage H-bridge motor driver, 2.5-16 V VM and VCC, 1.8 A, 380 mOhm HS + LS, IN/IN (PWM) interface, sleep pin, DFN2x2-8 (also sold as SY6702)',
+    keywords: 'motor driver h-bridge brushed dc stepper winding PWM IN/IN sleep SY21602 SY6702 SY21602DFC SY6702DFC',
+    datasheet: 'https://www.silergy.com/productsview/SY21602DFC',
+    pins: [
+      { number: '1', name: 'VM', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '8', name: 'VCC', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+      { number: '7', name: '~{SLEEP}', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'IN1', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'IN2', type: 'input', side: 'left', pos: -2.54 },
       { number: '2', name: 'OUT1', type: 'output', side: 'right', pos: 2.54 },
       { number: '3', name: 'OUT2', type: 'output', side: 'right', pos: 0 },
     ],

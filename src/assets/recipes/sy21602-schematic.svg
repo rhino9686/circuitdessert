@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" role="img" aria-labelledby="sy21602-t sy21602-d">
+<title id="sy21602-t">SY21602 typical application</title>
+<desc id="sy21602-d">Typical application of the SY21602 H-bridge motor driver, redrawn from Figure 1 of its datasheet. The logic supply VCC, 2.5 to 16 volts, goes to pin 8 with a 0.1 microfarad capacitor to ground. The motor supply VM, 2.5 to 16 volts, goes to pin 1 with a 10 microfarad ceramic capacitor to the GND pin. The active-low SLEEP input and the IN1 and IN2 inputs come from the controller. A brushed DC motor, or one winding of a stepper motor, is connected between OUT1 and OUT2. The figure does not show the thermal pad.</desc>
+<rect class="sch-ic" x="300" y="60" width="200" height="180" rx="3"/>
+<path class="sch-w" d="M288 90 L300 90"/>
+<text class="sch-pin" x="308" y="94" text-anchor="start">VCC</text>
+<path class="sch-w" d="M288 140 L300 140"/>
+<text class="sch-pin" x="308" y="144" text-anchor="start" text-decoration="overline">SLEEP</text>
+<path class="sch-w" d="M288 180 L300 180"/>
+<text class="sch-pin" x="308" y="184" text-anchor="start">IN1</text>
+<path class="sch-w" d="M288 220 L300 220"/>
+<text class="sch-pin" x="308" y="224" text-anchor="start">IN2</text>
+<path class="sch-w" d="M500 90 L512 90"/>
+<text class="sch-pin" x="492" y="94" text-anchor="end">VM</text>
+<path class="sch-w" d="M500 130 L512 130"/>
+<text class="sch-pin" x="492" y="134" text-anchor="end">GND</text>
+<path class="sch-w" d="M500 180 L512 180"/>
+<text class="sch-pin" x="492" y="184" text-anchor="end">OUT1</text>
+<path class="sch-w" d="M500 220 L512 220"/>
+<text class="sch-pin" x="492" y="224" text-anchor="end">OUT2</text>
+<text class="sch-ictitle" x="400" y="154" text-anchor="middle">SY21602</text>
+<circle class="sch-w" cx="106" cy="90" r="3.5"/>
+<text class="sch-net" x="96" y="94" text-anchor="end">VCC</text>
+<text class="sch-val" x="96" y="112" text-anchor="end">2.5–16 V</text>
+<path class="sch-w" d="M110 90 L288 90"/>
+<circle class="sch-dot" cx="210" cy="90" r="3"/>
+<path class="sch-w" d="M210 90 L210 74"/>
+<path class="sch-w" d="M210 50 L210 66"/>
+<path class="sch-w" d="M199 74 L221 74"/>
+<path class="sch-w" d="M199 66 L221 66"/>
+<path class="sch-w" d="M210 50 L210 42"/>
+<path class="sch-w" d="M199 42 L221 42"/>
+<path class="sch-w" d="M203 37 L217 37"/>
+<path class="sch-w" d="M207 32 L213 32"/>
+<text class="sch-ref" x="194" y="68" text-anchor="end"></text>
+<text class="sch-val" x="194" y="81" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M110 140 L288 140"/>
+<circle class="sch-w" cx="106" cy="140" r="3.5"/>
+<text class="sch-net" x="96" y="144" text-anchor="end" text-decoration="overline">SLEEP</text>
+<path class="sch-w" d="M110 180 L288 180"/>
+<circle class="sch-w" cx="106" cy="180" r="3.5"/>
+<text class="sch-net" x="96" y="184" text-anchor="end">IN1</text>
+<path class="sch-w" d="M110 220 L288 220"/>
+<circle class="sch-w" cx="106" cy="220" r="3.5"/>
+<text class="sch-net" x="96" y="224" text-anchor="end">IN2</text>
+<path class="sch-w" d="M512 90 L680 90"/>
+<circle class="sch-w" cx="684" cy="90" r="3.5"/>
+<text class="sch-net" x="694" y="94" text-anchor="start">VM</text>
+<text class="sch-val" x="694" y="112" text-anchor="start">2.5–16 V</text>
+<circle class="sch-dot" cx="560" cy="90" r="3"/>
+<path class="sch-w" d="M560 90 L560 106"/>
+<path class="sch-w" d="M560 130 L560 114"/>
+<path class="sch-w" d="M549 106 L571 106"/>
+<path class="sch-w" d="M549 114 L571 114"/>
+<text class="sch-ref" x="576" y="108" text-anchor="start"></text>
+<text class="sch-val" x="576" y="121" text-anchor="start">10 µF</text>
+<path class="sch-w" d="M512 130 L560 130"/>
+<circle class="sch-dot" cx="560" cy="130" r="3"/>
+<path class="sch-w" d="M560 130 L560 150"/>
+<path class="sch-w" d="M560 150 L560 158"/>
+<path class="sch-w" d="M549 158 L571 158"/>
+<path class="sch-w" d="M553 163 L567 163"/>
+<path class="sch-w" d="M557 168 L563 168"/>
+<path class="sch-w" d="M512 180 L650 180"/>
+<circle class="sch-w" cx="650" cy="200" r="20"/>
+<text class="sch-ref" x="650" y="204" text-anchor="middle">M</text>
+<path class="sch-w" d="M512 220 L650 220"/>
+<text class="sch-val" x="680" y="204" text-anchor="start">DC motor or one</text>
+<text class="sch-val" x="680" y="220" text-anchor="start">stepper winding</text>
+</svg>
