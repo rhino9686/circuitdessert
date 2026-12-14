@@ -1421,6 +1421,54 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 80 },
   },
+  // TI DTS0008A (SOT-5X3, 8 leads, 0.6 mm maximum height) from the OPT4001 datasheet (SBOS993A, outline PDF page 48, example board layout page 49, example stencil page 50; drawing 4226132/G, 01/2025).
+  // KiCad orientation: pin 1 top left, pins 1-4 down the left side and 5-8 up the right, as the datasheet's top view and land pattern draw them: no turning. The package has no exposed pad.
+  'sot5x3-dts': {
+    name: 'SOT-5X3 (DTS)',
+    file: 'SOT-5X3_DTS0008A',
+    descr: 'SOT-5X3 (TI DTS0008A, optical, 8 leads), 0.5 mm pitch, 1.1-1.3 x 2.0-2.2 mm body; land pattern from the OPT4001 datasheet (SBOS993A, PDF page 49)',
+    tags: 'SOT-5X3 DTS0008A DTS OPT4001 ambient light sensor',
+    source: { part: 'OPT4001', revision: 'SBOS993A', page: 48 },
+    pitch: 0.5,
+    pinsPerSide: 4,
+    // Example board layout, PDF page 49 (all in parentheses, which TI uses for reference dimensions): 8 pads (0.72) long across the body by (0.3) wide, R0.05, 6X (0.5) between pad 1 and pad 4, (1.72) between the pad centre lines of the two rows.
+    rowCentres: 1.72,
+    pad: { long: 0.72, wide: 0.3, ratio: 0.1667 },
+    // Package outline, PDF page 48: body 2.0-2.2 along the rows by 1.1-1.3 across, 1.8-2.0 over the leads, leads 0.17-0.27 wide and 0.25-0.45 long beyond the body, 0.6 maximum height.
+    body: { length: { min: 2.0, max: 2.2 }, width: { min: 1.1, max: 1.3 }, height: { max: 0.6 } },
+    leadSpan: { min: 1.8, max: 2.0 },
+    leadWidth: { min: 0.17, max: 0.27 },
+    footLength: { min: 0.25, max: 0.45 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, dimX: 24 },
+  },
+  // TI YMN0004A (PicoStar, four copper-pillar pads, 0.226 mm maximum height) from the OPT4001 datasheet (SBOS993A, outline PDF page 51, example board layout page 52, example stencil page 53; drawing 4226006/A, 06/2020).
+  // KiCad orientation: A1 top left, A2 top right, B1 bottom left, B2 bottom right, as Figure 6-1 (top view, pads seen through) and the land pattern draw them. The pads and the optical sensing area are on the same face, so the sensor faces the board and the board needs a cutout.
+  'picostar-ymn': {
+    layout: 'bga',
+    name: 'PicoStar (YMN)',
+    file: 'PicoStar-4_0.84x1.05mm_P0.62x0.83mm_YMN0004A',
+    descr: 'PicoStar (TI YMN0004A, optical, bare die with copper-pillar pads), 0.62 x 0.83 mm pad pitch, 0.84 x 1.05 mm body; land pattern from the OPT4001 datasheet (SBOS993A, PDF pages 52 and 53)',
+    tags: 'PicoStar YMN0004A YMN OPT4001 ambient light sensor',
+    source: { part: 'OPT4001', revision: 'SBOS993A', page: 51 },
+    pitch: 0.62,
+    pitchY: 0.83,
+    cols: 2,
+    rows: 2,
+    // Package outline, PDF page 51: 0.81-0.87 across the two columns by 1.02-1.08 along the two rows, 0.226 maximum height, pad pillars 4X 0.12-0.18 across, 0.0087 typical (side view, from the seating plane to the underside of the body; the drawing also shows a 0.007 optical filter and a 0.04 sensing-area pull-back).
+    body: { width: { min: 0.81, max: 0.87 }, length: { min: 1.02, max: 1.08 }, height: { max: 0.226 } },
+    ball: { min: 0.12, max: 0.18 },
+    ballHeight: { min: 0.0087, max: 0.0087 },
+    // Example board layout, PDF page 52: copper (0.25) under the solder mask with a (0.15) opening (so the mask margin is -0.05), 0.62 between columns ((0.31) from the centre line) and (0.83) between rows. Example stencil, PDF page 53: (0.21) square apertures with R0.05, 0.075 mm stencil.
+    pad: { metal: 0.25, maskMargin: -0.05, paste: 0.21, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    silkArm: 0.2,
+    illustration: {
+      scale: 150,
+      captionA: ['4 copper pillars, 0.62 × 0.83 pitch', 'pillar ⌀0.12–0.18, height 0.0087 typ'],
+      captionB: ['pads ⌀0.25 under mask, mask opening ⌀0.15', 'paste 0.21 square, R0.05 (0.075 mm stencil)', 'mask-defined pads; board cutout needed'],
+    },
+  },
   // TI DRV0006A (WSON-6, 2 x 2 mm) from the TPS746 datasheet (SBVS337A, outline PDF page 32, land pattern page 33). KiCad orientation: pin 1 top left, pins 1-3 down the left side,
   // 4-6 up the right side, as the datasheet's land pattern draws it. The drawing numbers the exposed pad 7, so 7 is TI's number, not ours.
   'wson6-drv': {
@@ -7485,6 +7533,26 @@ export const SYMBOLS = {
       { number: '1', name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
       { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '7', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from Table 6-1 (YMN, PicoStar: A1 GND, B1 VDD, A2 SCL, B2 SDA) and Table 6-2 (DTS, SOT-5X3: 1 VDD, 2 ADDR, 3 NC, 4 GND, 5 SCL, 6 NC, 7 INT, 8 SDA), OPT4001 SBOS993A, page 4.
+  // One symbol file with one symbol per package, as the numbering differs. The PicoStar has no ADDR or INT pin (its address is fixed at 0x45 and it has no interrupt output), so those two positions are on the SOT-5X3 symbol only; the two NC pins of the SOT-5X3 are on its symbol as passive pins. Layout and pin types are ours.
+  // INT is open drain and can be an output (interrupt, the default) or an input (hardware trigger, INT_DIR = 0), so it is bidirectional here.
+  OPT4001: {
+    packages: ['sot5x3-dts', 'picostar-ymn'],
+    half: 5.08,
+    description: 'Digital ambient light sensor, human-eye response with IR rejection, 28-bit dynamic range, automatic range, 12 conversion times from 600 us to 800 ms, 4-sample FIFO, I2C to 2.6 MHz, 1.6-3.6 V supply, SOT-5X3 (8-pin, with INT and ADDR) or PicoStar (4-pin)',
+    keywords: 'ambient light sensor als lux i2c digital photopic picostar sot-5x3 opt4001 opt4001dtsr opt4001ymnr',
+    datasheet: 'https://www.ti.com/lit/gpn/opt4001',
+    pins: [
+      { numbers: { 'sot5x3-dts': '5', 'picostar-ymn': 'A2' }, name: 'SCL', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'sot5x3-dts': '8', 'picostar-ymn': 'B2' }, name: 'SDA', type: 'bidirectional', side: 'left', pos: 0 },
+      { numbers: { 'sot5x3-dts': '2' }, name: 'ADDR', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'sot5x3-dts': '7' }, name: 'INT', type: 'bidirectional', side: 'right', pos: 2.54 },
+      { numbers: { 'sot5x3-dts': '3' }, name: 'NC', type: 'passive', side: 'right', pos: 0 },
+      { numbers: { 'sot5x3-dts': '6' }, name: 'NC', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { 'sot5x3-dts': '1', 'picostar-ymn': 'B1' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'sot5x3-dts': '4', 'picostar-ymn': 'A1' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Pin numbers and names from Table 6-1 and Figure 6-1 (LM61460, SNVSBD5D, page 3): 1 BIAS, 2 VCC, 3 AGND, 4 FB, 5 PGOOD, 6 RT, 7 EN/SYNC, 8 VIN1, 9 PGND1, 10 SW, 11 PGND2, 12 VIN2, 13 RBOOT, 14 CBOOT.
