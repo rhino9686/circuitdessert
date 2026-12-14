@@ -8755,4 +8755,25 @@ export const SYMBOLS = {
       { number: '13', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names from the pin table and pinout (SY21052 Rev. 0.9B, page 2; top view, pin 1 top left): 1 NC, 2 IN, 3 EN, 4 RON down the left side and 5 FB, 6 VCC, 7 BS, 8 LX up the right side.
+  // The table lists GND as "Exposed Pad" with no number, and it is the part's only ground pin, so the symbol has one GND pin numbered 9: the number is ours, the same as the footprint's exposed pad (no separate EP pin).
+  // RON, VCC, BS and LX are passive: RON takes a resistor from IN, VCC a decoupling capacitor (an optional diode from VOUT feeds it), BS a capacitor to LX, and LX is the switching node. NC is passive too (site convention).
+  // Layout and pin types are ours; the pin layout follows the SQ27000SXC symbol.
+  SY21052: {
+    package: 'so8e-sq27693',
+    description: '85 V, 1.2 A synchronous buck converter, 7-85 V input, instant PWM constant on-time, 1.2 V reference, 200-500 kHz set by one resistor, SO8E. Also listed as SY8502FCC',
+    keywords: 'buck converter step-down high voltage 85V synchronous constant on-time SY8502 SY8502FCC telecom automotive 48V',
+    datasheet: 'https://www.silergy.com/productsview/SY21052FCC',
+    pins: [
+      { number: '2', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '3', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '4', name: 'RON', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '8', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'VCC', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '7', name: 'BS', type: 'passive', side: 'top', pos: 0 },
+      { number: '1', name: 'NC', type: 'passive', side: 'top', pos: -2.54 },
+      { number: '9', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
 };
