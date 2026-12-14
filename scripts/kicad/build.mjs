@@ -90,24 +90,64 @@ function footprint(pk) {
 }
 
 // ---------------------------------------------------------------- symbol
+// The body is sized from the pin names so that no two of them collide. Names on the top and bottom pins run vertically into the body, so they get their own
+// bands above and below the side pins; the body is wide enough for the longest left and right names with a clear gap between them.
+const G = 2.54;                 // grid for body edges and pin positions
+const CHAR = 1.15;              // average width of a 1.27 mm KiCad character, rounded up
+const NAME_OFFSET = 1.016;      // pin_names offset
+const GAP = 5.08;               // clear space between a left and a right name
+const nameLen = (p) => p.name.replace(/~\{([^}]*)\}/g, '$1').length * CHAR;
+const up = (v) => Math.ceil(v / G - 1e-9) * G;
+
+// `s.body` and `s.half` are minimum sizes. Pins on one side keep their spacing and order; the whole side group shifts by a multiple of G to sit between the bands.
+function layout(s, pins) {
+  const on = (side) => pins.filter((p) => p.side === side);
+  const longest = (side) => Math.max(0, ...on(side).map(nameLen));
+  const sides = [...on('left'), ...on('right')].map((p) => p.pos);
+  const ends = [...on('top'), ...on('bottom')].map((p) => Math.abs(p.pos));
+  const hw = up(Math.max(
+    s.body?.halfW ?? s.half ?? 0, 7.62,
+    (longest('left') + longest('right') + 2 * NAME_OFFSET + GAP) / 2,
+    ...ends.map((x) => x + G),
+  ));
+  const band = (side) => (on(side).length ? NAME_OFFSET + longest(side) + G : G);
+  const a = band('top'), b = band('bottom');
+  const hi = sides.length ? Math.max(...sides) : 0, lo = sides.length ? Math.min(...sides) : 0;
+  let hh = up(Math.max(s.body?.halfH ?? s.half ?? 0, 5.08, (hi - lo + a + b) / 2));
+  for (;; hh += G) {
+    const min = Math.ceil((-hh + b - lo) / G - 1e-9), max = Math.floor((hh - a - hi) / G + 1e-9);
+    if (min > max) continue;
+    const ideal = Math.round(((b - a) / 2 - (hi + lo) / 2) / G);
+    return { hw, hh, shift: sides.length ? Math.min(max, Math.max(min, ideal)) * G : 0 };
+  }
+}
+
 // A symbol file holds one symbol, one per version when `versions` is given (see symbol() below), or one per package when `packages` (verified footprints) or `variants` (no footprint yet) is given (a part whose packages number the pins differently):
 // then each pin has `numbers: { <package slug>: '<pin number>' }` and the symbols are named <PART>_<package name>.
 function symbolBlock(name, value, s, pk, numberOf) {
   const plen = 2.54;
-  // body half width and half height; `body` sets both, `half` sets a square body, the default is the small square body
-  const hw = s.body?.halfW ?? s.half ?? 5.08, hh = s.body?.halfH ?? s.half ?? 5.08;
+  // with `packages`, a pin with no number for this package does not exist on it and is left out (TOP264-271: SOURCE 7-12 on the eSIP-7C)
+  const pins = s.pins.map((p) => ({ ...p, number: numberOf(p) })).filter((p) => p.number !== undefined);
+  const { hw, hh, shift } = layout(s, pins);
   const place = (p) => { // p.pos: position along the side in KiCad symbol units (mm, on the 2.54 grid)
-    if (p.side === 'left') return { x: -(hw + plen), y: p.pos, a: 0 };
-    if (p.side === 'right') return { x: hw + plen, y: p.pos, a: 180 };
+    if (p.side === 'left') return { x: -(hw + plen), y: p.pos + shift, a: 0 };
+    if (p.side === 'right') return { x: hw + plen, y: p.pos + shift, a: 180 };
     if (p.side === 'top') return { x: p.pos, y: hh + plen, a: 270 };
     return { x: p.pos, y: -(hh + plen), a: 90 }; // bottom
+  };
+  // Reference above the body and Value below it. Where pins leave that edge, the text ends to the left of the leftmost one.
+  const label = (side, y) => {
+    const xs = pins.filter((p) => p.side === side).map((p) => p.pos);
+    return xs.length
+      ? `(at ${n(Math.min(...xs) - G)} ${n(y)} 0) (effects (font (size 1.27 1.27)) (justify right))`
+      : `(at 0 ${n(y)} 0) (effects (font (size 1.27 1.27)))`;
   };
   const fx = `(effects (font (size 1.27 1.27)))`;
   const hid = `(effects (font (size 1.27 1.27)) hide)`;
   const L = [];
   L.push(`  (symbol "${name}" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)`);
-  L.push(`    (property "Reference" "${s.ref ?? 'U'}" (id 0) (at 0 ${n(hh + plen + 1.27)} 0) ${fx})`);
-  L.push(`    (property "Value" "${value}" (id 1) (at 0 ${n(-(hh + plen + 1.27))} 0) ${fx})`);
+  L.push(`    (property "Reference" "${s.ref ?? 'U'}" (id 0) ${label('top', hh + 1.27)})`);
+  L.push(`    (property "Value" "${value}" (id 1) ${label('bottom', -(hh + 1.27))})`);
   L.push(`    (property "Footprint" "${pk ? `${LIB}:${pk.file}` : ''}" (id 2) (at 0 0 0) ${hid})`);
   L.push(`    (property "Datasheet" "${s.datasheet}" (id 3) (at 0 0 0) ${hid})`);
   L.push(`    (property "Description" "${s.description}" (id 4) (at 0 0 0) ${hid})`);
@@ -117,8 +157,6 @@ function symbolBlock(name, value, s, pk, numberOf) {
   L.push(`      (rectangle (start ${n(-hw)} ${n(hh)}) (end ${n(hw)} ${n(-hh)}) (stroke (width 0.254) (type default)) (fill (type background)))`);
   L.push(`    )`);
   L.push(`    (symbol "${name}_1_1"`);
-  // with `packages`, a pin with no number for this package does not exist on it and is left out (TOP264-271: SOURCE 7-12 on the eSIP-7C)
-  const pins = s.pins.map((p) => ({ ...p, number: numberOf(p) })).filter((p) => p.number !== undefined);
   for (const p of pins.sort((a, b) => Number(a.number) - Number(b.number) || String(a.number).localeCompare(String(b.number)))) {
     const q = place(p);
     L.push(`      (pin ${p.type} line (at ${n(q.x)} ${n(q.y)} ${q.a}) (length ${plen}) (name "${p.name}" ${fx}) (number "${p.number}" ${fx}))`);
