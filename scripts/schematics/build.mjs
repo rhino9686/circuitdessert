@@ -31,6 +31,7 @@ import { seriesRefApplication, seriesRefTrim } from './designs-sq82535.mjs';
 import { shuntRefApplication } from './designs-sq82550.mjs';
 import { ap431sShuntRegulator, ap431sHighCurrentShunt, ap431sCurrentSource, ap431sPrecision5V, ap431sPwmConverter } from './designs-ap431s.mjs';
 import { lowIqBuckStb } from './designs-sy20011.mjs';
+import { lowIqBuck65 } from './designs-sy20109.mjs';
 import { highVoltageAsyncBuck } from './designs-sy21034.mjs';
 import { buckTps54560 } from './designs-tps54560.mjs';
 import { buckTps54561 } from './designs-tps54561.mjs';
@@ -204,6 +205,7 @@ const designs = {
   'ap431s-5v-1a-schematic.svg': ap431sPrecision5V({ id: 'ap431s-5v-1a', part: 'AP431S' }),
   'ap431s-pwm-schematic.svg': ap431sPwmConverter({ id: 'ap431s-pwm', part: 'AP431S' }),
   'sy20011-schematic.svg': lowIqBuckStb({ id: 'sy20011', part: 'SY20011' }),
+  'sy20109-schematic.svg': lowIqBuck65({ id: 'sy20109' }),
   'sy21034-schematic.svg': highVoltageAsyncBuck({ id: 'sy21034', part: 'SY21034' }),
   'tps54560-schematic.svg': buckTps54560({ id: 'tps54560', part: 'TPS54560' }),
   'tps54561-schematic.svg': buckTps54561({ id: 'tps54561', part: 'TPS54561' }),

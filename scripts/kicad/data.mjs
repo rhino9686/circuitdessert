@@ -5478,6 +5478,25 @@ export const SYMBOLS = {
       { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
+  // Pin numbers and names are from the pin table and pinout (DFN2x2-8, top view) of the SY20109 datasheet, Rev. 0.9. The pinout labels the exposed pad "Paddle" and the pin table has no row for it, so EP is 9 (ours) and passive. PG is open-drain. OUT is the output sense pin, so it is passive. LX is passive because it is a switching node. Layout and pin types are ours. The footprint is the DFN2x2-8 package page's, with the same pad numbers.
+  "SY20109": {
+    package: "dfn2x2-8",
+    half: 5.08,
+    description: "500 mA synchronous buck converter, 2.2-6.5 V input, 1 MHz, 400 nA deep standby, power-good, DFN2x2-8 (also sold as SY8871)",
+    keywords: "buck converter step-down synchronous low quiescent current standby SY20109 SY8871 SY20109DFC SY8871DFC DFN2x2-8",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=3707&type=product&ftype=note",
+    pins: [
+      { number: "1", name: "VIN", type: "power_in", side: "top", pos: 0 },
+      { number: "6", name: "EN", type: "input", side: "left", pos: 2.54 },
+      { number: "5", name: "STB", type: "input", side: "left", pos: 0 },
+      { number: "4", name: "FB", type: "input", side: "left", pos: -2.54 },
+      { number: "8", name: "LX", type: "passive", side: "right", pos: 2.54 },
+      { number: "3", name: "OUT", type: "passive", side: "right", pos: 0 },
+      { number: "2", name: "PG", type: "open_collector", side: "right", pos: -2.54 },
+      { number: "7", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "9", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
+    ],
+  },
   // Pin numbers and names are from the datasheet's pin table and pinout (QFN2x3-14, top view). The table lists no exposed pad; pins 11 to 14 are all GND and pins 4 and 8 are NC, each drawn as its own pin. VCC is the internal 3.3 V LDO output. BS is the bootstrap pin, which goes to LX through a 0.1 uF capacitor; LX is passive because it is a switching node. AGND and GND are separate pins. Layout and pin types are ours. The footprint is the QFN2x3-14 package page's, with the same pad numbers (pins 11 to 14 are one merged pad there).
   "SY21219": {
     package: "qfn2x3-14",
