@@ -2026,6 +2026,26 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 100, bx: 500, width: 660 },
   },
+  // TI DDF0008A (SOT-23-THIN-8) from the TLV7012 datasheet (TLV7011, TLV7021, TLV7012, TLV7022, SLVSDM5F, outline PDF page 50, example board layout page 51). Pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
+  'sot23-thin-8-ddf': {
+    name: 'SOT-23-THIN-8 (DDF)',
+    file: 'SOT-23-THIN-8_DDF0008A',
+    descr: 'SOT-23-THIN-8 (TI DDF0008A), 0.65 mm pitch, 1.1 mm maximum height; land pattern from the TLV7012 datasheet (SLVSDM5F, PDF page 51)',
+    tags: 'SOT-23-THIN-8 SOT-23-8 SOT23-8 DDF0008A DDF TLV7012',
+    source: { part: 'TLV7012', revision: 'SLVSDM5F', page: 51 },
+    pitch: 0.65,
+    pinsPerSide: 4,
+    // Example board layout, PDF page 51: rows (2.6) apart centre to centre, 8 pads 1.05 long (across the body) by 0.45 wide, R0.05, 6X (0.65) pitch.
+    rowCentres: 2.6,
+    pad: { long: 1.05, wide: 0.45, ratio: 0.1111 },
+    // Package outline, PDF page 50: body 2.85-2.95 along the rows by 1.55-1.65 across, 2.65-2.95 over the leads, leads 0.22-0.38 wide, feet 0.3-0.6, 1.1 maximum height.
+    body: { length: { min: 2.85, max: 2.95 }, width: { min: 1.55, max: 1.65 }, height: { max: 1.1 } },
+    leadSpan: { min: 2.65, max: 2.95 },
+    leadWidth: { min: 0.22, max: 0.38 },
+    footLength: { min: 0.3, max: 0.6 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80, bx: 480, width: 660 },
+  },
   // TI DSG0008A (WSON-8, 2 x 2 mm) from the DRV8231A datasheet (SLVSFZ8A, outline PDF page 41, land pattern page 42). Pins 1-4 down the left side, 5-8 up the right side;
   // the drawing numbers the exposed pad 9.
   'wson8-dsg': {
@@ -8518,6 +8538,26 @@ export const SYMBOLS = {
       { number: '1', name: 'CB', type: 'passive', side: 'right', pos: 2.54 },
       { number: '6', name: 'SW', type: 'passive', side: 'right', pos: -2.54 },
       { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the Pin Functions table for the TLV7012/22 (SLVSDM5F, page 4), the same on the VSSOP (DGK), SOT-23-THIN (DDF) and WSON (DSG).
+  // The WSON's thermal pad has no number in the pin table; 9 is the number the DSG0008A drawing gives it, and the datasheet says to connect it to V- (VEE). Layout and pin types are ours.
+  // The TLV7022 (open-drain) has the same pin numbers; this symbol is named for the TLV7012 and has no separate TLV7022 version.
+  TLV7012: {
+    packages: ['vssop-8', 'sot23-thin-8-ddf', 'wson8-dsg'],
+    description: 'Dual micro-power comparator, push-pull outputs, rail-to-rail inputs, internal hysteresis, 1.6-6.5 V supply, 4.7 uA per channel',
+    keywords: 'comparator dual push-pull micro-power rail-to-rail TLV7022 TLV7011 TLV7021 TLV7012DDFR',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tlv7012.pdf',
+    pins: [
+      { numbers: { 'vssop-8': '3', 'sot23-thin-8-ddf': '3', 'wson8-dsg': '3' }, name: 'INA+', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'vssop-8': '2', 'sot23-thin-8-ddf': '2', 'wson8-dsg': '2' }, name: 'INA-', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'vssop-8': '5', 'sot23-thin-8-ddf': '5', 'wson8-dsg': '5' }, name: 'INB+', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'vssop-8': '6', 'sot23-thin-8-ddf': '6', 'wson8-dsg': '6' }, name: 'INB-', type: 'input', side: 'left', pos: -5.08 },
+      { numbers: { 'vssop-8': '1', 'sot23-thin-8-ddf': '1', 'wson8-dsg': '1' }, name: 'OUTA', type: 'output', side: 'right', pos: 2.54 },
+      { numbers: { 'vssop-8': '7', 'sot23-thin-8-ddf': '7', 'wson8-dsg': '7' }, name: 'OUTB', type: 'output', side: 'right', pos: -2.54 },
+      { numbers: { 'vssop-8': '8', 'sot23-thin-8-ddf': '8', 'wson8-dsg': '8' }, name: 'VCC', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'vssop-8': '4', 'sot23-thin-8-ddf': '4', 'wson8-dsg': '4' }, name: 'VEE', type: 'power_in', side: 'bottom', pos: 0 },
+      { numbers: { 'wson8-dsg': '9' }, name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
     ],
   },
   // Pin numbers and names from the pin table and pinout (DS_SY21036 Rev. 1.0A, page 2). The SOT23-6 package has no exposed pad. Layout and pin types are ours (the same arrangement as the SY21034 symbol).

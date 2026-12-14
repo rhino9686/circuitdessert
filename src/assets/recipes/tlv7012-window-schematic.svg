@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 282" role="img" aria-labelledby="tlv7012-window-t tlv7012-window-d">
+<title id="tlv7012-window-t">Window comparator with two open-drain comparators</title>
+<desc id="tlv7012-window-d">Figure 35 of the TLV7011, TLV7021, TLV7012, TLV7022 datasheet redrawn. A 3.3 V rail feeds a divider of three equal 10 megaohm resistors R1, R2 and R3 to ground; the node under R1 is the upper threshold (2.2 V) and the node above R3 is the lower threshold (1.1 V). The upper threshold goes to the non-inverting input of the first comparator and the sensor signal to its inverting input; the sensor signal goes to the non-inverting input of the second comparator and the lower threshold to its inverting input. Both outputs are open drain and are tied together with a pull-up resistor RPU to 3.3 V; the shared node goes to an active-low input of a microcontroller.</desc>
+<path class="sch-w" d="M120 30 L590 30"/>
+<text class="sch-net" x="596" y="34" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M120 30 L120 45 L114 47.5 L126 52.5 L114 57.5 L126 62.5 L114 67.5 L126 72.5 L120 75 L120 90"/>
+<text class="sch-ref" x="104" y="58" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="104" y="71" text-anchor="end">10 MΩ</text>
+<circle class="sch-dot" cx="120" cy="90" r="3"/>
+<path class="sch-w" d="M120 90 L120 115 L114 117.5 L126 122.5 L114 127.5 L126 132.5 L114 137.5 L126 142.5 L120 145 L120 170"/>
+<text class="sch-ref" x="104" y="128" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="104" y="141" text-anchor="end">10 MΩ</text>
+<circle class="sch-dot" cx="120" cy="170" r="3"/>
+<path class="sch-w" d="M120 170 L120 181 L114 183.5 L126 188.5 L114 193.5 L126 198.5 L114 203.5 L126 208.5 L120 211 L120 222"/>
+<text class="sch-ref" x="104" y="198" text-anchor="end">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="104" y="211" text-anchor="end">10 MΩ</text>
+<path class="sch-w" d="M120 222 L120 232"/>
+<path class="sch-w" d="M120 232 L120 240"/>
+<path class="sch-w" d="M109 240 L131 240"/>
+<path class="sch-w" d="M113 245 L127 245"/>
+<path class="sch-w" d="M117 250 L123 250"/>
+<path class="sch-w" d="M300 64 L352 90 L300 116 Z"/>
+<text class="sch-pin" x="306" y="81" text-anchor="start">+</text>
+<text class="sch-pin" x="306" y="107" text-anchor="start">−</text>
+<path class="sch-w" d="M300 189 L352 215 L300 241 Z"/>
+<text class="sch-pin" x="306" y="206" text-anchor="start">+</text>
+<text class="sch-pin" x="306" y="232" text-anchor="start">−</text>
+<path class="sch-w" d="M120 90 L200 90 L200 77 L300 77"/>
+<path class="sch-w" d="M120 170 L170 170 L170 228 L300 228"/>
+<path class="sch-w" d="M240 103 L240 202"/>
+<path class="sch-w" d="M240 103 L300 103"/>
+<path class="sch-w" d="M240 202 L300 202"/>
+<circle class="sch-dot" cx="240" cy="152" r="3"/>
+<path class="sch-w" d="M240 152 L196 152"/>
+<circle class="sch-w" cx="193" cy="152" r="3" fill="#fff"/>
+<text class="sch-net" x="190" y="146" text-anchor="end">Sensor</text>
+<rect class="sch-w" x="278" y="54" width="122" height="72" fill="none" stroke-dasharray="4 3" stroke="#c33"/>
+<text class="sch-val" x="339" y="142" text-anchor="middle">TLV7021</text>
+<rect class="sch-w" x="278" y="179" width="122" height="72" fill="none" stroke-dasharray="4 3" stroke="#c33"/>
+<text class="sch-val" x="339" y="267" text-anchor="middle">TLV7021</text>
+<path class="sch-w" d="M352 90 L460 90"/>
+<path class="sch-w" d="M352 215 L460 215"/>
+<path class="sch-w" d="M460 90 L460 215"/>
+<circle class="sch-dot" cx="460" cy="152" r="3"/>
+<path class="sch-w" d="M460 152 L540 152"/>
+<path class="sch-w" d="M460 30 L460 45 L454 47.5 L466 52.5 L454 57.5 L466 62.5 L454 67.5 L466 72.5 L460 75 L460 90"/>
+<text class="sch-ref" x="476" y="58" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU</tspan></text>
+<circle class="sch-dot" cx="460" cy="30" r="3"/>
+<rect class="sch-ic" x="540" y="112" width="90" height="80" rx="3"/>
+<path class="sch-w" d="M528 152 L540 152"/>
+<text class="sch-pin" x="548" y="156" text-anchor="start"></text>
+<text class="sch-ictitle" x="585" y="156" text-anchor="middle">MCU</text>
+<text class="sch-pin" x="547" y="138" text-anchor="start"><tspan style="text-decoration:overline">UV_OV</tspan></text>
+<path class="sch-w" d="M585 30 L585 100 L585 112"/>
+<circle class="sch-dot" cx="585" cy="30" r="3"/>
+<path class="sch-w" d="M585 192 L585 232"/>
+<path class="sch-w" d="M585 232 L585 240"/>
+<path class="sch-w" d="M574 240 L596 240"/>
+<path class="sch-w" d="M578 245 L592 245"/>
+<path class="sch-w" d="M582 250 L588 250"/>
+</svg>

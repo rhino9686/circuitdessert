@@ -90,6 +90,7 @@ import { asyncBuck60V } from './designs-sy26425tod.mjs';
 import { tps82130Application } from './designs-tps82130.mjs';
 import { buck5V as buck5VLm61460 } from './designs-lm61460.mjs';
 import { buck5VLmr51603 } from './designs-lmr51603.mjs';
+import { windowComparator as windowComparatorTlv7021, invertingHysteresis as invertingHysteresisTlv7012 } from './designs-tlv7012.mjs';
 import { alsApplication, esp32s3I2cWiringAls } from './designs-sa88137.mjs';
 import { monitorBusAtSupply } from './designs-ti-batch6.mjs';
 import { linearReplace6v } from './designs-lnk562.mjs';
@@ -582,6 +583,8 @@ const designs = {
   'lm61460-schematic.svg': buck5VLm61460({ id: 'lm61460', part: 'LM61460' }),
   'lm61440-schematic.svg': buck5VLm61460({ id: 'lm61440', part: 'LM61440', l: '8.2 µH', lWords: '8.2 microhenry', cout: '3 × 22 µF', coutWords: 'three 22 microfarad capacitors' }),
   'lmr51603-q1-schematic.svg': buck5VLmr51603({ id: 'lmr51603-q1', part: 'LMR51603-Q1' }),
+  'tlv7012-window-schematic.svg': windowComparatorTlv7021({ id: 'tlv7012-window', part: 'TLV7021' }),
+  'tlv7012-hysteresis-schematic.svg': invertingHysteresisTlv7012({ id: 'tlv7012-hysteresis', part: 'TLV7012' }),
   'sa88137-schematic.svg': alsApplication({
     id: 'sa88137',
     part: 'SA88137AS22-J00',
