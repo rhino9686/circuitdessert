@@ -2972,6 +2972,27 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.2 (datasheet land pattern)', 'mask margin 0.05, paste 0.21 square', 'non-solder-mask-defined pads'] },
   },
+  // TI YPH0006 (DSBGA-6, 0.862 x 1.363 mm die) from the TPS22925 datasheet (SLVS840D; outline 4223801/A on PDF page 26, land pattern page 27, stencil page 28). A 2 x 3 ball grid at 0.5 mm pitch.
+  // `layout: 'bga'`. Seen from above (the laser-marking view rotated 180 degrees), ball A1 is at the top left, rows A-C run down and columns 1-2 left to right.
+  'dsbga-6-yph': {
+    layout: 'bga',
+    name: 'DSBGA-6 (YPH)',
+    file: 'DSBGA-6_YPH0006_0.862x1.363mm_Layout2x3_P0.5mm',
+    descr: 'DSBGA-6 (TI YPH0006), 0.5 mm pitch, 2 x 3 ball grid, 0.862 x 1.363 mm die; land and stencil from the TPS22925 datasheet (SLVS840D, PDF pages 27 and 28)',
+    tags: 'DSBGA-6 WCSP-6 WLCSP-6 BGA-6 YPH0006 YPH TPS22925',
+    source: { part: 'TPS22925C', revision: 'SLVS840D', page: 27 },
+    pitch: 0.5,
+    cols: 2,
+    rows: 3,
+    // Package outline, page 26: E 0.832-0.892 across the two columns, D 1.332-1.393 along the three rows, 0.4 maximum height, ball diameter 0.15-0.25, ball height 0.125-0.175, as printed.
+    body: { width: { min: 0.832, max: 0.892 }, length: { min: 1.332, max: 1.393 }, height: { max: 0.4 } },
+    ball: { min: 0.15, max: 0.25 },
+    ballHeight: { min: 0.125, max: 0.175 },
+    // Page 27: 0.23 mm lands, non-solder-mask-defined preferred, mask opening up to 0.05 larger all round. Page 28: 0.225 mm square apertures with R0.05 corners for a 0.1 mm stencil.
+    pad: { metal: 0.23, maskMargin: 0.05, paste: 0.225, pasteRadius: 0.05 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, ballDigits: 3, captionB: ['pads ⌀0.23 (datasheet land pattern)', 'mask margin 0.05, paste 0.225 square', 'non-solder-mask-defined pads'] },
+  },
   // TI DPL (X2SON-2, 0201 size) from the TPD1E0B04 datasheet (SLVSDG9C; outline 4212149/B on PDF page 22, land pattern 4217903/A on page 23).
   'x2son2-dpl': {
     layout: 'pads',
@@ -6879,6 +6900,22 @@ export const SYMBOLS = {
       { number: 'B2', name: 'ON', type: 'input', side: 'left', pos: -2.54 },
       { number: 'A1', name: 'VOUT', type: 'power_out', side: 'right', pos: 2.54 },
       { number: 'B1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the Pin Functions table and the pin assignments (SLVS840D, page 3): A1 and B1 VOUT, A2 and B2 VIN, C1 GND, C2 ON. VIN and VOUT are each two balls on one net; VOUT is passive so that the two balls of one net do not trip the ERC. Layout and pin types are ours.
+  TPS22925C: {
+    package: 'dsbga-6-yph',
+    half: 5.08,
+    description: '3.6 V, 3 A, 9.2 mOhm load switch with 810 us slew rate, quick output discharge and reverse current blocking, 0.65-3.6 V input, WCSP-6',
+    keywords: 'load switch power switch quick output discharge slew rate reverse current blocking TPS22925B TPS22925BN TPS22925CN YPH',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps22925.pdf',
+    pins: [
+      { number: 'A2', name: 'VIN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: 'B2', name: 'VIN', type: 'power_in', side: 'left', pos: 0 },
+      { number: 'C2', name: 'ON', type: 'input', side: 'left', pos: -2.54 },
+      { number: 'A1', name: 'VOUT', type: 'passive', side: 'right', pos: 2.54 },
+      { number: 'B1', name: 'VOUT', type: 'passive', side: 'right', pos: 0 },
+      { number: 'C1', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Pin numbers and names from Table 4-1 (SNOS455H, page 3). Pin 3 is "NC" in the table but must float or be connected to pin 2 (anode). Layout and pin types are ours.
