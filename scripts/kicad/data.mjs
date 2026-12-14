@@ -4894,6 +4894,23 @@ export const SYMBOLS = {
   },
   // Pin numbers and names from the pin table and pinouts (SLVS363H, section 5 on page 3): TPS3106 DBV 1 RSTVDD, 2 GND, 3 MR, 4 SENSE, 5 RSTSENSE, 6 VDD. One symbol serves every TPS3106 version (E09, E16, K33): set the Value field to the one in use.
   // The same datasheet covers the TPS3103 and TPS3110, whose pins differ and have no symbol here. Layout and pin types are ours; RSTVDD and RSTSENSE are open drain and active low, MR is active low.
+  // Pin numbers and names from the pin table and DDC top view (SNAS651A, section 6, PDF page 4). One supply, two outputs; the footprint is the site's SOT-23-THIN-6 (DDC)
+  // page (TI DDC0006A, the same drawing revision as in this datasheet). Layout and pin types are ours.
+  TPL5010: {
+    package: 'sot23-thin-6-ddc',
+    half: 5.08,
+    description: 'Nano-power system timer with watchdog and manual reset, 1.8-5.5 V, 35 nA, 100 ms to 7200 s set by one resistor, active-high WAKE, DONE input, open-drain RSTn, SOT-23-6',
+    keywords: 'timer watchdog wake-up nano power reset TPL5010DDCR TPL5010DDCT low power IoT',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tpl5010.pdf',
+    pins: [
+      { number: '1', name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { number: '3', name: 'DELAY/M_RST', type: 'input', side: 'left', pos: 2.54 },
+      { number: '4', name: 'DONE', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'WAKE', type: 'output', side: 'right', pos: 2.54 },
+      { number: '6', name: 'RSTn', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   TPS3106: {
     package: 'sot23-6-dbv',
     half: 5.08,

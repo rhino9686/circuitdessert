@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 240" role="img" aria-labelledby="tpl5010-t tpl5010-d">
+<title id="tpl5010-t">TPL5010 timer, watchdog and reset button</title>
+<desc id="tpl5010-d">Figure 11 of the TPL5010 datasheet redrawn. VDD (1.8 to 5.5 V) feeds the VDD pin, with a 0.1 µF capacitor CVDD to ground. A push button SW1 connects VDD to the DELAY/M_RST pin, and a resistor REXT connects that pin to ground. A 100 kΩ pull-up RP goes from VDD to the open-drain RSTn output. RSTn, WAKE and DONE connect to the microcontroller.</desc>
+<path class="sch-flag" d="M56 36 L48 28 L10 28 L10 44 L48 44 Z"/>
+<text class="sch-net" x="29" y="40" text-anchor="middle">VDD</text>
+<text class="sch-net" x="10" y="62" text-anchor="start">1.8–5.5 V</text>
+<path class="sch-w" d="M56 36 L470 36"/>
+<circle class="sch-dot" cx="100" cy="36" r="3"/>
+<path class="sch-w" d="M100 36 L100 74"/>
+<path class="sch-w" d="M100 120 L100 82"/>
+<path class="sch-w" d="M89 74 L111 74"/>
+<path class="sch-w" d="M89 82 L111 82"/>
+<text class="sch-ref" x="116" y="82" text-anchor="start">C<tspan class="sch-sub" dy="2.5">VDD</tspan></text>
+<text class="sch-val" x="116" y="95" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M100 120 L100 128"/>
+<path class="sch-w" d="M89 128 L111 128"/>
+<path class="sch-w" d="M93 133 L107 133"/>
+<path class="sch-w" d="M97 138 L103 138"/>
+<circle class="sch-dot" cx="210" cy="36" r="3"/>
+<path class="sch-w" d="M210 36 L210 80"/>
+<path class="sch-w" d="M210 110 L210 150"/>
+<circle class="sch-w" cx="210" cy="83" r="3" fill="none"/>
+<circle class="sch-w" cx="210" cy="107" r="3" fill="none"/>
+<path class="sch-w" d="M201 83 L201 107"/>
+<path class="sch-w" d="M192 95 L201 95"/>
+<text class="sch-ref" x="186" y="99" text-anchor="end">SW1</text>
+<circle class="sch-dot" cx="210" cy="150" r="3"/>
+<path class="sch-w" d="M210 150 L210 163 L204 165.5 L216 170.5 L204 175.5 L216 180.5 L204 185.5 L216 190.5 L210 193 L210 206"/>
+<text class="sch-ref" x="194" y="178" text-anchor="end">R<tspan class="sch-sub" dy="2.5">EXT</tspan></text>
+<text class="sch-val" x="194" y="191" text-anchor="end">sets interval</text>
+<path class="sch-w" d="M210 206 L210 214"/>
+<path class="sch-w" d="M199 214 L221 214"/>
+<path class="sch-w" d="M203 219 L217 219"/>
+<path class="sch-w" d="M207 224 L213 224"/>
+<rect class="sch-ic" x="300" y="74" width="120" height="120" rx="3"/>
+<path class="sch-w" d="M288 150 L300 150"/>
+<text class="sch-pin" x="308" y="154" text-anchor="start">DELAY/M_RST</text>
+<path class="sch-w" d="M420 98 L432 98"/>
+<text class="sch-pin" x="412" y="102" text-anchor="end">RSTn</text>
+<path class="sch-w" d="M420 134 L432 134"/>
+<text class="sch-pin" x="412" y="138" text-anchor="end">WAKE</text>
+<path class="sch-w" d="M420 170 L432 170"/>
+<text class="sch-pin" x="412" y="174" text-anchor="end">DONE</text>
+<path class="sch-w" d="M360 62 L360 74"/>
+<text class="sch-pin" x="360" y="90" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M360 194 L360 206"/>
+<text class="sch-pin" x="360" y="186" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="360" y="120" text-anchor="middle">TPL5010</text>
+<path class="sch-w" d="M360 36 L360 62"/>
+<circle class="sch-dot" cx="360" cy="36" r="3"/>
+<path class="sch-w" d="M360 206 L360 210"/>
+<path class="sch-w" d="M360 210 L360 218"/>
+<path class="sch-w" d="M349 218 L371 218"/>
+<path class="sch-w" d="M353 223 L367 223"/>
+<path class="sch-w" d="M357 228 L363 228"/>
+<path class="sch-w" d="M210 150 L288 150"/>
+<path class="sch-w" d="M470 36 L470 52 L464 54.5 L476 59.5 L464 64.5 L476 69.5 L464 74.5 L476 79.5 L470 82 L470 98"/>
+<text class="sch-ref" x="486" y="66" text-anchor="start">R<tspan class="sch-sub" dy="2.5">P</tspan></text>
+<text class="sch-val" x="486" y="79" text-anchor="start">100 kΩ</text>
+<path class="sch-w" d="M432 98 L520 98"/>
+<circle class="sch-dot" cx="470" cy="98" r="3"/>
+<path class="sch-w" d="M432 134 L520 134"/>
+<path class="sch-w" d="M432 170 L520 170"/>
+<path class="sch-flag" d="M520 98 L528 90 L566 90 L566 106 L528 106 Z"/>
+<text class="sch-net" x="547" y="102" text-anchor="middle">RSTn</text>
+<path class="sch-flag" d="M520 134 L528 126 L566 126 L566 142 L528 142 Z"/>
+<text class="sch-net" x="547" y="138" text-anchor="middle">WAKE</text>
+<path class="sch-flag" d="M520 170 L528 162 L566 162 L566 178 L528 178 Z"/>
+<text class="sch-net" x="547" y="174" text-anchor="middle">DONE</text>
+<text class="sch-val" x="543" y="196" text-anchor="middle">to the MCU</text>
+</svg>

@@ -32,6 +32,7 @@ import { shuntRefApplication } from './designs-sq82550.mjs';
 import { ap431sShuntRegulator, ap431sHighCurrentShunt, ap431sCurrentSource, ap431sPrecision5V, ap431sPwmConverter } from './designs-ap431s.mjs';
 import { lowIqBuckStb } from './designs-sy20011.mjs';
 import { lowIqBuck65 } from './designs-sy20109.mjs';
+import { nanoTimer as nanoTimerTpl5010 } from './designs-tpl5010.mjs';
 import { highVoltageAsyncBuck } from './designs-sy21034.mjs';
 import { buckTps54560 } from './designs-tps54560.mjs';
 import { buckTps54561 } from './designs-tps54561.mjs';
@@ -586,6 +587,7 @@ const designs = {
   'lmr51603-q1-schematic.svg': buck5VLmr51603({ id: 'lmr51603-q1', part: 'LMR51603-Q1' }),
   'tlv7012-window-schematic.svg': windowComparatorTlv7021({ id: 'tlv7012-window', part: 'TLV7021' }),
   'tlv7012-hysteresis-schematic.svg': invertingHysteresisTlv7012({ id: 'tlv7012-hysteresis', part: 'TLV7012' }),
+  'tpl5010-schematic.svg': nanoTimerTpl5010({ id: 'tpl5010' }),
   'sa88137-schematic.svg': alsApplication({
     id: 'sa88137',
     part: 'SA88137AS22-J00',
