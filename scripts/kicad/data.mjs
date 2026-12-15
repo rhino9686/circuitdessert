@@ -1239,6 +1239,29 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 34, cy: 160, bx: 450, width: 640 },
   },
+  // Silergy TSSOP24E from the SA52106 datasheet (DS_SA52106 Rev1.0, outline and "Recommended PCB Layout (Reference only)" on PDF page 38): a 24-lead TSSOP with an exposed pad. The pads are the same as 'tssop-16-sy21621' (1.00 x 0.35 at 0.65 pitch, 6.90 overall, 5.90 between row centres), twelve a side.
+  // Pin 1 top left, pins 1-12 down the left side, 13-24 up the right side. The exposed pad is 4.60 along the rows by 2.85 across them (the layout drawing). The datasheet gives the pad no number (the pin table lists no thermal pad and the pinout calls it "Thermal-Pad"), so 25 is ours.
+  // Read from the dimension labels on a 220 dpi render of page 38, not measured in the vector paths.
+  'tssop24e': {
+    name: 'TSSOP24E',
+    file: 'TSSOP-24_4.4x7.8mm_P0.65mm_EP2.85x4.6mm_SA52106',
+    descr: 'TSSOP24E (Silergy), 0.65 mm pitch, 4.4 x 7.8 mm body, 2.85 x 4.6 mm exposed pad (pad 25, ours); pad layout from the SA52106 datasheet (Rev1.0, PDF page 38, recommended PCB layout), vias omitted',
+    tags: 'TSSOP24E TSSOP-24 TSSOP-24 EP SA52106',
+    source: { part: 'SA52106', revision: 'Rev1.0', page: 38 },
+    pinsPerSide: 12,
+    pitch: 0.65,
+    // Recommended PCB layout: 6.90 is the overall extent, with 1.00 long pads, so the row centres are 5.90 apart; each pad is 0.35 wide. The exposed pad is 4.60 (along the rows) by 2.85 (across).
+    rowCentres: 5.9,
+    pad: { long: 1.0, wide: 0.35 },
+    thermalPad: { num: '25', across: 2.85, along: 4.6 },
+    // Package outline, page 38. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows: 7.70-7.90 long, 4.30-4.50 wide, 6.20-6.60 over the leads, 1.20 maximum height, standoff 0.05-0.15.
+    body: { length: { min: 7.7, max: 7.9 }, width: { min: 4.3, max: 4.5 }, height: { max: 1.2 } },
+    leadSpan: { min: 6.2, max: 6.6 },
+    leadWidth: { min: 0.18, max: 0.32 },
+    footLength: { min: 0.45, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 28, cy: 150, bx: 460, width: 650 },
+  },
   // Four-sided leadless package (QFN family) with an exposed pad. KiCad orientation: pin 1 top left, pins 1-10 down the left side,
   // 11-20 along the bottom left to right, 21-30 up the right side, 31-40 along the top right to left, exposed pad numbered 41 (ours).
   'lfcsp-40': {
@@ -8881,6 +8904,43 @@ export const SYMBOLS = {
       { number: '22', name: 'GL2', type: 'output', side: 'right', pos: -2.54 },
       { number: '21', name: 'SP', type: 'passive', side: 'right', pos: -7.62 },
       { number: '20', name: 'SN', type: 'passive', side: 'right', pos: -10.16 },
+    ],
+  },
+  // Pin numbers and names are from the pin table and the pinout (TSSOP24E, top view, pin 1 top left, SA52106 Rev1.0, page 2): 2 OUT1, 3 OUT5, 5 SI, 6 VDD, 7 SO, 8 EN, 10 OUT6, 11 OUT4, 12 nFAULT down the left side and 13 GND, 14 OUT3, 16 VS, 19 CSB, 20 SCLK, 21 VS, 23 OUT2, 24 GND up the right side, with 1 GND at the top left.
+  // GND (1, 13, 24) and VS (16, 21) are repeated pins on one net each. The six NC pins (4, 9, 15, 17, 18, 22) are drawn as no-connect pins. The pin table lists no number for the thermal pad, so the passive EP pin 25 is ours, the same as the footprint's exposed pad.
+  // The half-bridge outputs are passive (switch terminals that can go Hi-Z); SO is tri-state (Hi-Z while CSB is high), nFAULT is open drain. Layout and pin types are ours.
+  SA52106: {
+    package: 'tssop24e',
+    body: { halfW: 7.62, halfH: 15.24 },
+    description: 'Six half-bridge motor driver with SPI control, 4.5-32 V, six integrated half-bridges up to 1 A each, open load and overcurrent detection, daisy chain, AEC-Q100, TSSOP24E',
+    keywords: 'half-bridge motor driver six half bridge spi daisy chain brushed dc hvac automotive SA52106 SA52106HHP TSSOP24E',
+    datasheet: 'https://www.silergy.com/productsview/SA52106HHP',
+    pins: [
+      { number: '5', name: 'SI', type: 'input', side: 'left', pos: 12.7 },
+      { number: '20', name: 'SCLK', type: 'input', side: 'left', pos: 10.16 },
+      { number: '19', name: 'CSB', type: 'input', side: 'left', pos: 7.62 },
+      { number: '7', name: 'SO', type: 'tri_state', side: 'left', pos: 5.08 },
+      { number: '8', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '12', name: 'nFAULT', type: 'open_collector', side: 'left', pos: 0 },
+      { number: '4', name: 'NC', type: 'no_connect', side: 'left', pos: -2.54 },
+      { number: '9', name: 'NC', type: 'no_connect', side: 'left', pos: -5.08 },
+      { number: '15', name: 'NC', type: 'no_connect', side: 'left', pos: -7.62 },
+      { number: '17', name: 'NC', type: 'no_connect', side: 'left', pos: -10.16 },
+      { number: '18', name: 'NC', type: 'no_connect', side: 'left', pos: -12.7 },
+      { number: '22', name: 'NC', type: 'no_connect', side: 'left', pos: -15.24 },
+      { number: '2', name: 'OUT1', type: 'passive', side: 'right', pos: 7.62 },
+      { number: '23', name: 'OUT2', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '14', name: 'OUT3', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '11', name: 'OUT4', type: 'passive', side: 'right', pos: 0 },
+      { number: '3', name: 'OUT5', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '10', name: 'OUT6', type: 'passive', side: 'right', pos: -5.08 },
+      { number: '6', name: 'VDD', type: 'power_in', side: 'top', pos: -2.54 },
+      { number: '16', name: 'VS', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '21', name: 'VS', type: 'power_in', side: 'top', pos: 5.08 },
+      { number: '1', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '13', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '24', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { number: '25', name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
     ],
   },
 };

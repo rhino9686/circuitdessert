@@ -154,6 +154,7 @@ import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744
 import { tps22925Application } from './designs-tps22925.mjs';
 import { sy21052Buck } from './designs-sy21052.mjs';
 import { drv8701Typical } from './designs-drv8701.mjs';
+import { sa52106Typical } from './designs-sa52106.mjs';
 
 const out = (name) => fileURLToPath(new URL(`../../src/assets/recipes/${name}`, import.meta.url));
 
@@ -703,6 +704,7 @@ const designs = {
   'tps22925c-schematic.svg': tps22925Application({ id: 'tps22925c' }),
   'sy21052-schematic.svg': sy21052Buck({ id: 'sy21052' }),
   'drv8701-schematic.svg': drv8701Typical({ id: 'drv8701' }),
+  'sa52106-schematic.svg': sa52106Typical({ id: 'sa52106' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
