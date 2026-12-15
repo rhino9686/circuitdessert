@@ -44,8 +44,9 @@ function headline(parts: P[]) {
     tableOfContents: false,
   }}
 >
+  <script is:inline>document.documentElement.classList.add('cd-js');</script>
   <p class="cd-lede">
-    One page per part, with specifications checked against the datasheet and our own notes on using them. Open a category to see its parts side by side.
+    One page per part, with specifications checked against the datasheet and our own notes on using them. Pick a category to see its parts side by side.
   </p>
   {total === 0 ? (
     <p class="cd-note">No parts yet. See <a href={url('contribute/')}>how to contribute</a>.</p>
@@ -54,114 +55,128 @@ function headline(parts: P[]) {
       <div class="cd-parts-tools" data-tools hidden>
         <input class="cd-parts-filter" type="search" placeholder="Filter by part number, maker or keyword" aria-label="Filter parts" data-filter autocomplete="off" />
         <span class="cd-parts-status" data-status aria-live="polite"></span>
-        <button type="button" class="cd-linkbtn" data-toggle>Expand all</button>
       </div>
 
-      {groups.map((g) => (
-        <section class="cd-parts-group">
-          {showGroups && <h2 class="cd-eyebrow cd-parts-grouphead">{g.name}</h2>}
-          {g.cats.map((c) => {
-            const cols = COLUMNS.filter((col) => c.parts.some((p) => col.get(p)));
-            const sizes = familySizes(c.parts);
-            const meta = headline(c.parts);
-            return (
-              <details class="cd-cat" id={c.key} data-cat>
-                <summary>
-                  <span class="cd-cat-main">
-                    <span class="cd-cat-name">{c.plural}</span>
-                    <span class="cd-cat-count" data-count>{c.parts.length}</span>
-                  </span>
-                  <span class="cd-cat-sub">
-                    {meta && <span class="cd-cat-meta">{meta}</span>}
-                    <span class="cd-cat-preview">{c.parts.map((p) => p.data.part).join(' · ')}</span>
-                  </span>
-                  <span class="cd-cat-chev" aria-hidden="true"></span>
-                </summary>
-                <div class="cd-table-wrap">
-                  <table class="cd-table cd-parts-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Part</th>
-                        <th scope="col">Maker</th>
-                        {cols.map((col) => <th scope="col" class={col.opt ? 'is-opt' : undefined}>{col.label}</th>)}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {c.parts.map((p) => (
-                        <tr data-row data-s={[p.data.part, p.data.family, p.data.manufacturer, p.data.summary, ...p.data.packages, ...p.data.tags].join(' ').toLowerCase()}>
-                          <th scope="row" class="cd-part-cell">
-                            <a href={partUrl(p.data)}>{p.data.part}</a>
-                            <span class="cd-part-sum">{p.data.summary}</span>
-                            {sizes.get(familyKey(p.data))! > 1 && (
-                              <span class="cd-part-fam">Family: <a href={familyUrl(familyKey(p.data))}>{p.data.family}</a></span>
-                            )}
-                          </th>
-                          <td>{p.data.manufacturer}</td>
-                          {cols.map((col) => <td class={col.opt ? 'is-opt' : undefined}>{col.get(p) ?? '–'}</td>)}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            );
-          })}
-        </section>
-      ))}
+      <div class="cd-tiles-view" data-tiles>
+        {groups.map((g) => (
+          <section class="cd-parts-group">
+            {showGroups && <h2 class="cd-eyebrow cd-parts-grouphead">{g.name}</h2>}
+            <div class="cd-tiles">
+              {g.cats.map((c) => {
+                const meta = headline(c.parts);
+                return (
+                  <a class="cd-tile" href={`#${c.key}`} data-tile={c.key}>
+                    <svg class="cd-tile-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                      <rect x="3" y="3" width="6" height="6" rx="1.2" /><rect x="3" y="15" width="6" height="6" rx="1.2" />
+                      <path d="M13 5.5h8M13 8h6M13 17.5h8M13 20h6" />
+                    </svg>
+                    <span class="cd-tile-text">
+                      <span class="cd-tile-name">{c.plural}</span>
+                      {meta && <span class="cd-tile-meta">{meta}</span>}
+                    </span>
+                    <span class="cd-tile-count">{c.parts.length}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <a class="cd-back" href="#" data-back hidden>← All categories</a>
+
+      {groups.map((g) => g.cats.map((c) => {
+        const cols = COLUMNS.filter((col) => c.parts.some((p) => col.get(p)));
+        const sizes = familySizes(c.parts);
+        const meta = headline(c.parts);
+        return (
+          <section class="cd-cat" id={c.key} data-cat>
+            <header class="cd-cat-head">
+              <h2 class="cd-cat-name">{c.plural}</h2>
+              <span class="cd-cat-count" data-count>{c.parts.length}</span>
+              {meta && <span class="cd-cat-meta">{meta}</span>}
+            </header>
+            <div class="cd-table-wrap">
+              <table class="cd-table cd-parts-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Part</th>
+                    <th scope="col">Maker</th>
+                    {cols.map((col) => <th scope="col" class={col.opt ? 'is-opt' : undefined}>{col.label}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.parts.map((p) => (
+                    <tr data-row data-s={[p.data.part, p.data.family, p.data.manufacturer, p.data.summary, ...p.data.packages, ...p.data.tags].join(' ').toLowerCase()}>
+                      <th scope="row" class="cd-part-cell">
+                        <a href={partUrl(p.data)}>{p.data.part}</a>
+                        <span class="cd-part-sum">{p.data.summary}</span>
+                        {sizes.get(familyKey(p.data))! > 1 && (
+                          <span class="cd-part-fam">Family: <a href={familyUrl(familyKey(p.data))}>{p.data.family}</a></span>
+                        )}
+                      </th>
+                      <td>{p.data.manufacturer}</td>
+                      {cols.map((col) => <td class={col.opt ? 'is-opt' : undefined}>{col.get(p) ?? '–'}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      }))}
       <p class="cd-note" data-empty hidden>No parts match that filter.</p>
     </div>
   )}
 </StarlightPage>
 
 <script>
-  // Progressive enhancement: the categories open and close without this script. It adds the filter box,
-  // "Expand all", and opening a category from a link such as /parts/#buck-converter.
+  // Progressive enhancement. Without this script every category's table is shown in order and the tiles are
+  // plain links to them. With it the page has three views: the tile grid, one category (a link such as
+  // /parts/#buck-converter), and, while the filter box has text, every category that has a match.
   const root = document.querySelector<HTMLElement>('[data-parts]');
   if (root) {
-    const cats = [...root.querySelectorAll<HTMLDetailsElement>('[data-cat]')];
+    const cats = [...root.querySelectorAll<HTMLElement>('[data-cat]')];
+    const tiles = root.querySelector<HTMLElement>('[data-tiles]')!;
     const tools = root.querySelector<HTMLElement>('[data-tools]')!;
     const filter = root.querySelector<HTMLInputElement>('[data-filter]')!;
     const status = root.querySelector<HTMLElement>('[data-status]')!;
-    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const back = root.querySelector<HTMLAnchorElement>('[data-back]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
     const total = Number(root.dataset.total);
     tools.hidden = false;
 
-    const syncToggle = () => { toggle.textContent = cats.every((c) => c.open || c.hidden) ? 'Collapse all' : 'Expand all'; };
-    toggle.addEventListener('click', () => {
-      const open = !cats.every((c) => c.open || c.hidden);
-      cats.forEach((c) => { if (!c.hidden) c.open = open; });
-      syncToggle();
-    });
-    cats.forEach((c) => c.addEventListener('toggle', syncToggle));
+    const selected = () => {
+      const id = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+      return cats.find((c) => c.id === id) ?? null;
+    };
 
-    // Filtering opens the categories that have matches; clearing the box puts them back as they were.
-    let saved: boolean[] | null = null;
-    filter.addEventListener('input', () => {
+    const render = () => {
       const q = filter.value.trim().toLowerCase();
-      if (q && !saved) saved = cats.map((c) => c.open);
+      const pick = selected();
       let shown = 0;
       cats.forEach((c) => {
         const rows = [...c.querySelectorAll<HTMLElement>('[data-row]')];
         let n = 0;
         rows.forEach((r) => { const hit = !q || q.split(/\s+/).every((w) => r.dataset.s!.includes(w)); r.hidden = !hit; if (hit) n++; });
         shown += n;
-        c.hidden = n === 0;
         c.querySelector<HTMLElement>('[data-count]')!.textContent = q ? `${n} of ${rows.length}` : String(rows.length);
-        if (q) c.open = n > 0;
+        c.classList.toggle('is-shown', q ? n > 0 : c === pick);
       });
-      if (!q && saved) { cats.forEach((c, i) => { c.open = saved![i]; }); saved = null; }
+      tiles.hidden = !!q || !!pick;
+      back.hidden = !!q || !pick;
       status.textContent = q ? `${shown} of ${total} parts` : '';
-      empty.hidden = shown > 0;
-      syncToggle();
-    });
-
-    const openFromHash = () => {
-      const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-      if (el instanceof HTMLDetailsElement && cats.includes(el)) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+      empty.hidden = !q || shown > 0;
     };
-    openFromHash();
-    window.addEventListener('hashchange', openFromHash);
-    syncToggle();
+
+    filter.addEventListener('input', render);
+    back.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.pushState(null, '', location.pathname + location.search);
+      render();
+      root.scrollIntoView({ block: 'start' });
+    });
+    window.addEventListener('hashchange', () => { render(); if (selected()) root.scrollIntoView({ block: 'start' }); });
+    render();
   }
 </script>
