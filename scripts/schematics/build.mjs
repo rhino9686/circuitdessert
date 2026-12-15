@@ -155,6 +155,7 @@ import { tps22925Application } from './designs-tps22925.mjs';
 import { sy21052Buck } from './designs-sy21052.mjs';
 import { drv8701Typical } from './designs-drv8701.mjs';
 import { sa52106Typical } from './designs-sa52106.mjs';
+import { sa52902Typical } from './designs-sa52902.mjs';
 
 const out = (name) => fileURLToPath(new URL(`../../src/assets/recipes/${name}`, import.meta.url));
 
@@ -705,6 +706,7 @@ const designs = {
   'sy21052-schematic.svg': sy21052Buck({ id: 'sy21052' }),
   'drv8701-schematic.svg': drv8701Typical({ id: 'drv8701' }),
   'sa52106-schematic.svg': sa52106Typical({ id: 'sa52106' }),
+  'sa52902-schematic.svg': sa52902Typical({ id: 'sa52902' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {
