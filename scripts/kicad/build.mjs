@@ -42,7 +42,8 @@ export function padList(pk) {
     .map((p) => ({ ...p, w: pk.pad.long, h: pk.pad.wide, ...(pk.pad.ratio !== undefined && { ratio: pk.pad.ratio }) }));
   if (pk.thermalPad) {
     const t = pk.thermalPad;
-    pads.push({ num: t.num, x: 0, y: 0, w: t.across, h: t.along, ratio: t.radius / Math.min(t.across, t.along), thermal: true });
+    // corner radius of the exposed pad; 0.05 mm when the entry gives none (a missing `radius` printed roundrect_rratio NaN)
+    pads.push({ num: t.num, x: 0, y: 0, w: t.across, h: t.along, ratio: (t.radius ?? 0.05) / Math.min(t.across, t.along), thermal: true });
   }
   return pads;
 }

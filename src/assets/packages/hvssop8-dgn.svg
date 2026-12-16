@@ -54,7 +54,7 @@
 <text class="pk-t" x="558" y="122" text-anchor="middle" style="fill:var(--cd-on-accent)">7</text>
 <rect class="pk-pad" x="530" y="82" width="56" height="18" rx="4.5"/>
 <text class="pk-t" x="558" y="96" text-anchor="middle" style="fill:var(--cd-on-accent)">8</text>
-<rect class="pk-pad" x="435.8" y="94" width="68.4" height="72" rx="NaN"/>
+<rect class="pk-pad" x="435.8" y="94" width="68.4" height="72" rx="2"/>
 <text class="pk-t" x="470" y="135" text-anchor="middle" style="fill:var(--cd-on-accent)">9</text>
 <path class="pk-dim" d="M382 193.8H558M382 188.8v10M558 188.8v10"/>
 <text class="pk-n" x="470" y="211.8" text-anchor="middle">4.40 between pad centres</text>

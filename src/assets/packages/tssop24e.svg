@@ -118,7 +118,7 @@
 <text class="pk-t" x="542.6" y="73.1" text-anchor="middle" style="fill:var(--cd-on-accent)">23</text>
 <rect class="pk-pad" x="528.6" y="45" width="28" height="9.8" rx="2.45"/>
 <text class="pk-t" x="542.6" y="54.9" text-anchor="middle" style="fill:var(--cd-on-accent)">24</text>
-<rect class="pk-pad" x="420.1" y="85.6" width="79.8" height="128.8" rx="NaN"/>
+<rect class="pk-pad" x="420.1" y="85.6" width="79.8" height="128.8" rx="1.4"/>
 <text class="pk-t" x="460" y="155" text-anchor="middle" style="fill:var(--cd-on-accent)">25</text>
 <path class="pk-dim" d="M377.4 267.46H542.6M377.4 262.46v10M542.6 262.46v10"/>
 <text class="pk-n" x="460" y="285.46" text-anchor="middle">5.90 between pad centres</text>

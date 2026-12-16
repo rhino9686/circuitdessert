@@ -47,5 +47,5 @@
   (pad "22" smd roundrect (at 2.95 -2.275) (size 1 0.35) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "23" smd roundrect (at 2.95 -2.925) (size 1 0.35) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "24" smd roundrect (at 2.95 -3.575) (size 1 0.35) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-  (pad "25" smd roundrect (at 0 0) (size 2.85 4.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio NaN))
+  (pad "25" smd roundrect (at 0 0) (size 2.85 4.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.0175))
 )
