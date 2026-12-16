@@ -7629,6 +7629,25 @@ export const SYMBOLS = {
       { numbers: { 'sot5x3-dts': '4', 'picostar-ymn': 'A1' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names from Pin Configuration and Functions (OPT4001-Q1, SBOSA93E, page 4): YMN (PicoStar) A1 GND, B1 VDD, A2 SCL, B2 SDA; DNP (USON-6) 1 VDD, 2 ADDR, 3 GND, 4 SCL, 5 INT, 6 SDA.
+  // One symbol file with one symbol per package, as the numbering differs. The PicoStar has no ADDR or INT pin (fixed address 0x45, no interrupt output), so those two positions are on the USON-6 symbol only. The drawing shows a thermal pad on the DNP with no number and the table lists none; 7 is ours (the footprint's exposed pad), passive, as on the OPT3001-Q1. Layout and pin types are ours.
+  // INT is open drain and can be an output (interrupt, the default) or an input (hardware trigger, INT_DIR = 0), so it is bidirectional here.
+  'OPT4001-Q1': {
+    packages: ['uson6-dnp', 'picostar-ymn'],
+    half: 5.08,
+    description: 'AEC-Q100 digital ambient light sensor, human-eye response with IR rejection, 28-bit dynamic range, automatic range, 4-sample FIFO, I2C to 2.6 MHz, 1.6-3.6 V supply, USON-6 (with INT and ADDR) or PicoStar (4-pin)',
+    keywords: 'ambient light sensor als lux i2c digital photopic automotive aec-q100 picostar uson opt4001-q1 opt4001dnprq1 opt4001ymnrq1',
+    datasheet: 'https://www.ti.com/lit/gpn/opt4001-q1',
+    pins: [
+      { numbers: { 'uson6-dnp': '4', 'picostar-ymn': 'A2' }, name: 'SCL', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'uson6-dnp': '6', 'picostar-ymn': 'B2' }, name: 'SDA', type: 'bidirectional', side: 'left', pos: 0 },
+      { numbers: { 'uson6-dnp': '2' }, name: 'ADDR', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'uson6-dnp': '5' }, name: 'INT', type: 'bidirectional', side: 'right', pos: 2.54 },
+      { numbers: { 'uson6-dnp': '1', 'picostar-ymn': 'B1' }, name: 'VDD', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'uson6-dnp': '3', 'picostar-ymn': 'A1' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { 'uson6-dnp': '7' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
   // Pin numbers and names from Table 6-1 and Figure 6-1 (LM61460, SNVSBD5D, page 3): 1 BIAS, 2 VCC, 3 AGND, 4 FB, 5 PGOOD, 6 RT, 7 EN/SYNC, 8 VIN1, 9 PGND1, 10 SW, 11 PGND2, 12 VIN2, 13 RBOOT, 14 CBOOT.
   // The pin table lists no exposed pad. Layout and pin types are ours (the table's I/O column: BIAS P, VCC O, PGOOD O, RT I/O, SW O, RBOOT and CBOOT I/O).
   LM61460: {
