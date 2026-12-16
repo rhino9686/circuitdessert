@@ -1194,6 +1194,29 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 34, cy: 160, bx: 450, width: 640 },
   },
+  // TI PWP0028M (HTSSOP-28 PowerPAD, 4.4 x 9.7 mm, 0.65 mm pitch, drawing 4224480/A 08/2018) from the TAS5805M datasheet (SLASEH5D): outline PDF page 99, example board layout page 100, stencil page 101.
+  // The pads of a 28-lead TSSOP (1.5 x 0.45 on a 0.65 pitch, rows 5.8 apart, as in 'tssop-16') plus the exposed pad. The drawing gives no pad number; the datasheet's application schematics (Figure 8-1) number it 29, which the footprint and the symbol use.
+  'htssop-28': {
+    name: 'HTSSOP-28',
+    file: 'HTSSOP-28_4.4x9.7mm_P0.65mm_EP3.1x4.05mm_PWP0028M',
+    descr: 'HTSSOP-28 PowerPAD (TI PWP0028M, JEDEC MO-153), 0.65 mm pitch, 4.4 x 9.7 mm body, 3.1 x 4.05 mm exposed pad (pad 29, as the application schematic numbers it); land pattern from the TAS5805M datasheet (SLASEH5D, PDF page 100), vias omitted',
+    tags: 'HTSSOP-28 TSSOP-28 PowerPAD PWP0028M PWP TAS5805M',
+    source: { part: 'TAS5805M', revision: 'SLASEH5D', page: 100 },
+    pinsPerSide: 14,
+    pitch: 0.65,
+    // Example board layout, PDF page 100 (read from the rendered page against the printed numbers): 28X 1.5 x 0.45 pads, 26X 0.65 pitch, rows 5.8 apart centre to centre.
+    rowCentres: 5.8,
+    pad: { long: 1.5, wide: 0.45 },
+    // Exposed pad: the solder-mask-defined pad, 3.1 across by 4.05 along, centred (green outline, "(3.1)" and "(4.05)"). The dashed metal under the mask is 3.4 by 9.7, a creepage-dependent size (note 9); we use the opening.
+    thermalPad: { num: '29', across: 3.1, along: 4.05 },
+    // Package outline, PDF page 99. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 9.6, max: 9.8 }, width: { min: 4.3, max: 4.5 }, height: { max: 1.2 } },
+    leadSpan: { min: 6.2, max: 6.6 },
+    leadWidth: { min: 0.19, max: 0.3 },
+    footLength: { min: 0.5, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 34, cy: 215, bx: 450, width: 640 },
+  },
   // TI RTE0016C (WQFN-16, 3 x 3 mm) from the DRV8847 datasheet (SLVSE65C): outline PDF page 79, example board layout page 80. The land pattern has the same numbers as the RGT0016C ('vqfn16-rgt'); the body is thinner.
   // `layout: 'quad'`, exposed pad 17 (the drawing's number).
   'wqfn-16': {
@@ -8286,6 +8309,47 @@ export const SYMBOLS = {
       { number: '21', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
       { number: '24', name: 'GND', type: 'power_in', side: 'bottom', pos: 5.08 },
       { number: '33', name: 'EP', type: 'passive', side: 'bottom', pos: 7.62 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinout (SLASEH5D, Table 5-1 and Figure 5-1, PDF pages 4 and 5). The pin table gives the exposed PowerPAD no number; the application schematic (Figure 8-1) numbers it 29, which the footprint uses too (named EP here).
+  // The names and numbers were read from the rendered pages against the application schematic. Layout and pin types are ours: AVDD and VR_DIG are internal regulator outputs for a decoupling capacitor only ("do not drive external devices"), so they are power_out;
+  // ADR/FAULT is bidirectional (a strap read at power-up, then optionally a FAULT output); SDA is bidirectional and not marked open-drain here.
+  TAS5805M: {
+    package: 'htssop-28',
+    body: { halfW: 12.7, halfH: 15.24 },
+    description: 'Digital-input stereo closed-loop Class-D audio amplifier with DSP, I2S/TDM input and I2C control, 4.5-26.4 V, 2 x 23 W into 8 ohm (BTL) or 1 x 45 W (PBTL), HTSSOP-28 (PWP)',
+    keywords: 'audio amplifier class-d digital input i2s tdm dsp stereo btl pbtl inductor-less TAS5805M TAS5825M',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tas5805m.pdf',
+    pins: [
+      { number: '6', name: 'LRCLK', type: 'input', side: 'left', pos: 12.7 },
+      { number: '7', name: 'SCLK', type: 'input', side: 'left', pos: 10.16 },
+      { number: '8', name: 'SDIN', type: 'input', side: 'left', pos: 7.62 },
+      { number: '9', name: 'SDOUT', type: 'output', side: 'left', pos: 5.08 },
+      { number: '10', name: 'SDA', type: 'bidirectional', side: 'left', pos: 0 },
+      { number: '11', name: 'SCL', type: 'input', side: 'left', pos: -2.54 },
+      { number: '3', name: 'ADR/~{FAULT}', type: 'bidirectional', side: 'left', pos: -5.08 },
+      { number: '12', name: '~{PDN}', type: 'input', side: 'left', pos: -7.62 },
+      { number: '26', name: 'OUT_A+', type: 'output', side: 'right', pos: 12.7 },
+      { number: '23', name: 'OUT_A-', type: 'output', side: 'right', pos: 10.16 },
+      { number: '25', name: 'BST_A+', type: 'passive', side: 'right', pos: 7.62 },
+      { number: '22', name: 'BST_A-', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '17', name: 'OUT_B+', type: 'output', side: 'right', pos: -2.54 },
+      { number: '20', name: 'OUT_B-', type: 'output', side: 'right', pos: -5.08 },
+      { number: '18', name: 'BST_B+', type: 'passive', side: 'right', pos: -7.62 },
+      { number: '21', name: 'BST_B-', type: 'passive', side: 'right', pos: -10.16 },
+      { number: '2', name: 'DVDD', type: 'power_in', side: 'top', pos: -10.16 },
+      { number: '4', name: 'VR_DIG', type: 'power_out', side: 'top', pos: -7.62 },
+      { number: '13', name: 'AVDD', type: 'power_out', side: 'top', pos: -5.08 },
+      { number: '15', name: 'PVDD', type: 'power_in', side: 'top', pos: 0 },
+      { number: '16', name: 'PVDD', type: 'power_in', side: 'top', pos: 2.54 },
+      { number: '27', name: 'PVDD', type: 'power_in', side: 'top', pos: 5.08 },
+      { number: '28', name: 'PVDD', type: 'power_in', side: 'top', pos: 7.62 },
+      { number: '1', name: 'DGND', type: 'power_in', side: 'bottom', pos: -7.62 },
+      { number: '5', name: 'DGND', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '14', name: 'AGND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '19', name: 'PGND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '24', name: 'PGND', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { number: '29', name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
     ],
   },
   // The SY205213DXD datasheet (Rev.0.9) has no pin table: pin numbers are from the pinout figure (page 2), IO1 and IO2 from the circuit diagram (page 1, I/O_1 and I/O_2). Which name goes with which number is ours; the part is bi-directional.

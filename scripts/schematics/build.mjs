@@ -18,6 +18,7 @@ import { drv883xApplication } from './designs-drv883x.mjs';
 import { lm5017Application } from './designs-lm5017.mjs';
 import { lmz21701Application } from './designs-lmz21701.mjs';
 import { tpa313xd2Application } from './designs-tpa313xd2.mjs';
+import { tas5805mApplication } from './designs-tas5805m.mjs';
 import { boostConverter } from './designs-sy26533.mjs';
 import { buckBoost } from './designs-sy2a29311.mjs';
 import { inInHBridge } from './designs-sy67134.mjs';
@@ -716,6 +717,7 @@ const designs = {
   'lm5017-schematic.svg': lm5017Application({ id: 'lm5017' }),
   'lmz21701-schematic.svg': lmz21701Application({ id: 'lmz21701' }),
   'tpa313xd2-schematic.svg': tpa313xd2Application({ id: 'tpa313xd2' }),
+  'tas5805m-schematic.svg': tas5805mApplication({ id: 'tas5805m' }),
   'tps22925c-schematic.svg': tps22925Application({ id: 'tps22925c' }),
   'sy21052-schematic.svg': sy21052Buck({ id: 'sy21052' }),
   'drv8701-schematic.svg': drv8701Typical({ id: 'drv8701' }),
