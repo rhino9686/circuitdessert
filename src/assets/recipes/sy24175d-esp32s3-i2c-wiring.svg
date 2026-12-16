@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 780 570" role="img" aria-labelledby="sy24175d-esp32s3-i2c-t sy24175d-esp32s3-i2c-d">
+<title id="sy24175d-esp32s3-i2c-t">SY24175D wired to an ESP32-S3 over I2C</title>
+<desc id="sy24175d-esp32s3-i2c-d">Wiring for talking to a SY24175D from an ESP32-S3 dev board. The board's 3V3 pin feeds the pull-ups and the part's VDD_IO. ESP32-S3 GPIO9 (SCL) goes to the SCL pin and GPIO8 (SDA) to the SDA pin, each with a 10 kΩ pull-up to 3.3 V. GPIO4 goes straight to the active-low RST_B pin, which has its own 10 kΩ pull-up to 3.3 V; the sketch only ever pulls it low. PDN_B is held high with a 10 kΩ pull-up to 3.3 V. The address pins are tied to ground, ADR/nFLT through 15 kΩ, which gives the address 0x54. The grounds of the board and the part are joined. PVDD, the outputs, the filters and the speakers are as in the application circuit; the serial audio pins are not drawn.</desc>
+<rect class="sch-ic" x="10" y="90" width="120" height="390" rx="3"/>
+<path class="sch-w" d="M130 140 L142 140"/>
+<text class="sch-pin" x="122" y="144" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M130 200 L142 200"/>
+<text class="sch-pin" x="122" y="204" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M130 260 L142 260"/>
+<text class="sch-pin" x="122" y="264" text-anchor="end">GPIO4</text>
+<path class="sch-w" d="M130 450 L142 450"/>
+<text class="sch-pin" x="122" y="454" text-anchor="end">GND</text>
+<path class="sch-w" d="M70 78 L70 90"/>
+<text class="sch-pin" x="70" y="106" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="70" y="410" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="70" y="424" text-anchor="middle">dev board, 3.3 V</text>
+<text class="sch-net" x="150" y="40" text-anchor="start">3.3 V</text>
+<rect class="sch-ic" x="470" y="90" width="150" height="390" rx="3"/>
+<path class="sch-w" d="M458 140 L470 140"/>
+<text class="sch-pin" x="478" y="144" text-anchor="start">SCL</text>
+<path class="sch-w" d="M458 200 L470 200"/>
+<text class="sch-pin" x="478" y="204" text-anchor="start">SDA</text>
+<path class="sch-w" d="M458 260 L470 260"/>
+<text class="sch-pin" x="478" y="264" text-anchor="start">RST_B</text>
+<path class="sch-w" d="M458 320 L470 320"/>
+<text class="sch-pin" x="478" y="324" text-anchor="start">PDN_B</text>
+<path class="sch-w" d="M458 400 L470 400"/>
+<text class="sch-pin" x="478" y="404" text-anchor="start">VDD_IO</text>
+<path class="sch-w" d="M620 140 L632 140"/>
+<text class="sch-pin" x="612" y="144" text-anchor="end">ADR/nFLT</text>
+<path class="sch-w" d="M545 480 L545 492"/>
+<text class="sch-pin" x="545" y="472" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="545" y="440" text-anchor="middle">SY24175D</text>
+<path class="sch-w" d="M70 78 L70 50 L430 50"/>
+<path class="sch-w" d="M142 140 L425 140 A5 5 0 0 1 435 140 L458 140"/>
+<circle class="sch-dot" cx="190" cy="140" r="3"/>
+<path class="sch-w" d="M190 140 L190 125 L184 122.5 L196 117.5 L184 112.5 L196 107.5 L184 102.5 L196 97.5 L190 95 L190 80"/>
+<path class="sch-w" d="M190 80 L190 50"/>
+<circle class="sch-dot" cx="190" cy="50" r="3"/>
+<text class="sch-ref" x="206" y="108" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU1</tspan></text>
+<text class="sch-val" x="206" y="121" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M142 200 L425 200 A5 5 0 0 1 435 200 L458 200"/>
+<circle class="sch-dot" cx="250" cy="200" r="3"/>
+<path class="sch-w" d="M250 200 L250 185 L244 182.5 L256 177.5 L244 172.5 L256 167.5 L244 162.5 L256 157.5 L250 155 L250 140"/>
+<path class="sch-w" d="M250 140 L250 50"/>
+<circle class="sch-dot" cx="250" cy="50" r="3"/>
+<text class="sch-ref" x="266" y="168" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU2</tspan></text>
+<text class="sch-val" x="266" y="181" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M142 260 L425 260 A5 5 0 0 1 435 260 L458 260"/>
+<circle class="sch-dot" cx="310" cy="260" r="3"/>
+<path class="sch-w" d="M310 260 L310 245 L304 242.5 L316 237.5 L304 232.5 L316 227.5 L304 222.5 L316 217.5 L310 215 L310 200"/>
+<path class="sch-w" d="M310 200 L310 50"/>
+<circle class="sch-dot" cx="310" cy="50" r="3"/>
+<text class="sch-ref" x="326" y="228" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU3</tspan></text>
+<text class="sch-val" x="326" y="241" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M370 320 L425 320 A5 5 0 0 1 435 320 L458 320"/>
+<circle class="sch-dot" cx="370" cy="320" r="3"/>
+<path class="sch-w" d="M370 320 L370 305 L364 302.5 L376 297.5 L364 292.5 L376 287.5 L364 282.5 L376 277.5 L370 275 L370 260"/>
+<path class="sch-w" d="M370 260 L370 50"/>
+<circle class="sch-dot" cx="370" cy="50" r="3"/>
+<text class="sch-ref" x="386" y="288" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU4</tspan></text>
+<text class="sch-val" x="386" y="301" text-anchor="start">10 kΩ</text>
+<text class="sch-val" x="142" y="252" text-anchor="start">low = reset</text>
+<path class="sch-w" d="M430 50 L430 400 L458 400"/>
+<circle class="sch-dot" cx="430" cy="50" r="3"/>
+<text class="sch-val" x="422" y="392" text-anchor="end">from 3V3</text>
+<path class="sch-w" d="M632 140 L710 140"/>
+<circle class="sch-dot" cx="710" cy="140" r="3"/>
+<path class="sch-w" d="M710 140 L710 155 L704 157.5 L716 162.5 L704 167.5 L716 172.5 L704 177.5 L716 182.5 L710 185 L710 200"/>
+<path class="sch-w" d="M710 200 L710 208"/>
+<path class="sch-w" d="M699 208 L721 208"/>
+<path class="sch-w" d="M703 213 L717 213"/>
+<path class="sch-w" d="M707 218 L713 218"/>
+<text class="sch-ref" x="726" y="168" text-anchor="start">R<tspan class="sch-sub" dy="2.5">ADR</tspan></text>
+<text class="sch-val" x="726" y="181" text-anchor="start">15 kΩ</text>
+<text class="sch-val" x="632" y="240" text-anchor="start">address 0x54</text>
+<path class="sch-w" d="M142 450 L200 450 L200 500 L545 500 L545 492"/>
+<circle class="sch-dot" cx="545" cy="500" r="3"/>
+<path class="sch-w" d="M545 500 L545 508"/>
+<path class="sch-w" d="M534 508 L556 508"/>
+<path class="sch-w" d="M538 513 L552 513"/>
+<path class="sch-w" d="M542 518 L548 518"/>
+<text class="sch-val" x="206" y="492" text-anchor="start">join the grounds</text>
+<text class="sch-val" x="10" y="560" text-anchor="start">PVDD, the outputs, the filters and the speakers are as in the application circuit. The serial audio pins are not drawn.</text>
+</svg>

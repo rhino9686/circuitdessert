@@ -105,6 +105,7 @@ import { ssdPmicApplicationS, esp32s3I2cWiringS } from './designs-sy70202s.mjs';
 import { ssdPmic70201 } from './designs-sy70201.mjs';
 import { usbEsdApplication, pinConnections } from './designs-sy205229awc.mjs';
 import { classDAmpTypical } from './designs-sy6045b.mjs';
+import { sy60023Typical, tqfpTypical, esp32s3I2cWiringClassD } from './designs-silergy-digital-classd.mjs';
 import { singleInductorBuckBoost } from './designs-tps63020.mjs';
 import { inlineMotorSense, solenoidSense } from './designs-ina240.mjs';
 import { bidirectionalSense as ina181Bidirectional } from './designs-ina181.mjs';
@@ -454,6 +455,12 @@ const designs = {
   'sy205229awc-pin-connections.svg': pinConnections({ id: 'sy205229awc-pin-connections', part: 'SY205229AWC' }),
   'sy5867z-schematic.svg': dimmingInterface({ id: 'sy5867z' }),
   'sy6045b-schematic.svg': classDAmpTypical({ id: 'sy6045b' }),
+  'sy60023-schematic.svg': sy60023Typical({ id: 'sy60023', part: 'SY60023 (SY6045C)' }),
+  'sy24150-schematic.svg': tqfpTypical({ id: 'sy24150', part: 'SY24150', variant: '150' }),
+  'sy24175d-schematic.svg': tqfpTypical({ id: 'sy24175d', part: 'SY24175D', variant: '175' }),
+  'sy60023-esp32s3-i2c-wiring.svg': esp32s3I2cWiringClassD({ id: 'sy60023-esp32s3-i2c', part: 'SY60023', addrPins: ['ADDR_SEL_1', 'ADDR_SEL_2'] }),
+  'sy24150-esp32s3-i2c-wiring.svg': esp32s3I2cWiringClassD({ id: 'sy24150-esp32s3-i2c', part: 'SY24150', pdn: true, addrPins: ['ADR/nFLT', 'ADR_2'], addrRes: ['ADR/nFLT'] }),
+  'sy24175d-esp32s3-i2c-wiring.svg': esp32s3I2cWiringClassD({ id: 'sy24175d-esp32s3-i2c', part: 'SY24175D', pdn: true, addrPins: ['ADR/nFLT'], addrRes: ['ADR/nFLT'] }),
   'ade9078-schematic.svg': ade9078TestCircuit({ id: 'ade9078', part: 'ADE9078' }),
   '71m6511-schematic.svg': meter71m6511Basics({ id: '71m6511', part: '71M6511' }),
   'sq52201qdq-schematic.svg': powerMonitor1Ch({ id: 'sq52201qdq' }),

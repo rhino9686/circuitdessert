@@ -55,7 +55,8 @@ export function footprintQuad(pk) {
     L.push(`  (pad "${q.num}" smd roundrect (at ${n(q.x)} ${n(q.y)}) (size ${n(q.w)} ${n(q.h)}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))`);
   }
   const ep = String(pk.ep.num ?? 4 * k + 1);
-  L.push(`  (pad "${ep}" smd roundrect (at 0 0) (size ${n(pk.ep.size)} ${n(pk.ep.size)}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.05))`);
+  const epW = pk.ep.w ?? pk.ep.size, epH = pk.ep.h ?? pk.ep.size; // `ep: { w, h }` for a rectangular exposed pad
+  L.push(`  (pad "${ep}" smd roundrect (at 0 0) (size ${n(epW)} ${n(epH)}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.05))`);
   L.push(')');
   return L.join('\n') + '\n';
 }
@@ -65,7 +66,8 @@ export function illustrationQuad(pk) {
   const b = mid(pk.body.length) / 2;
   const k = pk.padsPerSide, p = pk.pitch;
   const lw = mid(pk.leadWidth) / 2, ll = mid(pk.leadLength);
-  const ep = mid(pk.epSquare) / 2;
+  const ep = pk.epRect ? mid(pk.epRect.w) / 2 : mid(pk.epSquare) / 2; // half width; `epRect: { w, h }` (ranges) for a rectangular exposed pad
+  const epH2 = pk.epRect ? mid(pk.epRect.h) / 2 : ep;
   const pads = padListQuad(pk);
   const ax = 165, bx = 440, cy = 165; // panel centres
   const X = (c, v) => n(c + v * S), Y = (v) => n(cy + v * S);
@@ -97,30 +99,31 @@ export function illustrationQuad(pk) {
   for (const q of pads) {
     const horiz = q.side === 'left' || q.side === 'right';
     const len = ll, wid = lw * 2;
-    const lx = q.side === 'left' ? -b : q.side === 'right' ? b - len : q.x - lw;
-    const ly = q.side === 'top' ? -b : q.side === 'bottom' ? b - len : q.y - lw;
+    const out = pk.leadsOutside ? len : 0; // gull-wing leads (QFP) start at the body edge and reach outwards
+    const lx = q.side === 'left' ? -b - out : q.side === 'right' ? b - len + out : q.x - lw;
+    const ly = q.side === 'top' ? -b - out : q.side === 'bottom' ? b - len + out : q.y - lw;
     o.push(`<rect class="pk-lead" x="${X(ax, lx)}" y="${Y(ly)}" width="${n((horiz ? len : wid) * S)}" height="${n((horiz ? wid : len) * S)}"/>`);
   }
-  o.push(`<rect class="pk-out" x="${X(ax, -ep)}" y="${Y(-ep)}" width="${n(ep * 2 * S)}" height="${n(ep * 2 * S)}"/>`);
+  o.push(`<rect class="pk-out" x="${X(ax, -ep)}" y="${Y(-epH2)}" width="${n(ep * 2 * S)}" height="${n(epH2 * 2 * S)}"/>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(cy + 4)}" text-anchor="middle">exposed pad</text>`);
   o.push(`<circle class="pk-dot" cx="${X(ax, -b + 0.4)}" cy="${Y(-b + 0.4)}" r="6"/>`);
   labels(ax, b);
   const ty = cy + (pk.pad.centre + pk.pad.long / 2) * S + 38; // text lines start below the larger panel
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty)}" text-anchor="middle">body ${rng(pk.body.length)} square, ${pk.pitch.toFixed(2)} pitch</text>`);
   o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 18)}" text-anchor="middle">leads ${rng(pk.leadWidth)} wide, ${rng(pk.leadLength)} long</text>`);
-  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">exposed pad ${rng(pk.epSquare)} square</text>`);
+  o.push(`<text class="pk-n" x="${ax}" y="${n(ty + 36)}" text-anchor="middle">${pk.epRect ? `exposed pad ${rng(pk.epRect.w)} × ${rng(pk.epRect.h)}` : `exposed pad ${rng(pk.epSquare)} square`}</text>`);
   // panel B: footprint
   o.push(`<text class="pk-h" x="${bx}" y="24" text-anchor="middle">Footprint (${pk.padsFromDatasheet ? 'recommended pads' : 'our pads'})</text>`);
   o.push(`<rect class="pk-out" x="${X(bx, -b)}" y="${Y(-b)}" width="${n(b * 2 * S)}" height="${n(b * 2 * S)}" rx="4"/>`);
   for (const q of pads) {
     o.push(`<rect class="pk-pad" x="${X(bx, q.x - q.w / 2)}" y="${Y(q.y - q.h / 2)}" width="${n(q.w * S)}" height="${n(q.h * S)}" rx="${n(Math.min(q.w, q.h) * S * 0.25)}"/>`);
   }
-  const e = pk.ep.size / 2;
-  o.push(`<rect class="pk-pad" x="${X(bx, -e)}" y="${Y(-e)}" width="${n(e * 2 * S)}" height="${n(e * 2 * S)}" rx="${n(0.05 * e * 2 * S)}"/>`);
+  const e = (pk.ep.w ?? pk.ep.size) / 2, eh = (pk.ep.h ?? pk.ep.size) / 2;
+  o.push(`<rect class="pk-pad" x="${X(bx, -e)}" y="${Y(-eh)}" width="${n(e * 2 * S)}" height="${n(eh * 2 * S)}" rx="${n(0.05 * Math.min(e, eh) * 2 * S)}"/>`);
   o.push(`<text class="pk-t" x="${bx}" y="${n(cy + 5)}" text-anchor="middle" style="fill:var(--cd-on-accent)">${pk.ep.num ?? 4 * k + 1}</text>`);
   labels(bx, pk.pad.centre + pk.pad.long / 2);
   o.push(`<text class="pk-n" x="${bx}" y="${n(ty)}" text-anchor="middle">pads ${pk.pad.long.toFixed(2)} × ${pk.pad.wide.toFixed(2)} mm</text>`);
-  o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18)}" text-anchor="middle">exposed pad ${pk.ep.size.toFixed(2)} square, number ${pk.ep.num ?? 4 * k + 1}</text>`);
+  o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 18)}" text-anchor="middle">exposed pad ${pk.ep.w ? `${pk.ep.w.toFixed(2)} × ${pk.ep.h.toFixed(2)}` : `${pk.ep.size.toFixed(2)} square`}, number ${pk.ep.num ?? 4 * k + 1}</text>`);
   o.push(`<text class="pk-n" x="${bx}" y="${n(ty + 36)}" text-anchor="middle">${pk.padNote ?? "pad sizes are ours, not ADI's"}</text>`);
   o.push('</svg>');
   return o.join('\n') + '\n';
