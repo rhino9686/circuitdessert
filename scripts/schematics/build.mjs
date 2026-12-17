@@ -158,6 +158,11 @@ import { sy21052Buck } from './designs-sy21052.mjs';
 import { drv8701Typical } from './designs-drv8701.mjs';
 import { sa52106Typical } from './designs-sa52106.mjs';
 import { sa52902Typical } from './designs-sa52902.mjs';
+import { drv8906Application } from './designs-drv8906.mjs';
+import { drv8706Application } from './designs-drv8706.mjs';
+import { sy26147Application } from './designs-sy26147.mjs';
+import { sy21643Application } from './designs-sy21643.mjs';
+import { drv10983Application } from './designs-drv10983.mjs';
 
 const out = (name) => fileURLToPath(new URL(`../../src/assets/recipes/${name}`, import.meta.url));
 
@@ -730,6 +735,11 @@ const designs = {
   'drv8701-schematic.svg': drv8701Typical({ id: 'drv8701' }),
   'sa52106-schematic.svg': sa52106Typical({ id: 'sa52106' }),
   'sa52902-schematic.svg': sa52902Typical({ id: 'sa52902' }),
+  'drv8906-q1-schematic.svg': drv8906Application({ id: 'drv8906-q1' }),
+  'drv8706-q1-schematic.svg': drv8706Application({ id: 'drv8706-q1' }),
+  'sy26147-schematic.svg': sy26147Application({ id: 'sy26147' }),
+  'sy21643-schematic.svg': sy21643Application({ id: 'sy21643' }),
+  'drv10983-schematic.svg': drv10983Application({ id: 'drv10983' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

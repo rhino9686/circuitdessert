@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1120 640" role="img" aria-labelledby="drv8906-q1-t drv8906-q1-d">
+<title id="drv8906-q1-t">DRV8906-Q1 application with three motors</title>
+<desc id="drv8906-q1-d">Application circuit for the DRV8906-Q1 six half-bridge motor driver, after Figure 142 of the DRV89xx-Q1 datasheet, which draws the same circuit with the twelve-output DRV8912-Q1. Three brushed DC motors are connected one between OUT1 and OUT2, one between OUT3 and OUT4 and one between OUT5 and OUT6. The two VM pins go to the battery supply with a bulk capacitor of at least 10 microfarads and two 0.1 microfarad ceramic capacitors to ground. A 3.3 or 5 volt regulator supplies the VDD pin, with a bulk capacitor of at least 1 microfarad and a 0.1 microfarad ceramic capacitor, and the controller. The open-drain nFAULT pin has a pull-up resistor RPU1 to the logic supply and goes to a controller input. The controller drives nSCS, SCLK, SDI and nSLEEP and reads SDO. The GND pins and the thermal pad are grounded.</desc>
+<rect class="sch-ic" x="440" y="150" width="240" height="420" rx="3"/>
+<path class="sch-w" d="M428 210 L440 210"/>
+<text class="sch-pin" x="448" y="214" text-anchor="start">nFAULT</text>
+<path class="sch-w" d="M428 270 L440 270"/>
+<text class="sch-pin" x="448" y="274" text-anchor="start">nSLEEP</text>
+<path class="sch-w" d="M428 340 L440 340"/>
+<text class="sch-pin" x="448" y="344" text-anchor="start">SDO</text>
+<path class="sch-w" d="M428 390 L440 390"/>
+<text class="sch-pin" x="448" y="394" text-anchor="start">SDI</text>
+<path class="sch-w" d="M428 440 L440 440"/>
+<text class="sch-pin" x="448" y="444" text-anchor="start">SCLK</text>
+<path class="sch-w" d="M428 490 L440 490"/>
+<text class="sch-pin" x="448" y="494" text-anchor="start">nSCS</text>
+<path class="sch-w" d="M680 220 L692 220"/>
+<text class="sch-pin" x="672" y="224" text-anchor="end">OUT1</text>
+<path class="sch-w" d="M680 280 L692 280"/>
+<text class="sch-pin" x="672" y="284" text-anchor="end">OUT2</text>
+<path class="sch-w" d="M680 340 L692 340"/>
+<text class="sch-pin" x="672" y="344" text-anchor="end">OUT3</text>
+<path class="sch-w" d="M680 400 L692 400"/>
+<text class="sch-pin" x="672" y="404" text-anchor="end">OUT4</text>
+<path class="sch-w" d="M680 460 L692 460"/>
+<text class="sch-pin" x="672" y="464" text-anchor="end">OUT5</text>
+<path class="sch-w" d="M680 520 L692 520"/>
+<text class="sch-pin" x="672" y="524" text-anchor="end">OUT6</text>
+<path class="sch-w" d="M500 138 L500 150"/>
+<text class="sch-pin" x="500" y="166" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M560 138 L560 150"/>
+<text class="sch-pin" x="560" y="166" text-anchor="middle">VM</text>
+<path class="sch-w" d="M610 138 L610 150"/>
+<text class="sch-pin" x="610" y="166" text-anchor="middle">VM</text>
+<path class="sch-w" d="M470 570 L470 582"/>
+<text class="sch-pin" x="470" y="562" text-anchor="middle">GND</text>
+<path class="sch-w" d="M520 570 L520 582"/>
+<text class="sch-pin" x="520" y="562" text-anchor="middle">GND</text>
+<path class="sch-w" d="M570 570 L570 582"/>
+<text class="sch-pin" x="570" y="562" text-anchor="middle">GND</text>
+<path class="sch-w" d="M620 570 L620 582"/>
+<text class="sch-pin" x="620" y="562" text-anchor="middle">PAD</text>
+<text class="sch-ictitle" x="560" y="358" text-anchor="middle">DRV8906-Q1</text>
+<text class="sch-val" x="560" y="374" text-anchor="middle">HTSSOP-24 (PWP)</text>
+<path class="sch-flag" d="M130 90 L122 82 L84 82 L84 98 L122 98 Z"/>
+<text class="sch-net" x="103" y="94" text-anchor="middle">VDD</text>
+<text class="sch-net" x="84" y="116" text-anchor="middle">3.3 V or 5 V</text>
+<path class="sch-w" d="M130 90 L500 90"/>
+<path class="sch-w" d="M500 138 L500 90"/>
+<circle class="sch-dot" cx="500" cy="90" r="3"/>
+<circle class="sch-dot" cx="270" cy="90" r="3"/>
+<path class="sch-w" d="M270 90 L270 116"/>
+<path class="sch-w" d="M270 150 L270 124"/>
+<path class="sch-w" d="M259 116 L281 116"/>
+<path class="sch-w" d="M259 128 Q270 119 281 128"/>
+<text class="sch-ref" x="255" y="112" text-anchor="end">+</text>
+<path class="sch-w" d="M270 150 L270 158"/>
+<path class="sch-w" d="M259 158 L281 158"/>
+<path class="sch-w" d="M263 163 L277 163"/>
+<path class="sch-w" d="M267 168 L273 168"/>
+<text class="sch-ref" x="254" y="132" text-anchor="end">C<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<text class="sch-val" x="254" y="145" text-anchor="end">≥ 1 µF</text>
+<circle class="sch-dot" cx="340" cy="90" r="3"/>
+<path class="sch-w" d="M340 90 L340 116"/>
+<path class="sch-w" d="M340 150 L340 124"/>
+<path class="sch-w" d="M329 116 L351 116"/>
+<path class="sch-w" d="M329 124 L351 124"/>
+<path class="sch-w" d="M340 150 L340 158"/>
+<path class="sch-w" d="M329 158 L351 158"/>
+<path class="sch-w" d="M333 163 L347 163"/>
+<path class="sch-w" d="M337 168 L343 168"/>
+<text class="sch-ref" x="356" y="118" text-anchor="start">C<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="356" y="131" text-anchor="start">0.1 µF</text>
+<circle class="sch-dot" cx="400" cy="90" r="3"/>
+<path class="sch-w" d="M400 90 L400 135 L394 137.5 L406 142.5 L394 147.5 L406 152.5 L394 157.5 L406 162.5 L400 165 L400 210"/>
+<text class="sch-ref" x="416" y="163" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU1</tspan></text>
+<circle class="sch-dot" cx="400" cy="210" r="3"/>
+<rect class="sch-ic" x="150" y="185" width="90" height="335" rx="3"/>
+<path class="sch-w" d="M240 210 L252 210"/>
+<text class="sch-pin" x="232" y="214" text-anchor="end">GP-I</text>
+<path class="sch-w" d="M240 270 L252 270"/>
+<text class="sch-pin" x="232" y="274" text-anchor="end">GP-O</text>
+<path class="sch-w" d="M240 340 L252 340"/>
+<text class="sch-pin" x="232" y="344" text-anchor="end">GP-I</text>
+<path class="sch-w" d="M240 390 L252 390"/>
+<text class="sch-pin" x="232" y="394" text-anchor="end">GP-O</text>
+<path class="sch-w" d="M240 440 L252 440"/>
+<text class="sch-pin" x="232" y="444" text-anchor="end">GP-O</text>
+<path class="sch-w" d="M240 490 L252 490"/>
+<text class="sch-pin" x="232" y="494" text-anchor="end">GP-O</text>
+<text class="sch-ictitle" x="195" y="545" text-anchor="middle">Controller</text>
+<path class="sch-w" d="M252 210 L428 210"/>
+<path class="sch-w" d="M252 270 L428 270"/>
+<path class="sch-w" d="M252 340 L428 340"/>
+<path class="sch-w" d="M252 390 L428 390"/>
+<path class="sch-w" d="M252 440 L428 440"/>
+<path class="sch-w" d="M252 490 L428 490"/>
+<path class="sch-w" d="M470 582 L470 616"/>
+<path class="sch-w" d="M520 582 L520 616"/>
+<path class="sch-w" d="M570 582 L570 616"/>
+<path class="sch-w" d="M620 582 L620 616"/>
+<path class="sch-w" d="M470 616 L620 616"/>
+<circle class="sch-dot" cx="520" cy="616" r="3"/>
+<circle class="sch-dot" cx="570" cy="616" r="3"/>
+<path class="sch-w" d="M545 616 L545 624"/>
+<path class="sch-w" d="M534 624 L556 624"/>
+<path class="sch-w" d="M538 629 L552 629"/>
+<path class="sch-w" d="M542 634 L548 634"/>
+<circle class="sch-dot" cx="545" cy="616" r="3"/>
+<path class="sch-w" d="M560 138 L560 90"/>
+<path class="sch-w" d="M610 138 L610 90"/>
+<circle class="sch-dot" cx="610" cy="90" r="3"/>
+<path class="sch-w" d="M560 90 L1030 90"/>
+<path class="sch-flag" d="M1030 90 L1038 82 L1076 82 L1076 98 L1038 98 Z"/>
+<text class="sch-net" x="1057" y="94" text-anchor="middle">VBAT</text>
+<circle class="sch-dot" cx="740" cy="90" r="3"/>
+<path class="sch-w" d="M740 90 L740 111"/>
+<path class="sch-w" d="M740 140 L740 119"/>
+<path class="sch-w" d="M729 111 L751 111"/>
+<path class="sch-w" d="M729 119 L751 119"/>
+<path class="sch-w" d="M740 140 L740 148"/>
+<path class="sch-w" d="M729 148 L751 148"/>
+<path class="sch-w" d="M733 153 L747 153"/>
+<path class="sch-w" d="M737 158 L743 158"/>
+<text class="sch-ref" x="756" y="113" text-anchor="start">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="756" y="126" text-anchor="start">0.1 µF</text>
+<circle class="sch-dot" cx="850" cy="90" r="3"/>
+<path class="sch-w" d="M850 90 L850 111"/>
+<path class="sch-w" d="M850 140 L850 119"/>
+<path class="sch-w" d="M839 111 L861 111"/>
+<path class="sch-w" d="M839 119 L861 119"/>
+<path class="sch-w" d="M850 140 L850 148"/>
+<path class="sch-w" d="M839 148 L861 148"/>
+<path class="sch-w" d="M843 153 L857 153"/>
+<path class="sch-w" d="M847 158 L853 158"/>
+<text class="sch-ref" x="866" y="113" text-anchor="start">C<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="866" y="126" text-anchor="start">0.1 µF</text>
+<circle class="sch-dot" cx="960" cy="90" r="3"/>
+<path class="sch-w" d="M960 90 L960 111"/>
+<path class="sch-w" d="M960 140 L960 119"/>
+<path class="sch-w" d="M949 111 L971 111"/>
+<path class="sch-w" d="M949 123 Q960 114 971 123"/>
+<text class="sch-ref" x="945" y="107" text-anchor="end">+</text>
+<path class="sch-w" d="M960 140 L960 148"/>
+<path class="sch-w" d="M949 148 L971 148"/>
+<path class="sch-w" d="M953 153 L967 153"/>
+<path class="sch-w" d="M957 158 L963 158"/>
+<text class="sch-ref" x="976" y="113" text-anchor="start">C<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="976" y="126" text-anchor="start">≥ 10 µF</text>
+<path class="sch-w" d="M692 220 L860 220 L860 230"/>
+<path class="sch-w" d="M692 280 L860 280 L860 270"/>
+<circle class="sch-w" cx="860" cy="250" r="20"/>
+<text class="sch-ref" x="860" y="255" text-anchor="middle">M</text>
+<text class="sch-ref" x="890" y="254" text-anchor="start">M1  DC motor</text>
+<path class="sch-w" d="M692 340 L860 340 L860 350"/>
+<path class="sch-w" d="M692 400 L860 400 L860 390"/>
+<circle class="sch-w" cx="860" cy="370" r="20"/>
+<text class="sch-ref" x="860" y="375" text-anchor="middle">M</text>
+<text class="sch-ref" x="890" y="374" text-anchor="start">M2  DC motor</text>
+<path class="sch-w" d="M692 460 L860 460 L860 470"/>
+<path class="sch-w" d="M692 520 L860 520 L860 510"/>
+<circle class="sch-w" cx="860" cy="490" r="20"/>
+<text class="sch-ref" x="860" y="495" text-anchor="middle">M</text>
+<text class="sch-ref" x="890" y="494" text-anchor="start">M3  DC motor</text>
+</svg>

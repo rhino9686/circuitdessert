@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 1000 650" role="img" aria-labelledby="drv10983-t drv10983-d">
+<title id="drv10983-t">DRV10983 typical application</title>
+<desc id="drv10983-d">Typical application of the DRV10983 three-phase sensorless motor driver in buck mode, redrawn from the top image of Figure 40 of the datasheet. The supply VCC, 8 to 28 volts, feeds the two VCC pins with a 10 microfarad ceramic capacitor CVCC to ground and a 0.1 microfarad capacitor CVCP from VCC to the VCP pin. A 0.1 microfarad charge pump capacitor CCP goes between CPP and CPN. The SW pin drives a 47 microhenry inductor into the VREG pin, which has a 10 microfarad capacitor CVREG to ground and supplies 3.3 or 5 volts for external circuits. SWGND is grounded. V1P8 and V3P3 each have a 1 microfarad capacitor to ground. The U, V and W pins drive a three-phase brushless motor. GND, PGND and the exposed pad are grounded. A host drives the SPEED and DIR pins and connects to SCL, SDA and FG, each of which has a 4.75 kilohm pull-up resistor to V3P3 from Table 11 of the datasheet.</desc>
+<rect class="sch-ic" x="420" y="110" width="240" height="420" rx="3"/>
+<path class="sch-w" d="M408 150 L420 150"/>
+<text class="sch-pin" x="428" y="154" text-anchor="start">VCP</text>
+<path class="sch-w" d="M408 195 L420 195"/>
+<text class="sch-pin" x="428" y="199" text-anchor="start">CPP</text>
+<path class="sch-w" d="M408 235 L420 235"/>
+<text class="sch-pin" x="428" y="239" text-anchor="start">CPN</text>
+<path class="sch-w" d="M408 300 L420 300"/>
+<text class="sch-pin" x="428" y="304" text-anchor="start">SW</text>
+<path class="sch-w" d="M408 345 L420 345"/>
+<text class="sch-pin" x="428" y="349" text-anchor="start">VREG</text>
+<path class="sch-w" d="M408 385 L420 385"/>
+<text class="sch-pin" x="428" y="389" text-anchor="start">SWGND</text>
+<path class="sch-w" d="M408 425 L420 425"/>
+<text class="sch-pin" x="428" y="429" text-anchor="start">V1P8</text>
+<path class="sch-w" d="M408 465 L420 465"/>
+<text class="sch-pin" x="428" y="469" text-anchor="start">V3P3</text>
+<path class="sch-w" d="M660 140 L672 140"/>
+<text class="sch-pin" x="652" y="144" text-anchor="end">W</text>
+<path class="sch-w" d="M660 190 L672 190"/>
+<text class="sch-pin" x="652" y="194" text-anchor="end">V</text>
+<path class="sch-w" d="M660 240 L672 240"/>
+<text class="sch-pin" x="652" y="244" text-anchor="end">U</text>
+<path class="sch-w" d="M660 330 L672 330"/>
+<text class="sch-pin" x="652" y="334" text-anchor="end">SCL</text>
+<path class="sch-w" d="M660 370 L672 370"/>
+<text class="sch-pin" x="652" y="374" text-anchor="end">SDA</text>
+<path class="sch-w" d="M660 410 L672 410"/>
+<text class="sch-pin" x="652" y="414" text-anchor="end">FG</text>
+<path class="sch-w" d="M660 450 L672 450"/>
+<text class="sch-pin" x="652" y="454" text-anchor="end">SPEED</text>
+<path class="sch-w" d="M660 490 L672 490"/>
+<text class="sch-pin" x="652" y="494" text-anchor="end">DIR</text>
+<path class="sch-w" d="M520 98 L520 110"/>
+<text class="sch-pin" x="520" y="126" text-anchor="middle">VCC</text>
+<path class="sch-w" d="M580 98 L580 110"/>
+<text class="sch-pin" x="580" y="126" text-anchor="middle">VCC</text>
+<path class="sch-w" d="M470 530 L470 542"/>
+<text class="sch-pin" x="470" y="522" text-anchor="middle">GND</text>
+<path class="sch-w" d="M520 530 L520 542"/>
+<text class="sch-pin" x="520" y="522" text-anchor="middle">PGND</text>
+<path class="sch-w" d="M570 530 L570 542"/>
+<text class="sch-pin" x="570" y="522" text-anchor="middle">PGND</text>
+<path class="sch-w" d="M620 530 L620 542"/>
+<text class="sch-pin" x="620" y="522" text-anchor="middle">PAD</text>
+<text class="sch-ictitle" x="540" y="318" text-anchor="middle">DRV10983</text>
+<text class="sch-val" x="540" y="334" text-anchor="middle">HTSSOP-24 (PWP)</text>
+<path class="sch-flag" d="M120 70 L112 62 L74 62 L74 78 L112 78 Z"/>
+<text class="sch-net" x="93" y="74" text-anchor="middle">VCC</text>
+<text class="sch-net" x="60" y="96" text-anchor="middle">8–28 V</text>
+<path class="sch-w" d="M120 70 L580 70"/>
+<path class="sch-w" d="M520 98 L520 70"/>
+<path class="sch-w" d="M580 98 L580 70"/>
+<circle class="sch-dot" cx="520" cy="70" r="3"/>
+<circle class="sch-dot" cx="250" cy="70" r="3"/>
+<path class="sch-w" d="M250 70 L250 91"/>
+<path class="sch-w" d="M250 120 L250 99"/>
+<path class="sch-w" d="M239 91 L261 91"/>
+<path class="sch-w" d="M239 99 L261 99"/>
+<path class="sch-w" d="M250 120 L250 128"/>
+<path class="sch-w" d="M239 128 L261 128"/>
+<path class="sch-w" d="M243 133 L257 133"/>
+<path class="sch-w" d="M247 138 L253 138"/>
+<text class="sch-ref" x="266" y="93" text-anchor="start">C<tspan class="sch-sub" dy="2.5">VCC</tspan></text>
+<text class="sch-val" x="266" y="106" text-anchor="start">10 µF</text>
+<circle class="sch-dot" cx="350" cy="70" r="3"/>
+<path class="sch-w" d="M350 70 L350 106"/>
+<path class="sch-w" d="M350 150 L350 114"/>
+<path class="sch-w" d="M339 106 L361 106"/>
+<path class="sch-w" d="M339 114 L361 114"/>
+<text class="sch-ref" x="334" y="110" text-anchor="end">C<tspan class="sch-sub" dy="2.5">VCP</tspan></text>
+<text class="sch-val" x="334" y="123" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M408 150 L350 150"/>
+<path class="sch-w" d="M408 195 L350 195"/>
+<path class="sch-w" d="M408 235 L350 235"/>
+<path class="sch-w" d="M350 195 L350 211"/>
+<path class="sch-w" d="M350 235 L350 219"/>
+<path class="sch-w" d="M339 211 L361 211"/>
+<path class="sch-w" d="M339 219 L361 219"/>
+<text class="sch-ref" x="334" y="203" text-anchor="end">C<tspan class="sch-sub" dy="2.5">CP</tspan></text>
+<text class="sch-val" x="334" y="216" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M408 300 L320 300"/>
+<path class="sch-w" d="M320 300 L304 300 A6 6 0 0 0 292 300 A6 6 0 0 0 280 300 A6 6 0 0 0 268 300 A6 6 0 0 0 256 300 L240 300"/>
+<text class="sch-ref" x="280" y="269" text-anchor="middle">LSW-VREG</text>
+<text class="sch-val" x="280" y="282" text-anchor="middle">47 µH</text>
+<path class="sch-w" d="M240 300 L240 345"/>
+<path class="sch-w" d="M408 345 L240 345"/>
+<circle class="sch-dot" cx="240" cy="345" r="3"/>
+<path class="sch-w" d="M240 345 L240 371"/>
+<path class="sch-w" d="M240 405 L240 379"/>
+<path class="sch-w" d="M229 371 L251 371"/>
+<path class="sch-w" d="M229 379 L251 379"/>
+<path class="sch-w" d="M240 405 L240 413"/>
+<path class="sch-w" d="M229 413 L251 413"/>
+<path class="sch-w" d="M233 418 L247 418"/>
+<path class="sch-w" d="M237 423 L243 423"/>
+<text class="sch-ref" x="224" y="368" text-anchor="end">C<tspan class="sch-sub" dy="2.5">VREG</tspan></text>
+<text class="sch-val" x="224" y="381" text-anchor="end">10 µF</text>
+<path class="sch-w" d="M240 345 L170 345"/>
+<path class="sch-flag" d="M170 345 L162 337 L124 337 L124 353 L162 353 Z"/>
+<text class="sch-net" x="143" y="349" text-anchor="middle">VREG</text>
+<text class="sch-net" x="124" y="371" text-anchor="middle">3.3 or 5 V</text>
+<path class="sch-w" d="M408 385 L300 385"/>
+<path class="sch-w" d="M300 385 L300 393"/>
+<path class="sch-w" d="M289 393 L311 393"/>
+<path class="sch-w" d="M293 398 L307 398"/>
+<path class="sch-w" d="M297 403 L303 403"/>
+<path class="sch-w" d="M408 425 L330 425"/>
+<path class="sch-w" d="M330 425 L330 451"/>
+<path class="sch-w" d="M330 485 L330 459"/>
+<path class="sch-w" d="M319 451 L341 451"/>
+<path class="sch-w" d="M319 459 L341 459"/>
+<path class="sch-w" d="M330 485 L330 493"/>
+<path class="sch-w" d="M319 493 L341 493"/>
+<path class="sch-w" d="M323 498 L337 498"/>
+<path class="sch-w" d="M327 503 L333 503"/>
+<text class="sch-ref" x="314" y="450" text-anchor="end">C<tspan class="sch-sub" dy="2.5">V1P8</tspan></text>
+<text class="sch-val" x="314" y="463" text-anchor="end">1 µF</text>
+<path class="sch-w" d="M408 465 L370 465"/>
+<path class="sch-w" d="M370 465 L370 491"/>
+<path class="sch-w" d="M370 525 L370 499"/>
+<path class="sch-w" d="M359 491 L381 491"/>
+<path class="sch-w" d="M359 499 L381 499"/>
+<path class="sch-w" d="M370 525 L370 533"/>
+<path class="sch-w" d="M359 533 L381 533"/>
+<path class="sch-w" d="M363 538 L377 538"/>
+<path class="sch-w" d="M367 543 L373 543"/>
+<text class="sch-ref" x="386" y="490" text-anchor="start">C<tspan class="sch-sub" dy="2.5">V3P3</tspan></text>
+<text class="sch-val" x="386" y="503" text-anchor="start">1 µF</text>
+<path class="sch-w" d="M470 542 L470 590"/>
+<path class="sch-w" d="M520 542 L520 590"/>
+<path class="sch-w" d="M570 542 L570 590"/>
+<path class="sch-w" d="M620 542 L620 590"/>
+<path class="sch-w" d="M470 590 L620 590"/>
+<circle class="sch-dot" cx="520" cy="590" r="3"/>
+<circle class="sch-dot" cx="570" cy="590" r="3"/>
+<path class="sch-w" d="M545 590 L545 598"/>
+<path class="sch-w" d="M534 598 L556 598"/>
+<path class="sch-w" d="M538 603 L552 603"/>
+<path class="sch-w" d="M542 608 L548 608"/>
+<circle class="sch-dot" cx="545" cy="590" r="3"/>
+<path class="sch-w" d="M672 240 L830 240 L830 166"/>
+<path class="sch-w" d="M672 190 L806 190"/>
+<path class="sch-w" d="M672 140 L830 140 L830 214"/>
+<circle class="sch-w" cx="830" cy="190" r="24"/>
+<text class="sch-ref" x="830" y="195" text-anchor="middle">M</text>
+<text class="sch-ref" x="864" y="194" text-anchor="start">BLDC motor</text>
+<rect class="sch-ic" x="870" y="305" width="100" height="215" rx="3"/>
+<path class="sch-w" d="M858 330 L870 330"/>
+<text class="sch-pin" x="878" y="334" text-anchor="start">SCL</text>
+<path class="sch-w" d="M858 370 L870 370"/>
+<text class="sch-pin" x="878" y="374" text-anchor="start">SDA</text>
+<path class="sch-w" d="M858 410 L870 410"/>
+<text class="sch-pin" x="878" y="414" text-anchor="start">FG</text>
+<path class="sch-w" d="M858 450 L870 450"/>
+<text class="sch-pin" x="878" y="454" text-anchor="start">SPEED</text>
+<path class="sch-w" d="M858 490 L870 490"/>
+<text class="sch-pin" x="878" y="494" text-anchor="start">DIR</text>
+<text class="sch-ictitle" x="920" y="545" text-anchor="middle">Host</text>
+<path class="sch-w" d="M672 330 L755 330 A5 5 0 0 1 765 330 L815 330 A5 5 0 0 1 825 330 L858 330"/>
+<path class="sch-w" d="M672 370 L815 370 A5 5 0 0 1 825 370 L858 370"/>
+<path class="sch-w" d="M672 410 L858 410"/>
+<path class="sch-w" d="M672 450 L858 450"/>
+<path class="sch-w" d="M672 490 L858 490"/>
+<path class="sch-w" d="M700 285 L820 285"/>
+<circle class="sch-dot" cx="760" cy="285" r="3"/>
+<circle class="sch-dot" cx="700" cy="330" r="3"/>
+<path class="sch-w" d="M700 285 L700 292.5 L694 295 L706 300 L694 305 L706 310 L694 315 L706 320 L700 322.5 L700 330"/>
+<text class="sch-ref" x="716" y="313.5" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SCL</tspan></text>
+<circle class="sch-dot" cx="760" cy="370" r="3"/>
+<path class="sch-w" d="M760 285 L760 312.5 L754 315 L766 320 L754 325 L766 330 L754 335 L766 340 L760 342.5 L760 370"/>
+<text class="sch-ref" x="776" y="333.5" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SDA</tspan></text>
+<circle class="sch-dot" cx="820" cy="410" r="3"/>
+<path class="sch-w" d="M820 285 L820 332.5 L814 335 L826 340 L814 345 L826 350 L814 355 L826 360 L820 362.5 L820 410"/>
+<text class="sch-ref" x="836" y="353.5" text-anchor="start">R<tspan class="sch-sub" dy="2.5">FG</tspan></text>
+<path class="sch-w" d="M820 285 L850 285"/>
+<path class="sch-flag" d="M850 285 L858 277 L896 277 L896 293 L858 293 Z"/>
+<text class="sch-net" x="877" y="289" text-anchor="middle">V3P3</text>
+<text class="sch-val" x="694" y="275" text-anchor="start">RSCL, RSDA, RFG: 4.75 kΩ each</text>
+</svg>
