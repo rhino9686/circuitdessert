@@ -109,6 +109,7 @@ import { sy60023Typical, tqfpTypical, esp32s3I2cWiringClassD } from './designs-s
 import { singleInductorBuckBoost } from './designs-tps63020.mjs';
 import { inlineMotorSense, solenoidSense } from './designs-ina240.mjs';
 import { bidirectionalSense as ina181Bidirectional } from './designs-ina181.mjs';
+import { basicConnections as ina190Basic } from './designs-ina190.mjs';
 import { typicalApplication as tps62810Application } from './designs-tps6281x.mjs';
 import { temperatureSensor } from './designs-i2c-temperature.mjs';
 import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
@@ -473,6 +474,8 @@ const designs = {
   'ina240-motor-schematic.svg': inlineMotorSense({ id: 'ina240-motor' }),
   'ina240-solenoid-schematic.svg': solenoidSense({ id: 'ina240-solenoid' }),
   'ina181-bidirectional-schematic.svg': ina181Bidirectional({ id: 'ina181-bidirectional' }),
+  'ina190-basic-schematic.svg': ina190Basic({ id: 'ina190-basic' }),
+  'sq52133e-schematic.svg': currentSenseAmp({ id: 'sq52133e', part: 'SQ52133E', v: { vcc: '1.8–5.5 V' } }),
   'tps62810-q1-schematic.svg': tps62810Application({ id: 'tps62810-q1' }),
   'tmp112-schematic.svg': temperatureSensor({
     id: 'tmp112',

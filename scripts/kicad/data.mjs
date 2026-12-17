@@ -6997,6 +6997,43 @@ export const SYMBOLS = {
       { numbers: { 'sot23-6-dbv': '2', 'sc70-6-dck': '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names from the Pin Functions table (INA190, SBOS863D, page 3), DCK, DDF and RSW columns. One symbol for the whole A1-A5 family. ENABLE exists on the DDF and RSW only; NC is pin 6 on the DDF and pins 1, 2 and 5 on the RSW
+  // (passive pins named NC, so they don't trip the ERC). Pin 9 (GND) on the RSW is an ordinary pad: the package has no exposed pad. Layout and pin types are ours.
+  INA190: {
+    packages: ['sc70-6-dck', 'sot23-thin-8-ddf', 'uqfn10-rsw'],
+    half: 7.62,
+    description: 'Bidirectional current-sense amplifier, -0.2 to 40 V common mode, 1.7-5.5 V supply, gains 25/50/100/200/500 V/V (A1-A5), +/-15 uV offset, 48 uA, ENABLE on DDF and RSW, SC70-6, SOT-23-8 or UQFN-10',
+    keywords: 'current sense amplifier shunt monitor bidirectional low-side high-side INA190A1 INA190A2 INA190A3 INA190A4 INA190A5',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina190.pdf',
+    pins: [
+      { numbers: { 'sc70-6-dck': '4', 'sot23-thin-8-ddf': '7', 'uqfn10-rsw': '3' }, name: 'IN+', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'sc70-6-dck': '5', 'sot23-thin-8-ddf': '8', 'uqfn10-rsw': '4' }, name: 'IN-', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'sot23-thin-8-ddf': '2', 'uqfn10-rsw': '7' }, name: 'ENABLE', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'sc70-6-dck': '6', 'sot23-thin-8-ddf': '5', 'uqfn10-rsw': '10' }, name: 'OUT', type: 'output', side: 'right', pos: 5.08 },
+      { numbers: { 'sc70-6-dck': '1', 'sot23-thin-8-ddf': '3', 'uqfn10-rsw': '8' }, name: 'REF', type: 'input', side: 'right', pos: 2.54 },
+      { numbers: { 'sot23-thin-8-ddf': '6', 'uqfn10-rsw': '1' }, name: 'NC', type: 'passive', side: 'right', pos: 0 },
+      { numbers: { 'uqfn10-rsw': '2' }, name: 'NC', type: 'passive', side: 'right', pos: -2.54 },
+      { numbers: { 'uqfn10-rsw': '5' }, name: 'NC', type: 'passive', side: 'right', pos: -5.08 },
+      { numbers: { 'sc70-6-dck': '3', 'sot23-thin-8-ddf': '1', 'uqfn10-rsw': '6' }, name: 'VS', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'sc70-6-dck': '2', 'sot23-thin-8-ddf': '4', 'uqfn10-rsw': '9' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // SQ52133E (Silergy DS_SQ52133E Rev 1.0, SOT363 pin configuration and pin description): the same six pins and numbers as the SY24642 above. Layout and pin types are ours. The footprint is the SOT363 package page's.
+  SQ52133E: {
+    package: 'sot363',
+    half: 5.08,
+    description: 'Bidirectional current-sense amplifier, fixed gain 200 V/V, -0.2 to 70 V common mode, 1.8-5.5 V supply, 62 uA, 0.5 nA input bias current, SOT363',
+    keywords: 'current sense amplifier shunt high side low side SQ52133E SQ52133EAHT SOT363',
+    datasheet: 'https://www.silergy.com/productsview/SQ52133EAHT',
+    pins: [
+      { number: '4', name: 'CSP', type: 'input', side: 'left', pos: 2.54 },
+      { number: '5', name: 'CSN', type: 'input', side: 'left', pos: 0 },
+      { number: '1', name: 'REF', type: 'input', side: 'left', pos: -2.54 },
+      { number: '6', name: 'OUT', type: 'output', side: 'right', pos: 0 },
+      { number: '3', name: 'VCC', type: 'power_in', side: 'top', pos: 0 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin names from the pin configurations (SBOS503C, page 3). The WCSP uses ball names, the UQFN numbers; IN+ and IN- are on two UQFN pins each (passive, so the two pins of one net
   // don't trip the ERC), and UQFN pins 1, 6, 7 and 8 are NC. IN+ is also the supply. Layout and pin types are ours.
   INA216: {
