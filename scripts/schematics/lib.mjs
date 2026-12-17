@@ -183,14 +183,14 @@ export class Sheet {
   }
 
   /** Net flag at the sheet edge: an arrow-shaped tag with the net name. dir 'in' points into the circuit. */
-  port(x, y, name, dir) {
+  port(x, y, name, dir, w = 46) {
     // anchor point (x, y) is where the wire starts; the tag sits outside it
     const left = dir === 'in';
-    const x0 = left ? x - 46 : x + 46;
+    const x0 = left ? x - w : x + w;
     this.add(
       `<path class="sch-flag" d="M${n(x)} ${n(y)} L${n(left ? x - 8 : x + 8)} ${n(y - 8)} L${n(x0)} ${n(y - 8)} L${n(x0)} ${n(y + 8)} L${n(left ? x - 8 : x + 8)} ${n(y + 8)} Z"/>`,
     );
-    this.text(left ? x - 27 : x + 27, y + 4, name, { cls: 'sch-net', anchor: 'middle' });
+    this.text(left ? x - (w / 2 + 4) : x + (w / 2 + 4), y + 4, name, { cls: 'sch-net', anchor: 'middle' });
     return this;
   }
 

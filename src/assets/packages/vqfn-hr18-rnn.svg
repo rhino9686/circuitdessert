@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 434" role="img" aria-label="VQFN-HR-18 (RNN) package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="42.5" y="78.35" width="245" height="245" rx="4"/>
+<circle class="pk-dot" cx="60" cy="95.85" r="7"/>
+<text class="pk-n" x="71.2" y="100.85">pin 1</text>
+<text class="pk-n" x="165" y="377.7" text-anchor="middle">body 3.40–3.60 × 3.40–3.60</text>
+<text class="pk-n" x="165" y="395.7" text-anchor="middle">height 0.80–1.00</text>
+<text class="pk-n" x="165" y="413.7" text-anchor="middle">contacts not drawn (irregular)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="317.5" y="78.35" width="245" height="245" rx="4"/>
+<rect class="pk-pad" x="303.15" y="127" width="42" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="303.15" y="162" width="80.5" height="28" rx="3.5"/>
+<rect class="pk-pad" x="303.15" y="213.1" width="80.5" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="303.15" y="251.6" width="80.5" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="303.15" y="290.1" width="80.5" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="408.15" y="155" width="21" height="182.7" rx="3.5"/>
+<rect class="pk-pad" x="450.15" y="155" width="21" height="182.7" rx="3.5"/>
+<rect class="pk-pad" x="496.35" y="290.1" width="80.5" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="496.35" y="251.6" width="80.5" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="496.35" y="213.1" width="80.5" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="496.35" y="162" width="80.5" height="28" rx="3.5"/>
+<rect class="pk-pad" x="534.15" y="127" width="42.7" height="17.5" rx="3.5"/>
+<rect class="pk-pad" x="518.75" y="64" width="18.2" height="42.7" rx="3.5"/>
+<rect class="pk-pad" x="483.75" y="64" width="18.2" height="42.7" rx="3.5"/>
+<rect class="pk-pad" x="448.75" y="64" width="18.2" height="42.7" rx="3.5"/>
+<rect class="pk-pad" x="413.75" y="64" width="18.2" height="42.7" rx="3.5"/>
+<rect class="pk-pad" x="378.75" y="64" width="18.2" height="42.7" rx="3.5"/>
+<rect class="pk-pad" x="343.75" y="64" width="18.2" height="42.7" rx="3.5"/>
+<text class="pk-t" x="297.15" y="140.75" text-anchor="end">1</text>
+<text class="pk-t" x="297.15" y="181" text-anchor="end">2</text>
+<text class="pk-t" x="297.15" y="226.85" text-anchor="end">3</text>
+<text class="pk-t" x="297.15" y="265.35" text-anchor="end">4</text>
+<text class="pk-t" x="297.15" y="303.85" text-anchor="end">5</text>
+<text class="pk-t" x="418.65" y="354.7" text-anchor="middle">6</text>
+<text class="pk-t" x="460.65" y="354.7" text-anchor="middle">7</text>
+<text class="pk-t" x="582.85" y="303.85" text-anchor="start">8</text>
+<text class="pk-t" x="582.85" y="265.35" text-anchor="start">9</text>
+<text class="pk-t" x="582.85" y="226.85" text-anchor="start">10</text>
+<text class="pk-t" x="582.85" y="181" text-anchor="start">11</text>
+<text class="pk-t" x="582.85" y="140.75" text-anchor="start">12</text>
+<text class="pk-t" x="527.85" y="58" text-anchor="middle">13</text>
+<text class="pk-t" x="492.85" y="58" text-anchor="middle">14</text>
+<text class="pk-t" x="457.85" y="58" text-anchor="middle">15</text>
+<text class="pk-t" x="422.85" y="58" text-anchor="middle">16</text>
+<text class="pk-t" x="387.85" y="58" text-anchor="middle">17</text>
+<text class="pk-t" x="352.85" y="58" text-anchor="middle">18</text>
+<circle class="pk-dot" cx="307" cy="67.85" r="4"/>
+<text class="pk-n" x="440" y="377.7" text-anchor="middle">example board layout from the datasheet</text>
+<text class="pk-n" x="440" y="395.7" text-anchor="middle">pins 6 and 7 are long strips (LX)</text>
+<text class="pk-n" x="440" y="413.7" text-anchor="middle">extent 3.91 × 3.91</text>
+</svg>

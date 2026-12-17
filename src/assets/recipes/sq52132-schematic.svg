@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 780 400" role="img" aria-labelledby="sq52132-t sq52132-d">
+<title id="sq52132-t">SQ52132 reference circuit</title>
+<desc id="sq52132-d">Application circuit of the SQ52132 current-sense amplifier, redrawn from its datasheet. A bus voltage feeds a 10 mΩ sense resistor RSENSE in series with a load that returns to ground. The bus side of RSENSE goes to the IN+ pin and the load side to the IN- pin. The VS pin takes 2.7 V to 5.5 V with a 100 nF bypass capacitor CBYPASS to ground, and GND is grounded. The OUT pin is the output, which goes to an analog-to-digital converter: with no sensed current it is near ground, and it rises by 100 times the voltage across RSENSE.</desc>
+<rect class="sch-ic" x="330" y="140" width="170" height="150" rx="3"/>
+<path class="sch-w" d="M318 180 L330 180"/>
+<text class="sch-pin" x="338" y="184" text-anchor="start">IN−</text>
+<path class="sch-w" d="M318 250 L330 250"/>
+<text class="sch-pin" x="338" y="254" text-anchor="start">IN+</text>
+<path class="sch-w" d="M500 180 L512 180"/>
+<text class="sch-pin" x="492" y="184" text-anchor="end">VS</text>
+<path class="sch-w" d="M500 250 L512 250"/>
+<text class="sch-pin" x="492" y="254" text-anchor="end">OUT</text>
+<path class="sch-w" d="M415 290 L415 302"/>
+<text class="sch-pin" x="415" y="282" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="415" y="213" text-anchor="middle">SQ52132</text>
+<text class="sch-val" x="415" y="229" text-anchor="middle">U1</text>
+<circle class="sch-w" cx="60" cy="70" r="3"/>
+<text class="sch-net" x="60" y="40" text-anchor="middle">Bus voltage</text>
+<path class="sch-w" d="M63 70 L120 70"/>
+<circle class="sch-dot" cx="120" cy="70" r="3"/>
+<path class="sch-w" d="M120 70 L160 70 L162.5 64 L167.5 76 L172.5 64 L177.5 76 L182.5 64 L187.5 76 L190 70 L230 70"/>
+<text class="sch-ref" x="175" y="39" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">SENSE</tspan></text>
+<text class="sch-val" x="175" y="52" text-anchor="middle">10 mΩ</text>
+<circle class="sch-dot" cx="230" cy="70" r="3"/>
+<path class="sch-w" d="M230 70 L270 70"/>
+<rect class="sch-ic" x="270" y="46" width="80" height="48" rx="3"/>
+<text class="sch-ictitle" x="310" y="75" text-anchor="middle">Load</text>
+<path class="sch-w" d="M350 70 L380 70"/>
+<path class="sch-w" d="M380 70 L380 78"/>
+<path class="sch-w" d="M369 78 L391 78"/>
+<path class="sch-w" d="M373 83 L387 83"/>
+<path class="sch-w" d="M377 88 L383 88"/>
+<path class="sch-w" d="M120 70 L120 250 L318 250"/>
+<path class="sch-w" d="M230 70 L230 180 L318 180"/>
+<path class="sch-w" d="M512 180 L650 180"/>
+<path class="sch-flag" d="M650 180 L658 172 L696 172 L696 188 L658 188 Z"/>
+<text class="sch-net" x="677" y="184" text-anchor="middle">VS</text>
+<text class="sch-net" x="650" y="166" text-anchor="middle">2.7 V to 5.5 V</text>
+<circle class="sch-dot" cx="570" cy="180" r="3"/>
+<path class="sch-w" d="M570 180 L570 193"/>
+<path class="sch-w" d="M570 214 L570 201"/>
+<path class="sch-w" d="M559 193 L581 193"/>
+<path class="sch-w" d="M559 201 L581 201"/>
+<path class="sch-w" d="M570 214 L570 222"/>
+<path class="sch-w" d="M559 222 L581 222"/>
+<path class="sch-w" d="M563 227 L577 227"/>
+<path class="sch-w" d="M567 232 L573 232"/>
+<text class="sch-ref" x="586" y="198" text-anchor="start">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="586" y="211" text-anchor="start">100 nF</text>
+<path class="sch-w" d="M512 250 L650 250"/>
+<path class="sch-flag" d="M650 250 L658 242 L696 242 L696 258 L658 258 Z"/>
+<text class="sch-net" x="677" y="254" text-anchor="middle">OUT</text>
+<text class="sch-net" x="650" y="236" text-anchor="middle">to the ADC</text>
+<path class="sch-w" d="M415 302 L415 340"/>
+<path class="sch-w" d="M415 340 L415 348"/>
+<path class="sch-w" d="M404 348 L426 348"/>
+<path class="sch-w" d="M408 353 L422 353"/>
+<path class="sch-w" d="M412 358 L418 358"/>
+<text class="sch-net" x="60" y="392" text-anchor="start">RSENSE 10 mΩ and CBYPASS 100 nF are the values of the datasheet application figure (Figure 4).</text>
+</svg>

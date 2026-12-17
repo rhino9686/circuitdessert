@@ -162,6 +162,7 @@ import { sa52902Typical } from './designs-sa52902.mjs';
 import { drv8906Application } from './designs-drv8906.mjs';
 import { drv8706Application } from './designs-drv8706.mjs';
 import { sy26147Application } from './designs-sy26147.mjs';
+import { senseAmp5, tps56c215Application, drv8243Hw, sa52280Application } from './designs-newparts.mjs';
 import { sy21643Application } from './designs-sy21643.mjs';
 import { drv10983Application } from './designs-drv10983.mjs';
 
@@ -741,6 +742,12 @@ const designs = {
   'drv8906-q1-schematic.svg': drv8906Application({ id: 'drv8906-q1' }),
   'drv8706-q1-schematic.svg': drv8706Application({ id: 'drv8706-q1' }),
   'sy26147-schematic.svg': sy26147Application({ id: 'sy26147' }),
+  'sq52132-schematic.svg': senseAmp5({ id: 'sq52132', part: 'SQ52132', vs: '2.7 V to 5.5 V', rsense: '10 mΩ', cbypass: '100 nF', gain: '100', note1: 'RSENSE 10 mΩ and CBYPASS 100 nF are the values of the datasheet application figure (Figure 4).' }),
+  'ina281-schematic.svg': senseAmp5({ id: 'ina281', part: 'INA281A2', vs: '2.7 V to 20 V', vsNote: '5 V in the example', rsense: '50 mΩ', cbypass: '100 nF', gain: '50', note1: 'INA281A2 (gain 50, pinout A) with RSENSE 50 mΩ and a 5 V supply, the values of Table 7-3.', note2: 'Figure 7-2 draws the same circuit with no values; the 100 nF bypass capacitor is the datasheet’s layout recommendation.' }),
+  'tps56c215-schematic.svg': tps56c215Application({ id: 'tps56c215' }),
+  'drv8243-q1-schematic.svg': drv8243Hw({ id: 'drv8243-q1' }),
+  'sa52280-schematic.svg': sa52280Application({ id: 'sa52280', variant: 'spi' }),
+  'sa52280b-schematic.svg': sa52280Application({ id: 'sa52280b', variant: 'hw' }),
   'sy21643-schematic.svg': sy21643Application({ id: 'sy21643' }),
   'drv10983-schematic.svg': drv10983Application({ id: 'drv10983' }),
 };

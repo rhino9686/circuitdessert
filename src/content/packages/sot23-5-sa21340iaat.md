@@ -33,14 +33,14 @@ source:
   revision: "Rev. 1.0"
   page: 9
   datasheet: https://www.silergy.com/download/downloadFile?id=6281&type=product&ftype=note
-checked_against: [SA21340IAAT]
+checked_against: [SA21340IAAT, SQ52132]
 opened_in_kicad: true
 draft: true
 ---
 
 ## Where this drawing comes from
 
-The numbers on this page are from the Silergy SA21340IAAT datasheet (Rev. 1.0): the "SOT23-5 Package Outline Drawing" and the "Recommended PCB pad Layout (Reference only)" on PDF page 9. The site has two other SOT-23-5 pages, built from the Diodes AP2202 datasheet and the Silergy SY6340 datasheet. Manufacturers draw this package with different pads, so each drawing that was compared gets its own page and footprint. The SA21340IAAT is the only part compared with this one.
+The numbers on this page are from the Silergy SA21340IAAT datasheet (Rev. 1.0): the "SOT23-5 Package Outline Drawing" and the "Recommended PCB pad Layout (Reference only)" on PDF page 9. The site has two other SOT-23-5 pages, built from the Diodes AP2202 datasheet and the Silergy SY6340 datasheet. Manufacturers draw this package with different pads, so each drawing that was compared gets its own page and footprint. The SA21340IAAT and the SQ52132 are the parts compared with this one.
 
 | | Diodes AP2202 | Silergy SA21340IAAT (this page) | Silergy SY6340 |
 |---|---|---|---|
@@ -51,6 +51,8 @@ The numbers on this page are from the Silergy SA21340IAAT datasheet (Rev. 1.0): 
 | Pitch | 0.95 mm | 0.95 mm | 0.95 mm |
 | Pads (long × wide) | 1.00 × 0.70 mm | 1.00 × 0.60 mm | 0.80 × 0.55 mm |
 | Rows, centre to centre | 2.60 mm | 2.40 mm | 2.40 mm |
+
+The SQ52132 datasheet (DS_SQ52132 Rev. 1.0A, PDF page 9) draws the same package with the same recommended pads: five 1.00 × 0.60 mm pads on a 0.95 mm pitch, 1.90 mm between the two pads of the short row and rows 2.40 mm apart. Its outline reads 2.80–3.10 mm long, 1.50–1.70 mm wide, 2.60–3.00 mm lead tip to lead tip, 1.25 mm maximum height, standoff 0.01–0.15 mm. That is the same package as the SA21340IAAT's within its ranges, so the SQ52132 uses this page and footprint.
 
 The outlines agree within their ranges. The pads do not: the SA21340IAAT's are the same length as the AP2202's but 0.10 mm narrower, with rows 0.20 mm closer together, so each pad reaches 0.10 mm less beyond the lead tip and 0.10 mm less under the body.
 
@@ -66,8 +68,8 @@ The footprint uses KiCad's usual orientation: pin 1 at top left, pins 1 to 3 dow
 
 ## Things to watch
 
-- **One datasheet compared.** The footprint follows the SA21340IAAT drawing. Other parts that name SOT-23-5 are not "compared" by this page: see the AP2202 and SY6340 pages for those drawings.
-- **Pins 3 and 4 are no-connects on this part,** but the package has pads for them, so the footprint does too.
+- **Two datasheets compared.** The footprint follows the SA21340IAAT drawing; the SQ52132 datasheet's drawing has the same pads. Other parts that name SOT-23-5 are not "compared" by this page: see the AP2202 and SY6340 pages for those drawings, and the SOT-23-5 (DBV) page for TI's.
+- **Pins 3 and 4 are no-connects on the SA21340IAAT,** but the package has pads for them, so the footprint does too. The SQ52132 uses them for IN+ and IN−.
 - **The pad layout carries no tolerance.** The datasheet gives ranges for the body and leads but single values for the pads.
 - **Pin numbers differ between parts.** The package fixes the positions, not the functions: use the symbol made for the part.
 - **Opened in KiCad 10 on a test board (December 2026).** A user's motor-drive test board used this file unmodified with an SA21340IAAT: KiCad 10 loaded it without errors, and the user compared the pads with the datasheet's page-9 layout (1.00 × 0.60 mm pads, 0.95 and 1.90 mm pitch, rows 2.40 mm apart centre to centre) and found them the same. The file on the site is still in KiCad 7 format. It has not been printed at 1:1, and no board built with it has been reported yet.
