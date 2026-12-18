@@ -488,7 +488,7 @@ export const PACKAGES = {
     leadWidth: { min: 0.15, max: 0.35 },
     footLength: { min: 0.26, max: 0.46 },
     courtyardMargin: 0.25,
-    illustration: { scale: 100, bx: 500, width: 660 },
+    illustration: { scale: 80, bx: 500, width: 660 },
   },
   // DFN2x2-8 from the SY20011 datasheet (Silergy Rev. 1.0). KiCad orientation: pin 1 top left, pins 1-4 down the left side, 5-8 up the right side, so the datasheet's land-pattern view is turned
   // 90 degrees; the exposed pad is numbered after the last lead (ours), as the pin table has no row for it.
@@ -1948,7 +1948,7 @@ export const PACKAGES = {
     leadSpan: { min: 2.1, max: 2.64 },
     leadWidth: { min: 0.3, max: 0.5 },
     courtyardMargin: 0.25,
-    illustration: { scale: 90, bx: 500, width: 660 },
+    illustration: { scale: 80, bx: 500, width: 660 },
   },
   // TI DCK0005A (SC70-5) from the TL4050 datasheet (SLOS486B, outline PDF page 39, board layout page 40). Three-per-side slots: pins 1-3 down the left side, pin 4 bottom right (slot 4),
   // slot 5 (middle right) has no pad, pin 5 top right (slot 6).
@@ -1971,7 +1971,7 @@ export const PACKAGES = {
     leadWidth: { min: 0.15, max: 0.33 },
     footLength: { min: 0.26, max: 0.46 },
     courtyardMargin: 0.25,
-    illustration: { scale: 100, bx: 500, width: 660 },
+    illustration: { scale: 80, bx: 500, width: 660 },
   },
   // TI DSD0008B (WSON-8, 3 x 3 mm) from the UCC27624 datasheet (SLUSE44E, outline PDF page 34, land pattern page 35). Pins 1-4 down the left side, 5-8 up the right side;
   // the thermal pad has no number in the pin table, the drawing does not number it either, and 9 is ours.
@@ -2290,7 +2290,7 @@ export const PACKAGES = {
     leadWidth: { min: 0.25, max: 0.5 },
     footLength: { min: 0.3, max: 0.6 },
     courtyardMargin: 0.25,
-    illustration: { scale: 90, bx: 500, width: 660 },
+    illustration: { scale: 70, bx: 500, width: 660 },
   },
   // TI DDC0006A (SOT-23-THIN, 6 pins) from the LMR16006Y-Q1 datasheet (SNVSAC1, June 2015; outline PDF page 21, example board layout page 22, stencil page 23, drawing 4214841/E 08/2024).
   // Pin 1 top left, pins 1-3 down the left side and 4-6 up the right side.
@@ -2329,7 +2329,7 @@ export const PACKAGES = {
     leadWidth: { min: 0.15, max: 0.3 },
     footLength: { min: 0.26, max: 0.46 },
     courtyardMargin: 0.25,
-    illustration: { scale: 100, bx: 500, width: 660 },
+    illustration: { scale: 80, bx: 500, width: 660 },
   },
   // TI DDF0008A (SOT-23-THIN-8) from the TLV7012 datasheet (TLV7011, TLV7021, TLV7012, TLV7022, SLVSDM5F, outline PDF page 50, example board layout page 51). Pin 1 top left, pins 1-4 down the left side, 5-8 up the right side.
   'sot23-thin-8-ddf': {
@@ -2350,30 +2350,6 @@ export const PACKAGES = {
     footLength: { min: 0.3, max: 0.6 },
     courtyardMargin: 0.25,
     illustration: { scale: 80, bx: 480, width: 660 },
-  },
-  // TI DSG0008A (WSON-8, 2 x 2 mm) from the DRV8231A datasheet (SLVSFZ8A, outline PDF page 41, land pattern page 42). Pins 1-4 down the left side, 5-8 up the right side;
-  // the drawing numbers the exposed pad 9.
-  'wson8-dsg': {
-    kind: 'dual-nolead',
-    name: 'WSON-8 (DSG)',
-    file: 'WSON-8_2x2mm_P0.5mm_EP0.9x1.6mm_DSG0008A',
-    descr: 'WSON-8 (TI DSG0008A), 0.5 mm pitch, 2 x 2 mm body, 0.9 x 1.6 mm exposed pad (pad 9); land pattern from the DRV8231A datasheet (SLVSFZ8A, PDF page 42)',
-    tags: 'WSON-8 SON-8 DSG0008A DSG DRV8231A DRV8231',
-    source: { part: 'DRV8231A', revision: 'SLVSFZ8A', page: 42 },
-    pitch: 0.5,
-    pinsPerSide: 4,
-    // Example board layout, PDF page 42, checked on the rendered page: (1.9) between the pad centre lines, 8 pads 0.5 long by 0.25 wide, R0.05; exposed pad (0.9) across by (1.6) along.
-    rowCentres: 1.9,
-    pad: { long: 0.5, wide: 0.25 },
-    padRadius: 0.05,
-    // Package outline, PDF page 41: body 1.9-2.1 square, 0.7-0.8 high, leads 0.18-0.32 wide and 0.2-0.4 long, exposed pad 0.9 +/- 0.1 by 1.6 +/- 0.1.
-    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 }, height: { min: 0.7, max: 0.8 } },
-    leadWidth: { min: 0.18, max: 0.32 },
-    leadLength: { min: 0.2, max: 0.4 },
-    thermal: { num: '9', along: 1.6, across: 0.9, centre: 1.6, finger: 0.9, gap: 0, fingers: 1 },
-    thermalPkg: { along: 1.6, across: 0.9 },
-    courtyardMargin: 0.25,
-    illustration: { scale: 80 },
   },
   // TI DSG0008A (WSON-8, 2 x 2 mm) from the DRV8231A datasheet (SLVSFZ8A, outline PDF page 41, land pattern page 42). Pins 1-4 down the left side, 5-8 up the right side; the drawing numbers the exposed pad 9.
   'wson8-dsg': {
@@ -7329,25 +7305,6 @@ export const SYMBOLS = {
       { number: '6', name: 'OUT1', type: 'output', side: 'right', pos: 2.54 },
       { number: '8', name: 'OUT2', type: 'output', side: 'right', pos: 0 },
       { number: '7', name: 'ISEN', type: 'passive', side: 'right', pos: -2.54 },
-    ],
-  },
-  // Pin numbers and names from Table 5-1 (SLVSFZ8A, page 3), the same in the HSOP (DDA, the site's SO8E footprint from the same DDA0008B drawing) and the WSON (DSG).
-  // The thermal pad has no number in the pin table; 9 is the number both TI drawings give it. Layout and pin types are ours.
-  DRV8231A: {
-    packages: ['so8e', 'wson8-dsg'],
-    description: 'Brushed DC motor driver, H-bridge, 4.5-33 V, 3.7 A peak, PWM (IN/IN) control, integrated current sense (IPROPI) and regulation',
-    keywords: 'motor driver h-bridge brushed dc pwm current sense ipropi DRV8231 DRV8251A',
-    datasheet: 'https://www.ti.com/lit/ds/symlink/drv8231a.pdf',
-    pins: [
-      { numbers: { so8e: '5', 'wson8-dsg': '5' }, name: 'VM', type: 'power_in', side: 'top', pos: 0 },
-      { numbers: { so8e: '7', 'wson8-dsg': '7' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
-      { numbers: { so8e: '9', 'wson8-dsg': '9' }, name: 'PAD', type: 'passive', side: 'bottom', pos: 2.54 },
-      { numbers: { so8e: '3', 'wson8-dsg': '3' }, name: 'IN1', type: 'input', side: 'left', pos: 2.54 },
-      { numbers: { so8e: '2', 'wson8-dsg': '2' }, name: 'IN2', type: 'input', side: 'left', pos: 0 },
-      { numbers: { so8e: '4', 'wson8-dsg': '4' }, name: 'VREF', type: 'input', side: 'left', pos: -2.54 },
-      { numbers: { so8e: '6', 'wson8-dsg': '6' }, name: 'OUT1', type: 'output', side: 'right', pos: 2.54 },
-      { numbers: { so8e: '8', 'wson8-dsg': '8' }, name: 'OUT2', type: 'output', side: 'right', pos: 0 },
-      { numbers: { so8e: '1', 'wson8-dsg': '1' }, name: 'IPROPI', type: 'output', side: 'right', pos: -2.54 },
     ],
   },
   // Pin numbers and names from Table 5-1 (SLVSFZ8A, page 3): the DDA (HSOP, the 'so8e' footprint) and the DSG (WSON) use the same numbers. The thermal pad has no number in the pin table;
