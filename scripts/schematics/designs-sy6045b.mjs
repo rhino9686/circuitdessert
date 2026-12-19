@@ -72,7 +72,7 @@ export function classDAmpTypical({ id = 'sy6045b', part = 'SY6045B' } = {}) {
     s.capacitor(225, y, 225, y + 24).ground(225, y + 24).text(239, y + 20, '33 pF', { cls: 'sch-val' });
   }
   // fault and monitor pins
-  for (const [name, y, kind] of [['FAULT_B_OD', 376, 'out'], ['FAULT_B', 404, 'io'], ['MONITOR_0', 432, 'out'], ['MONITOR_1', 460, 'out'], ['MONITOR_2', 488, 'out']]) {
+  for (const [name, y, kind] of [['FAULT_B_OD', 376, 'out'], ['FAULT_B', 404, 'in'], ['MONITOR_0', 432, 'out'], ['MONITOR_1', 460, 'out'], ['MONITOR_2', 488, 'out']]) {
     flag(s, xp, y, name, kind);
     s.wire([xp, y], [lx, y]);
   }

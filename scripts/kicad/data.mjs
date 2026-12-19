@@ -5143,9 +5143,11 @@ export const SYMBOLS = {
       { number: "2", name: "GND", type: "power_in", side: "bottom", pos: 0 },
     ],
   },
-  // Pin numbers and names are from the SY24145B datasheet's pinout figure and pin table (SY24145B is the same part as SY6045B, which Silergy now lists as SY24145BQHC). Only half of the pin table was read, so the pin types of SCLK, SDIN, LRCLK, SDA, SCL, RST_B, FAULT_B, FAULT_B_OD, MONITOR_0 to MONITOR_2, TEST and VDD_PLL come from the names and the part page, not from the table. The thermal pad is not numbered in the figure; 41 is ours and the pad is passive because the figure does not say it is ground. VBS pins are passive (bootstrap, each to its VOUT pin). No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // Pin numbers and names were first taken from the SY24145B datasheet's pinout figure and pin table (SY24145B is the same part as SY6045B, which Silergy now lists as SY24145BQHC), then checked against the SY6045B datasheet's own pinout (Rev. 1.0, page 2) and pin table (pages 2 and 3), all 40 pins.
+  // Pin types are ours from that table's Type column: FAULT_B (DI, pull-up: pull it low to turn off the PWM path) is an input and FAULT_B_OD (DO) the error output; SDA is DIO; MONITOR_0 to MONITOR_2 are DO; VDD_PLL, V1P2D and GDREG are internal regulator outputs that must not power anything else; VBS pins are passive (bootstrap, each to its VOUT pin).
+  // The thermal pad is not numbered in the figure; 41 is ours and the pad is passive because the figure does not say it is ground. The footprint is the site's qfn6x6-40: the SY6045B package outline and recommended PCB layout (page 52) are the same drawing as the SY60023's, compared on the rendered pages.
   "SY6045B": {
-    fpFilter: "QFN*6x6*40*",
+    package: "qfn6x6-40",
     body: { halfW: 10.16, halfH: 22.86 },
     description: "Stereo digital-input Class-D amplifier, 2 x 20 W into 8 ohm BTL from 4.5-28 V, I2S input, 32-bit DSP, I2C control, QFN6x6-40",
     keywords: "class-d audio amplifier stereo i2s dsp SY6045B SY24145B QFN6x6-40",
@@ -5160,7 +5162,7 @@ export const SYMBOLS = {
       { number: "37", name: "ADDR_SEL", type: "input", side: "left", pos: 0.0 },
       { number: "4", name: "TEST", type: "input", side: "left", pos: -2.54 },
       { number: "5", name: "FAULT_B_OD", type: "open_collector", side: "left", pos: -5.08 },
-      { number: "12", name: "FAULT_B", type: "output", side: "left", pos: -7.62 },
+      { number: "12", name: "FAULT_B", type: "input", side: "left", pos: -7.62 },
       { number: "13", name: "MONITOR_0", type: "output", side: "left", pos: -10.16 },
       { number: "14", name: "MONITOR_1", type: "output", side: "left", pos: -12.7 },
       { number: "15", name: "MONITOR_2", type: "output", side: "left", pos: -15.24 },
@@ -5183,7 +5185,7 @@ export const SYMBOLS = {
       { number: "40", name: "VDD_IO", type: "power_in", side: "top", pos: -5.08 },
       { number: "39", name: "GND_IO", type: "power_in", side: "top", pos: -2.54 },
       { number: "6", name: "V1P2D", type: "power_out", side: "top", pos: 0 },
-      { number: "2", name: "VDD_PLL", type: "power_in", side: "top", pos: 2.54 },
+      { number: "2", name: "VDD_PLL", type: "power_out", side: "top", pos: 2.54 },
       { number: "24", name: "GDREG", type: "power_out", side: "top", pos: 5.08 },
       { number: "25", name: "AGND", type: "power_in", side: "top", pos: 7.62 },
       { number: "1", name: "NC", type: "passive", side: "bottom", pos: -5.08 },

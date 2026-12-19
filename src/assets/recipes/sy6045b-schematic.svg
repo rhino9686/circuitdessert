@@ -137,7 +137,7 @@
 <path class="sch-flag" d="M32 376 L40 368 L120 368 L120 384 L40 384 Z"/>
 <text class="sch-net" x="76" y="380" text-anchor="middle">FAULT_B_OD</text>
 <path class="sch-w" d="M120 376 L288 376"/>
-<path class="sch-flag" d="M32 404 L40 396 L112 396 L120 404 L112 412 L40 412 Z"/>
+<path class="sch-flag" d="M120 404 L112 396 L32 396 L32 412 L112 412 Z"/>
 <text class="sch-net" x="76" y="408" text-anchor="middle">FAULT_B</text>
 <path class="sch-w" d="M120 404 L288 404"/>
 <path class="sch-flag" d="M32 432 L40 424 L120 424 L120 440 L40 440 Z"/>
