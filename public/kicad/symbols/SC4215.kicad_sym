@@ -2,11 +2,11 @@
   (symbol "SC4215" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 11.43 0) (effects (font (size 1.27 1.27))))
     (property "Value" "SC4215" (id 1) (at -5.08 -11.43 0) (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:SO8E_SC4215" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.semtech.com/" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "2 A very-low-input, very-low-dropout regulator with enable, 1.6-5.5 V input, adjustable from 0.8 V, ADJ strapping for 0.8 V or 2.5 V, SOIC-8 with exposed pad" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "ldo linear regulator very low dropout adjustable 2A" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "SOIC-8*EP* SOIC-8*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "SO8E_SC4215*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SC4215_0_1"
       (rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
     )

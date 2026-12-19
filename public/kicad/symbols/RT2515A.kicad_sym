@@ -2,11 +2,11 @@
   (symbol "RT2515A" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at 0 11.43 0) (effects (font (size 1.27 1.27))))
     (property "Value" "RT2515A" (id 1) (at -5.08 -11.43 0) (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:SO8E_RT6365" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.richtek.com/" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "2 A low-input-voltage ultra-low-dropout regulator with enable, 1.4-6 V input, adjustable from 0.5 V or strapped to 1.2 V, SOP-8 exposed pad" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "ldo linear regulator ultra low dropout adjustable 2A" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "SOP-8*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "SO8E_RT6365*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "RT2515A_0_1"
       (rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
     )

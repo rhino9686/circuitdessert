@@ -2464,6 +2464,28 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 40, cy: 150, bx: 470, width: 660 },
   },
+  // SO8E as drawn in the SC4215 datasheet (Semtech, October 8, 2009: outline "SOIC-8-EDP-3" on PDF page 8, land pattern "SOIC-8-EDP-3" on page 9, "for reference purposes only", IPC-SM-782A RLP 300A). Semtech's table gives C 5.20 (row centres, in parentheses as a reference value),
+  // P 1.27, X 0.60 (pad width), Y 2.20 (pad length, across the body), Z 7.40 (over the outer edges of the pad rows), G 3.00 (between the inner edges), D 3.40 and F 2.56 (the exposed pad's open copper, along the rows by across them) and E 5.10 (the whole pad region including the solder-mask-covered
+  // ends that carry four 0.36 mm thermal vias; not drawn here). The signal pads are longer than the other SO8E pages' (2.20 against 1.55 or 1.30) and the rows 5.20 apart, so it has its own page.
+  'so8e-sc4215': {
+    name: 'SO8E',
+    file: 'SO8E_SC4215',
+    descr: 'SO8E, 8 pins and exposed pad, 1.27 mm pitch; pad layout from the SC4215 datasheet (Semtech, October 8, 2009, SOIC-8-EDP-3 land pattern, PDF page 9, reference only)',
+    tags: 'SO8E SOIC-8 SOIC-8-EDP exposed pad SC4215',
+    source: { part: 'SC4215', revision: 'October 8, 2009', page: 9 },
+    pinsPerSide: 4,
+    pitch: 1.27,
+    rowCentres: 5.2,
+    pad: { long: 2.2, wide: 0.6 },
+    thermalPad: { num: '9', across: 2.56, along: 3.4, radius: 0.05 },
+    // Package outline, PDF page 8, in the datasheet's symbols: D 4.80-5.00 (body length), E1 3.80-4.00 (width), A 1.35-1.75 (height), E 6.00 BSC (over the leads), b 0.31-0.51 (lead width), L 0.40-1.04 (foot). The lead span is a basic dimension, so min and max are both 6.00.
+    body: { length: { min: 4.8, max: 5.0 }, width: { min: 3.8, max: 4.0 }, height: { min: 1.35, max: 1.75 } },
+    leadSpan: { min: 6.0, max: 6.0 },
+    leadWidth: { min: 0.31, max: 0.51 },
+    footLength: { min: 0.4, max: 1.04 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, cy: 150, bx: 470, width: 690 },
+  },
   // W-type 10L DFN 4x4 (Richtek WDFN-10L 4x4) from the RT6365 datasheet (DS6365-02: outline on PDF page 33, "Footprint Information" V/W/U/XDFN4x4-10 on page 35). Pin 1 top left, pins 1-5 down the left side, 6-10 up the right side, as in the pinout.
   // Richtek's table: P 0.80, A 4.80 (over the outer edges of the pad rows), B 3.10 (between the inner edges), C 0.85 (pad length, across the body), D 0.40 (pad width), Sx 3.40 (exposed pad along the rows), Sy 2.70 (across), M 3.60 (over the five pads along a row).
   // Rows are 4.80 - 0.85 = 3.95 apart centre to centre (ours). The pin table calls the pad "Exposed Pad" 11. It is "internally unconnected" and to be soldered to a large copper area.
@@ -4447,9 +4469,9 @@ export const SYMBOLS = {
       { number: "7", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
-  // The pin table lists the exposed pad as pin 9, ground, together with pin 8. The page notes that the pin diagram disagrees with the table about pin 1. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // The pin table lists the exposed pad as pin 9, ground, together with pin 8. The page notes that the pin diagram disagrees with the table about pin 1. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. The Footprint field links the SO8E (RT6365) footprint: the RT2515A outline table is the same Richtek 8-lead SOP (exposed pad) drawing, option 2, as the RT6365's; the RT2515A datasheet itself has no land pattern.
   "RT2515A": {
-    fpFilter: "SOP-8*",
+    package: "so8e-rt6365",
     half: 7.62,
     description: "2 A low-input-voltage ultra-low-dropout regulator with enable, 1.4-6 V input, adjustable from 0.5 V or strapped to 1.2 V, SOP-8 exposed pad",
     keywords: "ldo linear regulator ultra low dropout adjustable 2A",
@@ -4505,9 +4527,9 @@ export const SYMBOLS = {
       { numbers: { "so8": "8" }, name: "GND", type: "power_in", side: "bottom", pos: 5.08 },
     ],
   },
-  // The thermal pad has no number in the pin table; 9 is ours. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // The thermal pad has no number in the pin table; 9 is ours. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. The Footprint field links the SO8E (SC4215) footprint, made from the land pattern on page 9 of the datasheet.
   "SC4215": {
-    fpFilter: "SOIC-8*EP* SOIC-8*",
+    package: "so8e-sc4215",
     half: 7.62,
     description: "2 A very-low-input, very-low-dropout regulator with enable, 1.6-5.5 V input, adjustable from 0.8 V, ADJ strapping for 0.8 V or 2.5 V, SOIC-8 with exposed pad",
     keywords: "ldo linear regulator very low dropout adjustable 2A",
