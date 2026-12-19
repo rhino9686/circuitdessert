@@ -53,8 +53,8 @@
 <path class="sch-w" d="M179 106 L201 106"/>
 <path class="sch-w" d="M179 118 Q190 109 201 118"/>
 <text class="sch-ref" x="175" y="102" text-anchor="end">+</text>
-<text class="sch-ref" x="206" y="107.5" text-anchor="start">CIN1</text>
-<text class="sch-val" x="206" y="120.5" text-anchor="start">47 µF</text>
+<text class="sch-ref" x="160" y="107.5" text-anchor="end">CIN1</text>
+<text class="sch-val" x="160" y="120.5" text-anchor="end">47 µF</text>
 <circle class="sch-dot" cx="270" cy="50" r="3"/>
 <path class="sch-w" d="M270 50 L270 106"/>
 <path class="sch-w" d="M270 170 L270 114"/>

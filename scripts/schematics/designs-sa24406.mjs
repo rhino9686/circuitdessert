@@ -41,7 +41,7 @@ export function buck5V({ id, part = 'SA24406' }) {
   for (const [x, ref, val, pol] of [[190, 'CIN1', '47 µF', true], [270, 'CIN2', '10 µF'], [350, 'CIN4', '100 nF']]) {
     s.dot(x, 50).capacitor(x, 50, x, 170, { polarized: !!pol });
     if (x !== 190) s.dot(x, 170);
-    lab(s, x, 110, ref, [val], pol ? 'right' : 'left');
+    lab(s, pol ? x - 14 : x, 110, ref, [val], 'left');
   }
   // EN/SYNC: divider from VIN, CLK through CSYNC
   s.dot(120, 50).wire([120, 50], [120, 100]).resistor(120, 100, 120, 180).wire([120, 180], [120, 250]).dot(120, 250);
