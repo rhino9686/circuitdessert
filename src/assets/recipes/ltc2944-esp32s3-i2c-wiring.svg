@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 800 470" role="img" aria-labelledby="ltc2944-esp32s3-i2c-t ltc2944-esp32s3-i2c-d">
+<title id="ltc2944-esp32s3-i2c-t">LTC2944 wired to an ESP32-S3 over I2C</title>
+<desc id="ltc2944-esp32s3-i2c-d">Wiring for talking to a LTC2944 from an ESP32-S3 dev board. The board's 3V3 pin feeds only the three 10 kΩ pull-ups. GPIO9 (SCL) goes to the SCL pin, GPIO8 (SDA) to the SDA pin and GPIO4 to the ALCC pin, each with a 10 kΩ pull-up to 3.3 V. A bench supply of 3.6–60 V feeds the SENSE+ pin, which has a 1 µF capacitor to ground, through the 50 mΩ sense resistor RSENSE to the SENSE− pin; the SENSE− pin goes to a load. The GND pin of the LTC2944, the supply return and the ESP32-S3 GND are joined.</desc>
+<rect class="sch-ic" x="20" y="110" width="130" height="360" rx="3"/>
+<path class="sch-w" d="M150 175 L162 175"/>
+<text class="sch-pin" x="142" y="179" text-anchor="end">GPIO4</text>
+<path class="sch-w" d="M150 215 L162 215"/>
+<text class="sch-pin" x="142" y="219" text-anchor="end">GPIO8 (SDA)</text>
+<path class="sch-w" d="M150 255 L162 255"/>
+<text class="sch-pin" x="142" y="259" text-anchor="end">GPIO9 (SCL)</text>
+<path class="sch-w" d="M150 345 L162 345"/>
+<text class="sch-pin" x="142" y="349" text-anchor="end">GND</text>
+<path class="sch-w" d="M85 98 L85 110"/>
+<text class="sch-pin" x="85" y="126" text-anchor="middle">3V3</text>
+<text class="sch-ictitle" x="85" y="288" text-anchor="middle">ESP32-S3</text>
+<text class="sch-val" x="85" y="304" text-anchor="middle">dev board, 3.3 V</text>
+<text class="sch-net" x="20" y="50" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M85 98 L85 60"/>
+<path class="sch-w" d="M85 60 L340 60"/>
+<rect class="sch-ic" x="420" y="110" width="150" height="230" rx="3"/>
+<path class="sch-w" d="M408 175 L420 175"/>
+<text class="sch-pin" x="428" y="179" text-anchor="start">ALCC</text>
+<path class="sch-w" d="M408 215 L420 215"/>
+<text class="sch-pin" x="428" y="219" text-anchor="start">SDA</text>
+<path class="sch-w" d="M408 255 L420 255"/>
+<text class="sch-pin" x="428" y="259" text-anchor="start">SCL</text>
+<path class="sch-w" d="M570 170 L582 170"/>
+<text class="sch-pin" x="562" y="174" text-anchor="end">SENSE+</text>
+<path class="sch-w" d="M570 290 L582 290"/>
+<text class="sch-pin" x="562" y="294" text-anchor="end">SENSE−</text>
+<path class="sch-w" d="M495 340 L495 352"/>
+<text class="sch-pin" x="495" y="332" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="495" y="229" text-anchor="middle">LTC2944</text>
+<path class="sch-w" d="M162 175 L408 175"/>
+<path class="sch-w" d="M162 215 L335 215 A5 5 0 0 1 345 215 L408 215"/>
+<path class="sch-w" d="M162 255 L408 255"/>
+<path class="sch-w" d="M162 175 L265 175 A5 5 0 0 1 275 175 L335 175 A5 5 0 0 1 345 175 L408 175"/>
+<circle class="sch-dot" cx="200" cy="175" r="3"/>
+<path class="sch-w" d="M200 175 L200 132.5 L194 130 L206 125 L194 120 L206 115 L194 110 L206 105 L200 102.5 L200 60"/>
+<circle class="sch-dot" cx="200" cy="60" r="3"/>
+<text class="sch-ref" x="184" y="103" text-anchor="end">R<tspan class="sch-sub" dy="2.5">PU1</tspan></text>
+<text class="sch-val" x="184" y="116" text-anchor="end">10 kΩ</text>
+<circle class="sch-dot" cx="270" cy="215" r="3"/>
+<path class="sch-w" d="M270 215 L270 152.5 L264 150 L276 145 L264 140 L276 135 L264 130 L276 125 L270 122.5 L270 60"/>
+<circle class="sch-dot" cx="270" cy="60" r="3"/>
+<text class="sch-ref" x="286" y="103" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU2</tspan></text>
+<text class="sch-val" x="286" y="116" text-anchor="start">10 kΩ</text>
+<circle class="sch-dot" cx="340" cy="255" r="3"/>
+<path class="sch-w" d="M340 255 L340 172.5 L334 170 L346 165 L334 160 L346 155 L334 150 L346 145 L340 142.5 L340 60"/>
+<circle class="sch-dot" cx="340" cy="60" r="3"/>
+<text class="sch-ref" x="356" y="103" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PU3</tspan></text>
+<text class="sch-val" x="356" y="116" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M162 345 L220 345 L220 440 L495 440 L495 352"/>
+<circle class="sch-dot" cx="495" cy="440" r="3"/>
+<path class="sch-w" d="M495 440 L495 448"/>
+<path class="sch-w" d="M484 448 L506 448"/>
+<path class="sch-w" d="M488 453 L502 453"/>
+<path class="sch-w" d="M492 458 L498 458"/>
+<text class="sch-val" x="226" y="433" text-anchor="start">join the grounds</text>
+<path class="sch-w" d="M582 170 L720 170"/>
+<path class="sch-flag" d="M720 170 L728 162 L766 162 L766 178 L728 178 Z"/>
+<text class="sch-net" x="747" y="174" text-anchor="middle">Supply</text>
+<text class="sch-net" x="630" y="140" text-anchor="start">3.6–60 V</text>
+<circle class="sch-dot" cx="615" cy="170" r="3"/>
+<path class="sch-w" d="M615 170 L615 188.5"/>
+<path class="sch-w" d="M615 215 L615 196.5"/>
+<path class="sch-w" d="M604 188.5 L626 188.5"/>
+<path class="sch-w" d="M604 196.5 L626 196.5"/>
+<path class="sch-w" d="M615 215 L615 223"/>
+<path class="sch-w" d="M604 223 L626 223"/>
+<path class="sch-w" d="M608 228 L622 228"/>
+<path class="sch-w" d="M612 233 L618 233"/>
+<text class="sch-ref" x="599" y="193" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="599" y="206" text-anchor="end">1 µF</text>
+<circle class="sch-dot" cx="650" cy="170" r="3"/>
+<path class="sch-w" d="M650 170 L650 215 L644 217.5 L656 222.5 L644 227.5 L656 232.5 L644 237.5 L656 242.5 L650 245 L650 290"/>
+<text class="sch-ref" x="666" y="228" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SENSE</tspan></text>
+<text class="sch-val" x="666" y="241" text-anchor="start">50 mΩ</text>
+<path class="sch-w" d="M582 290 L650 290"/>
+<circle class="sch-dot" cx="650" cy="290" r="3"/>
+<path class="sch-w" d="M650 290 L650 330"/>
+<path class="sch-flag" d="M650 335 L658 327 L696 327 L696 343 L658 343 Z"/>
+<text class="sch-net" x="677" y="339" text-anchor="middle">Load</text>
+<text class="sch-val" x="20" y="485" text-anchor="start">The supply return is the ground at the bottom; the load returns to it too.</text>
+</svg>

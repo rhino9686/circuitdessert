@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 780 410" role="img" aria-labelledby="sa59202-t sa59202-d">
+<title id="sa59202-t">SA59202 typical application</title>
+<desc id="sa59202-d">Typical application of the SA59202 battery gas gauge, redrawn from Figure 1 of the datasheet. A host microcontroller has three 2 kΩ pull-up resistors to 3.3 V on the ALRT, SDA and SCL lines, which go to the matching pins of the SA59202. A charger or load, drawn at the top, connects to the CSP pin, which has a 1 µF capacitor to ground. A RSNS sense resistor RSENSE connects between the CSP pin and the CSN pin. The CSN pin goes to the positive terminal of a multi-cell battery, 3.6 V to 25 V, whose negative terminal is grounded together with the GND pin and the host.</desc>
+<rect class="sch-ic" x="330" y="130" width="150" height="200" rx="3"/>
+<path class="sch-w" d="M318 175 L330 175"/>
+<text class="sch-pin" x="338" y="179" text-anchor="start">ALRT</text>
+<path class="sch-w" d="M318 215 L330 215"/>
+<text class="sch-pin" x="338" y="219" text-anchor="start">SDA</text>
+<path class="sch-w" d="M318 255 L330 255"/>
+<text class="sch-pin" x="338" y="259" text-anchor="start">SCL</text>
+<path class="sch-w" d="M480 170 L492 170"/>
+<text class="sch-pin" x="472" y="174" text-anchor="end">CSP</text>
+<path class="sch-w" d="M480 270 L492 270"/>
+<text class="sch-pin" x="472" y="274" text-anchor="end">CSN</text>
+<path class="sch-w" d="M405 330 L405 342"/>
+<text class="sch-pin" x="405" y="322" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="405" y="234" text-anchor="middle">SA59202</text>
+<rect class="sch-ic" x="20" y="130" width="90" height="200" rx="3"/>
+<path class="sch-w" d="M110 175 L122 175"/>
+<text class="sch-pin" x="102" y="179" text-anchor="end">GPIO</text>
+<path class="sch-w" d="M110 215 L122 215"/>
+<text class="sch-pin" x="102" y="219" text-anchor="end">SDA</text>
+<path class="sch-w" d="M110 255 L122 255"/>
+<text class="sch-pin" x="102" y="259" text-anchor="end">SCL</text>
+<path class="sch-w" d="M65 118 L65 130"/>
+<text class="sch-pin" x="65" y="146" text-anchor="middle">VDD</text>
+<path class="sch-w" d="M65 330 L65 342"/>
+<text class="sch-pin" x="65" y="322" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="65" y="234" text-anchor="middle">Host µP</text>
+<text class="sch-net" x="20" y="60" text-anchor="start">3.3 V</text>
+<path class="sch-w" d="M65 118 L65 70"/>
+<path class="sch-w" d="M65 70 L250 70"/>
+<path class="sch-w" d="M122 175 L205 175 A5 5 0 0 1 215 175 L245 175 A5 5 0 0 1 255 175 L318 175"/>
+<path class="sch-w" d="M122 215 L245 215 A5 5 0 0 1 255 215 L318 215"/>
+<path class="sch-w" d="M122 255 L318 255"/>
+<circle class="sch-dot" cx="170" cy="175" r="3"/>
+<path class="sch-w" d="M170 175 L170 137.5 L164 135 L176 130 L164 125 L176 120 L164 115 L176 110 L170 107.5 L170 70"/>
+<circle class="sch-dot" cx="170" cy="70" r="3"/>
+<text class="sch-ref" x="154" y="103" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="154" y="116" text-anchor="end">2 kΩ</text>
+<circle class="sch-dot" cx="210" cy="215" r="3"/>
+<path class="sch-w" d="M210 215 L210 157.5 L204 155 L216 150 L204 145 L216 140 L204 135 L216 130 L210 127.5 L210 70"/>
+<circle class="sch-dot" cx="210" cy="70" r="3"/>
+<text class="sch-ref" x="226" y="103" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="226" y="116" text-anchor="start">2 kΩ</text>
+<circle class="sch-dot" cx="250" cy="255" r="3"/>
+<path class="sch-w" d="M250 255 L250 177.5 L244 175 L256 170 L244 165 L256 160 L244 155 L256 150 L250 147.5 L250 70"/>
+<circle class="sch-dot" cx="250" cy="70" r="3"/>
+<text class="sch-ref" x="266" y="103" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="266" y="116" text-anchor="start">2 kΩ</text>
+<path class="sch-w" d="M65 342 L65 380"/>
+<path class="sch-w" d="M65 380 L65 388"/>
+<path class="sch-w" d="M54 388 L76 388"/>
+<path class="sch-w" d="M58 393 L72 393"/>
+<path class="sch-w" d="M62 398 L68 398"/>
+<path class="sch-w" d="M492 170 L600 170"/>
+<circle class="sch-dot" cx="540" cy="170" r="3"/>
+<path class="sch-w" d="M540 170 L540 70 L640 70"/>
+<text class="sch-net" x="544" y="58" text-anchor="start">to charger and load</text>
+<circle class="sch-w" cx="644" cy="70" r="3"/>
+<circle class="sch-dot" cx="600" cy="170" r="3"/>
+<path class="sch-w" d="M600 170 L600 170"/>
+<path class="sch-w" d="M540 170 L540 188.5"/>
+<path class="sch-w" d="M540 215 L540 196.5"/>
+<path class="sch-w" d="M529 188.5 L551 188.5"/>
+<path class="sch-w" d="M529 196.5 L551 196.5"/>
+<path class="sch-w" d="M540 215 L540 223"/>
+<path class="sch-w" d="M529 223 L551 223"/>
+<path class="sch-w" d="M533 228 L547 228"/>
+<path class="sch-w" d="M537 233 L543 233"/>
+<text class="sch-ref" x="524" y="193" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="524" y="206" text-anchor="end">1 µF</text>
+<path class="sch-w" d="M600 170 L600 205 L594 207.5 L606 212.5 L594 217.5 L606 222.5 L594 227.5 L606 232.5 L600 235 L600 270"/>
+<text class="sch-ref" x="616" y="218" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SENSE</tspan></text>
+<text class="sch-val" x="616" y="231" text-anchor="start">RSNS</text>
+<path class="sch-w" d="M492 270 L600 270"/>
+<circle class="sch-dot" cx="600" cy="270" r="3"/>
+<path class="sch-w" d="M600 270 L600 290"/>
+<path class="sch-w" d="M600 290 L600 311"/>
+<path class="sch-w" d="M600 340 L600 319"/>
+<path class="sch-w" d="M589 311 L611 311"/>
+<path class="sch-w" d="M589 323 Q600 314 611 323"/>
+<text class="sch-ref" x="585" y="307" text-anchor="end">+</text>
+<text class="sch-ref" x="616" y="313" text-anchor="start">Multi-cell</text>
+<text class="sch-val" x="616" y="326" text-anchor="start">battery</text>
+<path class="sch-w" d="M600 340 L600 380"/>
+<path class="sch-w" d="M600 380 L600 388"/>
+<path class="sch-w" d="M589 388 L611 388"/>
+<path class="sch-w" d="M593 393 L607 393"/>
+<path class="sch-w" d="M597 398 L603 398"/>
+<path class="sch-w" d="M405 342 L405 380"/>
+<path class="sch-w" d="M405 380 L405 388"/>
+<path class="sch-w" d="M394 388 L416 388"/>
+<path class="sch-w" d="M398 393 L412 393"/>
+<path class="sch-w" d="M402 398 L408 398"/>
+<text class="sch-val" x="20" y="418" text-anchor="start">SA59202 Figure 1 (page 1): the datasheet gives no value for RSNS; the host runs at 3.3 V with three 2 kΩ pull-ups.</text>
+</svg>

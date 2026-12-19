@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 950 480" role="img" aria-labelledby="sy69410b-t sy69410b-d">
+<title id="sy69410b-t">SY69410B typical application</title>
+<desc id="sy69410b-d">Typical application of the SY69410B USB Type-C port controller in a smartphone, redrawn from Figure 1 of the datasheet with only the part's own components. The Type-C connector's CC1 and CC2 pins go to the CC1 and CC2 pins of the SY69410B, each with a 330 pF capacitor to ground. The connector's VBUS goes through a 4.7 kΩ resistor R4 to the VBUS pin. The VDD pin has a 0.1 µF capacitor C3 and the VCONN pin has a 0.1 µF capacitor C4 to ground. The SCL, SDA and INT_N pins each have a 1 kΩ pull-up resistor, R1, R2 and R3, to a 1.8 V or 3.3 V rail and go to the processor. The datasheet figure also shows a GPIO that drives VDD, a VCONN DC/DC converter, a charger, a PMIC and a USB 3.1 switch, which are not part of this circuit.</desc>
+<rect class="sch-ic" x="380" y="80" width="170" height="360" rx="3"/>
+<path class="sch-w" d="M368 130 L380 130"/>
+<text class="sch-pin" x="388" y="134" text-anchor="start">VBUS</text>
+<path class="sch-w" d="M368 330 L380 330"/>
+<text class="sch-pin" x="388" y="334" text-anchor="start">CC1</text>
+<path class="sch-w" d="M368 370 L380 370"/>
+<text class="sch-pin" x="388" y="374" text-anchor="start">CC2</text>
+<path class="sch-w" d="M550 120 L562 120"/>
+<text class="sch-pin" x="542" y="124" text-anchor="end">VDD</text>
+<path class="sch-w" d="M550 190 L562 190"/>
+<text class="sch-pin" x="542" y="194" text-anchor="end">VCONN</text>
+<path class="sch-w" d="M550 330 L562 330"/>
+<text class="sch-pin" x="542" y="334" text-anchor="end">SCL</text>
+<path class="sch-w" d="M550 370 L562 370"/>
+<text class="sch-pin" x="542" y="374" text-anchor="end">SDA</text>
+<path class="sch-w" d="M550 410 L562 410"/>
+<text class="sch-pin" x="542" y="414" text-anchor="end">INT_N</text>
+<path class="sch-w" d="M465 440 L465 452"/>
+<text class="sch-pin" x="465" y="432" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="465" y="264" text-anchor="middle">SY69410B</text>
+<rect class="sch-ic" x="20" y="100" width="120" height="320" rx="3"/>
+<text class="sch-ictitle" x="80" y="252" text-anchor="middle">Type-C</text>
+<text class="sch-val" x="80" y="270" text-anchor="middle">connector</text>
+<path class="sch-w" d="M140 130 L150 130"/>
+<text class="sch-pin" x="132" y="124" text-anchor="end">VBUS</text>
+<path class="sch-w" d="M140 330 L150 330"/>
+<text class="sch-pin" x="132" y="324" text-anchor="end">CC1</text>
+<path class="sch-w" d="M140 370 L150 370"/>
+<text class="sch-pin" x="132" y="364" text-anchor="end">CC2</text>
+<text class="sch-pin" x="80" y="408" text-anchor="middle">GND</text>
+<path class="sch-w" d="M150 130 L190 130"/>
+<path class="sch-w" d="M190 130 L220 130 L222.5 124 L227.5 136 L232.5 124 L237.5 136 L242.5 124 L247.5 136 L250 130 L280 130"/>
+<text class="sch-ref" x="235" y="99" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="235" y="112" text-anchor="middle">4.7 kΩ</text>
+<path class="sch-w" d="M280 130 L368 130"/>
+<path class="sch-w" d="M150 330 L368 330"/>
+<path class="sch-w" d="M150 370 L275 370 A5 5 0 0 1 285 370 L368 370"/>
+<circle class="sch-dot" cx="280" cy="330" r="3"/>
+<path class="sch-w" d="M280 330 L280 371"/>
+<path class="sch-w" d="M280 420 L280 379"/>
+<path class="sch-w" d="M269 371 L291 371"/>
+<path class="sch-w" d="M269 379 L291 379"/>
+<path class="sch-w" d="M280 420 L280 428"/>
+<path class="sch-w" d="M269 428 L291 428"/>
+<path class="sch-w" d="M273 433 L287 433"/>
+<path class="sch-w" d="M277 438 L283 438"/>
+<text class="sch-ref" x="264" y="393" text-anchor="end">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="264" y="406" text-anchor="end">330 pF</text>
+<circle class="sch-dot" cx="340" cy="370" r="3"/>
+<path class="sch-w" d="M340 370 L340 391"/>
+<path class="sch-w" d="M340 420 L340 399"/>
+<path class="sch-w" d="M329 391 L351 391"/>
+<path class="sch-w" d="M329 399 L351 399"/>
+<path class="sch-w" d="M340 420 L340 428"/>
+<path class="sch-w" d="M329 428 L351 428"/>
+<path class="sch-w" d="M333 433 L347 433"/>
+<path class="sch-w" d="M337 438 L343 438"/>
+<text class="sch-ref" x="356" y="393" text-anchor="start">C<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="356" y="406" text-anchor="start">330 pF</text>
+<path class="sch-w" d="M80 420 L80 460"/>
+<path class="sch-w" d="M80 460 L80 468"/>
+<path class="sch-w" d="M69 468 L91 468"/>
+<path class="sch-w" d="M73 473 L87 473"/>
+<path class="sch-w" d="M77 478 L83 478"/>
+<path class="sch-w" d="M465 452 L465 460"/>
+<path class="sch-w" d="M465 460 L465 468"/>
+<path class="sch-w" d="M454 468 L476 468"/>
+<path class="sch-w" d="M458 473 L472 473"/>
+<path class="sch-w" d="M462 478 L468 478"/>
+<path class="sch-w" d="M562 120 L800 120"/>
+<path class="sch-flag" d="M800 120 L808 112 L856 112 L856 128 L808 128 Z"/>
+<text class="sch-net" x="832" y="124" text-anchor="middle">VDD</text>
+<text class="sch-net" x="866" y="124" text-anchor="start">3.0–5.5 V</text>
+<circle class="sch-dot" cx="640" cy="120" r="3"/>
+<path class="sch-w" d="M640 120 L640 133.5"/>
+<path class="sch-w" d="M640 155 L640 141.5"/>
+<path class="sch-w" d="M629 133.5 L651 133.5"/>
+<path class="sch-w" d="M629 141.5 L651 141.5"/>
+<path class="sch-w" d="M640 155 L640 163"/>
+<path class="sch-w" d="M629 163 L651 163"/>
+<path class="sch-w" d="M633 168 L647 168"/>
+<path class="sch-w" d="M637 173 L643 173"/>
+<text class="sch-ref" x="656" y="138" text-anchor="start">C<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="656" y="151" text-anchor="start">0.1 µF</text>
+<path class="sch-w" d="M562 190 L800 190"/>
+<path class="sch-flag" d="M800 190 L808 182 L856 182 L856 198 L808 198 Z"/>
+<text class="sch-net" x="832" y="194" text-anchor="middle">VCONN</text>
+<text class="sch-net" x="866" y="194" text-anchor="start">3.3–5.5 V</text>
+<circle class="sch-dot" cx="640" cy="190" r="3"/>
+<path class="sch-w" d="M640 190 L640 203.5"/>
+<path class="sch-w" d="M640 225 L640 211.5"/>
+<path class="sch-w" d="M629 203.5 L651 203.5"/>
+<path class="sch-w" d="M629 211.5 L651 211.5"/>
+<path class="sch-w" d="M640 225 L640 233"/>
+<path class="sch-w" d="M629 233 L651 233"/>
+<path class="sch-w" d="M633 238 L647 238"/>
+<path class="sch-w" d="M637 243 L643 243"/>
+<text class="sch-ref" x="656" y="208" text-anchor="start">C<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<text class="sch-val" x="656" y="221" text-anchor="start">0.1 µF</text>
+<text class="sch-net" x="620" y="282" text-anchor="start">1.8 V or 3.3 V</text>
+<path class="sch-w" d="M620 290 L760 290"/>
+<path class="sch-w" d="M562 330 L685 330 A5 5 0 0 1 695 330 L755 330 A5 5 0 0 1 765 330 L800 330"/>
+<path class="sch-w" d="M562 370 L755 370 A5 5 0 0 1 765 370 L800 370"/>
+<path class="sch-w" d="M562 410 L800 410"/>
+<circle class="sch-dot" cx="620" cy="330" r="3"/>
+<path class="sch-w" d="M620 330 L620 325 L614 322.5 L626 317.5 L614 312.5 L626 307.5 L614 302.5 L626 297.5 L620 295 L620 290"/>
+<circle class="sch-dot" cx="620" cy="290" r="3"/>
+<text class="sch-ref" x="604" y="308" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="604" y="321" text-anchor="end">1 kΩ</text>
+<circle class="sch-dot" cx="690" cy="370" r="3"/>
+<path class="sch-w" d="M690 370 L690 345 L684 342.5 L696 337.5 L684 332.5 L696 327.5 L684 322.5 L696 317.5 L690 315 L690 290"/>
+<circle class="sch-dot" cx="690" cy="290" r="3"/>
+<text class="sch-ref" x="674" y="338" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="674" y="351" text-anchor="end">1 kΩ</text>
+<circle class="sch-dot" cx="760" cy="410" r="3"/>
+<path class="sch-w" d="M760 410 L760 365 L754 362.5 L766 357.5 L754 352.5 L766 347.5 L754 342.5 L766 337.5 L760 335 L760 290"/>
+<circle class="sch-dot" cx="760" cy="290" r="3"/>
+<text class="sch-ref" x="776" y="316" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="776" y="329" text-anchor="start">1 kΩ</text>
+<path class="sch-flag" d="M800 330 L808 322 L856 322 L856 338 L808 338 Z"/>
+<text class="sch-net" x="832" y="334" text-anchor="middle">SCL</text>
+<path class="sch-flag" d="M800 370 L808 362 L856 362 L856 378 L808 378 Z"/>
+<text class="sch-net" x="832" y="374" text-anchor="middle">SDA</text>
+<path class="sch-flag" d="M800 410 L808 402 L856 402 L856 418 L808 418 Z"/>
+<text class="sch-net" x="832" y="414" text-anchor="middle">INT_N</text>
+<text class="sch-net" x="850" y="448" text-anchor="middle">to the processor</text>
+</svg>

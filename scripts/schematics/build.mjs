@@ -163,6 +163,7 @@ import { drv8906Application } from './designs-drv8906.mjs';
 import { drv8706Application } from './designs-drv8706.mjs';
 import { sy26147Application } from './designs-sy26147.mjs';
 import { senseAmp5, tps56c215Application, drv8243Hw, sa52280Application } from './designs-newparts.mjs';
+import { senseGaugeApp, senseGaugeWiring, tcpcApplication, tcpcWiring } from './designs-newparts2.mjs';
 import { sy21643Application } from './designs-sy21643.mjs';
 import { drv10983Application } from './designs-drv10983.mjs';
 
@@ -748,6 +749,12 @@ const designs = {
   'drv8243-q1-schematic.svg': drv8243Hw({ id: 'drv8243-q1' }),
   'sa52280-schematic.svg': sa52280Application({ id: 'sa52280', variant: 'spi' }),
   'sa52280b-schematic.svg': sa52280Application({ id: 'sa52280b', variant: 'hw' }),
+  'ltc2944-schematic.svg': senseGaugeApp({ id: 'ltc2944', part: 'LTC2944', plus: 'SENSE+', minus: 'SENSE−', alert: 'ALCC', rsense: '50 mΩ', range: '3.6 V to 60 V', figure: 'the Typical Application figure (page 1)', source: 'LTC2944 Typical Application, page 1: 3.3 V host, three 2 kΩ pull-ups, RSENSE 50 mΩ, 1 A load.' }),
+  'ltc2944-esp32s3-i2c-wiring.svg': senseGaugeWiring({ id: 'ltc2944-esp32s3-i2c', part: 'LTC2944', plus: 'SENSE+', minus: 'SENSE−', alert: 'ALCC', supply: '3.6–60 V', rsense: '50 mΩ' }),
+  'sa59202-schematic.svg': senseGaugeApp({ id: 'sa59202', part: 'SA59202', plus: 'CSP', minus: 'CSN', alert: 'ALRT', rsense: 'RSNS', range: '3.6 V to 25 V', figure: 'Figure 1', source: 'SA59202 Figure 1 (page 1): the datasheet gives no value for RSNS; the host runs at 3.3 V with three 2 kΩ pull-ups.' }),
+  'sa59202-esp32s3-i2c-wiring.svg': senseGaugeWiring({ id: 'sa59202-esp32s3-i2c', part: 'SA59202', plus: 'CSP', minus: 'CSN', alert: 'ALRT', supply: '3.6–25 V', rsense: '50 mΩ' }),
+  'sy69410b-schematic.svg': tcpcApplication({ id: 'sy69410b' }),
+  'sy69410b-esp32s3-i2c-wiring.svg': tcpcWiring({ id: 'sy69410b-esp32s3-i2c' }),
   'sy21643-schematic.svg': sy21643Application({ id: 'sy21643' }),
   'drv10983-schematic.svg': drv10983Application({ id: 'drv10983' }),
 };

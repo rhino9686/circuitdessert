@@ -3849,6 +3849,76 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 55, width: 640, captionB: ['reference layout from the datasheet', 'pins 6 and 7 (LX) are 0.35 × 2.8 strips', 'extent 4.20 × 4.20, no exposed pad'] },
   },
+  // QFN3x3-16 from the SY69410B datasheet (Silergy DS_SY69410B Rev.1.0, package outline and recommended PCB layout on PDF page 37, read on the rendered page; the layout is marked "reference only"). Four pads per side at 0.50 pitch,
+  // 0.70 long by 0.25 wide, 3.70 overall, exposed pad 1.70 square. The numbering is given by the pinout's top view: pin 1 top left, 1-4 down the left side, 5-8 along the bottom from left to right, 9-12 up the right side, 13-16 along the top from right to left (counter-clockwise from above).
+  // The exposed pad is not in the pin table; the layout figure labels it "Thermal pad". It is number 17, ours. Not the same pads as the 'qfn3x3-16' page (SQ52201QDQ: 0.80 by 0.30 pads, 1.65 exposed pad).
+  'qfn3x3-16-sy69410b': {
+    layout: 'quad',
+    name: 'QFN3×3-16 (SY69410B)',
+    file: 'QFN-16_3x3mm_P0.5mm_EP1.7x1.7mm_SY69410B',
+    descr: 'QFN3x3-16 (Silergy), 0.5 mm pitch, 3 x 3 mm body, 1.70 x 1.70 mm exposed pad (pad 17); land pattern from the SY69410B datasheet (Rev.1.0, PDF page 37, reference only), exposed pad chamfer omitted',
+    tags: 'QFN3x3-16 QFN-16 exposed pad SY69410B SY69410BQDQ',
+    source: { part: 'SY69410B', revision: 'Rev.1.0', page: 37 },
+    pitch: 0.5,
+    padsPerSide: 4,
+    // Package outline, page 37. Ranges as printed; the body is square.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.2, max: 0.4 },
+    epSquare: { min: 1.6, max: 1.8 },
+    // Recommended PCB layout (reference only), read on the rendered page: 3.70 overall, pads 0.70 long by 0.25 wide at 0.50 pitch (so their centres are 1.50 from the middle), exposed pad 1.70 square.
+    pad: { long: 0.7, wide: 0.25, centre: 1.5 },
+    ep: { size: 1.7 },
+    padNote: 'exposed pad chamfer not drawn',
+    courtyardMargin: 0.25,
+    illustration: { scale: 60 },
+  },
+  // Silergy DFN3x3-8 from the SA59202 datasheet (Rev. 0.9, package outline and recommended PCB layout on PDF page 16, read on the rendered page; "reference only"). Pads 0.30 by 0.75 on a 0.50 mm pitch, 3.70 mm overall
+  // so 2.95 mm between the row centre lines, exposed pad 2.50 along the rows by 1.65 across, centred. The exposed pad is pad 9 (ours: the pin table lists it without a number). KiCad orientation: pin 1 top left, 1-4 down the left side, 5-8 up the right side
+  // (the datasheet's top view has the pin 1 dot at the bottom left, the same counter-clockwise order turned a quarter turn).
+  'dfn3x3-8-sa59202': {
+    kind: 'dual-nolead',
+    name: 'DFN3×3-8 (SA59202)',
+    file: 'DFN-8_3x3mm_P0.5mm_EP2.5x1.65mm_SA59202',
+    descr: 'DFN3x3-8 (Silergy), 0.5 mm pitch, 3 x 3 mm body, 2.5 x 1.65 mm exposed pad (pad 9); land pattern from the SA59202 datasheet (Rev. 0.9, PDF page 16, reference only)',
+    tags: 'DFN3x3-8 DFN-8 exposed pad SA59202 SA59202DAA',
+    source: { part: 'SA59202', revision: 'Rev. 0.9', page: 16 },
+    pitch: 0.5,
+    pinsPerSide: 4,
+    rowCentres: 2.95,
+    pad: { long: 0.75, wide: 0.3 },
+    // Package outline, page 16: body 2.90-3.10 square, 0.65-0.85 high, contacts 0.20-0.30 wide and 0.30-0.50 long, exposed pad 2.28-2.48 by 1.55-1.75.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { min: 0.65, max: 0.85 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.3, max: 0.5 },
+    thermal: { num: '9', along: 2.5, across: 1.65, centre: 2.5, finger: 1.65, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2.38, across: 1.65 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 70 },
+  },
+  // Linear Technology (now Analog Devices) DD package, 8-lead plastic DFN 3 x 3 mm, from the LTC2944 datasheet (2944fa, Rev A, package description on page 18, LTC DWG 05-08-1698 Rev C; read on the rendered page). The solder pad drawing,
+  // "recommended solder pad pitch and dimensions", gives pads 0.25 by 0.70 on a 0.50 pitch, 3.5 overall (so 2.8 between the row centre lines; 2.10 between the inner pad edges), exposed pad 2.38 along the rows by 1.65 across.
+  // The exposed pad is pad 9, ADI's own number for it. Pin 1 is at the bottom left of the top view and the numbering runs counter-clockwise; KiCad orientation: pin 1 top left, 1-4 down the left side, 5-8 up the right side.
+  'dfn3x3-8-ltc2944': {
+    kind: 'dual-nolead',
+    name: 'DFN3×3-8 (LTC2944)',
+    file: 'DFN-8_3x3mm_P0.5mm_EP2.38x1.65mm_LTC2944',
+    descr: 'DFN3x3-8 (Linear Technology DD package, now Analog Devices), 0.5 mm pitch, 3 x 3 mm body, 2.38 x 1.65 mm exposed pad (pad 9); land pattern from the LTC2944 datasheet (2944fa Rev A, PDF page 18, recommended solder pad)',
+    tags: 'DFN3x3-8 DFN-8 DD8 DD exposed pad LTC2944 LTC2944IDD LTC2944CDD',
+    source: { part: 'LTC2944', revision: '2944fa Rev A', page: 18 },
+    pitch: 0.5,
+    pinsPerSide: 4,
+    rowCentres: 2.8,
+    pad: { long: 0.7, wide: 0.25 },
+    // Package outline, page 18: body 3.00 +-0.10 square, 0.75 +-0.05 high, stand-off 0.00-0.05, contacts 0.25 +-0.05 wide and 0.40 +-0.10 long, exposed pad 2.38 +-0.10 by 1.65 +-0.10 (a corner chamfer, not drawn here).
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 }, height: { min: 0.7, max: 0.8 } },
+    leadWidth: { min: 0.2, max: 0.3 },
+    leadLength: { min: 0.3, max: 0.5 },
+    thermal: { num: '9', along: 2.38, across: 1.65, centre: 2.38, finger: 1.65, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2.38, across: 1.65 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 70 },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -9913,6 +9983,74 @@ export const SYMBOLS = {
       { number: '15', name: 'PGND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '16', name: 'PGND', type: 'power_in', side: 'bottom', pos: 0 },
       { number: '25', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // LTC2944 (Linear Technology / Analog Devices, 2944fa Rev A, pin functions and the DD package pinout, top view): 1 SENSE+, 2 GND, 3 GND, 4 SCL, 5 SDA, 6 ALCC, 7 GND, 8 SENSE-, 9 exposed pad (the datasheet: "optional connection to GND").
+  // SENSE+ is the supply pin and one end of the sense resistor. Layout and pin types are ours. The footprint is this part's own page, drawn from the datasheet's recommended solder pad.
+  LTC2944: {
+    package: 'dfn3x3-8-ltc2944',
+    body: { halfW: 7.62, halfH: 7.62 },
+    description: '60 V multi-cell battery gas gauge: coulomb counter with 14-bit voltage, 12-bit current and 11-bit temperature measurement, I2C/SMBus, alert output, DFN 3x3-8',
+    keywords: 'battery gas gauge coulomb counter fuel gauge LTC2944 LTC2944IDD LTC2944CDD DFN3x3-8 I2C SMBus',
+    datasheet: 'https://www.analog.com/media/en/technical-documentation/data-sheets/2944fa.pdf',
+    pins: [
+      { number: '1', name: 'SENSE+', type: 'power_in', side: 'right', pos: 5.08 },
+      { number: '8', name: 'SENSE-', type: 'input', side: 'right', pos: -5.08 },
+      { number: '4', name: 'SCL', type: 'input', side: 'left', pos: 5.08 },
+      { number: '5', name: 'SDA', type: 'bidirectional', side: 'left', pos: 2.54 },
+      { number: '6', name: 'ALCC', type: 'open_collector', side: 'left', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'top', pos: 0 },
+    ],
+  },
+  // SA59202 (Silergy Rev. 0.9, pin description and pinout, DFN3x3-8 top view): 1 CSP, 2 GND, 3 GND, 4 SCL, 5 SDA, 6 ALRT, 7 GND, 8 CSN, exposed pad listed without a number ("--"; datasheet: connect to GND); 9 is ours.
+  // The same pin numbers as the LTC2944, which the site lists as its BOM equivalent. Layout and pin types are ours. The footprint is this part's own page, drawn from the datasheet's recommended layout.
+  SA59202: {
+    package: 'dfn3x3-8-sa59202',
+    body: { halfW: 7.62, halfH: 7.62 },
+    description: '25 V multi-cell battery gas gauge: coulomb counter with 12-bit voltage and current measurement, I2C, alert output, AEC-Q100 grade 2, DFN 3x3-8',
+    keywords: 'battery gas gauge coulomb counter fuel gauge SA59202 SA59202DAA DFN3x3-8 I2C',
+    datasheet: 'https://www.silergy.com/productsview/SA59202DAA',
+    pins: [
+      { number: '1', name: 'CSP', type: 'power_in', side: 'right', pos: 5.08 },
+      { number: '8', name: 'CSN', type: 'input', side: 'right', pos: -5.08 },
+      { number: '4', name: 'SCL', type: 'input', side: 'left', pos: 5.08 },
+      { number: '5', name: 'SDA', type: 'bidirectional', side: 'left', pos: 2.54 },
+      { number: '6', name: 'ALRT', type: 'open_collector', side: 'left', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'top', pos: 0 },
+    ],
+  },
+  // SY69410B (Silergy DS_SY69410B Rev.1.0, pin description and pinout, QFN3*3-16 top view): 1, 3, 6, 8, 11, 13 and 15 NC; 2 INT_N, 4 SCL, 5 SDA, 7 GND, 9 CC1, 10 VCONN, 12 CC2, 14 VBUS, 16 VDD.
+  // The pin table lists no exposed pad; the layout figure labels one "Thermal pad". It is number 17, ours, passive. Layout and pin types are ours. The footprint is this part's own page, drawn from the datasheet's recommended layout.
+  SY69410B: {
+    package: 'qfn3x3-16-sy69410b',
+    body: { halfW: 10.16, halfH: 10.16 },
+    description: 'USB Type-C port controller (TCPC) with I2C: CC1/CC2 Rp/Rd and PD BMC transceiver, VCONN switch with over-current protection, VBUS detection, DRP toggling, QFN 3x3-16',
+    keywords: 'usb type-c port controller TCPC PD power delivery CC1 CC2 VCONN SY69410B SY69410BQDQ QFN3x3-16 I2C',
+    datasheet: 'https://www.silergy.com/productsview/SY69410BQDQ',
+    pins: [
+      { number: '16', name: 'VDD', type: 'power_in', side: 'left', pos: 7.62 },
+      { number: '10', name: 'VCONN', type: 'power_in', side: 'left', pos: 5.08 },
+      { number: '14', name: 'VBUS', type: 'passive', side: 'left', pos: 2.54 },
+      { number: '9', name: 'CC1', type: 'bidirectional', side: 'left', pos: -2.54 },
+      { number: '12', name: 'CC2', type: 'bidirectional', side: 'left', pos: -5.08 },
+      { number: '4', name: 'SCL', type: 'input', side: 'right', pos: 5.08 },
+      { number: '5', name: 'SDA', type: 'bidirectional', side: 'right', pos: 2.54 },
+      { number: '2', name: 'INT_N', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '7', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '1', name: 'NC', type: 'no_connect', side: 'bottom', pos: -7.62 },
+      { number: '3', name: 'NC', type: 'no_connect', side: 'bottom', pos: -5.08 },
+      { number: '6', name: 'NC', type: 'no_connect', side: 'bottom', pos: -2.54 },
+      { number: '8', name: 'NC', type: 'no_connect', side: 'bottom', pos: 2.54 },
+      { number: '11', name: 'NC', type: 'no_connect', side: 'bottom', pos: 5.08 },
+      { number: '13', name: 'NC', type: 'no_connect', side: 'bottom', pos: 7.62 },
+      { number: '15', name: 'NC', type: 'no_connect', side: 'bottom', pos: 10.16 },
+      { number: '17', name: 'EP', type: 'passive', side: 'top', pos: 0 },
     ],
   },
 };
