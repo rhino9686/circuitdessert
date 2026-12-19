@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 660 220" role="img" aria-labelledby="sq93482-t sq93482-d">
+<title id="sq93482-t">SQ93482RL43-J00 typical application</title>
+<desc id="sq93482-d">Typical application of the SQ93482RL43-J00 photorelay, redrawn from the first circuit of Figure 1 of the datasheet. A 3.3 volt I/O control signal drives the LED anode, pin 1. The cathode, pin 2, goes through a resistor, called RLED on the layout figure, to ground; the datasheet gives it no value. A signal of minus 80 volts to plus 80 volts enters the switch at pin 4, one drain, and the switched signal VOUT leaves at pin 3, the other drain. The two sides of the package, LED and switch, are not connected inside it.</desc>
+<rect class="sch-ic" x="260" y="70" width="140" height="120" rx="3"/>
+<path class="sch-w" d="M248 100 L260 100"/>
+<text class="sch-pin" x="268" y="104" text-anchor="start">ANODE</text>
+<path class="sch-w" d="M248 160 L260 160"/>
+<text class="sch-pin" x="268" y="164" text-anchor="start">CATHODE</text>
+<path class="sch-w" d="M400 100 L412 100"/>
+<text class="sch-pin" x="392" y="104" text-anchor="end">DRAIN</text>
+<path class="sch-w" d="M400 160 L412 160"/>
+<text class="sch-pin" x="392" y="164" text-anchor="end">DRAIN</text>
+<text class="sch-ictitle" x="330" y="134" text-anchor="middle">SQ93482RL43-J00</text>
+<text class="sch-net" x="246" y="94" text-anchor="end">1</text>
+<text class="sch-net" x="246" y="154" text-anchor="end">2</text>
+<text class="sch-net" x="414" y="94" text-anchor="start">4</text>
+<text class="sch-net" x="414" y="154" text-anchor="start">3</text>
+<path class="sch-w" d="M40 100 L248 100"/>
+<text class="sch-net" x="40" y="90" text-anchor="start">3.3 V I/O control</text>
+<path class="sch-w" d="M248 160 L180 160"/>
+<path class="sch-w" d="M180 160 L180 181 L174 183.5 L186 188.5 L174 193.5 L186 198.5 L174 203.5 L186 208.5 L180 211 L180 232"/>
+<text class="sch-ref" x="164" y="194" text-anchor="end">R<tspan class="sch-sub" dy="2.5">LED</tspan></text>
+<text class="sch-val" x="164" y="207" text-anchor="end">value not given</text>
+<path class="sch-w" d="M180 232 L180 240"/>
+<path class="sch-w" d="M169 240 L191 240"/>
+<path class="sch-w" d="M173 245 L187 245"/>
+<path class="sch-w" d="M177 250 L183 250"/>
+<path class="sch-w" d="M412 100 L620 100"/>
+<text class="sch-net" x="620" y="90" text-anchor="end">−80 V to 80 V</text>
+<path class="sch-w" d="M412 160 L620 160"/>
+<text class="sch-net" x="620" y="150" text-anchor="end">VOUT</text>
+</svg>

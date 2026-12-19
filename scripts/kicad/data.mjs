@@ -3945,6 +3945,33 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 90, noteA: 'contacts not drawn (see the page)', captionB: ['pads 0.55 × 0.85 (1, 2), 1.35 × 0.85 (3, 4)', '2.35 pad pitch; 0.50 between columns', 'extent 2.40 × 3.20'] },
   },
+  // Silergy SMD3423-4 (3.4 x 2.3 x 1.2 mm leadless photorelay package) from the SQ93482RL43-J00 datasheet (Rev. 1.0, package outline on PDF page 8). `layout: 'pads'`, in mm from the top-left corner of the
+  // 2.6 x 3.2 extent, x right and y down, pin 1 top left, pins 1 and 2 down the left side, 3 and 4 up the right side (KiCad order).
+  // The datasheet has an outline and no land pattern, so the pads are ours. Its bottom view (mirrored) prints: four contacts 0.85 wide, 0.10 in from the body ends, 2.35 between the centres of the two on a side;
+  // 1.30 long (pins 3, 4) and 0.50 long (pins 1, 2), flush with the body edge, so 1.30 + 0.50 gap + 0.50 = the 2.30 body. The datasheet's top view has pins 1, 2 along the bottom edge (pin 1 at the left)
+  // and 3, 4 along the top; turned 90 degrees clockwise that is the orientation used here (pin 1 top left, 1 and 2 on the left side, 3 bottom right, 4 top right).
+  // Our rule (a toe fillet and nothing else, the way Toshiba's reference pattern for the 3.4 x 2.1 P-SON4 treats the same 0.85 wide, 2.35 pitch leads): each pad starts at the inner edge of its contact and reaches 0.15 beyond the
+  // contact's outer end; the width is the contact's 0.85. Pads: 0.65 (0.50 + 0.15) by 0.85 for pins 1, 2 and 1.45 (1.30 + 0.15) by 0.85 for pins 3, 4, with the 0.50 gap kept; extent 2.60 x 3.20.
+  // The body (2.3 across, 3.4 along) is drawn centred on the land pattern, which puts the pads' inner edges on the contacts' inner edges and, along the 3.4 axis, the contacts' outer edges (0.10 in from the body ends) on the pads' outer edges (ours).
+  'smd3423-4': {
+    layout: 'pads',
+    name: 'SMD3423-4',
+    file: 'SMD3423-4_3.4x2.3mm_P2.35mm',
+    descr: 'SMD3423-4 (Silergy), 4 contacts, 3.4 x 2.3 mm body, 1.2 mm height; outline from the SQ93482RL43-J00 datasheet (Rev. 1.0, PDF page 8), pads are ours (no land pattern given)',
+    tags: 'SMD3423-4 SMD3423 SQ93482 SQ93482RL43-J00 photorelay',
+    source: { part: 'SQ93482RL43-J00', revision: 'Rev. 1.0', page: 8 },
+    extent: { width: 2.6, height: 3.2 },
+    // Package outline, page 8: 3.40 +/- 0.10 long, 2.30 wide (tolerance +/- 0.10 as the notes say), 1.20 +/- 0.10 high. Drawn at the nominal sizes; turned like the pads: across (x) 2.3, along (y) 3.4.
+    body: { width: { min: 2.2, max: 2.4 }, length: { min: 3.3, max: 3.5 }, height: { min: 1.1, max: 1.3 } },
+    pads: [
+      { num: '1', rect: [0, 0, 0.65, 0.85], lab: 'l' },
+      { num: '2', rect: [0, 2.35, 0.65, 3.2], lab: 'l' },
+      { num: '3', rect: [1.15, 2.35, 2.6, 3.2], lab: 'r' },
+      { num: '4', rect: [1.15, 0, 2.6, 0.85], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, titleB: 'Footprint (our pads)', noteA: 'contacts not drawn (see the page)', captionB: ['ours: 0.65 × 0.85 (1, 2), 1.45 × 0.85 (3, 4)', '2.35 pad pitch; 0.50 between columns', 'extent 2.60 × 3.20'] },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -10086,6 +10113,20 @@ export const SYMBOLS = {
     description: 'Photorelay (MOSFET output), 1-Form-A normally open, 200 V OFF-state, 0.35 A ON-state, 4.5 ohm typical, 3 mA maximum trigger LED current, 500 Vrms, P-SON4',
     keywords: 'photorelay photocoupler solid state relay MOSFET 1-Form-A tester ATE 11-4Q1 TLP3483(TP,E',
     datasheet: 'https://toshiba.semicon-storage.com/eu/semiconductor/product/isolators-solid-state-relays/photorelay-mosfet-output/detail.TLP3483.html',
+    pins: [
+      { number: '1', name: 'ANODE', type: 'passive', side: 'left', pos: 2.54 },
+      { number: '2', name: 'CATHODE', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'DRAIN', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '3', name: 'DRAIN', type: 'passive', side: 'right', pos: -2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table (SQ93482RL43-J00 Rev. 1.0, page 2): 1 anode, 2 cathode, 3 and 4 drain (the 1st and 2nd power MOSFET). Pins 3 and 4 are the two ends of the switch (the datasheet's Note 3 shorts them together only for the isolation test).
+  // The footprint is the site's SMD3423-4 page, whose pads are ours (the datasheet has an outline only). Layout and pin types are ours: all four are passive (LED terminals and a bidirectional switch), as for the TLP3483.
+  'SQ93482RL43-J00': {
+    package: 'smd3423-4',
+    description: 'Photorelay (MOSFET output), 1-Form-A normally open, 100 V OFF-state, 2 A ON-state, 120 mohm typical, 3 mA maximum trigger LED current, 500 Vrms, SMD3423-4',
+    keywords: 'photorelay photocoupler solid state relay MOSFET 1-Form-A tester ATE SQ93482 SQ93482RL43-J00 4A1',
+    datasheet: 'https://www.silergy.com/productsview/SQ93482RL43-J00',
     pins: [
       { number: '1', name: 'ANODE', type: 'passive', side: 'left', pos: 2.54 },
       { number: '2', name: 'CATHODE', type: 'passive', side: 'left', pos: -2.54 },

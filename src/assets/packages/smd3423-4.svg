@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 466" role="img" aria-label="SMD3423-4 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="61.5" y="64" width="207" height="306" rx="4"/>
+<circle class="pk-dot" cx="84" cy="86.5" r="7"/>
+<text class="pk-n" x="98.4" y="91.5">pin 1</text>
+<text class="pk-n" x="165" y="410" text-anchor="middle">body 2.20–2.40 × 3.30–3.50</text>
+<text class="pk-n" x="165" y="428" text-anchor="middle">height 1.10–1.30</text>
+<text class="pk-n" x="165" y="446" text-anchor="middle">contacts not drawn (see the page)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (our pads)</text>
+<rect class="pk-out" x="336.5" y="64" width="207" height="306" rx="4"/>
+<rect class="pk-pad" x="323" y="73" width="58.5" height="76.5" rx="14.625"/>
+<rect class="pk-pad" x="323" y="284.5" width="58.5" height="76.5" rx="14.625"/>
+<rect class="pk-pad" x="426.5" y="284.5" width="130.5" height="76.5" rx="19.125"/>
+<rect class="pk-pad" x="426.5" y="73" width="130.5" height="76.5" rx="19.125"/>
+<text class="pk-t" x="317" y="116.25" text-anchor="end">1</text>
+<text class="pk-t" x="317" y="327.75" text-anchor="end">2</text>
+<text class="pk-t" x="563" y="327.75" text-anchor="start">3</text>
+<text class="pk-t" x="563" y="116.25" text-anchor="start">4</text>
+<circle class="pk-dot" cx="323" cy="50.5" r="4"/>
+<text class="pk-n" x="440" y="410" text-anchor="middle">ours: 0.65 × 0.85 (1, 2), 1.45 × 0.85 (3, 4)</text>
+<text class="pk-n" x="440" y="428" text-anchor="middle">2.35 pad pitch; 0.50 between columns</text>
+<text class="pk-n" x="440" y="446" text-anchor="middle">extent 2.60 × 3.20</text>
+</svg>
