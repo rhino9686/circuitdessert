@@ -155,6 +155,7 @@ import { tmp139Application, esp32s3I2cWiringTmp139 } from './designs-tmp139.mjs'
 import { gaugeApplication, esp32s3I2cWiringGauge } from './designs-sy-gauge-1s.mjs';
 import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744b.mjs';
 import { tps22925Application } from './designs-tps22925.mjs';
+import { tlp3483TestCircuit } from './designs-tlp3483.mjs';
 import { sy21052Buck } from './designs-sy21052.mjs';
 import { drv8701Typical } from './designs-drv8701.mjs';
 import { sa52106Typical } from './designs-sa52106.mjs';
@@ -736,6 +737,7 @@ const designs = {
   'tpa313xd2-schematic.svg': tpa313xd2Application({ id: 'tpa313xd2' }),
   'tas5805m-schematic.svg': tas5805mApplication({ id: 'tas5805m' }),
   'tps22925c-schematic.svg': tps22925Application({ id: 'tps22925c' }),
+  'tlp3483-schematic.svg': tlp3483TestCircuit({ id: 'tlp3483' }),
   'sy21052-schematic.svg': sy21052Buck({ id: 'sy21052' }),
   'drv8701-schematic.svg': drv8701Typical({ id: 'drv8701' }),
   'sa52106-schematic.svg': sa52106Typical({ id: 'sa52106' }),

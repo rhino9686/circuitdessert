@@ -3919,6 +3919,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 70 },
   },
+  // Toshiba P-SON4 (package code 11-4Q1, 3.4 x 2.1 mm) from the TLP3483 datasheet (Rev.4.0, 2026-07-03): package dimensions on PDF page 10, "Land Pattern Dimensions (for reference only)" on page 8.
+  // `layout: 'pads'`, in mm from the top-left corner of the 2.4 x 3.2 extent, x right and y down, pin 1 top left, pins 1 and 2 down the left side, 3 and 4 up the right side (KiCad order).
+  // The datasheet draws the land pattern with the long pads (3, 4) on the top row and the short pads (1, 2) below, pin 1 at the bottom left; turned 90 degrees clockwise that is the orientation used here
+  // (the marking drawing on page 8 is also upright with the pin 1 dot at its top left). Printed dimensions: pads 0.85 wide; 1.35 long (pins 3, 4) and 0.55 long (pins 1, 2); 2.35 between the pad centres
+  // of the two pins on a side; 1.45 between the centre lines of the two pad rows. That leaves 0.50 mm between a short pad and a long pad, the same gap as between the leads (0.4 + 0.5 + 1.2 = 2.1 body).
+  // Read from the page rendered at 220 dpi and checked against every printed dimension. The datasheet gives no position for the body on the land pattern; centred, the pads' inner edges line up with the
+  // leads' inner edges and the pads reach 0.15 mm past the leads' outer edges, so the body is drawn centred (ours).
+  'p-son4': {
+    layout: 'pads',
+    name: 'P-SON4',
+    file: 'P-SON-4_3.4x2.1mm_P2.35mm_11-4Q1',
+    descr: 'P-SON4 (Toshiba 11-4Q1), 4 pads, 3.4 x 2.1 mm body, 1.4 mm maximum height; land pattern from the TLP3483 datasheet (Rev.4.0, PDF page 8, reference only)',
+    tags: 'P-SON4 P-SON-4 11-4Q1 TLP3483 photorelay',
+    source: { part: 'TLP3483', revision: 'Rev.4.0', page: 8 },
+    extent: { width: 2.4, height: 3.2 },
+    // Package dimensions, page 10: 3.4 +0.05/-0.1 long, 2.1 +0.05/-0.1 wide, 1.3 +/-0.1 high. Ranges as printed; the body is drawn at the midpoints (ours). Turned like the land pattern: across (x) 2.1, along (y) 3.4.
+    body: { width: { min: 2.0, max: 2.15 }, length: { min: 3.3, max: 3.45 }, height: { min: 1.2, max: 1.4 } },
+    pads: [
+      { num: '1', rect: [0, 0, 0.55, 0.85], lab: 'l' },
+      { num: '2', rect: [0, 2.35, 0.55, 3.2], lab: 'l' },
+      { num: '3', rect: [1.05, 2.35, 2.4, 3.2], lab: 'r' },
+      { num: '4', rect: [1.05, 0, 2.4, 0.85], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, noteA: 'contacts not drawn (see the page)', captionB: ['pads 0.55 × 0.85 (1, 2), 1.35 × 0.85 (3, 4)', '2.35 pad pitch; 0.50 between columns', 'extent 2.40 × 3.20'] },
+  },
 };
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
@@ -10051,6 +10077,20 @@ export const SYMBOLS = {
       { number: '13', name: 'NC', type: 'no_connect', side: 'bottom', pos: 7.62 },
       { number: '15', name: 'NC', type: 'no_connect', side: 'bottom', pos: 10.16 },
       { number: '17', name: 'EP', type: 'passive', side: 'top', pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the pin assignment (TLP3483 Rev.4.0, page 1): 1 anode, 2 cathode, 3 and 4 drain. Pins 3 and 4 are the two ends of the switch (the datasheet's Note 1 shorts them together only for the isolation test).
+  // The footprint is the site's P-SON4 page, from the datasheet's land pattern (page 8). Layout and pin types are ours: all four are passive (LED terminals and a bidirectional switch).
+  TLP3483: {
+    package: 'p-son4',
+    description: 'Photorelay (MOSFET output), 1-Form-A normally open, 200 V OFF-state, 0.35 A ON-state, 4.5 ohm typical, 3 mA maximum trigger LED current, 500 Vrms, P-SON4',
+    keywords: 'photorelay photocoupler solid state relay MOSFET 1-Form-A tester ATE 11-4Q1 TLP3483(TP,E',
+    datasheet: 'https://toshiba.semicon-storage.com/eu/semiconductor/product/isolators-solid-state-relays/photorelay-mosfet-output/detail.TLP3483.html',
+    pins: [
+      { number: '1', name: 'ANODE', type: 'passive', side: 'left', pos: 2.54 },
+      { number: '2', name: 'CATHODE', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'DRAIN', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '3', name: 'DRAIN', type: 'passive', side: 'right', pos: -2.54 },
     ],
   },
 };

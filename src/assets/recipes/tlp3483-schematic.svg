@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 660 220" role="img" aria-labelledby="tlp3483-t tlp3483-d">
+<title id="tlp3483-t">TLP3483 switching time test circuit</title>
+<desc id="tlp3483-d">Switching time test circuit of the TLP3483 photorelay, redrawn from Figure 11.1 of the datasheet. The LED current IF of 5 mA enters pin 1, the anode. Pin 2, the cathode, goes through a resistor to ground; the figure gives that resistor no designator or value. Pin 3, a drain, is grounded. Pin 4, the other drain, is the output VOUT and is pulled up to VDD, 20 V, through the load resistor RL of 200 ohms. The two sides of the package, LED and switch, are not connected inside it.</desc>
+<rect class="sch-ic" x="260" y="70" width="140" height="120" rx="3"/>
+<path class="sch-w" d="M248 100 L260 100"/>
+<text class="sch-pin" x="268" y="104" text-anchor="start">ANODE</text>
+<path class="sch-w" d="M248 160 L260 160"/>
+<text class="sch-pin" x="268" y="164" text-anchor="start">CATHODE</text>
+<path class="sch-w" d="M400 100 L412 100"/>
+<text class="sch-pin" x="392" y="104" text-anchor="end">DRAIN</text>
+<path class="sch-w" d="M400 160 L412 160"/>
+<text class="sch-pin" x="392" y="164" text-anchor="end">DRAIN</text>
+<text class="sch-ictitle" x="330" y="134" text-anchor="middle">TLP3483</text>
+<text class="sch-net" x="246" y="94" text-anchor="end">1</text>
+<text class="sch-net" x="246" y="154" text-anchor="end">2</text>
+<text class="sch-net" x="414" y="94" text-anchor="start">4</text>
+<text class="sch-net" x="414" y="154" text-anchor="start">3</text>
+<path class="sch-flag" d="M54 100 L46 92 L8 92 L8 108 L46 108 Z"/>
+<text class="sch-net" x="27" y="104" text-anchor="middle">IF</text>
+<text class="sch-net" x="10" y="126" text-anchor="start">5 mA</text>
+<path class="sch-w" d="M54 100 L248 100"/>
+<path class="sch-w" d="M248 160 L180 160"/>
+<path class="sch-w" d="M180 160 L180 180 L174 182.5 L186 187.5 L174 192.5 L186 197.5 L174 202.5 L186 207.5 L180 210 L180 230"/>
+<text class="sch-val" x="164" y="202" text-anchor="end">no designator</text>
+<text class="sch-val" x="164" y="215" text-anchor="end">or value in the figure</text>
+<path class="sch-w" d="M180 230 L440 230"/>
+<path class="sch-w" d="M310 230 L310 238"/>
+<path class="sch-w" d="M299 238 L321 238"/>
+<path class="sch-w" d="M303 243 L317 243"/>
+<path class="sch-w" d="M307 248 L313 248"/>
+<circle class="sch-dot" cx="310" cy="230" r="3"/>
+<path class="sch-w" d="M412 160 L440 160 L440 230"/>
+<path class="sch-w" d="M412 100 L460 100"/>
+<circle class="sch-dot" cx="460" cy="100" r="3"/>
+<path class="sch-w" d="M460 100 L460 130 L500 130"/>
+<path class="sch-flag" d="M500 130 L508 122 L546 122 L546 138 L508 138 Z"/>
+<text class="sch-net" x="527" y="134" text-anchor="middle">VOUT</text>
+<path class="sch-w" d="M460 100 L500 100 L502.5 94 L507.5 106 L512.5 94 L517.5 106 L522.5 94 L527.5 106 L530 100 L570 100"/>
+<text class="sch-ref" x="515" y="69" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">L</tspan></text>
+<text class="sch-val" x="515" y="82" text-anchor="middle">200 Ω</text>
+<path class="sch-flag" d="M570 100 L578 92 L616 92 L616 108 L578 108 Z"/>
+<text class="sch-net" x="597" y="104" text-anchor="middle">VDD</text>
+<text class="sch-net" x="594" y="126" text-anchor="middle">20 V</text>
+</svg>
