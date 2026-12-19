@@ -4287,12 +4287,12 @@ export const SYMBOLS = {
     ],
   },
   // Pin numbers and names are from the pin table (Rev. 0.9). The exposed pad is listed as "Pad" with no number (ground); 9 is ours (the footprint's exposed pad). Layout and pin types are ours.
-  'SQ24345H': {
+  'SY20737H': {
     package: 'dfn2x3-8',
     half: 7.62,
     description: 'Adjustable LDO with enable, DFN2x3-8',
     keywords: 'ldo linear regulator adjustable',
-    datasheet: 'https://www.silergy.com/',
+    datasheet: 'https://www.silergy.com/download/downloadFile?id=4931&type=product&ftype=note',
     pins: [
       { number: '3', name: 'IN', type: 'power_in', side: 'left', pos: 5.08 },
       { number: '1', name: 'EN', type: 'input', side: 'left', pos: 2.54 },

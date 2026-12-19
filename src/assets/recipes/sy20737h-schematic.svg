@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 800 300" role="img" aria-labelledby="sq24345h-t sq24345h-d">
-<title id="sq24345h-t">SQ24345H typical application circuit</title>
-<desc id="sq24345h-d">Adjustable-output application circuit of the SQ24345H 36 V, 500 mA LDO, redrawn from Figure 1 of the datasheet. The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the ADJ pin and R2 from ADJ to ground, which set VOUT = 1.235 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 800 300" role="img" aria-labelledby="sy20737h-t sy20737h-d">
+<title id="sy20737h-t">SY20737H typical application circuit</title>
+<desc id="sy20737h-d">Adjustable-output application circuit of the SY20737H (SQ24345H) 36 V, 500 mA LDO, redrawn from Figure 1 of the SQ24345H datasheet (Rev. 0.9). The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the ADJ pin and R2 from ADJ to ground, which set VOUT = 1.235 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.</desc>
 <rect class="sch-ic" x="280" y="100" width="150" height="150" rx="3"/>
 <path class="sch-w" d="M268 140 L280 140"/>
 <text class="sch-pin" x="288" y="144" text-anchor="start">IN</text>
@@ -12,7 +12,7 @@
 <text class="sch-pin" x="422" y="214" text-anchor="end">ADJ</text>
 <path class="sch-w" d="M360 250 L360 262"/>
 <text class="sch-pin" x="360" y="242" text-anchor="middle">GND</text>
-<text class="sch-ictitle" x="355" y="179" text-anchor="middle">SQ24345H</text>
+<text class="sch-ictitle" x="355" y="179" text-anchor="middle">SY20737H</text>
 <path class="sch-flag" d="M60 140 L52 132 L14 132 L14 148 L52 148 Z"/>
 <text class="sch-net" x="33" y="144" text-anchor="middle">VIN</text>
 <path class="sch-w" d="M60 140 L268 140"/>

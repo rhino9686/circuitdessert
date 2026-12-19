@@ -400,11 +400,11 @@ const designs = {
     id: 'sy20725-app', part: 'SY20725AAC',
     desc: 'Application schematic of the SY20725 40 V, 300 mA LDO for a 5 V output, redrawn from the datasheet\'s "Application Schematic (VOUT = 5V)" and its BOM. The input VIN feeds the IN pin with a 2.2 µF capacitor C2 to ground. A switch K1, drawn open, joins VIN to the EN pin, which has a 1 megohm resistor R3 to ground. The OUT pin is the output VOUT with a 2.2 µF capacitor C3 to ground. The feedback divider is R1 (100 kilohms) from VOUT to the ADJ pin and R2 (13.7 kilohms) from ADJ to ground, with a 47 picofarad capacitor C4 across R1. The GND pin goes to ground.',
   }),
-  'sq24345h-schematic.svg': ldoAdjustable({
-    id: 'sq24345h', part: 'SQ24345H',
+  'sy20737h-schematic.svg': ldoAdjustable({
+    id: 'sy20737h', part: 'SY20737H',
     pins: { in: 'IN', out: 'OUT', adj: 'ADJ', en: 'EN', gnd: 'GND' }, ports: { in: 'VIN', out: 'VOUT' }, en: 'EN',
     cin: { ref: 'CIN', val: '' }, cout: { ref: 'COUT', val: '' }, r1: { ref: 'R1', val: '' }, r2: { ref: 'R2', val: '' },
-    desc: 'Adjustable-output application circuit of the SQ24345H 36 V, 500 mA LDO, redrawn from Figure 1 of the datasheet. The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the ADJ pin and R2 from ADJ to ground, which set VOUT = 1.235 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.',
+    desc: 'Adjustable-output application circuit of the SY20737H (SQ24345H) 36 V, 500 mA LDO, redrawn from Figure 1 of the SQ24345H datasheet (Rev. 0.9). The input VIN feeds the IN pin with an input capacitor CIN to ground, and the enable pin EN is driven by a separate signal. The OUT pin is the output VOUT with an output capacitor COUT to ground. The feedback divider is R1 from VOUT to the ADJ pin and R2 from ADJ to ground, which set VOUT = 1.235 times (1 + R1 / R2). The GND pin goes to ground. The datasheet figure gives no component values.',
   }),
   'sq24302dac-schematic.svg': ldoAdjustable({
     id: 'sq24302dac', part: 'SQ24302DAC',
