@@ -185,7 +185,7 @@ const lcscUrl = d.lcsc ? `https://www.lcsc.com/product-detail/${d.lcsc}.html` : 
             <td>{pkgLinks.map((p, i) => <>{i > 0 && ', '}{p.page ? <a href={packageUrl(p.page.id)}>{p.label}</a> : p.label}</>)}</td>
           </tr>
           {d.kicad_symbol && <tr><th scope="row">KiCad symbol</th><td><a class="cd-link" href={symbolUrl(d.kicad_symbol)} download>{d.kicad_symbol}</a> · generated from the datasheet pin table</td></tr>}
-          {footprints.map((p) => <tr><th scope="row">KiCad footprint</th><td><a class="cd-link" href={footprintUrl(p.footprint!)} download>{p.footprint}</a> · <a href={packageUrl(p.page!.id)}>{p.label} package page</a>{p.assumed && <> · drawing taken from the {p.from}, not compared with this part's own</>}</td></tr>)}
+          {footprints.map((p) => <tr><th scope="row">KiCad footprint</th><td><a class="cd-link" href={footprintUrl(p.footprint!)} download>{p.footprint}</a>{p.assumed && <> · drawing taken from the {p.from}, not compared with this part's own</>}</td></tr>)}
           {d.status !== 'unknown' && <tr><th scope="row">Status</th><td>{d.status}</td></tr>}
           <tr>
             <th scope="row">Datasheet</th>
