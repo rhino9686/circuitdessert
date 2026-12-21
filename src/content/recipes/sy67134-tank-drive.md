@@ -1,5 +1,5 @@
 ---
-title: "Two-motor tank drive with two SY67134 H-bridges: a 1.2 A stall limit per motor (hypothetical setup guide)"
+title: "Two-motor tank drive with two SY67134 H-bridges (draft)"
 kind: tutorial
 category: Power / Motor Driver
 summary: "A hypothetical drive stage for a tracked robot: one SY67134 H-bridge per brushed motor on a shared 12 V supply, 20 kHz PWM, and a 1.2 A stall limit set by a 50 mΩ resistor and a 0.6 V reference. Our own design from the datasheet, never built."
