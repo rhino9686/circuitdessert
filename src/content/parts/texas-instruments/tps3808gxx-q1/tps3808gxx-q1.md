@@ -463,7 +463,7 @@ The TPS3808Gxx-Q1 watches one voltage and drives a reset line. A comparator comp
 
 **RESET.** The output is open drain and needs a pull-up resistor of 10 kΩ to 1 MΩ. The pull-up may go to a rail above VDD (the pin is rated −0.3 to 7 V, and 5 mA maximum into it). RESET is guaranteed low from a supply of 0.8 V upward (the power-up reset voltage), so a processor sees a defined reset while the supply rises.
 
-### Pins
+### Pin Descriptions
 
 From the pin table and pinouts (section 6, page 3). SOT-23 pin 1 is RESET; WSON pin 1 is VDD.
 

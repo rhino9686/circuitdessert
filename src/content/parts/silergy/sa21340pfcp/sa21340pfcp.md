@@ -269,7 +269,7 @@ The SA21340PFCP is a 300 mA low-dropout regulator with a fixed 3.3 V output, an 
 
 **Short-circuit protection.** If OUT falls below about 16% of its set point (0.264 to 0.99 V; 0.528 V typical), the part shuts down for about 16 ms and restarts with a full soft start, and repeats ("hiccup") until the fault clears or the die reaches 170 °C. Over-temperature protection turns the output off at 170 °C and back on about 20 °C lower. The current limit is 600 to 1200 mA (900 mA typical).
 
-### Pins
+### Pin Descriptions
 
 From the pin table and top view (page 2).
 

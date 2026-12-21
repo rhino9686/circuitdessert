@@ -143,7 +143,7 @@ The SA21340I is a high-input-voltage linear regulator with a fixed 3.3 V output 
 
 **Heat.** Dropout is small, but the drop from a 12 V or 24 V supply to 3.3 V is not: see the calculated table. The datasheet's own rating of 0.47 W at 25 °C ambient is the limit.
 
-### Pins
+### Pin Descriptions
 
 | Pin | Name | Function |
 | --- | --- | --- |

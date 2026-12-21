@@ -190,7 +190,7 @@ A PMOS low-dropout regulator with its reference at 0.65 V. On the adjustable ver
 
 **Protection.** A brick-wall current limit (180–260 mA) and thermal shutdown at 175 °C; a short cycles between the two. UVLO at about 2.7 V rising, 2.5 V falling.
 
-### Pins
+### Pin Descriptions
 
 From Table 4-1.
 

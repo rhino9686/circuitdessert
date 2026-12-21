@@ -190,7 +190,7 @@ The SA21340PDAD is a high-input-voltage linear regulator with a fixed 3.3 V outp
 
 **Heat.** Dropout is small, but the drop from a 12 V or 24 V supply to 3.3 V is not, and the exposed pad is what carries the heat: the datasheet's θJA is 233.5 °C/W on a basic single-layer board and 45.3 °C/W on a four-layer board with thermal vias. See the calculated table.
 
-### Pins
+### Pin Descriptions
 
 From the pin table and top view (page 2).
 

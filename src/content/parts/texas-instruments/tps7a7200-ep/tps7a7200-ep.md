@@ -157,7 +157,7 @@ The TPS7A7200-EP is a 2 A LDO for low-voltage rails, with an input as low as 1.4
 
 **Protection.** Current limit at 2.4 to 3.1 A and thermal shutdown at 160 °C, resetting at 140 °C.
 
-### Pins
+### Pin Descriptions
 
 | Pin | Name | Function |
 | --- | --- | --- |

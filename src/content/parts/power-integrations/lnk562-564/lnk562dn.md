@@ -242,7 +242,7 @@ The LNK562DN puts a 700 V power MOSFET and its controller in one package. It reg
 
 **Protection.** The current limit (136 mA typical) ends a cycle early when the drain current reaches it, and a leading-edge blanking time of 220–265 ns stops switch-on spikes from ending the cycle. Thermal shutdown acts at 142 °C typical and re-enables the MOSFET 75 °C lower. The auto-restart counter is reset whenever the FB pin is above 0.8 V; if FB stays below it for more than 100 ms (an output short circuit or an open loop), switching is disabled, and auto-restart then alternately enables and disables it at a typical duty cycle of 12% until the fault is removed. The front page puts the reduction in delivered power at more than 85%.
 
-### Pins
+### Pin Descriptions
 
 From Figure 3 and the pin descriptions (page 2). The SO-8C has seven leads: pin 3 is absent, so the DRAIN lead is two pitches from pin 2.
 

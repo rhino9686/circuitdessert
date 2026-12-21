@@ -548,7 +548,7 @@ The TOP258 comes in six versions. Table 1 prints the Y and E parts together as T
 
 The Y package is the one with the tab connected to SOURCE, and its thermal resistance is 80 °C/W junction to ambient free-standing (no heatsink) and 2 °C/W junction to case, measured at the back of the tab. Pin 6 is omitted. The table "Y-package parts, TOP254 to TOP261" under Recommended components shows the neighbours of the TOP258YN in the same package.
 
-### Pins of the TOP258YN
+### Pin Descriptions of the TOP258YN
 
 Figure 4 shows the pinouts in a top view. The Y package of the TOP254 to TOP258 has these pins:
 

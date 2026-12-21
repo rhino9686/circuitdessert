@@ -220,7 +220,7 @@ The LNK364DN puts a 700 V power MOSFET and its controller in one package. Unlike
 
 **Protection.** Current limit with leading-edge blanking ends each cycle early when the drain current reaches the limit. Thermal shutdown acts at 142 °C and re-enables 75 °C lower. If the FB pin is not pulled high for about 45 ms (output overload, short circuit or an open feedback loop), auto-restart disables switching for about 800 ms, then tries again, which cuts the delivered power by about 95%.
 
-### Pins
+### Pin Descriptions
 
 From Figure 3 and the pin descriptions (page 2). The SO-8C has seven leads: pin 3 is absent, which keeps the DRAIN lead apart from the rest.
 
