@@ -1,5 +1,5 @@
 ---
-title: "ESP32-S3 starter board: USB-C power, a 3.3 V regulator, an I2C sensor and a Qwiic port on a 50 × 50 mm four-layer board (setup guide)"
+title: "ESP32-S3 starter board"
 kind: tutorial
 category: Digital / Microcontroller board
 summary: "A 50 × 50 mm four-layer board around an ESP32-S3-WROOM-1-N8: USB-C power and native USB, a 3.3 V linear regulator, reset, boot and user buttons, an I2C temperature and humidity sensor, a Qwiic port, SPI and programming headers and an RGB LED. Calculated checks included; never built."
