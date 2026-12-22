@@ -9,6 +9,9 @@ import { chargerBoost, compactBuck, modePinBuck, usbPowerBank, vccBuck } from '.
 import { pfcLlc } from './designs-sy23505.mjs';
 import { hBridge } from './designs-sy2a58215.mjs';
 import { mpq8633bApplication } from './designs-mpq8633b.mjs';
+import { tps548b28Application } from './designs-tps548b28.mjs';
+import { syncBuckSy26171 } from './designs-sy26171.mjs';
+import { tle8386Boost, sy2a29303Boost } from './designs-boost-ssop14.mjs';
 import { vnh7070asApplication } from './designs-vnh7070as.mjs';
 import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { tps61288Application } from './designs-tps61288.mjs';
@@ -742,6 +745,10 @@ const designs = {
   'sy20744b-schematic.svg': sy20744bApplication({ id: 'sy20744b' }),
   'sy20744b-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy20744b({ id: 'sy20744b-w' }),
   'mpq8633b-schematic.svg': mpq8633bApplication({ id: 'mpq8633b' }),
+  'tps548b28-schematic.svg': tps548b28Application({ id: 'tps548b28' }),
+  'sy26171-schematic.svg': syncBuckSy26171({ id: 'sy26171', part: 'SY26171' }),
+  'tle8386-2el-schematic.svg': tle8386Boost({ id: 'tle8386-2el' }),
+  'sy2a29303-schematic.svg': sy2a29303Boost({ id: 'sy2a29303' }),
   'vnh7070as-schematic.svg': vnh7070asApplication({ id: 'vnh7070as' }),
   'ncv8871-schematic.svg': ncv8871Boost({ id: 'ncv8871' }),
   'tps61288-schematic.svg': tps61288Application({ id: 'tps61288' }),
