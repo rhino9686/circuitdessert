@@ -113,6 +113,9 @@ import { basicConnections as ina190Basic } from './designs-ina190.mjs';
 import { tps62827Application } from './designs-tps6282x.mjs';
 import { ina300Unidirectional } from './designs-ina300.mjs';
 import { tps25944lApplication, sy28846bConnections } from './designs-efuse.mjs';
+import { sy20834Application } from './designs-sy20834.mjs';
+import { tps27s100bApplication } from './designs-tps27s100.mjs';
+import { syncBuckSy26169 } from './designs-sy26169.mjs';
 import { typicalApplication as tps62810Application } from './designs-tps6281x.mjs';
 import { temperatureSensor } from './designs-i2c-temperature.mjs';
 import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
@@ -486,6 +489,9 @@ const designs = {
   'ina300-schematic.svg': ina300Unidirectional({ id: 'ina300' }),
   'tps25944l-schematic.svg': tps25944lApplication({ id: 'tps25944l' }),
   'sy28846b-schematic.svg': sy28846bConnections({ id: 'sy28846b' }),
+  'sy20834-schematic.svg': sy20834Application({ id: 'sy20834' }),
+  'tps27s100b-schematic.svg': tps27s100bApplication({ id: 'tps27s100b' }),
+  'sy26169-schematic.svg': syncBuckSy26169({ id: 'sy26169', part: 'SY26169' }),
   'sq52133e-schematic.svg': currentSenseAmp({ id: 'sq52133e', part: 'SQ52133E', v: { vcc: '1.8–5.5 V' } }),
   'tps62810-q1-schematic.svg': tps62810Application({ id: 'tps62810-q1' }),
   'tmp112-schematic.svg': temperatureSensor({

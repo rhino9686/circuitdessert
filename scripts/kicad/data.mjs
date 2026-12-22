@@ -3549,7 +3549,7 @@ export const PACKAGES = {
     name: 'QFN3×4-21',
     file: 'QFN-21_3x4mm_SY26180',
     descr: 'QFN-21 (Silergy), 3 x 4 mm body, irregular pads (one GND pad 11-18, long pads 10, 20 and 21); land pattern from the SY26180 datasheet (Rev. 1.0, PDF page 18)',
-    tags: 'QFN3x4-21 QFN-21 SY26180 SY26180TXQ SY26190 SY26190TXQ SQ29080TXQ SQ29090TXQ',
+    tags: 'QFN3x4-21 QFN-21 SY26180 SY26180TXQ SY26190 SY26190TXQ SQ29080TXQ SQ29090TXQ SY26169 SY26169TXQ SQ29069TXQ',
     source: { part: 'SY26180', revision: 'Rev. 1.0', page: 18 },
     extent: { width: 3.7, height: 4.7 },
     // Package outline, page 18: 2.90-3.10 across x 3.90-4.10, 0.65-0.75 high. Drawn at the midpoints, centred on the land pattern.
@@ -4126,6 +4126,90 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     maxPadRadius: 0.05,
     illustration: { scale: 60, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.8 × 0.25 at 0.5 pitch', 'exposed pad 1.6 × 2.6 (pad 21, ours)', 'extent 3.7 × 4.7'] },
+  },
+  // Silergy's DFN3x3-10 as drawn in the SY20834 datasheet (DS_SY20834 Rev.1.0A, outline and "PCB layout (recommended)" on PDF page 8). It is not the SY6355's 'dfn3x3-10': the pads are shorter (0.55 against 0.75) and the rows closer (2.70 against 2.90 apart).
+  // Pad rows from the drawing: ten pads 0.30 wide by 0.55 long on a 0.50 pitch, 0.20 from the exposed pad's edge, exposed pad 2.60 by 1.75, so the rows are 1.75 / 2 + 0.20 + 0.55 / 2 = 1.35 either side of the middle (2.70 apart, 3.25 overall; our sum).
+  // The pin table numbers the exposed paddle 11 (GND).
+  'dfn3x3-10-sy20834': {
+    kind: 'dual-nolead',
+    name: 'DFN3×3-10',
+    file: 'DFN-10_3x3mm_P0.5mm_EP2.6x1.75mm_SY20834',
+    descr: 'DFN3x3-10 (Silergy), 0.5 mm pitch, 3 x 3 mm body, 2.6 x 1.75 mm exposed pad (pad 11); land pattern from the SY20834 datasheet (Rev.1.0A, PDF page 8, recommended PCB layout)',
+    tags: 'DFN3x3-10 DFN-10 SY20834 SY20834DBC SY6874 SY6874DBC',
+    source: { part: 'SY20834', revision: 'Rev.1.0A', page: 8 },
+    pitch: 0.5,
+    pinsPerSide: 5,
+    rowCentres: 2.7,
+    pad: { long: 0.55, wide: 0.3 },
+    padRadius: 0.075, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, page 8. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 2.9, max: 3.1 }, width: { min: 2.9, max: 3.1 } },
+    leadWidth: { min: 0.15, max: 0.3 },
+    leadLength: { min: 0.3, max: 0.5 },
+    // Exposed pad: a plain rectangle on the land pattern (2.6 along the rows by 1.75 across). The package's own pad is 2.2-2.6 by 1.4-1.75; drawn at the midpoint (ours).
+    thermal: { num: '11', along: 2.6, across: 1.75, centre: 2.6, finger: 1.75, gap: 0, fingers: 1 },
+    thermalPkg: { along: 2.4, across: 1.575 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 52 },
+  },
+  // TI PWP0014K (HTSSOP-14 PowerPAD, 4.4 x 5 mm, 0.65 mm pitch, drawing 4229706/B 12/2023) from the TPS27S100 datasheet (SLVSE42B, revision with the 2026 addendum): outline PDF page 38, example board layout page 39, stencil page 40.
+  // The pads are those of 'htssop-16' with seven a side (1.5 x 0.45 on a 0.65 pitch, rows 5.8 apart). The layout drawing numbers the thermal pad 15; the pin table lists none.
+  'htssop-14': {
+    name: 'HTSSOP-14',
+    file: 'HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm_PWP0014K',
+    descr: 'HTSSOP-14 PowerPAD (TI PWP0014K, JEDEC MO-153), 0.65 mm pitch, 4.4 x 5 mm body, 2.6 x 2.59 mm exposed pad (pad 15); land pattern from the TPS27S100 datasheet (SLVSE42B, PDF page 39), vias omitted',
+    tags: 'HTSSOP-14 TSSOP-14 PowerPAD PWP0014K PWP TPS27S100 TPS27S100A TPS27S100B',
+    source: { part: 'TPS27S100B', revision: 'SLVSE42B', page: 39 },
+    pinsPerSide: 7,
+    pitch: 0.65,
+    // Example board layout, PDF page 39: 14X 1.5 x 0.45 pads, 12X 0.65 pitch, rows 5.8 apart centre to centre.
+    rowCentres: 5.8,
+    pad: { long: 1.5, wide: 0.45 },
+    // Exposed pad: the 2.6 across by 2.59 along solder-mask opening (green outline, "(2.6)" and "(2.59)"). The drawing's metal under the mask is 3.4 by 5, a creepage-dependent size (its note 9); we use the opening.
+    thermalPad: { num: '15', across: 2.6, along: 2.59 },
+    // Package outline, PDF page 38. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 4.9, max: 5.1 }, width: { min: 4.3, max: 4.5 }, height: { max: 1.2 } },
+    leadSpan: { min: 6.2, max: 6.6 },
+    leadWidth: { min: 0.17, max: 0.3 },
+    footLength: { min: 0.5, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 34, cy: 150, bx: 450, width: 640 },
+  },
+  // TI RRK0016A (WQFN-16, 3.5 x 4 mm, 0.5 mm pitch, drawing 4424663/B 03/2020) from the TPS27S100 datasheet (SLVSE42B): outline PDF page 34, example board layout page 35, stencil page 36.
+  // Not a square quad: six pads on each long side (pins 2-7 down the left, 10-15 up the right) and two on each short side (1 and 16 at the top, 8 and 9 at the bottom). `layout: 'pads'`, in mm from the top-left of the 3.9 x 4.4 pattern.
+  // The layout drawing is a picture of vector outlines: the pads were measured on a 500 dpi render against the printed 3.3 and 3.8 (row-to-row centres), 0.5, 1.5, 0.6 and 0.24, and the exposed pad 2.05 x 2.55. The thermal pad is numbered 17 on the drawings.
+  'wqfn16-rrk': {
+    layout: 'pads',
+    name: 'WQFN-16',
+    file: 'WQFN-16_3.5x4mm_P0.5mm_EP2.05x2.55mm_RRK0016A',
+    descr: 'WQFN-16 (TI RRK0016A), 0.5 mm pitch, 3.5 x 4 mm body, 2.05 x 2.55 mm exposed pad (pad 17); land pattern from the TPS27S100 datasheet (SLVSE42B, PDF page 35), vias omitted',
+    tags: 'WQFN-16 QFN-16 RRK0016A RRK TPS27S100 TPS27S100A TPS27S100B',
+    source: { part: 'TPS27S100B', revision: 'SLVSE42B', page: 35 },
+    extent: { width: 3.9, height: 4.4 },
+    // Package outline, PDF page 34: 3.35-3.65 across by 3.85-4.15, 0.70-0.80 high, contacts 0.19-0.29 wide and 0.30-0.50 long, exposed pad 2.05 +/- 0.1 by 2.55 +/- 0.1. Drawn at the midpoints, centred on the land pattern.
+    body: { width: { min: 3.35, max: 3.65 }, length: { min: 3.85, max: 4.15 }, height: { min: 0.7, max: 0.8 } },
+    pads: [
+      { num: '1', rect: [1.08, 0, 1.32, 0.6], lab: 't' },
+      { num: '2', rect: [0, 0.83, 0.6, 1.07], lab: 'l' },
+      { num: '3', rect: [0, 1.33, 0.6, 1.57], lab: 'l' },
+      { num: '4', rect: [0, 1.83, 0.6, 2.07], lab: 'l' },
+      { num: '5', rect: [0, 2.33, 0.6, 2.57], lab: 'l' },
+      { num: '6', rect: [0, 2.83, 0.6, 3.07], lab: 'l' },
+      { num: '7', rect: [0, 3.33, 0.6, 3.57], lab: 'l' },
+      { num: '8', rect: [1.08, 3.8, 1.32, 4.4], lab: 'b' },
+      { num: '9', rect: [2.58, 3.8, 2.82, 4.4], lab: 'b' },
+      { num: '10', rect: [3.3, 3.33, 3.9, 3.57], lab: 'r' },
+      { num: '11', rect: [3.3, 2.83, 3.9, 3.07], lab: 'r' },
+      { num: '12', rect: [3.3, 2.33, 3.9, 2.57], lab: 'r' },
+      { num: '13', rect: [3.3, 1.83, 3.9, 2.07], lab: 'r' },
+      { num: '14', rect: [3.3, 1.33, 3.9, 1.57], lab: 'r' },
+      { num: '15', rect: [3.3, 0.83, 3.9, 1.07], lab: 'r' },
+      { num: '16', rect: [2.58, 0, 2.82, 0.6], lab: 't' },
+      { num: '17', rect: [0.925, 0.925, 2.975, 3.475] },
+    ],
+    courtyardMargin: 0.25,
+    maxPadRadius: 0.05,
+    illustration: { scale: 60, captionB: ['pads 0.6 × 0.24 at 0.5 pitch', 'exposed pad 2.05 × 2.55 (pad 17)', 'extent 3.9 × 4.4'] },
   },
 };
 
@@ -10391,6 +10475,85 @@ export const SYMBOLS = {
       { number: '16', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
       { number: '19', name: 'IMON', type: 'passive', side: 'bottom', pos: 2.54 },
       { number: '21', name: 'EP', type: 'passive', side: 'bottom', pos: 5.08 },
+    ],
+  },
+
+  // Pin numbers and names from the pin table (DS_SY20834 Rev.1.0A, page 2); the exposed paddle is numbered 11 there. IN (1-3) and OUT (8-10) are separate symbol pins. Layout and pin types are ours.
+  SY20834: {
+    package: 'dfn3x3-10-sy20834',
+    description: 'Programmable current limit switch, 2.5-15 V input (30 V surge), 50 mOhm, up to 4 A, selectable output clamp, programmable soft-start, DFN3x3-10. Silergy lists it as SY20834DBC (SY6874DBC)',
+    keywords: 'load switch current limit switch output clamp over-voltage SY20834DBC SY6874 SY6874DBC',
+    datasheet: 'https://www.silergy.com/productsview/SY20834DBC',
+    pins: [
+      { number: '1', name: 'IN', type: 'power_in', side: 'left', pos: 5.08 },
+      { number: '2', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '3', name: 'IN', type: 'power_in', side: 'left', pos: 0 },
+      { number: '7', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '4', name: 'VCP', type: 'passive', side: 'left', pos: -5.08 },
+      { number: '10', name: 'OUT', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '9', name: 'OUT', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '8', name: 'OUT', type: 'passive', side: 'right', pos: 0 },
+      { number: '5', name: 'ILIM', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '6', name: 'SST', type: 'passive', side: 'right', pos: -5.08 },
+      { number: '11', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // One symbol for both versions (the A has FLT on pin 14 or 16, the B has IMON), here the B. Numbers and names from the pin functions table (SLVSE42B, page 4). The thermal pad has no number there;
+  // 15 and 17 are the numbers the HTSSOP and WQFN drawings give it. IN and OUT are separate pins (three on the HTSSOP, four on the WQFN). NC pins are drawn as passive. Layout and pin types are ours.
+  TPS27S100B: {
+    packages: ['htssop-14', 'wqfn16-rrk'],
+    description: '40 V, 4 A, 80 mOhm single-channel high-side switch with analog current monitor (IMON), adjustable current limit, diagnostics, HTSSOP-14 (PWP) or WQFN-16 (RRK). The A version has an open-drain FLT output in place of IMON',
+    keywords: 'high-side switch smart power switch current monitor current limit diagnostics PLC TPS27S100 TPS27S100A TPS27S100B',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps27s100.pdf',
+    pins: [
+      { numbers: { 'htssop-14': '8', 'wqfn16-rrk': '9' }, name: 'IN', type: 'power_in', side: 'left', pos: 7.62 },
+      { numbers: { 'htssop-14': '9', 'wqfn16-rrk': '10' }, name: 'IN', type: 'power_in', side: 'left', pos: 5.08 },
+      { numbers: { 'htssop-14': '10', 'wqfn16-rrk': '11' }, name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { numbers: { 'wqfn16-rrk': '12' }, name: 'IN', type: 'power_in', side: 'left', pos: 0 },
+      { numbers: { 'htssop-14': '3', 'wqfn16-rrk': '3' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { numbers: { 'htssop-14': '12', 'wqfn16-rrk': '14' }, name: 'DIAG_EN', type: 'input', side: 'left', pos: -5.08 },
+      { numbers: { 'htssop-14': '5', 'wqfn16-rrk': '5' }, name: 'OUT', type: 'passive', side: 'right', pos: 7.62 },
+      { numbers: { 'htssop-14': '6', 'wqfn16-rrk': '6' }, name: 'OUT', type: 'passive', side: 'right', pos: 5.08 },
+      { numbers: { 'htssop-14': '7', 'wqfn16-rrk': '7' }, name: 'OUT', type: 'passive', side: 'right', pos: 2.54 },
+      { numbers: { 'wqfn16-rrk': '8' }, name: 'OUT', type: 'passive', side: 'right', pos: 0 },
+      { numbers: { 'htssop-14': '14', 'wqfn16-rrk': '16' }, name: 'IMON', type: 'output', side: 'right', pos: -2.54 },
+      { numbers: { 'htssop-14': '13', 'wqfn16-rrk': '15' }, name: 'ILIM', type: 'passive', side: 'right', pos: -5.08 },
+      { numbers: { 'htssop-14': '1', 'wqfn16-rrk': '1' }, name: 'NC', type: 'passive', side: 'top', pos: -2.54 },
+      { numbers: { 'htssop-14': '4', 'wqfn16-rrk': '4' }, name: 'NC', type: 'passive', side: 'top', pos: 0 },
+      { numbers: { 'htssop-14': '11', 'wqfn16-rrk': '13' }, name: 'NC', type: 'passive', side: 'top', pos: 2.54 },
+      { numbers: { 'htssop-14': '2', 'wqfn16-rrk': '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { numbers: { 'htssop-14': '15', 'wqfn16-rrk': '17' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin description (DS_SY26168/SY26169 Rev.1.0, page 3); the SY26168 has the same pinout. GND (11-18) is one pad on the footprint, drawn as eight symbol pins. The package has no separate exposed pad. Layout and pin types are ours.
+  SY26169: {
+    package: 'qfn3x4-21-sy26180',
+    body: { halfW: 12.7, halfH: 12.7 },
+    description: '16 V, 12 A synchronous step-down regulator, Instant-PWM constant on-time, remote sense, adjustable valley current limit, tracking input, QFN-21 3 x 4 mm. The SY26168 is the latch-off version. Silergy lists it as SY26169TXQ (SQ29069TXQ)',
+    keywords: 'buck step-down regulator synchronous point-of-load COT Silergy SY26169TXQ SY26169 SQ29069 SQ29069TXQ SY26168 SY26168TXQ',
+    datasheet: 'https://www.silergy.com/productsview/SY26169TXQ',
+    pins: [
+      { number: '21', name: 'IN', type: 'power_in', side: 'left', pos: 7.62 },
+      { number: '10', name: 'IN', type: 'power_in', side: 'left', pos: 5.08 },
+      { number: '8', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '4', name: 'MODE', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '3', name: 'ILMT', type: 'passive', side: 'left', pos: -5.08 },
+      { number: '5', name: 'TRK/REF', type: 'passive', side: 'left', pos: -7.62 },
+      { number: '1', name: 'BS', type: 'passive', side: 'right', pos: 7.62 },
+      { number: '20', name: 'LX', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '7', name: 'FBS', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'GNDS', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '9', name: 'PG', type: 'open_collector', side: 'right', pos: -5.08 },
+      { number: '19', name: 'VCC', type: 'passive', side: 'right', pos: -7.62 },
+      { number: '2', name: 'AGND', type: 'power_in', side: 'bottom', pos: -10.16 },
+      { number: '11', name: 'GND', type: 'power_in', side: 'bottom', pos: -7.62 },
+      { number: '12', name: 'GND', type: 'power_in', side: 'bottom', pos: -5.08 },
+      { number: '13', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '14', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '15', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+      { number: '16', name: 'GND', type: 'power_in', side: 'bottom', pos: 5.08 },
+      { number: '17', name: 'GND', type: 'power_in', side: 'bottom', pos: 7.62 },
+      { number: '18', name: 'GND', type: 'power_in', side: 'bottom', pos: 10.16 },
     ],
   },
 };

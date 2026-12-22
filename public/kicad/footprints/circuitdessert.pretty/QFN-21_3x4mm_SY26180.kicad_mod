@@ -1,7 +1,7 @@
 (footprint "QFN-21_3x4mm_SY26180" (version 20221018) (generator pcbnew)
   (layer "F.Cu")
   (descr "QFN-21 (Silergy), 3 x 4 mm body, irregular pads (one GND pad 11-18, long pads 10, 20 and 21); land pattern from the SY26180 datasheet (Rev. 1.0, PDF page 18)")
-  (tags "QFN3x4-21 QFN-21 SY26180 SY26180TXQ SY26190 SY26190TXQ SQ29080TXQ SQ29090TXQ")
+  (tags "QFN3x4-21 QFN-21 SY26180 SY26180TXQ SY26190 SY26190TXQ SQ29080TXQ SQ29090TXQ SY26169 SY26169TXQ SQ29069TXQ")
   (attr smd)
   (fp_text reference "REF**" (at 0 -3.3) (layer "F.SilkS")
     (effects (font (size 1 1) (thickness 0.15)))

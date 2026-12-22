@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 760 330" role="img" aria-labelledby="sy20834-t sy20834-d">
+<title id="sy20834-t">SY20834 typical application</title>
+<desc id="sy20834-d">Typical application of the SY20834 programmable current limit switch, redrawn from Figure 1 of the datasheet. VIN (2.5 V to 15 V) feeds the three IN pins, which are joined, with a 10 microfarad input capacitor CIN to ground. EN is an ON/OFF control input. VCP has a 10 kilohm resistor RVCP to ground, which selects the 3.3 volt clamp mode. The three OUT pins are joined and feed VOUT, with a 10 microfarad output capacitor COUT to ground. ILIM has a 2.8 kilohm resistor RILIM to ground, which sets a current limit of about 4 amps, and SST has a 0.1 microfarad capacitor CSST to ground, which sets the soft-start time. GND is grounded.</desc>
+<rect class="sch-ic" x="260" y="70" width="210" height="210" rx="3"/>
+<path class="sch-w" d="M248 100 L260 100"/>
+<text class="sch-pin" x="268" y="104" text-anchor="start">IN</text>
+<path class="sch-w" d="M248 190 L260 190"/>
+<text class="sch-pin" x="268" y="194" text-anchor="start">EN</text>
+<path class="sch-w" d="M248 235 L260 235"/>
+<text class="sch-pin" x="268" y="239" text-anchor="start">VCP</text>
+<path class="sch-w" d="M470 100 L482 100"/>
+<text class="sch-pin" x="462" y="104" text-anchor="end">OUT</text>
+<path class="sch-w" d="M470 190 L482 190"/>
+<text class="sch-pin" x="462" y="194" text-anchor="end">ILIM</text>
+<path class="sch-w" d="M470 235 L482 235"/>
+<text class="sch-pin" x="462" y="239" text-anchor="end">SST</text>
+<path class="sch-w" d="M365 280 L365 292"/>
+<text class="sch-pin" x="365" y="272" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="365" y="173" text-anchor="middle">SY20834</text>
+<text class="sch-val" x="365" y="189" text-anchor="middle">U1</text>
+<path class="sch-w" d="M365 292 L365 305"/>
+<path class="sch-w" d="M365 305 L365 313"/>
+<path class="sch-w" d="M354 313 L376 313"/>
+<path class="sch-w" d="M358 318 L372 318"/>
+<path class="sch-w" d="M362 323 L368 323"/>
+<path class="sch-flag" d="M54 100 L46 92 L8 92 L8 108 L46 108 Z"/>
+<text class="sch-net" x="27" y="104" text-anchor="middle">VIN</text>
+<text class="sch-net" x="8" y="82" text-anchor="start">2.5 to 15 V</text>
+<path class="sch-w" d="M54 100 L248 100"/>
+<circle class="sch-dot" cx="150" cy="100" r="3"/>
+<path class="sch-w" d="M150 100 L150 121"/>
+<path class="sch-w" d="M150 150 L150 129"/>
+<path class="sch-w" d="M139 121 L161 121"/>
+<path class="sch-w" d="M139 129 L161 129"/>
+<path class="sch-w" d="M150 150 L150 158"/>
+<path class="sch-w" d="M139 158 L161 158"/>
+<path class="sch-w" d="M143 163 L157 163"/>
+<path class="sch-w" d="M147 168 L153 168"/>
+<text class="sch-ref" x="164" y="128" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="164" y="141" text-anchor="start">10 µF</text>
+<path class="sch-flag" d="M150 190 L142 182 L88 182 L88 198 L142 198 Z"/>
+<text class="sch-net" x="115" y="194" text-anchor="middle">ON/OFF</text>
+<path class="sch-w" d="M150 190 L248 190"/>
+<path class="sch-w" d="M248 235 L200 235"/>
+<path class="sch-w" d="M200 235 L200 247.5 L194 250 L206 255 L194 260 L206 265 L194 270 L206 275 L200 277.5 L200 290"/>
+<path class="sch-w" d="M200 290 L200 298"/>
+<path class="sch-w" d="M189 298 L211 298"/>
+<path class="sch-w" d="M193 303 L207 303"/>
+<path class="sch-w" d="M197 308 L203 308"/>
+<text class="sch-ref" x="214" y="254" text-anchor="start">R<tspan class="sch-sub" dy="2.5">VCP</tspan></text>
+<text class="sch-val" x="214" y="267" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M482 100 L650 100"/>
+<path class="sch-flag" d="M650 100 L658 92 L696 92 L696 108 L658 108 Z"/>
+<text class="sch-net" x="677" y="104" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="600" cy="100" r="3"/>
+<path class="sch-w" d="M600 100 L600 121"/>
+<path class="sch-w" d="M600 150 L600 129"/>
+<path class="sch-w" d="M589 121 L611 121"/>
+<path class="sch-w" d="M589 129 L611 129"/>
+<path class="sch-w" d="M600 150 L600 158"/>
+<path class="sch-w" d="M589 158 L611 158"/>
+<path class="sch-w" d="M593 163 L607 163"/>
+<path class="sch-w" d="M597 168 L603 168"/>
+<text class="sch-ref" x="614" y="128" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="614" y="141" text-anchor="start">10 µF</text>
+<path class="sch-w" d="M482 190 L570 190"/>
+<path class="sch-w" d="M570 190 L570 225 L564 227.5 L576 232.5 L564 237.5 L576 242.5 L564 247.5 L576 252.5 L570 255 L570 290"/>
+<path class="sch-w" d="M570 290 L570 298"/>
+<path class="sch-w" d="M559 298 L581 298"/>
+<path class="sch-w" d="M563 303 L577 303"/>
+<path class="sch-w" d="M567 308 L573 308"/>
+<text class="sch-ref" x="584" y="244" text-anchor="start">R<tspan class="sch-sub" dy="2.5">ILIM</tspan></text>
+<text class="sch-val" x="584" y="257" text-anchor="start">2.8 kΩ</text>
+<path class="sch-w" d="M482 235 L510 235"/>
+<path class="sch-w" d="M510 235 L510 258.5"/>
+<path class="sch-w" d="M510 290 L510 266.5"/>
+<path class="sch-w" d="M499 258.5 L521 258.5"/>
+<path class="sch-w" d="M499 266.5 L521 266.5"/>
+<path class="sch-w" d="M510 290 L510 298"/>
+<path class="sch-w" d="M499 298 L521 298"/>
+<path class="sch-w" d="M503 303 L517 303"/>
+<path class="sch-w" d="M507 308 L513 308"/>
+<text class="sch-ref" x="524" y="262" text-anchor="start">C<tspan class="sch-sub" dy="2.5">SST</tspan></text>
+<text class="sch-val" x="524" y="275" text-anchor="start">0.1 µF</text>
+<text class="sch-net" x="10" y="342" text-anchor="start">The three IN pins (1 to 3) and the three OUT pins (8 to 10) are each drawn once, as joined in the figure.</text>
+</svg>
