@@ -1,8 +1,8 @@
-// Schematic of the MPS MPQ8633B buck converter, redrawn from the "Typical Application" figure on page 2 of its datasheet (Rev. 1.1).
+// Schematic of the MPS MPQ8633B and MPQ8633A buck converters, redrawn from the "Typical Application" figure on page 2 of their datasheets (Rev. 1.1; the two figures are the same).
 // The figure gives designators but no values, so none are drawn. It uses two ground symbols, as here: the bars for PGND and the triangle for AGND.
 import { Sheet, refMarkup } from './lib.mjs';
 
-export function mpq8633bApplication({ id, part = 'MPQ8633B' }) {
+export function mpq8633bApplication({ id, part = 'MPQ8633B', rating = '20 A' }) {
   const s = new Sheet(840, 610, {
     id,
     top: 20,
@@ -23,7 +23,7 @@ export function mpq8633bApplication({ id, part = 'MPQ8633B' }) {
     right: [{ name: 'SW', y: y.SW }, { name: 'FB', y: y.FB }, { name: 'RGND', y: y.RGND }, { name: 'TRK/REF', y: y.TRK }],
     top: [{ name: 'BST', x: 400 }],
     bottom: [{ name: 'PGND', x: 360 }, { name: 'AGND', x: 440 }],
-  }, { title: part, subtitle: '20 A buck' });
+  }, { title: part, subtitle: `${rating} buck` });
 
   // ---- input
   s.port(54, y.VIN, 'VIN', 'in').wire([54, y.VIN], [lx, y.VIN]);

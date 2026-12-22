@@ -1,0 +1,18 @@
+(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)
+  (symbol "SY2A206207AMA" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "D" (id 0) (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SY2A206207AMA" (id 1) (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.silergy.com/productsview/SY2A206207AMA" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Bi-directional low capacitance TVS for one automotive LIN-bus line, 24 V working voltage, 12 pF, IEC 61000-4-2 +/-30 kV, AEC-Q101, SOD-323. Silergy lists it as SY2A206207AMA (SAT01N24AMA)" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "tvs esd protection lin bus automotive bidirectional SAT01N24AMA" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "*SOD*323*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "SY2A206207AMA_0_1"
+      (rectangle (start -10.16 5.08) (end 10.16 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "SY2A206207AMA_1_1"
+      (pin passive line (at -12.7 0 0) (length 2.54) (name "I/O_1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 12.7 0 180) (length 2.54) (name "I/O_2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+)

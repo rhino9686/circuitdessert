@@ -9,6 +9,7 @@ import { chargerBoost, compactBuck, modePinBuck, usbPowerBank, vccBuck } from '.
 import { pfcLlc } from './designs-sy23505.mjs';
 import { hBridge } from './designs-sy2a58215.mjs';
 import { mpq8633bApplication } from './designs-mpq8633b.mjs';
+import { rs53319Application } from './designs-rs53319.mjs';
 import { tps548b28Application } from './designs-tps548b28.mjs';
 import { syncBuckSy26171 } from './designs-sy26171.mjs';
 import { tle8386Boost, sy2a29303Boost } from './designs-boost-ssop14.mjs';
@@ -745,6 +746,8 @@ const designs = {
   'sy20744b-schematic.svg': sy20744bApplication({ id: 'sy20744b' }),
   'sy20744b-esp32s3-i2c-wiring.svg': esp32s3I2cWiringSy20744b({ id: 'sy20744b-w' }),
   'mpq8633b-schematic.svg': mpq8633bApplication({ id: 'mpq8633b' }),
+  'mpq8633a-schematic.svg': mpq8633bApplication({ id: 'mpq8633a', part: 'MPQ8633A', rating: '12 A' }),
+  'rs53319l-schematic.svg': rs53319Application({ id: 'rs53319l', part: 'RS53319L' }),
   'tps548b28-schematic.svg': tps548b28Application({ id: 'tps548b28' }),
   'sy26171-schematic.svg': syncBuckSy26171({ id: 'sy26171', part: 'SY26171' }),
   'tle8386-2el-schematic.svg': tle8386Boost({ id: 'tle8386-2el' }),
