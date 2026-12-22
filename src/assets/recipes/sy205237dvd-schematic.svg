@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 640 340" role="img" aria-labelledby="sy205237dvd-t sy205237dvd-d">
+<title id="sy205237dvd-t">SY205237DVD on four data lines</title>
+<desc id="sy205237dvd-d">Application circuit of the SY205237DVD TVS array, redrawn from Figure 2 on page 6 of the datasheet. Four data lines run from the connector to the protected IC. Pins 1, 2, 4 and 5 (IO1 to IO4) each tap one line; pins 3 and 8, which are one pad, go to ground. The connector, IC and line labels are added.</desc>
+<path class="sch-w" d="M110 60 L530 60"/>
+<text class="sch-net" x="100" y="64" text-anchor="end">Line 1</text>
+<path class="sch-w" d="M110 96 L530 96"/>
+<text class="sch-net" x="100" y="100" text-anchor="end">Line 2</text>
+<path class="sch-w" d="M110 132 L530 132"/>
+<text class="sch-net" x="100" y="136" text-anchor="end">Line 3</text>
+<path class="sch-w" d="M110 168 L530 168"/>
+<text class="sch-net" x="100" y="172" text-anchor="end">Line 4</text>
+<text class="sch-net" x="540" y="114" text-anchor="start">Protected IC</text>
+<text class="sch-net" x="320" y="38" text-anchor="middle">Lines to be protected</text>
+<rect class="sch-ic" x="210" y="215" width="220" height="76" rx="3"/>
+<path class="sch-w" d="M250 203 L250 215"/>
+<text class="sch-pin" x="250" y="231" text-anchor="middle">IO1</text>
+<path class="sch-w" d="M300 203 L300 215"/>
+<text class="sch-pin" x="300" y="231" text-anchor="middle">IO2</text>
+<path class="sch-w" d="M350 203 L350 215"/>
+<text class="sch-pin" x="350" y="231" text-anchor="middle">IO3</text>
+<path class="sch-w" d="M400 203 L400 215"/>
+<text class="sch-pin" x="400" y="231" text-anchor="middle">IO4</text>
+<path class="sch-w" d="M300 291 L300 303"/>
+<text class="sch-pin" x="300" y="283" text-anchor="middle">GND</text>
+<path class="sch-w" d="M380 291 L380 303"/>
+<text class="sch-pin" x="380" y="283" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="320" y="251" text-anchor="middle">SY205237DVD</text>
+<text class="sch-val" x="320" y="267" text-anchor="middle">DFN2.5×1.0-10</text>
+<path class="sch-w" d="M250 60 L250 203"/>
+<circle class="sch-dot" cx="250" cy="60" r="3"/>
+<text class="sch-pin" x="256" y="211" text-anchor="start">1</text>
+<path class="sch-w" d="M300 96 L300 203"/>
+<circle class="sch-dot" cx="300" cy="96" r="3"/>
+<text class="sch-pin" x="306" y="211" text-anchor="start">2</text>
+<path class="sch-w" d="M350 132 L350 203"/>
+<circle class="sch-dot" cx="350" cy="132" r="3"/>
+<text class="sch-pin" x="356" y="211" text-anchor="start">4</text>
+<path class="sch-w" d="M400 168 L400 203"/>
+<circle class="sch-dot" cx="400" cy="168" r="3"/>
+<text class="sch-pin" x="406" y="211" text-anchor="start">5</text>
+<text class="sch-pin" x="306" y="299" text-anchor="start">3</text>
+<text class="sch-pin" x="386" y="299" text-anchor="start">8</text>
+<path class="sch-w" d="M300 303 L300 319 L380 319"/>
+<path class="sch-w" d="M380 303 L380 319"/>
+<circle class="sch-dot" cx="340" cy="319" r="3"/>
+<path class="sch-w" d="M340 319 L340 323"/>
+<path class="sch-w" d="M340 323 L340 331"/>
+<path class="sch-w" d="M329 331 L351 331"/>
+<path class="sch-w" d="M333 336 L347 336"/>
+<path class="sch-w" d="M337 341 L343 341"/>
+</svg>

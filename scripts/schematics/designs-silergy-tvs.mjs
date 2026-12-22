@@ -4,7 +4,7 @@
 // receptacle to ground. The figure draws all 24 contacts; only the eight that carry a TVS are drawn here, in the same positions
 // (A2, A3 and A10, A11 down the left side; B11, B10 and B3, B2 down the right side).
 //
-// singleLine: SYT22U05DXD (Rev.1.0), Figure 2 on page 5. Pin 1 on the line to be protected, pin 2 to ground, cathode on the line.
+// singleLine: SYT22U05DXD (Rev.1.0), Figure 2 on page 5; SY205221DWC (Rev.1.0), Figure 2 on page 4. Pin 1 on the line to be protected, pin 2 to ground, cathode on the line.
 //
 // usbcAllData: SY205213DXD (Rev.0.9), Figure 4 on page 5. Twelve parts: the eight SuperSpeed contacts and the four D+/D- contacts,
 // each to ground. The contact numbers are added (the figure names the contacts but does not number them). The figure labels
@@ -83,13 +83,13 @@ export function usbcAllData({ id, part = 'SY205213DXD' }) {
   return s;
 }
 
-export function singleLine({ id, part = 'SYT22U05DXD' }) {
+export function singleLine({ id, part = 'SYT22U05DXD', page = 5 }) {
   const s = new Sheet(520, 230, {
     id,
     top: 20,
     title: `${part} on one data line`,
     desc:
-      `Application circuit of the ${part} TVS, redrawn from Figure 2 on page 5 of the datasheet. The line to be protected runs from the connector to the protected IC. ` +
+      `Application circuit of the ${part} TVS, redrawn from Figure 2 on page ${page} of the datasheet. The line to be protected runs from the connector to the protected IC. ` +
       `Pin 1 of the TVS, the cathode, taps the line and pin 2 goes to ground. The connector and IC labels are added.`,
   });
   const y = 70, x = 260, bot = 170;
@@ -103,5 +103,45 @@ export function singleLine({ id, part = 'SYT22U05DXD' }) {
   s.label(x, 120, 'D1', part);
   s.text(x - 8, y + 18, '1', { cls: 'sch-pin', anchor: 'end' });
   s.text(x - 8, bot - 8, '2', { cls: 'sch-pin', anchor: 'end' });
+  return s;
+}
+
+/**
+ * SY205237DVD (Rev.1.0), Figure 2 on page 6: four data lines from a connector to the protected IC, each tapped by one IO pin (1, 2, 4, 5);
+ * pins 3 and 8 (one pad) to ground. The figure also routes each line over the NC pad opposite its IO pin (1-10, 2-9, 4-7, 5-6); that is
+ * copper of the same trace, so it is left out of the drawing and said in the caption. The connector and IC labels and the line names are added.
+ */
+export function fourLine({ id, part = 'SY205237DVD' }) {
+  const s = new Sheet(640, 360, {
+    id,
+    top: 20,
+    title: `${part} on four data lines`,
+    desc:
+      `Application circuit of the ${part} TVS array, redrawn from Figure 2 on page 6 of the datasheet. Four data lines run from the connector to the protected IC. ` +
+      `Pins 1, 2, 4 and 5 (IO1 to IO4) each tap one line; pins 3 and 8, which are one pad, go to ground. The connector, IC and line labels are added.`,
+  });
+  const ys = [60, 96, 132, 168], xs = [250, 300, 350, 400];
+  ys.forEach((y, i) => {
+    s.wire([110, y], [530, y]);
+    s.text(100, y + 4, `Line ${i + 1}`, { cls: 'sch-net', anchor: 'end' });
+  });
+  s.text(540, 114, 'Protected IC', { cls: 'sch-net', anchor: 'start' });
+  s.text(320, 38, 'Lines to be protected', { cls: 'sch-net', anchor: 'middle' });
+  const top = 215;
+  s.ic(210, top, 220, 76, {
+    top: xs.map((x, i) => ({ x, name: `IO${i + 1}` })),
+    bottom: [{ x: 300, name: 'GND' }, { x: 380, name: 'GND' }],
+  }, { title: part, subtitle: 'DFN2.5×1.0-10' });
+  ys.forEach((y, i) => {
+    s.wire([xs[i], y], [xs[i], top - 12]);
+    s.dot(xs[i], y);
+    s.text(xs[i] + 6, top - 4, ['1', '2', '4', '5'][i], { cls: 'sch-pin', anchor: 'start' });
+  });
+  s.text(306, top + 76 + 8, '3', { cls: 'sch-pin', anchor: 'start' });
+  s.text(386, top + 76 + 8, '8', { cls: 'sch-pin', anchor: 'start' });
+  s.wire([300, top + 88], [300, top + 104], [380, top + 104]).wire([380, top + 88], [380, top + 104]);
+  s.dot(340, top + 104);
+  s.wire([340, top + 104], [340, top + 108]);
+  s.ground(340, top + 108);
   return s;
 }

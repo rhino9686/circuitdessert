@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" role="img" aria-label="DFN1.0×0.6-2 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="90" y="64" width="150" height="90" rx="4"/>
+<circle class="pk-dot" cx="100.5" cy="74.5" r="7"/>
+<text class="pk-n" x="124.5" y="79.5">pin 1</text>
+<text class="pk-n" x="165" y="194" text-anchor="middle">body 0.95–1.05 × 0.55–0.65</text>
+<text class="pk-n" x="165" y="212" text-anchor="middle">height 0.40–0.55</text>
+<text class="pk-n" x="165" y="230" text-anchor="middle">contacts not drawn (see the footprint)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="365" y="64" width="150" height="90" rx="4"/>
+<rect class="pk-pad" x="335" y="64" width="82.5" height="90" rx="15"/>
+<rect class="pk-pad" x="462.5" y="64" width="82.5" height="90" rx="15"/>
+<text class="pk-t" x="329" y="114" text-anchor="end">1</text>
+<text class="pk-t" x="551" y="114" text-anchor="start">2</text>
+<circle class="pk-dot" cx="305" cy="109" r="4"/>
+<text class="pk-n" x="440" y="194" text-anchor="middle">pads 0.55 × 0.60</text>
+<text class="pk-n" x="440" y="212" text-anchor="middle">0.30 gap</text>
+</svg>

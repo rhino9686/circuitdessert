@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 292" role="img" aria-label="DFN2.5×1.0-10 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="58.75" y="87.375" width="212.5" height="85" rx="4"/>
+<circle class="pk-dot" cx="80" cy="108.625" r="7"/>
+<text class="pk-n" x="93.6" y="113.625">pin 1</text>
+<text class="pk-n" x="165" y="235.75" text-anchor="middle">body 2.45–2.55 × 0.95–1.05</text>
+<text class="pk-n" x="165" y="253.75" text-anchor="middle">height 0.45–0.65</text>
+<text class="pk-n" x="165" y="271.75" text-anchor="middle">contacts not drawn (see the footprint)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="333.75" y="87.375" width="212.5" height="85" rx="4"/>
+<rect class="pk-pad" x="346.5" y="138.375" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="389" y="138.375" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="423" y="64" width="34" height="131.75" rx="4.25"/>
+<rect class="pk-pad" x="474" y="138.375" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="516.5" y="138.375" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="516.5" y="64" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="474" y="64" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="423" y="64" width="34" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="389" y="64" width="17" height="57.375" rx="4.25"/>
+<rect class="pk-pad" x="346.5" y="64" width="17" height="57.375" rx="4.25"/>
+<text class="pk-t" x="340.5" y="172.0625" text-anchor="end">1</text>
+<text class="pk-t" x="397.5" y="212.75" text-anchor="middle">2</text>
+<text class="pk-t" x="440" y="212.75" text-anchor="middle">3</text>
+<text class="pk-t" x="482.5" y="212.75" text-anchor="middle">4</text>
+<text class="pk-t" x="539.5" y="172.0625" text-anchor="start">5</text>
+<text class="pk-t" x="539.5" y="97.6875" text-anchor="start">6</text>
+<text class="pk-t" x="482.5" y="58" text-anchor="middle">7</text>
+<text class="pk-t" x="440" y="58" text-anchor="middle">8</text>
+<text class="pk-t" x="397.5" y="58" text-anchor="middle">9</text>
+<text class="pk-t" x="340.5" y="97.6875" text-anchor="end">10</text>
+<circle class="pk-dot" cx="321" cy="74.625" r="4"/>
+<text class="pk-n" x="440" y="235.75" text-anchor="middle">recommended land pattern</text>
+<text class="pk-n" x="440" y="253.75" text-anchor="middle">GND pins 3 and 8 are one pad</text>
+<text class="pk-n" x="440" y="271.75" text-anchor="middle">extent 2.20 × 1.55</text>
+</svg>

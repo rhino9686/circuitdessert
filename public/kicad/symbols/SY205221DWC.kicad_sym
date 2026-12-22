@@ -1,0 +1,18 @@
+(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)
+  (symbol "SY205221DWC" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "D" (id 0) (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SY205221DWC" (id 1) (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "circuitdessert:DFN-2_1x0.6mm_SY205221DWC" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.silergy.com/productsview/SY205221DWC" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Uni-directional low capacitance TVS for one data line, 5.5 V working voltage, 0.5 pF, IEC 61000-4-2 +/-20 kV, DFN1.0x0.6-2. Silergy lists it as SY205221DWC (SYT02U05DWC)" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "tvs esd protection usb hdmi low capacitance unidirectional SYT02U05DWC" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "DFN-2_1x0.6mm_SY205221DWC*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "SY205221DWC_0_1"
+      (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "SY205221DWC_1_1"
+      (pin passive line (at -10.16 0 0) (length 2.54) (name "IO" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 10.16 0 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+)

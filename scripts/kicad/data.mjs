@@ -3291,6 +3291,57 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 90, titleB: 'Footprint (our pads)', noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.90 × 0.30 at 0.50 pitch (ours)', 'rows 0.40 apart, extent 2.2 × 1.3', 'turned 90° from the datasheet view'] },
   },
+  // DFN2.5x1.0-10 (Silergy SY205237DVD). Pin 1 bottom left of the top view; 1 to 5 along the bottom row, 6 to 10 back along the top row. Pins 3 and 8 are one GND pad.
+  'dfn2p5x1-10': {
+    layout: 'pads',
+    name: 'DFN2.5×1.0-10',
+    file: 'DFN-10_2.5x1mm_P0.5mm_SY205237DVD',
+    descr: 'DFN2.5x1.0-10 (Silergy), 0.5 mm pitch, 2.5 x 1.0 mm body, GND pins 3 and 8 on one pad; land pattern from the SY205237DVD datasheet (Rev.1.0, page 7, recommended PCB layout)',
+    tags: 'DFN2.5x1.0-10 DFN-10 SY205237DVD SYT36A03DVD',
+    source: { part: 'SY205237DVD', revision: 'Rev.1.0', page: 7 },
+    extent: { width: 2.2, height: 1.55 },
+    // Package outline, page 7. Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 2.45, max: 2.55 }, length: { min: 0.95, max: 1.05 }, height: { min: 0.45, max: 0.65 } },
+    // Recommended PCB layout, page 7: pad columns 0.5 apart (centres -1.0 to 1.0), outer pads 0.20 wide x 0.675 long, 0.20 between the two rows (centres 0.875 apart),
+    // the middle pad 0.40 wide and 1.55 long as one piece. Pad 8 is the same copper as pad 3 (the circuit diagram calls them "3&8").
+    pads: [
+      { num: '1', rect: [0, 0.875, 0.2, 1.55], lab: 'l' },
+      { num: '2', rect: [0.5, 0.875, 0.7, 1.55], lab: 'b' },
+      { num: '3', rect: [0.9, 0, 1.3, 1.55], lab: 'b' },
+      { num: '4', rect: [1.5, 0.875, 1.7, 1.55], lab: 'b' },
+      { num: '5', rect: [2.0, 0.875, 2.2, 1.55], lab: 'r' },
+      { num: '6', rect: [2.0, 0, 2.2, 0.675], lab: 'r' },
+      { num: '7', rect: [1.5, 0, 1.7, 0.675], lab: 't' },
+      { num: '8', rect: [0.9, 0, 1.3, 0.675], stacked: true, lab: 't' },
+      { num: '9', rect: [0.5, 0, 0.7, 0.675], lab: 't' },
+      { num: '10', rect: [0, 0, 0.2, 0.675], lab: 'l' },
+    ],
+    courtyardMargin: 0.25,
+    maxPadRadius: 0.05,
+    illustration: { scale: 85, width: 760, noteA: 'contacts not drawn (see the footprint)', captionB: ['recommended land pattern', 'GND pins 3 and 8 are one pad', 'extent 2.20 × 1.55'] },
+  },
+  // DFN1.0x0.6-2 (Silergy SY205221DWC). Pin 1 on the left, at the end marked with a bar.
+  'dfn1x0p6-2': {
+    layout: 'pads',
+    name: 'DFN1.0×0.6-2',
+    file: 'DFN-2_1x0.6mm_SY205221DWC',
+    descr: 'DFN1.0x0.6-2 (Silergy), two-terminal TVS package, 1.0 x 0.6 mm body; land pattern from the SY205221DWC datasheet (Rev.1.0, page 5, recommended PCB layout)',
+    tags: 'DFN1.0x0.6-2 DFN-2 0402 SY205221DWC SYT02U05DWC',
+    source: { part: 'SY205221DWC', revision: 'Rev.1.0', page: 5 },
+    extent: { width: 1.4, height: 0.6 },
+    // Package outline, page 5. Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 0.95, max: 1.05 }, length: { min: 0.55, max: 0.65 }, height: { min: 0.4, max: 0.55 } },
+    // Recommended PCB layout, page 5: two pads 0.55 wide x 0.60 high, 0.30 apart (centres 0.85 apart), 1.40 overall.
+    pads: [
+      { num: '1', rect: [0, 0, 0.55, 0.6], lab: 'l' },
+      { num: '2', rect: [0.85, 0, 1.4, 0.6], lab: 'r' },
+    ],
+    courtyardMargin: 0.25,
+    fabChamfer: 0.1, // ours: the default would be longer than the body is wide
+    maxPadRadius: 0.1,
+    silkDot: { x: -0.9, y: 0, r: 0.05, width: 0.1 }, // ours: beside pad 1, because a corner dot would touch the pad
+    illustration: { scale: 150, dotInset: 0.07, noteA: 'contacts not drawn (see the footprint)', captionB: ['pads 0.55 × 0.60', '0.30 gap'] },
+  },
   // CSP1.655x1.802-9 (Silergy 1S gauges SY24621 and SY62510; both datasheets print the same outline and land pattern on page 19 or 20). 3 x 3 balls, A1 top left, columns 1-3 across, rows A-C down, as on the pinout figures.
   'csp1p655x1p802-9': {
     layout: 'bga',
@@ -9187,6 +9238,38 @@ export const SYMBOLS = {
     pins: [
       { number: '1', name: 'IO1', type: 'passive', side: 'left', pos: 0 },
       { number: '2', name: 'IO2', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  // Pin names and numbers from the pin table (Rev.1.0, page 2): 1, 2, 4, 5 are IO1 to IO4, 3 and 8 are GND, 6, 7, 9 and 10 are NC. Layout and pin types are ours.
+  SY205237DVD: {
+    package: 'dfn2p5x1-10',
+    description: 'Ultra-low capacitance TVS array for four high-speed data lines, 3.3 V working voltage, 0.35 pF, IEC 61000-4-2 +/-15 kV, DFN2.5x1.0-10. Silergy lists it as SY205237DVD (SYT36A03DVD)',
+    keywords: 'tvs esd protection usb hdmi low capacitance array four line SYT36A03DVD',
+    datasheet: 'https://www.silergy.com/productsview/SY205237DVD',
+    ref: 'D',
+    pins: [
+      { number: '1', name: 'IO1', type: 'passive', side: 'left', pos: 5.08 },
+      { number: '2', name: 'IO2', type: 'passive', side: 'left', pos: 2.54 },
+      { number: '4', name: 'IO3', type: 'passive', side: 'left', pos: 0 },
+      { number: '5', name: 'IO4', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '10', name: 'NC', type: 'no_connect', side: 'right', pos: 5.08 },
+      { number: '9', name: 'NC', type: 'no_connect', side: 'right', pos: 2.54 },
+      { number: '7', name: 'NC', type: 'no_connect', side: 'right', pos: 0 },
+      { number: '6', name: 'NC', type: 'no_connect', side: 'right', pos: -2.54 },
+      { number: '3', name: 'GND', type: 'passive', side: 'bottom', pos: -2.54 },
+      { number: '8', name: 'GND', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin 1 (the protected line) and pin 2 (ground) from the application text (Rev.1.0, page 4); the datasheet has no pin table. The names IO and GND follow the circuit diagram.
+  SY205221DWC: {
+    package: 'dfn1x0p6-2',
+    description: 'Uni-directional low capacitance TVS for one data line, 5.5 V working voltage, 0.5 pF, IEC 61000-4-2 +/-20 kV, DFN1.0x0.6-2. Silergy lists it as SY205221DWC (SYT02U05DWC)',
+    keywords: 'tvs esd protection usb hdmi low capacitance unidirectional SYT02U05DWC',
+    datasheet: 'https://www.silergy.com/productsview/SY205221DWC',
+    ref: 'D',
+    pins: [
+      { number: '1', name: 'IO', type: 'passive', side: 'left', pos: 0 },
+      { number: '2', name: 'GND', type: 'passive', side: 'right', pos: 0 },
     ],
   },
   SYT22U05DXD: {

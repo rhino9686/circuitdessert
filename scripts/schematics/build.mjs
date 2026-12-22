@@ -152,7 +152,7 @@ import { boostBypass } from './designs-sy20489c.mjs';
 import { smallLoadSwitch } from './designs-sy208xx.mjs';
 import { fixedBuck } from './designs-sy20111.mjs';
 import { modeSelectBuck } from './designs-sy20213b.mjs';
-import { usbcSuperSpeed, usbcAllData, singleLine } from './designs-silergy-tvs.mjs';
+import { usbcSuperSpeed, usbcAllData, singleLine, fourLine } from './designs-silergy-tvs.mjs';
 import { sy24108Application } from './designs-sy24108.mjs';
 import { sy6982qApplication } from './designs-sy6982q.mjs';
 import { tpd1e0b04Usbc, tpd1e0b04Antenna, tpd1e05u06Hdmi, esd752Can } from './designs-ti-tvs.mjs';
@@ -719,6 +719,8 @@ const designs = {
   }),
   'sy205280dxd-schematic.svg': usbcSuperSpeed({ id: 'sy205280dxd' }),
   'syt22u05dxd-schematic.svg': singleLine({ id: 'syt22u05dxd' }),
+  'sy205221dwc-schematic.svg': singleLine({ id: 'sy205221dwc', part: 'SY205221DWC', page: 4 }),
+  'sy205237dvd-schematic.svg': fourLine({ id: 'sy205237dvd' }),
   'sy205213dxd-schematic.svg': usbcAllData({ id: 'sy205213dxd' }),
   'sy24108-btl-schematic.svg': sy24108Application({ id: 'sy24108-btl' }),
   'sy24108-pbtl-schematic.svg': sy24108Application({ id: 'sy24108-pbtl', mono: true }),
