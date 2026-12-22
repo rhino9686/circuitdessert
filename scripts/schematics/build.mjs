@@ -110,6 +110,9 @@ import { singleInductorBuckBoost } from './designs-tps63020.mjs';
 import { inlineMotorSense, solenoidSense } from './designs-ina240.mjs';
 import { bidirectionalSense as ina181Bidirectional } from './designs-ina181.mjs';
 import { basicConnections as ina190Basic } from './designs-ina190.mjs';
+import { tps62827Application } from './designs-tps6282x.mjs';
+import { ina300Unidirectional } from './designs-ina300.mjs';
+import { tps25944lApplication, sy28846bConnections } from './designs-efuse.mjs';
 import { typicalApplication as tps62810Application } from './designs-tps6281x.mjs';
 import { temperatureSensor } from './designs-i2c-temperature.mjs';
 import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
@@ -479,6 +482,10 @@ const designs = {
   'ina240-solenoid-schematic.svg': solenoidSense({ id: 'ina240-solenoid' }),
   'ina181-bidirectional-schematic.svg': ina181Bidirectional({ id: 'ina181-bidirectional' }),
   'ina190-basic-schematic.svg': ina190Basic({ id: 'ina190-basic' }),
+  'tps62827-schematic.svg': tps62827Application({ id: 'tps62827' }),
+  'ina300-schematic.svg': ina300Unidirectional({ id: 'ina300' }),
+  'tps25944l-schematic.svg': tps25944lApplication({ id: 'tps25944l' }),
+  'sy28846b-schematic.svg': sy28846bConnections({ id: 'sy28846b' }),
   'sq52133e-schematic.svg': currentSenseAmp({ id: 'sq52133e', part: 'SQ52133E', v: { vcc: '1.8–5.5 V' } }),
   'tps62810-q1-schematic.svg': tps62810Application({ id: 'tps62810-q1' }),
   'tmp112-schematic.svg': temperatureSensor({

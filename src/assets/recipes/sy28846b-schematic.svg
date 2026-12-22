@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 920 490" role="img" aria-labelledby="sy28846b-t sy28846b-d">
+<title id="sy28846b-t">SY28846B basic connections</title>
+<desc id="sy28846b-d">Basic connections of the SY28846B protection switch, drawn by us from the datasheet text and its Figure 3; the datasheet’s own Figure 1 is a test board with jumpers and no values. VIN feeds the IN pins with a decoupling capacitor CIN. R1, R2 and R3 form a divider from IN to EN/UVLO, OVP and ground. DEVSLP is a control input. CdVdT sets the output ramp. OUT goes to the load with COUT. FLT and PGOOD are open drain, pulled up through RFLT and RPGOOD to an external rail. R4 and R5 divide OUT into PGTH. IMON goes through RIMON to ground, and RILIM sets the current limit. No values are drawn.</desc>
+<rect class="sch-ic" x="300" y="80" width="210" height="300" rx="3"/>
+<path class="sch-w" d="M288 110 L300 110"/>
+<text class="sch-pin" x="308" y="114" text-anchor="start">IN</text>
+<path class="sch-w" d="M288 150 L300 150"/>
+<text class="sch-pin" x="308" y="154" text-anchor="start">EN/UVLO</text>
+<path class="sch-w" d="M288 190 L300 190"/>
+<text class="sch-pin" x="308" y="194" text-anchor="start">OVP</text>
+<path class="sch-w" d="M288 230 L300 230"/>
+<text class="sch-pin" x="308" y="234" text-anchor="start">DEVSLP</text>
+<path class="sch-w" d="M288 270 L300 270"/>
+<text class="sch-pin" x="308" y="274" text-anchor="start">dVdT</text>
+<path class="sch-w" d="M510 110 L522 110"/>
+<text class="sch-pin" x="502" y="114" text-anchor="end">OUT</text>
+<path class="sch-w" d="M510 190 L522 190"/>
+<text class="sch-pin" x="502" y="194" text-anchor="end">FLT</text>
+<path class="sch-w" d="M510 230 L522 230"/>
+<text class="sch-pin" x="502" y="234" text-anchor="end">PGOOD</text>
+<path class="sch-w" d="M510 270 L522 270"/>
+<text class="sch-pin" x="502" y="274" text-anchor="end">PGTH</text>
+<path class="sch-w" d="M510 310 L522 310"/>
+<text class="sch-pin" x="502" y="314" text-anchor="end">IMON</text>
+<path class="sch-w" d="M510 350 L522 350"/>
+<text class="sch-pin" x="502" y="354" text-anchor="end">ILIM</text>
+<path class="sch-w" d="M385 380 L385 392"/>
+<text class="sch-pin" x="385" y="372" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="405" y="228" text-anchor="middle">SY28846B</text>
+<text class="sch-val" x="405" y="244" text-anchor="middle">U1</text>
+<path class="sch-w" d="M385 392 L385 408"/>
+<path class="sch-w" d="M385 408 L385 416"/>
+<path class="sch-w" d="M374 416 L396 416"/>
+<path class="sch-w" d="M378 421 L392 421"/>
+<path class="sch-w" d="M382 426 L388 426"/>
+<path class="sch-flag" d="M60 110 L52 102 L14 102 L14 118 L52 118 Z"/>
+<text class="sch-net" x="33" y="114" text-anchor="middle">VIN</text>
+<text class="sch-net" x="10" y="92" text-anchor="start">2.7 to 18 V</text>
+<path class="sch-w" d="M60 110 L288 110"/>
+<circle class="sch-dot" cx="100" cy="110" r="3"/>
+<path class="sch-w" d="M100 110 L100 131"/>
+<path class="sch-w" d="M100 160 L100 139"/>
+<path class="sch-w" d="M89 131 L111 131"/>
+<path class="sch-w" d="M89 139 L111 139"/>
+<path class="sch-w" d="M100 160 L100 168"/>
+<path class="sch-w" d="M89 168 L111 168"/>
+<path class="sch-w" d="M93 173 L107 173"/>
+<path class="sch-w" d="M97 178 L103 178"/>
+<text class="sch-ref" x="84" y="132" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<circle class="sch-dot" cx="170" cy="110" r="3"/>
+<path class="sch-w" d="M170 110 L170 115 L164 117.5 L176 122.5 L164 127.5 L176 132.5 L164 137.5 L176 142.5 L170 145 L170 150"/>
+<text class="sch-ref" x="186" y="128" text-anchor="start">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<circle class="sch-dot" cx="170" cy="150" r="3"/>
+<path class="sch-w" d="M170 150 L288 150"/>
+<path class="sch-w" d="M170 150 L170 155 L164 157.5 L176 162.5 L164 167.5 L176 172.5 L164 177.5 L176 182.5 L170 185 L170 190"/>
+<text class="sch-ref" x="186" y="168" text-anchor="start">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<circle class="sch-dot" cx="170" cy="190" r="3"/>
+<path class="sch-w" d="M170 190 L288 190"/>
+<path class="sch-w" d="M170 190 L170 215 L164 217.5 L176 222.5 L164 227.5 L176 232.5 L164 237.5 L176 242.5 L170 245 L170 270"/>
+<path class="sch-w" d="M170 270 L170 278"/>
+<path class="sch-w" d="M159 278 L181 278"/>
+<path class="sch-w" d="M163 283 L177 283"/>
+<path class="sch-w" d="M167 288 L173 288"/>
+<text class="sch-ref" x="154" y="234" text-anchor="end">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-flag" d="M250 230 L242 222 L188 222 L188 238 L242 238 Z"/>
+<text class="sch-net" x="215" y="234" text-anchor="middle">DEVSLP</text>
+<path class="sch-w" d="M250 230 L288 230"/>
+<path class="sch-w" d="M288 270 L250 270"/>
+<circle class="sch-dot" cx="250" cy="270" r="3"/>
+<path class="sch-w" d="M250 270 L250 296"/>
+<path class="sch-w" d="M250 330 L250 304"/>
+<path class="sch-w" d="M239 296 L261 296"/>
+<path class="sch-w" d="M239 304 L261 304"/>
+<path class="sch-w" d="M250 330 L250 338"/>
+<path class="sch-w" d="M239 338 L261 338"/>
+<path class="sch-w" d="M243 343 L257 343"/>
+<path class="sch-w" d="M247 348 L253 348"/>
+<text class="sch-ref" x="234" y="302" text-anchor="end">C<tspan class="sch-sub" dy="2.5">dVdT</tspan></text>
+<path class="sch-w" d="M522 110 L840 110"/>
+<path class="sch-flag" d="M840 110 L848 102 L886 102 L886 118 L848 118 Z"/>
+<text class="sch-net" x="867" y="114" text-anchor="middle">OUT</text>
+<circle class="sch-dot" cx="760" cy="110" r="3"/>
+<path class="sch-w" d="M760 110 L760 131"/>
+<path class="sch-w" d="M760 160 L760 139"/>
+<path class="sch-w" d="M749 131 L771 131"/>
+<path class="sch-w" d="M749 139 L771 139"/>
+<path class="sch-w" d="M760 160 L760 168"/>
+<path class="sch-w" d="M749 168 L771 168"/>
+<path class="sch-w" d="M753 173 L767 173"/>
+<path class="sch-w" d="M757 178 L763 178"/>
+<text class="sch-ref" x="744" y="132" text-anchor="end">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<circle class="sch-dot" cx="560" cy="110" r="3"/>
+<path class="sch-w" d="M560 110 L560 135 L554 137.5 L566 142.5 L554 147.5 L566 152.5 L554 157.5 L566 162.5 L560 165 L560 190"/>
+<text class="sch-ref" x="576" y="148" text-anchor="start">R<tspan class="sch-sub" dy="2.5">FLT</tspan></text>
+<circle class="sch-dot" cx="560" cy="190" r="3"/>
+<path class="sch-w" d="M522 190 L615 190 A5 5 0 0 1 625 190 L685 190 A5 5 0 0 1 695 190 L800 190"/>
+<path class="sch-flag" d="M800 190 L808 182 L896 182 L896 198 L808 198 Z"/>
+<text class="sch-net" x="852" y="194" text-anchor="middle">Health monitor</text>
+<circle class="sch-dot" cx="620" cy="110" r="3"/>
+<path class="sch-w" d="M620 110 L620 155 L614 157.5 L626 162.5 L614 167.5 L626 172.5 L614 177.5 L626 182.5 L620 185 L620 230"/>
+<text class="sch-ref" x="636" y="128" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PGOOD</tspan></text>
+<circle class="sch-dot" cx="620" cy="230" r="3"/>
+<path class="sch-w" d="M522 230 L685 230 A5 5 0 0 1 695 230 L800 230"/>
+<path class="sch-flag" d="M800 230 L808 222 L896 222 L896 238 L808 238 Z"/>
+<text class="sch-net" x="852" y="234" text-anchor="middle">Health monitor</text>
+<circle class="sch-dot" cx="690" cy="110" r="3"/>
+<path class="sch-w" d="M690 110 L690 150"/>
+<path class="sch-w" d="M690 150 L690 195 L684 197.5 L696 202.5 L684 207.5 L696 212.5 L684 217.5 L696 222.5 L690 225 L690 270"/>
+<text class="sch-ref" x="674" y="209" text-anchor="end">R<tspan class="sch-sub" dy="2.5">4</tspan></text>
+<circle class="sch-dot" cx="690" cy="270" r="3"/>
+<path class="sch-w" d="M522 270 L690 270"/>
+<path class="sch-w" d="M690 270 L690 320 L684 322.5 L696 327.5 L684 332.5 L696 337.5 L684 342.5 L696 347.5 L690 350 L690 400"/>
+<path class="sch-w" d="M690 400 L690 408"/>
+<path class="sch-w" d="M679 408 L701 408"/>
+<path class="sch-w" d="M683 413 L697 413"/>
+<path class="sch-w" d="M687 418 L693 418"/>
+<text class="sch-ref" x="706" y="334" text-anchor="start">R<tspan class="sch-sub" dy="2.5">5</tspan></text>
+<path class="sch-w" d="M522 310 L685 310 A5 5 0 0 1 695 310 L780 310"/>
+<circle class="sch-dot" cx="780" cy="310" r="3"/>
+<path class="sch-w" d="M780 310 L810 310"/>
+<path class="sch-flag" d="M810 310 L818 302 L900 302 L900 318 L818 318 Z"/>
+<text class="sch-net" x="859" y="314" text-anchor="middle">Load monitor</text>
+<path class="sch-w" d="M780 310 L780 330 L774 332.5 L786 337.5 L774 342.5 L786 347.5 L774 352.5 L786 357.5 L780 360 L780 380"/>
+<path class="sch-w" d="M780 380 L780 388"/>
+<path class="sch-w" d="M769 388 L791 388"/>
+<path class="sch-w" d="M773 393 L787 393"/>
+<path class="sch-w" d="M777 398 L783 398"/>
+<text class="sch-ref" x="796" y="343" text-anchor="start">R<tspan class="sch-sub" dy="2.5">IMON</tspan></text>
+<path class="sch-w" d="M522 350 L560 350"/>
+<path class="sch-w" d="M560 350 L560 365 L554 367.5 L566 372.5 L554 377.5 L566 382.5 L554 387.5 L566 392.5 L560 395 L560 410"/>
+<path class="sch-w" d="M560 410 L560 418"/>
+<path class="sch-w" d="M549 418 L571 418"/>
+<path class="sch-w" d="M553 423 L567 423"/>
+<path class="sch-w" d="M557 428 L563 428"/>
+<text class="sch-ref" x="576" y="383" text-anchor="start">R<tspan class="sch-sub" dy="2.5">ILIM</tspan></text>
+<text class="sch-net" x="10" y="452" text-anchor="start">Ours. The datasheet draws this device only as a test board (Figure 1: jumpers K1 to K8, designators and no values).</text>
+<text class="sch-net" x="10" y="467" text-anchor="start">This follows its text: CIN, the R1 to R3 divider of Figure 3, CdVdT, RILIM, RIMON and pull-ups to an external rail.</text>
+<text class="sch-net" x="10" y="482" text-anchor="start">Pin arrangement as on the TPS25944L drawing; no values are shown. R4 and R5 are the Figure 1 names for the PGTH</text>
+<text class="sch-net" x="10" y="497" text-anchor="start">divider; RFLT and RPGOOD are ours. IN and OUT are each drawn once for their five pins.</text>
+</svg>
