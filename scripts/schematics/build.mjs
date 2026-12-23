@@ -45,6 +45,7 @@ import { powerMapTps6594 } from './designs-tps6594.mjs';
 import { asyncBuckSq27693 } from './designs-sq27693.mjs';
 import { asyncBuckSy21142 } from './designs-sy21142.mjs';
 import { sy80091Application } from './designs-sy80091.mjs';
+import { sa33756Application } from './designs-sa33756.mjs';
 import { syncBuckSy26105 } from './designs-sy26105.mjs';
 import { syncBuckSy26180, syncBuckSy26190 } from './designs-sy26180.mjs';
 import { chargerSy20762e1 } from './designs-sy20762e1.mjs';
@@ -242,6 +243,7 @@ const designs = {
   'tps54561-schematic.svg': buckTps54561({ id: 'tps54561', part: 'TPS54561' }),
   'tps6594-q1-schematic.svg': powerMapTps6594({ id: 'tps6594-q1', part: 'TPS6594-Q1' }),
   'sy80091-schematic.svg': sy80091Application({ id: 'sy80091' }),
+  'sa33756-schematic.svg': sa33756Application({ id: 'sa33756' }),
   'sy21142-schematic.svg': asyncBuckSy21142({ id: 'sy21142' }),
   'sq27693-schematic.svg': asyncBuckSq27693({ id: 'sq27693', part: 'SQ27693' }),
   'sy26105-schematic.svg': syncBuckSy26105({ id: 'sy26105', part: 'SY26105' }),

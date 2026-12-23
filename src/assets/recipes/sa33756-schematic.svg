@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 750" role="img" aria-labelledby="sa33756-t sa33756-d">
+<title id="sa33756-t">SA33756 typical application</title>
+<desc id="sa33756-d">SA33756 across 16 series LEDs fed by an external current source. LED16 anode is at the top, LED1 cathode is grounded; LED4 joins LED5K, LED8 joins LED9K and LED12 joins LED13K. 5 V feeds V5S with 100 nF. CPUMP has 10 nF to VMAX, and VMAX 470 pF to 1 nF to ground. VDDO feeds two dividers into ADC1 and ADC2, the second with an NTC at the bottom. RX and TX go to a CAN transceiver. FS, ADDR0_1, ADDR2, ADDR3, the GND pins and the exposed pad are grounded.</desc>
+<rect class="sch-ic" x="300" y="40" width="130" height="660" rx="3"/>
+<path class="sch-w" d="M288 70 L300 70"/>
+<text class="sch-pin" x="308" y="74" text-anchor="start">V5S</text>
+<path class="sch-w" d="M288 140 L300 140"/>
+<text class="sch-pin" x="308" y="144" text-anchor="start">VDDO</text>
+<path class="sch-w" d="M288 250 L300 250"/>
+<text class="sch-pin" x="308" y="254" text-anchor="start">ADC1</text>
+<path class="sch-w" d="M288 310 L300 310"/>
+<text class="sch-pin" x="308" y="314" text-anchor="start">ADC2</text>
+<path class="sch-w" d="M288 420 L300 420"/>
+<text class="sch-pin" x="308" y="424" text-anchor="start">RX</text>
+<path class="sch-w" d="M288 450 L300 450"/>
+<text class="sch-pin" x="308" y="454" text-anchor="start">TX</text>
+<path class="sch-w" d="M288 500 L300 500"/>
+<text class="sch-pin" x="308" y="504" text-anchor="start">FS</text>
+<path class="sch-w" d="M288 530 L300 530"/>
+<text class="sch-pin" x="308" y="534" text-anchor="start">ADDR0_1</text>
+<path class="sch-w" d="M288 560 L300 560"/>
+<text class="sch-pin" x="308" y="564" text-anchor="start">ADDR2</text>
+<path class="sch-w" d="M288 590 L300 590"/>
+<text class="sch-pin" x="308" y="594" text-anchor="start">ADDR3</text>
+<path class="sch-w" d="M288 630 L300 630"/>
+<text class="sch-pin" x="308" y="634" text-anchor="start">CPUMP</text>
+<path class="sch-w" d="M288 670 L300 670"/>
+<text class="sch-pin" x="308" y="674" text-anchor="start">VMAX</text>
+<path class="sch-w" d="M430 70 L442 70"/>
+<text class="sch-pin" x="422" y="74" text-anchor="end">LED16</text>
+<path class="sch-w" d="M430 102 L442 102"/>
+<text class="sch-pin" x="422" y="106" text-anchor="end">LED15</text>
+<path class="sch-w" d="M430 134 L442 134"/>
+<text class="sch-pin" x="422" y="138" text-anchor="end">LED14</text>
+<path class="sch-w" d="M430 166 L442 166"/>
+<text class="sch-pin" x="422" y="170" text-anchor="end">LED13A</text>
+<path class="sch-w" d="M430 198 L442 198"/>
+<text class="sch-pin" x="422" y="202" text-anchor="end">LED13K</text>
+<path class="sch-w" d="M430 230 L442 230"/>
+<text class="sch-pin" x="422" y="234" text-anchor="end">LED12</text>
+<path class="sch-w" d="M430 262 L442 262"/>
+<text class="sch-pin" x="422" y="266" text-anchor="end">LED11</text>
+<path class="sch-w" d="M430 294 L442 294"/>
+<text class="sch-pin" x="422" y="298" text-anchor="end">LED10</text>
+<path class="sch-w" d="M430 326 L442 326"/>
+<text class="sch-pin" x="422" y="330" text-anchor="end">LED9A</text>
+<path class="sch-w" d="M430 358 L442 358"/>
+<text class="sch-pin" x="422" y="362" text-anchor="end">LED9K</text>
+<path class="sch-w" d="M430 390 L442 390"/>
+<text class="sch-pin" x="422" y="394" text-anchor="end">LED8</text>
+<path class="sch-w" d="M430 422 L442 422"/>
+<text class="sch-pin" x="422" y="426" text-anchor="end">LED7</text>
+<path class="sch-w" d="M430 454 L442 454"/>
+<text class="sch-pin" x="422" y="458" text-anchor="end">LED6</text>
+<path class="sch-w" d="M430 486 L442 486"/>
+<text class="sch-pin" x="422" y="490" text-anchor="end">LED5A</text>
+<path class="sch-w" d="M430 518 L442 518"/>
+<text class="sch-pin" x="422" y="522" text-anchor="end">LED5K</text>
+<path class="sch-w" d="M430 550 L442 550"/>
+<text class="sch-pin" x="422" y="554" text-anchor="end">LED4</text>
+<path class="sch-w" d="M430 582 L442 582"/>
+<text class="sch-pin" x="422" y="586" text-anchor="end">LED3</text>
+<path class="sch-w" d="M430 614 L442 614"/>
+<text class="sch-pin" x="422" y="618" text-anchor="end">LED2</text>
+<path class="sch-w" d="M430 646 L442 646"/>
+<text class="sch-pin" x="422" y="650" text-anchor="end">LED1A</text>
+<path class="sch-w" d="M430 678 L442 678"/>
+<text class="sch-pin" x="422" y="682" text-anchor="end">LED1K</text>
+<path class="sch-w" d="M365 700 L365 712"/>
+<text class="sch-pin" x="365" y="692" text-anchor="middle">GND, EP</text>
+<text class="sch-ictitle" x="348" y="385" text-anchor="middle">SA33756</text>
+<path class="sch-w" d="M365 712 L365 718"/>
+<path class="sch-w" d="M365 718 L365 726"/>
+<path class="sch-w" d="M354 726 L376 726"/>
+<path class="sch-w" d="M358 731 L372 731"/>
+<path class="sch-w" d="M362 736 L368 736"/>
+<path class="sch-w" d="M442 70 L500 70"/>
+<circle class="sch-dot" cx="500" cy="70" r="3"/>
+<path class="sch-w" d="M442 102 L500 102"/>
+<circle class="sch-dot" cx="500" cy="102" r="3"/>
+<path class="sch-w" d="M442 134 L500 134"/>
+<circle class="sch-dot" cx="500" cy="134" r="3"/>
+<path class="sch-w" d="M442 166 L500 166"/>
+<circle class="sch-dot" cx="500" cy="166" r="3"/>
+<path class="sch-w" d="M442 198 L500 198"/>
+<circle class="sch-dot" cx="500" cy="198" r="3"/>
+<path class="sch-w" d="M442 230 L500 230"/>
+<circle class="sch-dot" cx="500" cy="230" r="3"/>
+<path class="sch-w" d="M442 262 L500 262"/>
+<circle class="sch-dot" cx="500" cy="262" r="3"/>
+<path class="sch-w" d="M442 294 L500 294"/>
+<circle class="sch-dot" cx="500" cy="294" r="3"/>
+<path class="sch-w" d="M442 326 L500 326"/>
+<circle class="sch-dot" cx="500" cy="326" r="3"/>
+<path class="sch-w" d="M442 358 L500 358"/>
+<circle class="sch-dot" cx="500" cy="358" r="3"/>
+<path class="sch-w" d="M442 390 L500 390"/>
+<circle class="sch-dot" cx="500" cy="390" r="3"/>
+<path class="sch-w" d="M442 422 L500 422"/>
+<circle class="sch-dot" cx="500" cy="422" r="3"/>
+<path class="sch-w" d="M442 454 L500 454"/>
+<circle class="sch-dot" cx="500" cy="454" r="3"/>
+<path class="sch-w" d="M442 486 L500 486"/>
+<circle class="sch-dot" cx="500" cy="486" r="3"/>
+<path class="sch-w" d="M442 518 L500 518"/>
+<circle class="sch-dot" cx="500" cy="518" r="3"/>
+<path class="sch-w" d="M442 550 L500 550"/>
+<circle class="sch-dot" cx="500" cy="550" r="3"/>
+<path class="sch-w" d="M442 582 L500 582"/>
+<circle class="sch-dot" cx="500" cy="582" r="3"/>
+<path class="sch-w" d="M442 614 L500 614"/>
+<circle class="sch-dot" cx="500" cy="614" r="3"/>
+<path class="sch-w" d="M442 646 L500 646"/>
+<circle class="sch-dot" cx="500" cy="646" r="3"/>
+<path class="sch-w" d="M442 678 L500 678"/>
+<circle class="sch-dot" cx="500" cy="678" r="3"/>
+<path class="sch-w" d="M500 70 L500 78"/>
+<path class="sch-w" d="M500 94 L500 102"/>
+<path class="sch-w" d="M492 78 L508 78 L500 94 Z"/>
+<path class="sch-w" d="M492 94 L508 94"/>
+<path class="sch-w" d="M511 83 L521 91"/>
+<path class="sch-w" d="M521 86 L521 91 L516 91"/>
+<path class="sch-w" d="M511 91 L521 99"/>
+<path class="sch-w" d="M521 94 L521 99 L516 99"/>
+<text class="sch-ref" x="534" y="90" text-anchor="start">LED16</text>
+<path class="sch-w" d="M500 102 L500 110"/>
+<path class="sch-w" d="M500 126 L500 134"/>
+<path class="sch-w" d="M492 110 L508 110 L500 126 Z"/>
+<path class="sch-w" d="M492 126 L508 126"/>
+<path class="sch-w" d="M511 115 L521 123"/>
+<path class="sch-w" d="M521 118 L521 123 L516 123"/>
+<path class="sch-w" d="M511 123 L521 131"/>
+<path class="sch-w" d="M521 126 L521 131 L516 131"/>
+<text class="sch-ref" x="534" y="122" text-anchor="start">LED15</text>
+<path class="sch-w" d="M500 134 L500 142"/>
+<path class="sch-w" d="M500 158 L500 166"/>
+<path class="sch-w" d="M492 142 L508 142 L500 158 Z"/>
+<path class="sch-w" d="M492 158 L508 158"/>
+<path class="sch-w" d="M511 147 L521 155"/>
+<path class="sch-w" d="M521 150 L521 155 L516 155"/>
+<path class="sch-w" d="M511 155 L521 163"/>
+<path class="sch-w" d="M521 158 L521 163 L516 163"/>
+<text class="sch-ref" x="534" y="154" text-anchor="start">LED14</text>
+<path class="sch-w" d="M500 166 L500 174"/>
+<path class="sch-w" d="M500 190 L500 198"/>
+<path class="sch-w" d="M492 174 L508 174 L500 190 Z"/>
+<path class="sch-w" d="M492 190 L508 190"/>
+<path class="sch-w" d="M511 179 L521 187"/>
+<path class="sch-w" d="M521 182 L521 187 L516 187"/>
+<path class="sch-w" d="M511 187 L521 195"/>
+<path class="sch-w" d="M521 190 L521 195 L516 195"/>
+<text class="sch-ref" x="534" y="186" text-anchor="start">LED13</text>
+<path class="sch-w" d="M500 198 L500 230"/>
+<path class="sch-w" d="M500 230 L500 238"/>
+<path class="sch-w" d="M500 254 L500 262"/>
+<path class="sch-w" d="M492 238 L508 238 L500 254 Z"/>
+<path class="sch-w" d="M492 254 L508 254"/>
+<path class="sch-w" d="M511 243 L521 251"/>
+<path class="sch-w" d="M521 246 L521 251 L516 251"/>
+<path class="sch-w" d="M511 251 L521 259"/>
+<path class="sch-w" d="M521 254 L521 259 L516 259"/>
+<text class="sch-ref" x="534" y="250" text-anchor="start">LED12</text>
+<path class="sch-w" d="M500 262 L500 270"/>
+<path class="sch-w" d="M500 286 L500 294"/>
+<path class="sch-w" d="M492 270 L508 270 L500 286 Z"/>
+<path class="sch-w" d="M492 286 L508 286"/>
+<path class="sch-w" d="M511 275 L521 283"/>
+<path class="sch-w" d="M521 278 L521 283 L516 283"/>
+<path class="sch-w" d="M511 283 L521 291"/>
+<path class="sch-w" d="M521 286 L521 291 L516 291"/>
+<text class="sch-ref" x="534" y="282" text-anchor="start">LED11</text>
+<path class="sch-w" d="M500 294 L500 302"/>
+<path class="sch-w" d="M500 318 L500 326"/>
+<path class="sch-w" d="M492 302 L508 302 L500 318 Z"/>
+<path class="sch-w" d="M492 318 L508 318"/>
+<path class="sch-w" d="M511 307 L521 315"/>
+<path class="sch-w" d="M521 310 L521 315 L516 315"/>
+<path class="sch-w" d="M511 315 L521 323"/>
+<path class="sch-w" d="M521 318 L521 323 L516 323"/>
+<text class="sch-ref" x="534" y="314" text-anchor="start">LED10</text>
+<path class="sch-w" d="M500 326 L500 334"/>
+<path class="sch-w" d="M500 350 L500 358"/>
+<path class="sch-w" d="M492 334 L508 334 L500 350 Z"/>
+<path class="sch-w" d="M492 350 L508 350"/>
+<path class="sch-w" d="M511 339 L521 347"/>
+<path class="sch-w" d="M521 342 L521 347 L516 347"/>
+<path class="sch-w" d="M511 347 L521 355"/>
+<path class="sch-w" d="M521 350 L521 355 L516 355"/>
+<text class="sch-ref" x="534" y="346" text-anchor="start">LED9</text>
+<path class="sch-w" d="M500 358 L500 390"/>
+<path class="sch-w" d="M500 390 L500 398"/>
+<path class="sch-w" d="M500 414 L500 422"/>
+<path class="sch-w" d="M492 398 L508 398 L500 414 Z"/>
+<path class="sch-w" d="M492 414 L508 414"/>
+<path class="sch-w" d="M511 403 L521 411"/>
+<path class="sch-w" d="M521 406 L521 411 L516 411"/>
+<path class="sch-w" d="M511 411 L521 419"/>
+<path class="sch-w" d="M521 414 L521 419 L516 419"/>
+<text class="sch-ref" x="534" y="410" text-anchor="start">LED8</text>
+<path class="sch-w" d="M500 422 L500 430"/>
+<path class="sch-w" d="M500 446 L500 454"/>
+<path class="sch-w" d="M492 430 L508 430 L500 446 Z"/>
+<path class="sch-w" d="M492 446 L508 446"/>
+<path class="sch-w" d="M511 435 L521 443"/>
+<path class="sch-w" d="M521 438 L521 443 L516 443"/>
+<path class="sch-w" d="M511 443 L521 451"/>
+<path class="sch-w" d="M521 446 L521 451 L516 451"/>
+<text class="sch-ref" x="534" y="442" text-anchor="start">LED7</text>
+<path class="sch-w" d="M500 454 L500 462"/>
+<path class="sch-w" d="M500 478 L500 486"/>
+<path class="sch-w" d="M492 462 L508 462 L500 478 Z"/>
+<path class="sch-w" d="M492 478 L508 478"/>
+<path class="sch-w" d="M511 467 L521 475"/>
+<path class="sch-w" d="M521 470 L521 475 L516 475"/>
+<path class="sch-w" d="M511 475 L521 483"/>
+<path class="sch-w" d="M521 478 L521 483 L516 483"/>
+<text class="sch-ref" x="534" y="474" text-anchor="start">LED6</text>
+<path class="sch-w" d="M500 486 L500 494"/>
+<path class="sch-w" d="M500 510 L500 518"/>
+<path class="sch-w" d="M492 494 L508 494 L500 510 Z"/>
+<path class="sch-w" d="M492 510 L508 510"/>
+<path class="sch-w" d="M511 499 L521 507"/>
+<path class="sch-w" d="M521 502 L521 507 L516 507"/>
+<path class="sch-w" d="M511 507 L521 515"/>
+<path class="sch-w" d="M521 510 L521 515 L516 515"/>
+<text class="sch-ref" x="534" y="506" text-anchor="start">LED5</text>
+<path class="sch-w" d="M500 518 L500 550"/>
+<path class="sch-w" d="M500 550 L500 558"/>
+<path class="sch-w" d="M500 574 L500 582"/>
+<path class="sch-w" d="M492 558 L508 558 L500 574 Z"/>
+<path class="sch-w" d="M492 574 L508 574"/>
+<path class="sch-w" d="M511 563 L521 571"/>
+<path class="sch-w" d="M521 566 L521 571 L516 571"/>
+<path class="sch-w" d="M511 571 L521 579"/>
+<path class="sch-w" d="M521 574 L521 579 L516 579"/>
+<text class="sch-ref" x="534" y="570" text-anchor="start">LED4</text>
+<path class="sch-w" d="M500 582 L500 590"/>
+<path class="sch-w" d="M500 606 L500 614"/>
+<path class="sch-w" d="M492 590 L508 590 L500 606 Z"/>
+<path class="sch-w" d="M492 606 L508 606"/>
+<path class="sch-w" d="M511 595 L521 603"/>
+<path class="sch-w" d="M521 598 L521 603 L516 603"/>
+<path class="sch-w" d="M511 603 L521 611"/>
+<path class="sch-w" d="M521 606 L521 611 L516 611"/>
+<text class="sch-ref" x="534" y="602" text-anchor="start">LED3</text>
+<path class="sch-w" d="M500 614 L500 622"/>
+<path class="sch-w" d="M500 638 L500 646"/>
+<path class="sch-w" d="M492 622 L508 622 L500 638 Z"/>
+<path class="sch-w" d="M492 638 L508 638"/>
+<path class="sch-w" d="M511 627 L521 635"/>
+<path class="sch-w" d="M521 630 L521 635 L516 635"/>
+<path class="sch-w" d="M511 635 L521 643"/>
+<path class="sch-w" d="M521 638 L521 643 L516 643"/>
+<text class="sch-ref" x="534" y="634" text-anchor="start">LED2</text>
+<path class="sch-w" d="M500 646 L500 654"/>
+<path class="sch-w" d="M500 670 L500 678"/>
+<path class="sch-w" d="M492 654 L508 654 L500 670 Z"/>
+<path class="sch-w" d="M492 670 L508 670"/>
+<path class="sch-w" d="M511 659 L521 667"/>
+<path class="sch-w" d="M521 662 L521 667 L516 667"/>
+<path class="sch-w" d="M511 667 L521 675"/>
+<path class="sch-w" d="M521 670 L521 675 L516 675"/>
+<text class="sch-ref" x="534" y="666" text-anchor="start">LED1</text>
+<path class="sch-w" d="M500 70 L500 30"/>
+<path class="sch-w" d="M500 30 L580 30"/>
+<text class="sch-net" x="580" y="22" text-anchor="end">LED+</text>
+<text class="sch-val" x="580" y="46" text-anchor="end">from current source</text>
+<path class="sch-w" d="M500 678 L500 686"/>
+<path class="sch-w" d="M489 686 L511 686"/>
+<path class="sch-w" d="M493 691 L507 691"/>
+<path class="sch-w" d="M497 696 L503 696"/>
+<path class="sch-flag" d="M54 70 L46 62 L8 62 L8 78 L46 78 Z"/>
+<text class="sch-net" x="27" y="74" text-anchor="middle">+5V</text>
+<path class="sch-w" d="M54 70 L288 70"/>
+<path class="sch-w" d="M230 70 L230 91"/>
+<path class="sch-w" d="M230 120 L230 99"/>
+<path class="sch-w" d="M219 91 L241 91"/>
+<path class="sch-w" d="M219 99 L241 99"/>
+<path class="sch-w" d="M230 120 L230 128"/>
+<path class="sch-w" d="M219 128 L241 128"/>
+<path class="sch-w" d="M223 133 L237 133"/>
+<path class="sch-w" d="M227 138 L233 138"/>
+<circle class="sch-dot" cx="230" cy="70" r="3"/>
+<text class="sch-ref" x="216" y="96" text-anchor="end">CV5S</text>
+<text class="sch-val" x="216" y="109" text-anchor="end">100 nF</text>
+<path class="sch-w" d="M288 140 L80 140"/>
+<circle class="sch-dot" cx="170" cy="140" r="3"/>
+<path class="sch-w" d="M80 140 L80 180 L74 182.5 L86 187.5 L74 192.5 L86 197.5 L74 202.5 L86 207.5 L80 210 L80 250"/>
+<text class="sch-ref" x="64" y="198" text-anchor="end">RADC1H</text>
+<circle class="sch-dot" cx="80" cy="250" r="3"/>
+<path class="sch-w" d="M80 250 L165 250 A5 5 0 0 1 175 250 L288 250"/>
+<path class="sch-w" d="M80 250 L80 275 L74 277.5 L86 282.5 L74 287.5 L86 292.5 L74 297.5 L86 302.5 L80 305 L80 330"/>
+<path class="sch-w" d="M80 330 L80 338"/>
+<path class="sch-w" d="M69 338 L91 338"/>
+<path class="sch-w" d="M73 343 L87 343"/>
+<path class="sch-w" d="M77 348 L83 348"/>
+<text class="sch-ref" x="64" y="294" text-anchor="end">RADC1L</text>
+<path class="sch-w" d="M170 140 L170 210 L164 212.5 L176 217.5 L164 222.5 L176 227.5 L164 232.5 L176 237.5 L170 240 L170 310"/>
+<text class="sch-ref" x="186" y="198" text-anchor="start">RADC2H</text>
+<circle class="sch-dot" cx="170" cy="310" r="3"/>
+<path class="sch-w" d="M170 310 L288 310"/>
+<path class="sch-w" d="M170 310 L170 330 L164 332.5 L176 337.5 L164 342.5 L176 347.5 L164 352.5 L176 357.5 L170 360 L170 380"/>
+<path class="sch-w" d="M170 380 L170 388"/>
+<path class="sch-w" d="M159 388 L181 388"/>
+<path class="sch-w" d="M163 393 L177 393"/>
+<path class="sch-w" d="M167 398 L173 398"/>
+<text class="sch-ref" x="186" y="349" text-anchor="start">NTC (RADC2L)</text>
+<path class="sch-w" d="M200 420 L288 420"/>
+<text class="sch-net" x="194" y="424" text-anchor="end">transceiver RXD</text>
+<path class="sch-w" d="M200 450 L288 450"/>
+<text class="sch-net" x="194" y="454" text-anchor="end">transceiver TXD</text>
+<path class="sch-w" d="M240 500 L288 500"/>
+<path class="sch-w" d="M240 530 L288 530"/>
+<path class="sch-w" d="M240 560 L288 560"/>
+<path class="sch-w" d="M240 590 L288 590"/>
+<path class="sch-w" d="M240 500 L240 594"/>
+<circle class="sch-dot" cx="240" cy="530" r="3"/>
+<circle class="sch-dot" cx="240" cy="560" r="3"/>
+<circle class="sch-dot" cx="240" cy="590" r="3"/>
+<path class="sch-w" d="M240 594 L240 602"/>
+<path class="sch-w" d="M229 602 L251 602"/>
+<path class="sch-w" d="M233 607 L247 607"/>
+<path class="sch-w" d="M237 612 L243 612"/>
+<path class="sch-w" d="M200 630 L288 630"/>
+<path class="sch-w" d="M200 670 L288 670"/>
+<path class="sch-w" d="M200 630 L200 646"/>
+<path class="sch-w" d="M200 670 L200 654"/>
+<path class="sch-w" d="M189 646 L211 646"/>
+<path class="sch-w" d="M189 654 L211 654"/>
+<circle class="sch-dot" cx="200" cy="670" r="3"/>
+<text class="sch-ref" x="184" y="646" text-anchor="end">CPUMP</text>
+<text class="sch-val" x="184" y="659" text-anchor="end">10 nF</text>
+<path class="sch-w" d="M200 670 L200 690"/>
+<path class="sch-w" d="M200 718 L200 698"/>
+<path class="sch-w" d="M189 690 L211 690"/>
+<path class="sch-w" d="M189 698 L211 698"/>
+<path class="sch-w" d="M200 718 L200 726"/>
+<path class="sch-w" d="M189 726 L211 726"/>
+<path class="sch-w" d="M193 731 L207 731"/>
+<path class="sch-w" d="M197 736 L203 736"/>
+<text class="sch-ref" x="184" y="694" text-anchor="end">CVMAX</text>
+<text class="sch-val" x="184" y="707" text-anchor="end">470 pF–1 nF</text>
+</svg>

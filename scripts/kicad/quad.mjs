@@ -5,7 +5,7 @@
 // left to right, up the right side, along the top right to left. The exposed pad is numbered after the last lead.
 const n = (v) => String(+v.toFixed(4));
 const mid = (r) => (r.min + r.max) / 2;
-const rng = (r, d = 2) => `${r.min.toFixed(d)}–${r.max.toFixed(d)}`;
+const rng = (r, d = 2) => (r.min === r.max ? r.min.toFixed(d) : `${r.min.toFixed(d)}–${r.max.toFixed(d)}`);
 
 export function padListQuad(pk) {
   const k = pk.padsPerSide, c = pk.pad.centre, p = pk.pitch;
