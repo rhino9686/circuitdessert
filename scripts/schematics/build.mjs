@@ -17,6 +17,7 @@ import { vnh7070asApplication } from './designs-vnh7070as.mjs';
 import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { sy2a29302Boost } from './designs-sy2a29302.mjs';
 import { ina183Server } from './designs-ina183.mjs';
+import { sq95101Sot23 } from './designs-sq95101.mjs';
 import { tps61288Application } from './designs-tps61288.mjs';
 import { tps552872Application } from './designs-tps552872.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
@@ -737,6 +738,10 @@ const designs = {
     id: 'sy26023', part: 'SY26023', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ', enPort: 'EN',
     cin1: null, cin2: '4.7 µF', couts: ['22 µF'], cff: '120 pF', l: '0.47 µH', rh: '200 kΩ', rl: '100 kΩ',
   }),
+  'sy26083-schematic.svg': compactBuck({
+    id: 'sy26083', part: 'SY26083', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ',
+    cin1: null, cin2: '10 µF', couts: ['10 µF', '10 µF'], cff: '220 pF', l: '0.47 µH', rh: '100 kΩ', rl: '49.9 kΩ', renh: '10 kΩ', renl: '1 MΩ',
+  }),
   'sy26084-schematic.svg': compactBuck({
     id: 'sy26084', part: 'SY26084', vin: '2.5–5.5 V', vout: '1.8 V', bs: false, rpg: '100 kΩ', enPort: 'EN',
     cin1: null, cin2: '4.7 µF', couts: ['22 µF'], cff: '120 pF', l: '0.33 µH', rh: '200 kΩ', rl: '100 kΩ',
@@ -808,6 +813,7 @@ const designs = {
   'drv10983-schematic.svg': drv10983Application({ id: 'drv10983' }),
   'sy2a29302-schematic.svg': sy2a29302Boost({ id: 'sy2a29302', part: 'SY2A29302' }),
   'ina183-schematic.svg': ina183Server({ id: 'ina183' }),
+  'sq95101c1aat-schematic.svg': sq95101Sot23({ id: 'sq95101c1aat' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

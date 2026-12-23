@@ -33,14 +33,14 @@ source:
   revision: "Rev. 1.0"
   page: 9
   datasheet: https://www.silergy.com/download/downloadFile?id=6281&type=product&ftype=note
-checked_against: [SA21340IAAT, SQ52132]
+checked_against: [SA21340IAAT, SQ52132, SQ95101C1AAT]
 opened_in_kicad: true
 draft: true
 ---
 
 ## Where this drawing comes from
 
-The numbers on this page are from the Silergy SA21340IAAT datasheet (Rev. 1.0): the "SOT23-5 Package Outline Drawing" and the "Recommended PCB pad Layout (Reference only)" on PDF page 9. The site has two other SOT-23-5 pages, built from the Diodes AP2202 datasheet and the Silergy SY6340 datasheet. Manufacturers draw this package with different pads, so each drawing that was compared gets its own page and footprint. The SA21340IAAT and the SQ52132 are the parts compared with this one.
+The numbers on this page are from the Silergy SA21340IAAT datasheet (Rev. 1.0): the "SOT23-5 Package Outline Drawing" and the "Recommended PCB pad Layout (Reference only)" on PDF page 9. The site has two other SOT-23-5 pages, built from the Diodes AP2202 datasheet and the Silergy SY6340 datasheet. Manufacturers draw this package with different pads, so each drawing that was compared gets its own page and footprint. The SA21340IAAT, the SQ52132 and the SQ95101C1AAT are the parts compared with this one.
 
 | | Diodes AP2202 | Silergy SA21340IAAT (this page) | Silergy SY6340 |
 |---|---|---|---|
@@ -68,7 +68,7 @@ The footprint uses KiCad's usual orientation: pin 1 at top left, pins 1 to 3 dow
 
 ## Things to watch
 
-- **Two datasheets compared.** The footprint follows the SA21340IAAT drawing; the SQ52132 datasheet's drawing has the same pads. Other parts that name SOT-23-5 are not "compared" by this page: see the AP2202 and SY6340 pages for those drawings, and the SOT-23-5 (DBV) page for TI's.
+- **Three datasheets compared.** The footprint follows the SA21340IAAT drawing; the SQ52132 and SQ95101x datasheets' drawings have the same pads. The SQ95101x drawing (Rev. 1.0, PDF page 18) gives five 1.00 × 0.60 mm pads, rows 2.40 mm apart, 0.95 mm pitch, and an outline 2.80–3.10 × 1.50–1.70 mm, 2.60–3.00 mm lead tip to lead tip, 1.25 mm maximum, standoff 0.01–0.15 mm, read on the rendered page. Other parts that name SOT-23-5 are not "compared" by this page: see the AP2202 and SY6340 pages for those drawings, and the SOT-23-5 (DBV) page for TI's.
 - **Pins 3 and 4 are no-connects on the SA21340IAAT,** but the package has pads for them, so the footprint does too. The SQ52132 uses them for IN+ and IN−.
 - **The pad layout carries no tolerance.** The datasheet gives ranges for the body and leads but single values for the pads.
 - **Pin numbers differ between parts.** The package fixes the positions, not the functions: use the symbol made for the part.

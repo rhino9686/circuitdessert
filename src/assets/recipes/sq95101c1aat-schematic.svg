@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 760 360" role="img" aria-labelledby="sq95101c1aat-t sq95101c1aat-d">
+<title id="sq95101c1aat-t">SQ95101C1AAT application schematic (SOT23-5)</title>
+<desc id="sq95101c1aat-d">High-side current sensing with the SQ95101C1AAT, redrawn from the SOT23-5 application schematic of its datasheet with the BOM values. The sense resistor RSENSE, 10 milliohms, sits between the CSP net on the supply side and the CSN net on the load side. CSP goes to the CSP pin, which also powers the device, and has a 100 nanofarad bypass capacitor CBYPASS to ground. CSN goes to the CSN pin. GND is grounded and OUT is the output, 50 V/V times the voltage across RSENSE. Pin 1, NC, is not drawn, as in the datasheet figure.</desc>
+<rect class="sch-ic" x="330" y="130" width="170" height="150" rx="3"/>
+<path class="sch-w" d="M318 170 L330 170"/>
+<text class="sch-pin" x="338" y="174" text-anchor="start">CSP</text>
+<path class="sch-w" d="M318 240 L330 240"/>
+<text class="sch-pin" x="338" y="244" text-anchor="start">CSN</text>
+<path class="sch-w" d="M500 205 L512 205"/>
+<text class="sch-pin" x="492" y="209" text-anchor="end">OUT</text>
+<path class="sch-w" d="M415 280 L415 292"/>
+<text class="sch-pin" x="415" y="272" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="415" y="203" text-anchor="middle">SQ95101C1AAT</text>
+<text class="sch-val" x="415" y="219" text-anchor="middle">U1</text>
+<path class="sch-flag" d="M110 170 L102 162 L64 162 L64 178 L102 178 Z"/>
+<text class="sch-net" x="83" y="174" text-anchor="middle">CSP</text>
+<path class="sch-w" d="M110 170 L318 170"/>
+<text class="sch-net" x="64" y="154" text-anchor="middle">supply side</text>
+<path class="sch-flag" d="M110 240 L102 232 L64 232 L64 248 L102 248 Z"/>
+<text class="sch-net" x="83" y="244" text-anchor="middle">CSN</text>
+<path class="sch-w" d="M110 240 L318 240"/>
+<text class="sch-net" x="64" y="268" text-anchor="middle">load side</text>
+<circle class="sch-dot" cx="240" cy="170" r="3"/>
+<circle class="sch-dot" cx="240" cy="240" r="3"/>
+<path class="sch-w" d="M240 170 L240 190 L234 192.5 L246 197.5 L234 202.5 L246 207.5 L234 212.5 L246 217.5 L240 220 L240 240"/>
+<text class="sch-ref" x="224" y="208" text-anchor="end">R<tspan class="sch-sub" dy="2.5">SENSE</tspan></text>
+<text class="sch-val" x="224" y="221" text-anchor="end">10 mΩ</text>
+<circle class="sch-dot" cx="180" cy="170" r="3"/>
+<path class="sch-w" d="M180 170 L180 80"/>
+<path class="sch-w" d="M180 80 L206 80"/>
+<path class="sch-w" d="M240 80 L214 80"/>
+<path class="sch-w" d="M206 69 L206 91"/>
+<path class="sch-w" d="M214 69 L214 91"/>
+<path class="sch-w" d="M240 80 L260 80"/>
+<path class="sch-w" d="M260 80 L260 88"/>
+<path class="sch-w" d="M249 88 L271 88"/>
+<path class="sch-w" d="M253 93 L267 93"/>
+<path class="sch-w" d="M257 98 L263 98"/>
+<text class="sch-ref" x="210" y="49" text-anchor="middle">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="210" y="62" text-anchor="middle">100 nF</text>
+<path class="sch-w" d="M415 292 L415 320"/>
+<path class="sch-w" d="M415 320 L415 328"/>
+<path class="sch-w" d="M404 328 L426 328"/>
+<path class="sch-w" d="M408 333 L422 333"/>
+<path class="sch-w" d="M412 338 L418 338"/>
+<path class="sch-w" d="M512 205 L650 205"/>
+<path class="sch-flag" d="M650 205 L658 197 L696 197 L696 213 L658 213 Z"/>
+<text class="sch-net" x="677" y="209" text-anchor="middle">OUT</text>
+<text class="sch-net" x="650" y="191" text-anchor="middle">50 V/V × VSENSE</text>
+</svg>

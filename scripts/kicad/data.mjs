@@ -9255,6 +9255,21 @@ export const SYMBOLS = {
       { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names from the pin table (DS_SY26083 Rev. 1.0, page 2): 1 EN, 2 PG, 3 FB, 4 GND, 5 LX, 6 IN, the same as the SY26084. Silergy lists it as SY26083DQD (SQ28003DQD). Layout and pin types are ours.
+  SY26083: {
+    package: 'dfn1p5x1p5-6',
+    description: '3 A synchronous buck converter, 2.5-5.5 V input, 0.6 V reference, 2.2 MHz, 21 uA quiescent current, enable and power good, DFN1.5x1.5-6. Silergy lists it as SY26083DQD (SQ28003DQD)',
+    keywords: 'buck converter dc-dc synchronous 3A power good SY26083DQD SQ28003 SQ28003DQD',
+    datasheet: 'https://www.silergy.com/productsview/SY26083DQD',
+    pins: [
+      { number: '6', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin numbers and names from the pin table (SY26084 Rev.1.0, page 2). Same pinout as the SQ28003A and SY26023. Layout and pin types are ours.
   SY26084: {
     package: 'dfn1p5x1p5-6',
@@ -10648,6 +10663,23 @@ export const SYMBOLS = {
       { number: '3', name: 'OUT', type: 'output', side: 'right', pos: 0 },
       { number: '1', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // SQ95101C1AAT (DS_SQ95101x Rev. 1.0, pin description and pinout, page 3; SOT23-5 column): 1 NC, 2 GND, 3 OUT, 4 CSN, 5 CSP. Powered from CSP; no VS or REF pin in this package
+  // (the SOT363 versions have both and a different pinout, so this symbol is for the SOT23-5 only). CSP is typed input, not power_in, as on the INA183. NC is drawn as no_connect; the datasheet allows it to be grounded.
+  // Layout and pin types are ours. The datasheet's SOT23-5 pads match the SOT-23-5 (SA21340IAAT) page.
+  SQ95101C1AAT: {
+    package: 'sot23-5-sa21340iaat',
+    half: 5.08,
+    description: 'Unidirectional high-side current-sense amplifier, 2.7-40 V common mode, powered from CSP, gain 50 V/V, zero-drift, SOT23-5 (SQ95101C1AAT)',
+    keywords: 'current sense amplifier shunt high side zero-drift SQ95101 SQ95101C SQ95101C1AAT INA183',
+    datasheet: 'https://www.silergy.com/productsview/SQ95101C1AAT',
+    pins: [
+      { number: '5', name: 'CSP', type: 'input', side: 'left', pos: 2.54 },
+      { number: '4', name: 'CSN', type: 'input', side: 'left', pos: -2.54 },
+      { number: '3', name: 'OUT', type: 'output', side: 'right', pos: 0 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '1', name: 'NC', type: 'no_connect', side: 'top', pos: 0 },
     ],
   },
   // TPS56C215 (TI SLVSD05H, Pin Configuration and Functions, RNN 18-pin VQFN-HR, top view): 1 BOOT, 2 and 11 VIN, 3-5 and 8-10 PGND, 6 and 7 SW, 12 AGND, 13 FB, 14 SS, 15 EN, 16 PGOOD, 17 VREG5, 18 MODE.
