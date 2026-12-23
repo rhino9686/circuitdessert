@@ -18,6 +18,7 @@ import { ncv8871Boost } from './designs-ncv8871.mjs';
 import { sy2a29302Boost } from './designs-sy2a29302.mjs';
 import { ina183Server } from './designs-ina183.mjs';
 import { sq95101Sot23 } from './designs-sq95101.mjs';
+import { sy89456Buck } from './designs-sy89456.mjs';
 import { tps61288Application } from './designs-tps61288.mjs';
 import { tps552872Application } from './designs-tps552872.mjs';
 import { sy20019Application } from './designs-sy20019.mjs';
@@ -816,6 +817,7 @@ const designs = {
   'sy2a29302-schematic.svg': sy2a29302Boost({ id: 'sy2a29302', part: 'SY2A29302' }),
   'ina183-schematic.svg': ina183Server({ id: 'ina183' }),
   'sq95101c1aat-schematic.svg': sq95101Sot23({ id: 'sq95101c1aat' }),
+  'sy89456-schematic.svg': sy89456Buck({ id: 'sy89456' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

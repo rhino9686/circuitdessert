@@ -614,6 +614,46 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 70, captionB: ['pads 0.30 wide at 0.50 pitch; lengths 0.8, 1.0 and 1.4', 'corner chamfers 0.125 × 45° as drawn', 'extent 2.7 × 3.7'] },
   },
+  // QFN2x3-14 as drawn in the SY89456 datasheet (Silergy DS_SY89456 Rev.1.0, outline and recommended PCB layout on PDF page 23, "Reference only"). `layout: 'pads'`, in mm from the top-left corner of the 2.7 x 3.7
+  // extent, x right and y down, as seen from above with pin 1 top left (the drawing's orientation, matching the pinout): pins 1-4 down the left side, 5-7 along the bottom, 8-10 up the right side, 11 the bar on the right of the
+  // GND shape and 12-14 its three fingers along the top, right to left. The same arrangement as the SY21219's QFN2x3-14, but at 0.45 pitch with 0.25 wide pads (the SY21219's are 0.4 and 0.20), and pad 10 has a 0.45 tall
+  // block that reaches the centre, so it has its own page. The figure is a raster image: positions were measured on the page rendered at 400 dpi (about 325 px/mm in the crop) and checked against the printed dimensions:
+  // 2.7 and 3.7 extent, 0.25 (14x) pad width, 0.45 (9x) pitch, 0.8 pad length, 1.6 (2x) for pins 1 and 10, 1.075 and 0.475 and 0.825 on the GND shape, 0.9 from the bar's centre line to the pattern's centre, 0.45 and 0.89 and 135 degrees
+  // on pad 10, the 0.1 flat ends of the four chamfered corner pads and the 0.21 between the chamfers of pads 4 and 5. Pad 10's left edge (0.975) is measured; the drawing gives no number for it.
+  'qfn2x3-14-sy89456': {
+    layout: 'pads',
+    name: 'QFN2×3-14',
+    file: 'QFN-14_2x3mm_P0.45mm_SY89456',
+    descr: 'QFN2x3-14 (Silergy), 0.45 mm pitch, 2 x 3 mm body, merged GND shape for pins 11 to 14; land pattern from the SY89456 datasheet (Rev.1.0, PDF page 23, reference only)',
+    tags: 'QFN2x3-14 QFN-14 SY89456',
+    source: { part: 'SY89456', revision: 'Rev.1.0', page: 23 },
+    extent: { width: 2.7, height: 3.7 },
+    // Package outline, page 23 (top and front views). Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 1.9, max: 2.1 }, length: { min: 2.9, max: 3.1 }, height: { min: 0.65, max: 0.85 } },
+    pads: [
+      // left side, pin 1 at the top; pin 1 is 1.6 long, 2 to 4 are 0.8; pin 4 has its lower inner corner chamfered (0.1 flat, then 45 degrees)
+      { num: '1', rect: [0, 1.275, 1.6, 1.525], lab: 'l' },
+      { num: '2', rect: [0, 1.725, 0.8, 1.975], lab: 'l' },
+      { num: '3', rect: [0, 2.175, 0.8, 2.425], lab: 'l' },
+      { num: '4', poly: [[0, 2.625], [0.8, 2.625], [0.8, 2.725], [0.65, 2.875], [0, 2.875]], anchor: [0.4, 2.75], lab: 'l' },
+      // bottom, left to right; 5 and 7 have their upper outer corners chamfered
+      { num: '5', poly: [[0.925, 2.9], [1.025, 2.9], [1.025, 3.7], [0.775, 3.7], [0.775, 3.05]], anchor: [0.9, 3.3], lab: 'b' },
+      { num: '6', rect: [1.225, 2.9, 1.475, 3.7], lab: 'b' },
+      { num: '7', poly: [[1.675, 2.9], [1.775, 2.9], [1.925, 3.05], [1.925, 3.7], [1.675, 3.7]], anchor: [1.8, 3.3], lab: 'b' },
+      // right side, pin 8 at the bottom
+      { num: '8', poly: [[1.9, 2.625], [2.7, 2.625], [2.7, 2.875], [2.05, 2.875], [1.9, 2.725]], anchor: [2.3, 2.75], lab: 'r' },
+      { num: '9', rect: [1.9, 2.175, 2.7, 2.425], lab: 'r' },
+      // pin 10 (IN): 1.6 long at the top, with a block 0.45 tall underneath that reaches the middle of the pattern, its lower right corner cut at 135 degrees
+      { num: '10', poly: [[0.975, 1.725], [2.7, 1.725], [2.7, 1.975], [1.81, 1.975], [1.61, 2.175], [0.975, 2.175]], anchor: [2.2, 1.85], lab: 'r' },
+      // pins 11 to 14: one copper shape (pin 11 is its right-hand bar, 12 to 14 the three fingers on the top edge, right to left). Pad 11 is the whole shape; 12 to 14 are stacked on its fingers.
+      { num: '11', poly: [[0.775, 0], [1.025, 0], [1.025, 0.6], [1.225, 0.6], [1.225, 0], [1.475, 0], [1.475, 0.6], [1.675, 0.6], [1.675, 0], [1.925, 0], [1.925, 0.825], [2.7, 0.825], [2.7, 1.075], [0.775, 1.075]], anchor: [2.55, 0.95], lab: 'r' },
+      { num: '12', rect: [1.675, 0, 1.925, 0.6], stacked: true, lab: 't' },
+      { num: '13', rect: [1.225, 0, 1.475, 0.6], stacked: true, lab: 't' },
+      { num: '14', rect: [0.775, 0, 1.025, 0.6], stacked: true, lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 70, captionB: ['pads 0.25 wide at 0.45 pitch; 1 and 10 are 1.6 long', 'pins 11 to 14 are one copper shape', 'extent 2.7 × 3.7'] },
+  },
   // TI RGY0020B (VQFN-20 with wettable flanks, 3.5 x 4.5 mm) from the LM5145 datasheet (SNVSAI4B, outline on PDF page 64, example board layout on page 65). `layout: 'pads'`, in mm from the top-left corner of the 3.9 x 4.9 extent,
   // x right and y down, as seen from above with pin 1 top left: pins 2-9 down the left side, 10 and 11 along the bottom (10 on the left), 12-19 up the right side, 20 and 1 along the top (20 on the right). Example board layout, read on the
   // rendered page: (3.3) between the centre lines of the two side columns of pads and (4.3) between the centre lines of the top and bottom pads; side pads 0.6 long by 0.25 wide at 0.5 pitch (centres 0.25 to 1.75 either side of the middle),
@@ -6726,6 +6766,30 @@ export const SYMBOLS = {
       { number: "7", name: "FB", type: "input", side: "left", pos: 0 },
       { number: "4", name: "NC", type: "passive", side: "left", pos: -2.54 },
       { number: "8", name: "NC", type: "passive", side: "left", pos: -5.08 },
+      { number: "2", name: "BS", type: "passive", side: "right", pos: 5.08 },
+      { number: "1", name: "LX", type: "passive", side: "right", pos: 2.54 },
+      { number: "3", name: "PG", type: "open_collector", side: "right", pos: 0 },
+      { number: "5", name: "VCC", type: "power_out", side: "right", pos: -2.54 },
+      { number: "6", name: "AGND", type: "power_in", side: "bottom", pos: -5.08 },
+      { number: "11", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+      { number: "12", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+      { number: "13", name: "GND", type: "power_in", side: "bottom", pos: 2.54 },
+      { number: "14", name: "GND", type: "power_in", side: "bottom", pos: 5.08 },
+    ],
+  },
+  // Pin numbers and names are from the datasheet's pin table and pinout (QFN2x3-14, top view). The table lists no exposed pad; pins 11 to 14 are all GND, each drawn as its own pin. VCC is the internal 3.3 V LDO output. BYP is an optional external 3.3 V input that may be left floating, so it is passive. MODE takes a pin strap or resistor to ground. LX is passive because it is a switching node. AGND and GND are separate pins. Layout and pin types are ours. The footprint is the QFN2x3-14 (SY89456) package page's, with the same pad numbers (pins 11 to 14 are one merged shape there).
+  "SY89456": {
+    package: "qfn2x3-14-sy89456",
+    body: { halfW: 7.62, halfH: 7.62 },
+    description: "6 A synchronous buck converter, 4-40 V input, 500 kHz constant on-time, power-good, internal 3.3 V LDO with bypass input, selectable PFM/FCCM and current limits, QFN2x3-14",
+    keywords: "buck converter step-down synchronous 6A 40V constant on-time SY89456 QFN2x3-14",
+    datasheet: "https://www.silergy.com/download/downloadFile?id=6313&type=product&ftype=note",
+    pins: [
+      { number: "10", name: "IN", type: "power_in", side: "top", pos: 0 },
+      { number: "9", name: "EN", type: "input", side: "left", pos: 2.54 },
+      { number: "7", name: "FB", type: "input", side: "left", pos: 0 },
+      { number: "8", name: "MODE", type: "input", side: "left", pos: -2.54 },
+      { number: "4", name: "BYP", type: "passive", side: "left", pos: -5.08 },
       { number: "2", name: "BS", type: "passive", side: "right", pos: 5.08 },
       { number: "1", name: "LX", type: "passive", side: "right", pos: 2.54 },
       { number: "3", name: "PG", type: "open_collector", side: "right", pos: 0 },
