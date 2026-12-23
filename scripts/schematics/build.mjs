@@ -100,6 +100,7 @@ import { buck5V as buck5VSa24506 } from './designs-sa24506.mjs';
 import { buck5V as buck5VSa24404 } from './designs-sa24404.mjs';
 import { asyncBuck60V } from './designs-sy26425tod.mjs';
 import { tps82130Application } from './designs-tps82130.mjs';
+import { sq76103c3Application } from './designs-sq76103c3.mjs';
 import { buck5V as buck5VLm61460 } from './designs-lm61460.mjs';
 import { buck5VLmr51603 } from './designs-lmr51603.mjs';
 import { windowComparator as windowComparatorTlv7021, invertingHysteresis as invertingHysteresisTlv7012 } from './designs-tlv7012.mjs';
@@ -644,6 +645,7 @@ const designs = {
   'sa24404-schematic.svg': buck5VSa24404({ id: 'sa24404', part: 'SA24404' }),
   'sy26425tod-schematic.svg': asyncBuck60V({ id: 'sy26425tod', part: 'SY26425TOD' }),
   'tps82130-schematic.svg': tps82130Application({ id: 'tps82130', part: 'TPS82130' }),
+  'sq76103c3-schematic.svg': sq76103c3Application({ id: 'sq76103c3' }),
   'lm61460-schematic.svg': buck5VLm61460({ id: 'lm61460', part: 'LM61460' }),
   'lm61440-schematic.svg': buck5VLm61460({ id: 'lm61440', part: 'LM61440', l: '8.2 µH', lWords: '8.2 microhenry', cout: '3 × 22 µF', coutWords: 'three 22 microfarad capacitors' }),
   'lmr51603-q1-schematic.svg': buck5VLmr51603({ id: 'lmr51603-q1', part: 'LMR51603-Q1' }),

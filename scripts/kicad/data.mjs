@@ -3954,6 +3954,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 90, captionB: ['lead pads 0.5 × 0.4 at 0.65 pitch', 'exposed pad 1.1 × 1.9, pad 9 (ours)', 'extent 2.6 × 2.35'] },
   },
+  // Silergy MQFN2.8x3-8 module (inductor inside) from the SQ76103C3 datasheet (DS_SQ76103C3 Rev. 1.0D), PDF page 16: outline and "Recommended PCB layout (Reference only)".
+  // Turned so pin 1 is top left (the drawing puts it bottom left in the top view): pins 1-4 down the left, 5-8 up the right. Lead pads 0.4 x 0.5 at 0.65 pitch, 2.70 overall across, 2.35 along;
+  // exposed pad 1.90 x 1.10, 0.30 from each lead row. The exposed pad has no pin number; 9 is ours. The package drawing's corner chamfer on the exposed pad is not modelled.
+  'mqfn2p8x3-8': {
+    layout: 'pads',
+    name: 'MQFN2.8×3-8',
+    file: 'MQFN-8_2.8x3mm_P0.65mm_SQ76103C3',
+    descr: 'MQFN2.8x3-8 power module (Silergy), 2.8 x 3.0 mm, 1.50 mm maximum height, eight lead pads and one exposed ground pad; land pattern from the SQ76103C3 datasheet (Rev. 1.0D, PDF page 16, reference only)',
+    tags: 'MQFN2.8x3-8 MQFN3x2.8-8 module SQ76103C3',
+    source: { part: 'SQ76103C3', revision: 'Rev. 1.0D', page: 16 },
+    extent: { width: 2.7, height: 2.35 },
+    body: { width: { min: 2.7, max: 2.9 }, length: { min: 2.9, max: 3.1 }, height: { min: 1.15, max: 1.5 } },
+    pads: [
+      { num: '1', rect: [0, 0, 0.5, 0.4], lab: 'l' },
+      { num: '2', rect: [0, 0.65, 0.5, 1.05], lab: 'l' },
+      { num: '3', rect: [0, 1.3, 0.5, 1.7], lab: 'l' },
+      { num: '4', rect: [0, 1.95, 0.5, 2.35], lab: 'l' },
+      { num: '5', rect: [2.2, 1.95, 2.7, 2.35], lab: 'r' },
+      { num: '6', rect: [2.2, 1.3, 2.7, 1.7], lab: 'r' },
+      { num: '7', rect: [2.2, 0.65, 2.7, 1.05], lab: 'r' },
+      { num: '8', rect: [2.2, 0, 2.7, 0.4], lab: 'r' },
+      { num: '9', rect: [0.8, 0.225, 1.9, 2.125], lab: 'b' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 90, captionB: ['lead pads 0.5 × 0.4 at 0.65 pitch', 'exposed pad 1.1 × 1.9, pad 9 (ours)', 'extent 2.7 × 2.35'] },
+  },
   // TI PWP0024W (HTSSOP-24 PowerPAD, 4.4 x 7.8 mm, 0.65 mm pitch, drawing 4231125/A 08/2024) from the DRV89xx-Q1 datasheet (SLVSEC9C, package addendum dated 31-Dec-2025): outline PDF page 149, example board layout page 150, stencil page 151.
   // The pads of TI's 0.65 mm TSSOPs (1.5 x 0.45, rows 5.8 apart, as on 'htssop-16' and 'htssop-28'), twelve a side, plus the exposed pad. The drawing numbers the thermal pad 25 (the pin table lists none); the footprint and symbol use 25.
   // Read from the rendered pages against the printed numbers (the text layer has the same numbers).
@@ -10269,6 +10295,25 @@ export const SYMBOLS = {
       { number: '2', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
       { number: '1', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
       { number: '8', name: 'SS/TR', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '4', name: 'VOUT', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '5', name: 'VOUT', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '7', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '6', name: 'FB', type: 'input', side: 'right', pos: -5.08 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Silergy SQ76103C3 3 A module (datasheet Rev. 1.0D, pin table page 2). Same pin numbers and positions as the TPS82130 symbol. The exposed pad has no number; 9 is ours.
+  SQ76103C3: {
+    package: 'mqfn2p8x3-8',
+    half: 7.62,
+    description: '3 A step-down power module with inductor inside, 4.7-18 V input, 0.8-5.4 V output, 2 MHz, forced continuous mode, power good, soft start, MQFN2.8x3-8',
+    keywords: 'buck converter step-down module inductor built-in MQFN 18V 3A FCCM power good SQ76103C3ACE',
+    datasheet: 'https://www.silergy.com/productsview/SQ76103C3ACE',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: 2.54 },
+      { number: '8', name: 'SS', type: 'passive', side: 'left', pos: -2.54 },
       { number: '4', name: 'VOUT', type: 'passive', side: 'right', pos: 5.08 },
       { number: '5', name: 'VOUT', type: 'passive', side: 'right', pos: 2.54 },
       { number: '7', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
