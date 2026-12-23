@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 780 380" role="img" aria-labelledby="ina183-t ina183-d">
+<title id="ina183-t">INA183 typical server application</title>
+<desc id="ina183-d">High-side current sensing with the INA183, redrawn from Figure 9-1 of its datasheet with the design example values. A 12 V server power supply feeds a 12 V server subsystem through the sense resistor RSENSE, 40.2 milliohms. The supply side of RSENSE goes to the IN+ pin and the load side to the IN- pin. The device takes its power from IN+, which has a 0.1 microfarad bypass capacitor CBYP to ground. Both GND pins, 1 and 2, are grounded. OUT is the output, 50 V/V times the voltage across RSENSE with the INA183A1.</desc>
+<rect class="sch-ic" x="330" y="150" width="170" height="140" rx="3"/>
+<path class="sch-w" d="M318 190 L330 190"/>
+<text class="sch-pin" x="338" y="194" text-anchor="start">IN+</text>
+<path class="sch-w" d="M318 250 L330 250"/>
+<text class="sch-pin" x="338" y="254" text-anchor="start">IN−</text>
+<path class="sch-w" d="M500 220 L512 220"/>
+<text class="sch-pin" x="492" y="224" text-anchor="end">OUT</text>
+<path class="sch-w" d="M395 290 L395 302"/>
+<text class="sch-pin" x="395" y="282" text-anchor="middle">GND</text>
+<path class="sch-w" d="M435 290 L435 302"/>
+<text class="sch-pin" x="435" y="282" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="415" y="218" text-anchor="middle">INA183A1</text>
+<text class="sch-val" x="415" y="234" text-anchor="middle">U1</text>
+<circle class="sch-w" cx="60" cy="70" r="3"/>
+<text class="sch-net" x="60" y="40" text-anchor="middle">12 V server</text>
+<text class="sch-net" x="60" y="54" text-anchor="middle">power supply</text>
+<path class="sch-w" d="M63 70 L140 70"/>
+<circle class="sch-dot" cx="140" cy="70" r="3"/>
+<path class="sch-w" d="M140 70 L180 70 L182.5 64 L187.5 76 L192.5 64 L197.5 76 L202.5 64 L207.5 76 L210 70 L250 70"/>
+<text class="sch-ref" x="195" y="39" text-anchor="middle">R<tspan class="sch-sub" dy="2.5">SENSE</tspan></text>
+<text class="sch-val" x="195" y="52" text-anchor="middle">40.2 mΩ</text>
+<circle class="sch-dot" cx="250" cy="70" r="3"/>
+<path class="sch-w" d="M250 70 L520 70"/>
+<rect class="sch-ic" x="520" y="46" width="120" height="48" rx="3"/>
+<text class="sch-ictitle" x="580" y="66" text-anchor="middle">Server 12 V</text>
+<text class="sch-val" x="580" y="82" text-anchor="middle">subsystem (load)</text>
+<path class="sch-w" d="M640 70 L680 70"/>
+<path class="sch-w" d="M680 70 L680 78"/>
+<path class="sch-w" d="M669 78 L691 78"/>
+<path class="sch-w" d="M673 83 L687 83"/>
+<path class="sch-w" d="M677 88 L683 88"/>
+<path class="sch-w" d="M140 70 L140 190"/>
+<path class="sch-w" d="M140 190 L245 190 A5 5 0 0 1 255 190 L318 190"/>
+<path class="sch-w" d="M250 70 L250 250 L318 250"/>
+<circle class="sch-dot" cx="200" cy="190" r="3"/>
+<path class="sch-w" d="M200 190 L200 241"/>
+<path class="sch-w" d="M200 300 L200 249"/>
+<path class="sch-w" d="M189 241 L211 241"/>
+<path class="sch-w" d="M189 249 L211 249"/>
+<path class="sch-w" d="M200 300 L200 308"/>
+<path class="sch-w" d="M189 308 L211 308"/>
+<path class="sch-w" d="M193 313 L207 313"/>
+<path class="sch-w" d="M197 318 L203 318"/>
+<text class="sch-ref" x="184" y="248" text-anchor="end">C<tspan class="sch-sub" dy="2.5">BYP</tspan></text>
+<text class="sch-val" x="184" y="261" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M395 302 L395 330 L435 330"/>
+<path class="sch-w" d="M435 302 L435 330"/>
+<circle class="sch-dot" cx="415" cy="330" r="3"/>
+<path class="sch-w" d="M415 330 L415 338"/>
+<path class="sch-w" d="M404 338 L426 338"/>
+<path class="sch-w" d="M408 343 L422 343"/>
+<path class="sch-w" d="M412 348 L418 348"/>
+<path class="sch-w" d="M512 220 L650 220"/>
+<path class="sch-flag" d="M650 220 L658 212 L696 212 L696 228 L658 228 Z"/>
+<text class="sch-net" x="677" y="224" text-anchor="middle">OUT</text>
+<text class="sch-net" x="650" y="206" text-anchor="middle">50 V/V × VSENSE</text>
+</svg>

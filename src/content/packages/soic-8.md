@@ -31,7 +31,7 @@ source:
   revision: "SBOS808E"
   page: 33
   datasheet: https://www.ti.com/lit/ds/symlink/ina240-q1.pdf
-checked_against: [INA240-Q1, SA59131, SA21345G, UCC27624, UCC27211]
+checked_against: [INA240-Q1, SA59131, SA21345G, UCC27624, UCC27211, SY2A29302 (SA22300)]
 opened_in_kicad: false
 draft: true
 ---
@@ -47,6 +47,8 @@ The Silergy SA59131 names the same package SOP8. Its datasheet shows a pad layou
 The Silergy SA21345G calls it SO8. Its page 8 (Rev. 0.9) shows a "Recommended Pad Layout (Reference only)" with the same pads (1.55 × 0.60 mm, 1.27 mm pitch, rows 5.40 mm apart) and the same outline ranges as the SA59131, with a lead width of 0.30–0.51 mm. It is listed as compared too, read from the rendered page.
 
 Everything else is ours, not the datasheets': the corner radius of the pads (25% of the shorter side), the 0.25 mm courtyard, the silkscreen over the two body ends with an extension on the pin 1 side, and the body outline on the fab layer at the midpoint of the size ranges, with a pin 1 chamfer. The datasheet also gives solder-mask details dimensioned at 0.07 mm and a stencil example for a 0.125 mm sheet. They are examples for the board maker to adjust, so mask and paste are left at KiCad's defaults.
+
+The Silergy SY2A29302 (SA22300) calls it SOP8. Its datasheet (Rev. 1.0, page 17) shows the same "Recommended Pad Layout (Reference only)" (1.55 × 0.60 mm pads, 1.27 mm pitch, rows 5.40 mm apart) and the same outline ranges as the SA59131, read from the rendered page, so it is listed as compared.
 
 The footprint is the same as the SO8E one (a different package page) with the exposed pad removed.
 

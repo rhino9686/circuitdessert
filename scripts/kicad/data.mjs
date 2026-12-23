@@ -1379,6 +1379,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 25 },
   },
+  // TI PHP0048L (PowerPAD HTQFP-48, 7 x 7 mm, 0.5 mm pitch, drawing 4226599/A 05/2021) from the TPS92664-Q1 short-form datasheet (SLUSF16, July 2022, with the 2025-2026 addendum): outline PDF page 8, example board layout page 9, stencil page 10.
+  // The land pattern was read from the vector paths of page 9 (22.68 pt per mm from the 0.5 pitch): 48 pads 1.6 x 0.3 (1.5 mm straight sides plus R0.05 ends), rows 8.50 apart centre to centre, centred on the body.
+  // The thermal pad is the 5.00 mm square solder-mask opening; the drawing's metal under the mask is 6.5 mm square, a creepage-dependent size (its note 10), not used. The drawing numbers it 49.
+  'htqfp48-php': {
+    layout: 'quad',
+    name: 'HTQFP-48 (PHP)',
+    file: 'HTQFP-48-1EP_7x7mm_P0.5mm_EP5x5mm_PHP0048L',
+    descr: 'HTQFP-48 PowerPAD (TI PHP0048L, JEDEC MS-026), 7 x 7 mm body, 0.5 mm pitch, 5 x 5 mm exposed pad (pad 49, the solder-mask opening); land pattern from the TPS92664-Q1 datasheet (SLUSF16, PDF page 9), vias omitted',
+    tags: 'HTQFP-48 TQFP-48 QFP-48 PowerPAD PHP0048L PHP TPS92664-Q1',
+    source: { part: 'TPS92664-Q1', revision: 'SLUSF16', page: 9 },
+    pitch: 0.5,
+    padsPerSide: 12,
+    // Package outline, PDF page 8: body 6.8-7.2 square, 8.8-9.2 over the leads, 1.2 maximum high, standoff 0.05-0.15, leads 0.17-0.27 wide, foot 0.45-0.75, exposed pad 4.23-5.00 square (may not be present per note 5 for the corner features only).
+    body: { length: { min: 6.8, max: 7.2 }, width: { min: 6.8, max: 7.2 }, height: { max: 1.2 } },
+    leadWidth: { min: 0.17, max: 0.27 },
+    leadLength: { min: 0.45, max: 0.75 },
+    leadsOutside: true,
+    epSquare: { min: 4.23, max: 5.0 },
+    // Example board layout, page 9: 48X (1.6) long, 48X (0.3) wide, 44X (0.5) pitch, (8.5) row to row centres; solder-mask-defined exposed pad 5 square.
+    pad: { long: 1.6, wide: 0.3, centre: 4.25 },
+    ep: { size: 5.0 },
+    padNote: 'pad corners R0.075 (ours; TI draws R0.05)',
+    padsFromDatasheet: true,
+    courtyardMargin: 0.25,
+    illustration: { scale: 21 }, // 25 (the TQFP7x7-48E's) clips the 1.6 mm pads' labels and the captions
+  },
   // Silergy LQFP7x7-48E from the SA33756 datasheet (Rev. 1.0, outline on PDF page 32). There is NO land pattern, so the pads are ours:
   // outer edge = largest span over the leads 9.10 + 2 x 0.35 toe = 9.80; inner edge = smallest span 8.90 - 2 x 0.70 foot - 2 x 0.35 heel = 6.80; width 0.30.
   // That gives pads 1.50 long centred 4.15 from the middle. The exposed-pad land is the 5.00 mm "Ref" size; 49 is our number for it.
@@ -9929,6 +9955,26 @@ export const SYMBOLS = {
       { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // Pin numbers and names are from the pin description and pinout of the datasheet (DS_SY2A29302 Rev. 1.0, page 2, SOP8 top view): 1 EN, 2 ISEN, 3 GND, 4 GATE, 5 VCC, 6 VIN, 7 COMP, 8 FB.
+  // The same numbering as the NCV8871 (EN/SYNC, ISNS, GND, GDRV, VDRV, VIN, VC, VFB), so the layout follows that symbol. Silergy's product page heads it SY2A29302FAP (SA22300FAP).
+  // Layout and pin types are ours. The datasheet's SOP8 pad layout matches the SOIC-8 package page (1.55 x 0.60 mm pads, rows 5.40 mm apart), so that footprint is linked.
+  SY2A29302: {
+    package: 'soic-8',
+    body: { halfW: 7.62, halfH: 7.62 },
+    description: 'Automotive boost/flyback/SEPIC controller, 3.45-36 V input, external N-channel MOSFET, peak current mode, 170 kHz, 1.2 V reference, 10.5 V gate drive, hiccup overcurrent and FB short protection, AEC-Q100 Grade 1, SOP8 (SY2A29302FAP, also SA22300FAP)',
+    keywords: 'boost sepic flyback controller automotive current-mode Silergy SY2A29302 SY2A29302FAP SA22300 SA22300FAP NCV8871',
+    datasheet: 'https://www.silergy.com/productsview/SY2A29302FAP',
+    pins: [
+      { number: '6', name: 'VIN', type: 'power_in', side: 'left', pos: 5.08 },
+      { number: '1', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '7', name: 'COMP', type: 'passive', side: 'left', pos: -5.08 },
+      { number: '5', name: 'VCC', type: 'power_out', side: 'right', pos: 5.08 },
+      { number: '4', name: 'GATE', type: 'output', side: 'right', pos: 2.54 },
+      { number: '2', name: 'ISEN', type: 'input', side: 'right', pos: -2.54 },
+      { number: '8', name: 'FB', type: 'input', side: 'right', pos: -5.08 },
+      { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin table and pinout, DS_SY80091x Rev. 1.0A page 2. Pin 6 is PG on the SY80091ART and NC on the SY80091MART, so there is one symbol for each. Layout and pin types are ours.
   SY80091: {
     package: 'sot563',
@@ -10096,6 +10142,22 @@ export const SYMBOLS = {
     description: '1 A synchronous buck converter, 4.5-40 V input, 2 MHz, 0.8 V reference, adjustable output, enable, SOT23-6. Also listed as SY8301',
     keywords: 'buck converter dc-dc synchronous step-down 40V 1A 2MHz SY8301',
     datasheet: 'https://us1.silergy.com/download/downloadFile?id=3186&type=product&ftype=note',
+    pins: [
+      { number: '1', name: 'BS', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { number: '3', name: 'FB', type: 'input', side: 'left', pos: -2.54 },
+      { number: '4', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '5', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
+    ],
+  },
+  // SY81103C (DS_SY81103x Rev. 1.0B, pin description and pinout, page 2): 1 BS, 2 GND, 3 FB, 4 EN, 5 IN, 6 LX. The SY81103, SY81103E and SY81103B share the pinout. No exposed pad.
+  // Layout and pin types are ours (the SY21036 arrangement, same numbering). The datasheet's SOT23-6 pad layout (1.00 x 0.60 mm, rows 2.40 mm apart) matches the site's SOT23-6 page, so that footprint is linked.
+  SY81103C: {
+    package: 'sot23-6',
+    description: '3 A synchronous buck converter, 4.5-18 V input, 1.2 MHz constant on-time, PFM at light load, 0.6 V reference, adjustable output, enable, SOT23-6 (SY81103CABT). Same pinout as the SY81103, SY81103E and SY81103B',
+    keywords: 'buck converter dc-dc synchronous step-down 18V 3A 1.2MHz COT SY81103CABT SY81103 SY81103E SY81103B',
+    datasheet: 'https://www.silergy.com/productsview/SY81103CABT',
     pins: [
       { number: '1', name: 'BS', type: 'passive', side: 'right', pos: 2.54 },
       { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
@@ -10532,6 +10594,22 @@ export const SYMBOLS = {
       { numbers: { a: '1', b: '1' }, name: 'OUT', type: 'output', side: 'right', pos: 0 },
       { numbers: { a: '5', b: '3' }, name: 'VS', type: 'power_in', side: 'top', pos: 0 },
       { numbers: { a: '2', b: '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // INA183 (TI SBOSA08, Table 6-1 and Figure 6-1, DBV 5-pin SOT-23 top view): 1 GND, 2 GND, 3 OUT, 4 IN-, 5 IN+. The gain (50, 100 or 200 V/V, A1 to A3) does not change the pins, so one symbol serves all three.
+  // There is no supply pin: the part is powered from IN+, typed input here (not power_in) so a bus without a power flag passes ERC. Both GND pins must be grounded. Layout and pin types are ours. The footprint is the SOT-23-5 (DBV) page's.
+  INA183: {
+    package: 'sot23-5-dbv',
+    half: 5.08,
+    description: 'Unidirectional high-side current-sense amplifier, 2.7-26 V common mode, powered from IN+, gain 50/100/200 V/V (A1 to A3), zero-drift, SOT-23-5',
+    keywords: 'current sense amplifier shunt high side zero-drift INA183 INA183A1 INA183A2 INA183A3 SQ95101C1AAT',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/ina183.pdf',
+    pins: [
+      { number: '5', name: 'IN+', type: 'input', side: 'left', pos: 2.54 },
+      { number: '4', name: 'IN-', type: 'input', side: 'left', pos: -2.54 },
+      { number: '3', name: 'OUT', type: 'output', side: 'right', pos: 0 },
+      { number: '1', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
     ],
   },
   // TPS56C215 (TI SLVSD05H, Pin Configuration and Functions, RNN 18-pin VQFN-HR, top view): 1 BOOT, 2 and 11 VIN, 3-5 and 8-10 PGND, 6 and 7 SW, 12 AGND, 13 FB, 14 SS, 15 EN, 16 PGOOD, 17 VREG5, 18 MODE.
