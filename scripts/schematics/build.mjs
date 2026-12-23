@@ -281,6 +281,17 @@ const designs = {
       'Typical application circuit of the TPS7B6950-Q1 5 V LDO, redrawn from the datasheet. The input VI (the battery, Vbat in the datasheet) feeds the IN pin and has a 10 µF capacitor CIN to ground. ' +
       'The OUT pin is the output VO (Vreg in the datasheet), with a 4.7 µF capacitor COUT to ground. The GND pin goes to ground; the SOT-23 package has two GND pins, drawn once, as in the datasheet.',
   }),
+  'sy20731b-schematic.svg': ldoThreePin({
+    id: 'sy20731b',
+    part: 'SY20731B',
+    pins: { in: 'IN', out: 'OUT', gnd: 'GND' },
+    ports: { in: 'VIN', out: 'VOUT' },
+    cin: [{ ref: 'CIN', val: '4.7 µF' }],
+    cout: [{ ref: 'COUT', val: '4.7 µF' }],
+    desc:
+      'Application schematic of the SY20731B fixed 3.3 V LDO, redrawn from page 6 of the datasheet with its BOM values. The input VIN, 1.6 to 5.5 V, feeds the IN pin and has a 4.7 microfarad ceramic capacitor CIN to ground. ' +
+      'The OUT pin is the 3.3 V output VOUT with a 4.7 microfarad ceramic capacitor COUT to ground. The GND pin, joined to the tab, goes to ground.',
+  }),
   'l5150bn-schematic.svg': ldoThreePin({
     id: 'l5150bn',
     part: 'L5150BN',

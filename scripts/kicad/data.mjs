@@ -1868,6 +1868,31 @@ export const PACKAGES = {
   },
   // TI DCY0004A (SOT-223) as drawn in the TPS7B84-Q1 datasheet (SBVS361C, land pattern PDF page 37): the same outline as the 'sot223' entry, but TI's own pads,
   // which differ from that entry's (0.95 x 2.15 lead pads and a 3.25 x 2.15 tab pad, 5.8 between lead and tab pad centres). `layout: 'to-tab'`, tab at the top (the drawing is turned 90 degrees).
+  // Silergy SOT-223 from the SY20731B datasheet (Rev. 1.0, PDF page 8), "Recommended PCB layout (reference only)", read on the rendered page: tab pad 3.2 wide by 2 high, lead pads 1 wide by 1.5 high on a 2.3 pitch;
+  // 1.6 from the body centre line to the tab pad's lower edge and 2.5 from it to the lead pads' upper edge, so 1.6 + 2 + 2.5 + 1.5 = 7.6 overall (ours) and the land pattern's middle is 0.2 below the body centre.
+  // The pin table gives GND as "2, TAB", so the tab pad carries number 2, the same as the middle lead (the other SOT-223 pages number the tab 4).
+  'sot223-sy20731b': {
+    layout: 'to-tab',
+    name: 'SOT-223',
+    file: 'SOT-223-3_TabPin2_P2.3mm_SY20731B',
+    descr: 'SOT-223 (Silergy), 2.3 mm lead pitch, metal tab joined to pin 2; land pattern from the SY20731B datasheet (Rev. 1.0, PDF page 8), tab pad numbered 2',
+    tags: 'SOT-223 SOT223 TO-261 SY20731B SY6301B',
+    source: { part: 'SY20731B (SY6301B)', revision: 'Rev. 1.0', page: 8 },
+    overall: 7.6,
+    pad: { w: 1.0, l: 1.5 },
+    leads: { count: 3, pitch: 2.3 },
+    tab: { num: '2', top: { w: 3.2, h: 2.0 }, height: 2.0 },
+    // Package outline, page 8: body 6.30-6.70 across the leads by 3.40-3.60 deep, tab 2.90-3.10 wide reaching 1.65-1.85 beyond the body, 6.80-7.20 overall, leads 0.65-0.85 wide and 0.24-0.34 thick, 1.80 maximum high.
+    body: { width: { min: 6.3, max: 6.7 }, length: { min: 3.4, max: 3.6 } },
+    tabWidth: { min: 2.9, max: 3.1 },
+    packageLength: { min: 6.8, max: 7.2 },
+    tabExt: { min: 1.65, max: 1.85 },
+    // lead length is not dimensioned: 7.0 - 3.5 - 1.75 = 1.75 from the midpoints (ours), used for the drawing only
+    leadLength: { min: 1.75, max: 1.75 },
+    leadWidth: { min: 0.65, max: 0.85 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 40, width: 640 },
+  },
   'sot223-tps7b84-q1': {
     layout: 'to-tab',
     name: 'SOT-223 (TPS7B84-Q1)',
@@ -4653,6 +4678,19 @@ export const SYMBOLS = {
       { number: '1', name: 'OUT', type: 'power_out', side: 'right', pos: 2.54 },
       { number: '2', name: 'ADJ', type: 'input', side: 'right', pos: -2.54 },
       { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // SY20731B (DS_SY20731B Rev. 1.0, page 2): 1 IN, 2 GND (also the tab), 3 OUT. Silergy's product page heads it SY20731BAJC (SY6301BAJC). The tab pad shares number 2 with the middle lead, so the symbol has three pins. Layout and pin types are ours.
+  'SY20731B': {
+    package: 'sot223-sy20731b',
+    half: 5.08,
+    description: 'Fixed 3.3 V, 1 A LDO, 1.6-5.5 V input, 0.2 V dropout at 1 A, 80 uA quiescent, current limit and thermal shutdown, SOT-223 with the tab on GND (SY20731BAJC, also SY6301BAJC)',
+    keywords: 'ldo linear regulator fixed 3.3V 1A SOT-223 SY20731B SY20731BAJC SY6301B SY6301BAJC',
+    datasheet: 'https://www.silergy.com/productsview/SY20731BAJC',
+    pins: [
+      { number: '1', name: 'IN', type: 'power_in', side: 'left', pos: 0 },
+      { number: '3', name: 'OUT', type: 'power_out', side: 'right', pos: 0 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Pin numbers and names are from the pin table and pinout (Rev. 1.0, PDF pages 1 and 3). Layout and pin types are ours. The footprint is the site's SOT-23-5 (SY6340) page: the SY20725 package drawing (page 10) prints the same outline and recommended pads.
