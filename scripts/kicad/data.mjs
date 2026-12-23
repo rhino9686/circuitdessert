@@ -7887,6 +7887,24 @@ export const SYMBOLS = {
       { number: '11', name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
     ],
   },
+  // Pin numbers and names from the pin table and pinout (DS_SY21142 Rev. 1.0, page 2). The exposed pad is 9 (ours); the datasheet calls it EP and ties it to GND. Layout and pin types are ours.
+  SY21142: {
+    package: 'so8e-sq27693',
+    description: '60 V, 2 A asynchronous buck converter, constant off-time, 0.8 V reference, 100 kHz-1 MHz, power good, SO8E. Also listed as SY8492FCC',
+    keywords: 'buck converter step-down high voltage 60V asynchronous SY21142 SY8492FCC SO8E',
+    datasheet: 'https://www.silergy.com/productsview/SY21142FCC',
+    pins: [
+      { number: '1', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+      { number: '2', name: 'EN', type: 'input', side: 'left', pos: 0 },
+      { number: '3', name: 'FS', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '8', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '7', name: 'BS', type: 'passive', side: 'top', pos: 0 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -1.27 },
+      { number: '9', name: 'EP', type: 'passive', side: 'bottom', pos: 1.27 },
+    ],
+  },
   // Pin numbers and names from the pin table and pinout (DS_SQ27693 Rev 1.0, page 2). BS is the bootstrap pin, which goes to LX through a 100 nF capacitor; LX is passive because it is a switching node; COMP is passive because it
   // connects to an external compensation network. The exposed pad is 9 (ours); the datasheet connects it to GND. The footprint is the SO8E (SQ27693) package page's. Layout and pin types are ours.
   SQ27693: {
@@ -9827,6 +9845,38 @@ export const SYMBOLS = {
       { number: '8', name: 'VFB', type: 'input', side: 'right', pos: -5.08 },
       { number: '3', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
+  },
+  // Pin table and pinout, DS_SY80091x Rev. 1.0A page 2. Pin 6 is PG on the SY80091ART and NC on the SY80091MART, so there is one symbol for each. Layout and pin types are ours.
+  SY80091: {
+    package: 'sot563',
+    versions: {
+      SY80091_PG: {
+        description: '1 A synchronous buck, 2.5-5.5 V input, 1.5 MHz, power good, SOT563 (SY80091ART)',
+        keywords: 'buck converter synchronous step-down regulator SY80091ART SY80091MART',
+        datasheet: 'https://www.silergy.com/productsview/SY80091ART',
+        pins: [
+          { numbers: { SY80091_PG: '3' }, name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+          { numbers: { SY80091_PG: '5' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+          { numbers: { SY80091_PG: '4' }, name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+          { numbers: { SY80091_PG: '1' }, name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+          { numbers: { SY80091_PG: '6' }, name: 'PG', type: 'open_collector', side: 'right', pos: 0 },
+          { numbers: { SY80091_PG: '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+        ],
+      },
+      SY80091_NC: {
+        description: '1 A synchronous buck, 2.5-5.5 V input, 1.5 MHz, no power good (pin 6 NC), SOT563 (SY80091MART)',
+        keywords: 'buck converter synchronous step-down regulator SY80091ART SY80091MART',
+        datasheet: 'https://www.silergy.com/productsview/SY80091ART',
+        pins: [
+          { numbers: { SY80091_NC: '3' }, name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
+          { numbers: { SY80091_NC: '5' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
+          { numbers: { SY80091_NC: '4' }, name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+          { numbers: { SY80091_NC: '1' }, name: 'FB', type: 'input', side: 'right', pos: -2.54 },
+          { numbers: { SY80091_NC: '6' }, name: 'NC', type: 'passive', side: 'right', pos: 0 },
+          { numbers: { SY80091_NC: '2' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+        ],
+      },
+    },
   },
   // Pin numbers and names are from the pin table and pinout (DS_SY20019 Rev. 1.0, page 2). Pin 6 is PG on the SY20019ARC and EARC and NC on the BARC and FARC, so the file holds one symbol for each (`versions`). Layout and pin types are ours.
   SY20019: {
