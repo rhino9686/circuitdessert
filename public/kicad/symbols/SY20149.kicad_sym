@@ -4,8 +4,8 @@
     (property "Value" "SY20149" (id 1) (at -2.54 -8.89 0) (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "circuitdessert:SOT-23-5_SY6340" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.silergy.com/productsview/SY20149AAC" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Description" "2 A (3 A peak) synchronous buck converter, 2.7-5.5 V input, 1 MHz, enable, SOT23-5. SY20149 and SY20149A" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_keywords" "buck converter dc-dc synchronous 2A 3A" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "2 A (3 A peak) synchronous buck converter, 2.7-5.5 V input, 1 MHz, enable, SOT23-5. SY20149 (SY8089) and SY20149A (SY8089A)" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "buck converter dc-dc synchronous 2A 3A SY20149AAC SY20149AAAC SY8089 SY8089AAC SY8089A SY8089AAAC" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_fp_filters" "SOT-23-5_SY6340*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SY20149_0_1"
       (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))

@@ -6484,8 +6484,8 @@ export const SYMBOLS = {
   // Pin numbers and names are from the pin table and pinout (Rev 1.0B). One symbol for SY20149 and SY20149A (same pinout). Layout and pin types are ours. The footprint is the site's SOT-23-5 (SY6340) page; the SY20149 drawing's pads are the same.
   'SY20149': {
     package: 'sot23-5-sy6340',
-    description: '2 A (3 A peak) synchronous buck converter, 2.7-5.5 V input, 1 MHz, enable, SOT23-5. SY20149 and SY20149A',
-    keywords: 'buck converter dc-dc synchronous 2A 3A',
+    description: '2 A (3 A peak) synchronous buck converter, 2.7-5.5 V input, 1 MHz, enable, SOT23-5. SY20149 (SY8089) and SY20149A (SY8089A)',
+    keywords: 'buck converter dc-dc synchronous 2A 3A SY20149AAC SY20149AAAC SY8089 SY8089AAC SY8089A SY8089AAAC',
     datasheet: 'https://www.silergy.com/productsview/SY20149AAC',
     pins: [
       { number: '4', name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
