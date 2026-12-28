@@ -29,7 +29,7 @@ source:
   revision: "Rev. 1.0"
   page: 13
   datasheet: https://www.silergy.com/download/downloadFile?id=3128&type=product&ftype=note
-checked_against: [SY20011, SY20109 (SY8871), SY20109B (SY8871B)]
+checked_against: [SY20011 (SY8851), SY20109 (SY8871), SY20109B (SY8871B)]
 opened_in_kicad: false
 draft: true
 ---

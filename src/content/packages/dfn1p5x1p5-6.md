@@ -27,7 +27,7 @@ source:
   revision: "Rev.1.0A"
   page: 15
   datasheet: https://www.silergy.com/productsview/SY80053BDQD
-checked_against: [SY80053B, SQ28003A, SY26023 (SY80003), SY26084, SY26083 (SQ28003)]
+checked_against: [SY80053B, SQ28003A, SY26023 (SY80003), SY26084 (SQ28004), SY26083 (SQ28003)]
 opened_in_kicad: false
 draft: true
 ---

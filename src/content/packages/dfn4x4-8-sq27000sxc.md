@@ -31,7 +31,7 @@ source:
   revision: "AN Rev. 0.9"
   page: 12
   datasheet: https://www.silergy.com/productsview/SY26406SXC
-checked_against: [SQ27000SXC]
+checked_against: [SQ27000SXC (SY26406SXC)]
 opened_in_kicad: false
 draft: true
 ---

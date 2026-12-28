@@ -29,8 +29,8 @@ source:
   revision: "Rev 1.0"
   page: 14
   datasheet: https://www.silergy.com/download/downloadFile?id=3651&type=product&ftype=note
-checked_against: [SY21034]
-assumed_for: [SY22101A]
+checked_against: [SY21034 (SY8511)]
+assumed_for: [SY22101A (SY7310A)]
 opened_in_kicad: false
 draft: true
 ---

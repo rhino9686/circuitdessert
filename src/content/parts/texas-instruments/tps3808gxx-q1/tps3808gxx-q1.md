@@ -514,7 +514,7 @@ The G33's typical threshold is 3.07 V, 7% below 3.3 V, and the highest threshold
 
 ## Similar parts from Silergy
 
-The Silergy [SY6370A](site:parts/silergy/sy6370a/) and [SQ24370F](site:parts/silergy/sq24370f/) do the same job on a 0.5 V reference: a divider on SENSE, a capacitor on CT, and an output that is released once the monitored voltage has been good for the delay. The datasheets were compared here; none is a drop-in replacement for another.
+The Silergy [SY6370A](site:parts/silergy/sy6370a-sy20867a/) and [SQ24370F](site:parts/silergy/sq24370f-sy28637f/) do the same job on a 0.5 V reference: a divider on SENSE, a capacitor on CT, and an output that is released once the monitored voltage has been good for the delay. The datasheets were compared here; none is a drop-in replacement for another.
 
 | | TPS3808G01-Q1 | SQ24370F | SY6370A |
 | --- | --- | --- | --- |

@@ -31,7 +31,7 @@ source:
   datasheet: https://www.silergy.com/productsview/SA21340PFCP
 checked_against:
 - SA21340PFCP
-- SY2A27352I
+- SY2A27352I (SA21340I)
 opened_in_kicad: false
 draft: true
 ---

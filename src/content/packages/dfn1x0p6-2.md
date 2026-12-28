@@ -24,7 +24,7 @@ source:
   page: 5
   datasheet: https://www.silergy.com/productsview/SY205221DWC
 checked_against:
-- SY205221DWC
+- SY205221DWC (SYT02U05DWC)
 opened_in_kicad: false
 draft: true
 ---

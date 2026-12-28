@@ -25,7 +25,7 @@ source:
   revision: "Rev 0.9E"
   page: 8
   datasheet: https://www.silergy.com/productsview/SY20611RCC
-checked_against: [SQ76001]
+checked_against: [SQ76001 (SY20611)]
 opened_in_kicad: false
 draft: true
 ---

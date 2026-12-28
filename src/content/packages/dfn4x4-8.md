@@ -31,7 +31,7 @@ source:
   revision: "Rev. 1.0A"
   page: 11
   datasheet: https://www.silergy.com/productsview/SY21664BSXD
-checked_against: [SY21664B]
+checked_against: [SY21664B (SQ55664B)]
 opened_in_kicad: false
 draft: true
 ---

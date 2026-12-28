@@ -55,7 +55,7 @@ tags: [motor-driver, h-bridge, brushed-dc, tracked-robot, differential-drive, cu
 | Heat | At most 0.8 W per driver at the limit, on the datasheet's 62 °C/W two-layer board |
 | Package | SO8E with exposed pad |
 
-> **About this guide.** This is a hypothetical design of our own. It is not a Silergy reference design, nothing in it was built or measured, and the motor is assumed. All figures come from the SY67134 numbers on the [part page](site:parts/silergy/sy67134/), which is built from Silergy's current datasheet for the part, DS_SY21634 Rev 1.0 (2020); the SY21634 is the SY67134's current name, and its numbers are the same as in the Rev 0.9 note (2019) the guide was first written from. Calculated values are marked as ours.
+> **About this guide.** This is a hypothetical design of our own. It is not a Silergy reference design, nothing in it was built or measured, and the motor is assumed. All figures come from the SY67134 numbers on the [part page](site:parts/silergy/sy67134-sy21634/), which is built from Silergy's current datasheet for the part, DS_SY21634 Rev 1.0 (2020); the SY21634 is the SY67134's current name, and its numbers are the same as in the Rev 0.9 note (2019) the guide was first written from. Calculated values are marked as ours.
 
 ## How it works
 
@@ -245,6 +245,6 @@ The datasheet's layout guidance is a recommended SO8E footprint and the notes in
 
 ## Documents and related parts
 
-- [SY67134 part page](site:parts/silergy/sy67134/): specifications, truth table, chopping-current and heat tables, and the datasheet's own typical application
+- [SY67134 part page](site:parts/silergy/sy67134-sy21634/): specifications, truth table, chopping-current and heat tables, and the datasheet's own typical application
 - [SY67134 / SY21634FCC product page](https://www.silergy.com/productsview/SY21634FCC): Silergy's page for the part. Downloading the datasheet needs a MySilergy sign-in
 - [SY2A58215 part page](site:parts/silergy/sy2a58215/): a 15 A automotive Silergy H-bridge driver for brushed motors, for comparison

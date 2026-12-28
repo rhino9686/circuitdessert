@@ -21,8 +21,6 @@ specs:
     value: 6 A
   - label: Package height
     value: 0.28–0.34 mm
-  - label: Other name
-    value: SYT31A01DXD, from the title of Silergy's product page
 features:
 - Operating voltage 1.5 V and below
 - 'Low capacitance: 0.17 pF typical'
@@ -166,6 +164,7 @@ Silergy lists the SYT31A01DXD as a BOM equivalent of Texas Instruments' [TPD1E0B
 
 ## Datasheet notes
 
+- **Second name.** SYT31A01DXD, from the title of Silergy's product page.
 - **D+/D− and the 1.5 V rating.** The application text and Figure 4 protect USB 2.0 data lines with a part whose features say 1.5 V and below.
 - **Type-C figure labels.** Figure 4 labels contacts B7 and B6 "D−1" and "D+1". In the USB Type-C pinout they are D−2 and D+2, and our drawing uses those names.
 - **Insertion loss axis.** The labels are rounded to one decimal, so −0.1, −0.2 and −0.3 each appear twice. We read the 10 GHz point as about 0.3 dB.

@@ -31,7 +31,7 @@ source:
   revision: "DS_SY21643 Rev.1.0"
   page: 19
   datasheet: https://www.silergy.com/productsview/SY21643HHP
-checked_against: [SY21643]
+checked_against: [SY21643 (SY67343)]
 opened_in_kicad: false
 draft: true
 ---
