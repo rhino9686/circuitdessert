@@ -4963,9 +4963,9 @@ export const SYMBOLS = {
   'SY8388B': {
     package: 'qfn2p5x2p5-16',
     body: { halfW: 7.62, halfH: 10.16 },
-    description: 'Synchronous buck converter with a 3.3 V LDO, enable inputs, power-good and feedforward, QFN2.5x2.5-16',
-    keywords: 'buck converter dc-dc ldo synchronous',
-    datasheet: 'https://www.silergy.com/',
+    description: 'Synchronous buck converter with a 3.3 V LDO, enable inputs, power-good and feedforward, QFN2.5x2.5-16. SY21243B (SY8388B)',
+    keywords: 'buck converter dc-dc ldo synchronous SY8388BRHC SY21243B SY21243BRHC',
+    datasheet: 'https://www.silergy.com/productsview/SY21243BRHC',
     pins: [
       { number: '2', name: 'IN', type: 'power_in', side: 'left', pos: 7.62 },
       { number: '3', name: 'IN', type: 'power_in', side: 'left', pos: 5.08 },

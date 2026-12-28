@@ -3,9 +3,9 @@
     (property "Reference" "U" (id 0) (at -2.54 16.51 0) (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "SY8388B" (id 1) (at -5.08 -16.51 0) (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "circuitdessert:QFN-16_2.5x2.5mm_P0.45mm_EP0.6x0.6mm" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://www.silergy.com/" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Description" "Synchronous buck converter with a 3.3 V LDO, enable inputs, power-good and feedforward, QFN2.5x2.5-16" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_keywords" "buck converter dc-dc ldo synchronous" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.silergy.com/productsview/SY21243BRHC" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Synchronous buck converter with a 3.3 V LDO, enable inputs, power-good and feedforward, QFN2.5x2.5-16. SY21243B (SY8388B)" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "buck converter dc-dc ldo synchronous SY8388BRHC SY21243B SY21243BRHC" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_fp_filters" "QFN-16_2.5x2.5mm_P0.45mm_EP0.6x0.6mm*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "SY8388B_0_1"
       (rectangle (start -7.62 15.24) (end 7.62 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))
