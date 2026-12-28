@@ -171,6 +171,8 @@ import { sy6982qApplication } from './designs-sy6982q.mjs';
 import { tpd1e0b04Usbc, tpd1e0b04Antenna, tpd1e05u06Hdmi, esd752Can } from './designs-ti-tvs.mjs';
 import { sy64912Application, esp32s3I2cWiringSy64912 } from './designs-sy64912.mjs';
 import { tmp139Application, esp32s3I2cWiringTmp139 } from './designs-tmp139.mjs';
+import { sy24640Application } from './designs-sy24640.mjs';
+import { esp32s3I2cWiringTmp102 } from './designs-tmp102.mjs';
 import { gaugeApplication, esp32s3I2cWiringGauge } from './designs-sy-gauge-1s.mjs';
 import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744b.mjs';
 import { tps22925Application } from './designs-tps22925.mjs';
@@ -521,6 +523,27 @@ const designs = {
   'tps27s100b-schematic.svg': tps27s100bApplication({ id: 'tps27s100b' }),
   'sy26169-schematic.svg': syncBuckSy26169({ id: 'sy26169', part: 'SY26169' }),
   'sq52133e-schematic.svg': currentSenseAmp({ id: 'sq52133e', part: 'SQ52133E', v: { vcc: '1.8–5.5 V' } }),
+  'sq52134c-schematic.svg': currentSenseAmp({ id: 'sq52134c', part: 'SQ52134C', v: { vcc: '1.8–5.5 V' } }),
+  'sy24640-schematic.svg': sy24640Application({ id: 'sy24640' }),
+  'tmp102-schematic.svg': temperatureSensor({
+    id: 'tmp102',
+    part: 'TMP102',
+    addrName: 'ADD0',
+    vccName: 'V+',
+    supply: '1.4 V to 3.6 V',
+    pullup: '5 kΩ',
+    bypass: '0.01 µF',
+    addrNote: 'ADD0 to GND: address 1001000',
+    desc:
+      'Typical connections of the six-pin TMP102 redrawn from Figure 7-1 of the TMP102 datasheet. The SDA, SCL and ALERT pins are open drain, and each has a 5 kilohm pull-up resistor to the supply rail, which is 1.4 V to 3.6 V. ' +
+      'A 0.01 microfarad capacitor CBYPASS connects the V+ pin to ground. The GND pin and the ADD0 pin are connected to ground, which selects the two-wire address 1001000. SDA, SCL and ALERT go out to the two-wire host controller.',
+    notes: [
+      'Figure 7-1 draws 5 kΩ pull-ups and a 0.01 µF supply bypass capacitor, and gives no part numbers.',
+      'It draws ADD0 tied to ground (address 1001000); the address table also allows V+, SDA or SCL.',
+      'The text says a pull-up may be lower or higher than 5 kΩ but must not carry more than 3 mA.',
+    ],
+  }),
+  'tmp102-esp32s3-i2c-wiring.svg': esp32s3I2cWiringTmp102({ id: 'tmp102-esp32s3-i2c' }),
   'tps62810-q1-schematic.svg': tps62810Application({ id: 'tps62810-q1' }),
   'tmp112-schematic.svg': temperatureSensor({
     id: 'tmp112',

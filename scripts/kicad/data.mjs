@@ -922,6 +922,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 110, dimX: 24 },
   },
+  // DFN2x2-10 from the SY24640 datasheet (Silergy Rev. 1.0; package outline and "Recommended PCB layout (Only for reference)" together on PDF page 8). KiCad orientation: pin 1 top left, pins 1-5 down the left side,
+  // 6-10 up the right side, as in the datasheet's pinout (top view); the outline's top view is drawn turned 90 degrees, with the pin 1 dot at its bottom left. The exposed pad is numbered 11 (ours): the pin table has no row for it.
+  'dfn2x2-10': {
+    kind: 'dual-nolead',
+    name: 'DFN2×2-10',
+    file: 'DFN-10_2x2mm_P0.4mm_EP1.4x0.9mm',
+    descr: 'DFN2x2-10 (Silergy), 0.4 mm pitch, 2 x 2 mm body, 1.4 x 0.9 mm exposed pad; land pattern from the SY24640 datasheet (Rev. 1.0, PDF page 8)',
+    tags: 'DFN2x2-10 DFN-10 SY24640 SQ52110',
+    source: { part: 'SY24640', revision: 'Rev. 1.0', page: 8 },
+    pitch: 0.4,
+    pinsPerSide: 5,
+    // Recommended PCB layout (reference only), read on a 200 dpi render and checked against every printed dimension: ten pads 0.2 wide (along the row) by 0.6 long at 0.4 pitch (1.8 over the five pads of a row),
+    // exposed pad 1.4 along the rows by 0.9 across, 0.2 between the pad rows' inner ends and the exposed pad, 2.5 over the outer ends of the two rows. Rows 2.5 - 0.6 = 1.9 apart centre to centre (ours).
+    rowCentres: 1.9,
+    pad: { long: 0.6, wide: 0.2 },
+    padRadius: 0.05, // the drawing gives no corner radius; 0.25 of the pad width, as on our other footprints
+    // Package outline, PDF page 8. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 1.9, max: 2.1 }, width: { min: 1.9, max: 2.1 }, height: { min: 0.65, max: 0.85 } },
+    leadWidth: { min: 0.15, max: 0.25 },
+    leadLength: { min: 0.25, max: 0.35 },
+    // Exposed pad: a plain rectangle on the land pattern (1.4 by 0.9). The package's own pad is 1.30-1.50 along the rows by 0.80-1.00 across with one R0.10 cut corner, drawn as a plain rectangle at the midpoints (ours).
+    thermal: { num: '11', along: 1.4, across: 0.9, centre: 1.4, finger: 0.9, gap: 0, fingers: 1 },
+    thermalPkg: { along: 1.4, across: 0.9 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 80 },
+  },
   // DFN1.6x1.6-6 from the SY81152 outline screenshot (Silergy). Pin 1 at the bottom left of the top view, pins 1-3 along the bottom, so the footprint is that view turned 90 degrees clockwise: pin 1 top left, 1-3 down the left, 4-6 up the right.
   // The exposed pad is numbered after the last lead (ours; the symbol's EP pin is 7).
   'dfn1p6x1p6-6': {
@@ -7829,6 +7855,22 @@ export const SYMBOLS = {
       { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
+  // SQ52134C (Silergy DS_SQ52134C Rev 1.0, SOT363 pin configuration and pin description): the same six pins and numbers as the SQ52133E above. Layout and pin types are ours. The footprint is the SOT363 package page's.
+  SQ52134C: {
+    package: 'sot363',
+    half: 5.08,
+    description: 'Bidirectional current-sense amplifier, fixed gain 50 V/V, -24 to 55 V common mode, 1.8-5.5 V supply, 62 uA, 0.5 nA input bias current, SOT363',
+    keywords: 'current sense amplifier shunt high side low side SQ52134C SQ52134CAHT SOT363',
+    datasheet: 'https://www.silergy.com/productsview/SQ52134',
+    pins: [
+      { number: '4', name: 'CSP', type: 'input', side: 'left', pos: 2.54 },
+      { number: '5', name: 'CSN', type: 'input', side: 'left', pos: 0 },
+      { number: '1', name: 'REF', type: 'input', side: 'left', pos: -2.54 },
+      { number: '6', name: 'OUT', type: 'output', side: 'right', pos: 0 },
+      { number: '3', name: 'VCC', type: 'power_in', side: 'top', pos: 0 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin names from the pin configurations (SBOS503C, page 3). The WCSP uses ball names, the UQFN numbers; IN+ and IN- are on two UQFN pins each (passive, so the two pins of one net
   // don't trip the ERC), and UQFN pins 1, 6, 7 and 8 are NC. IN+ is also the supply. Layout and pin types are ours.
   INA216: {
@@ -11138,6 +11180,45 @@ export const SYMBOLS = {
       { numbers: { 'wson10-dsq': '9', 'vssop-10': '9' }, name: 'VS', type: 'power_in', side: 'top', pos: 0 },
       { numbers: { 'wson10-dsq': '8', 'vssop-10': '8' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
       { numbers: { 'wson10-dsq': '11' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // Pin numbers and names from the pin table and pinouts (DS_SY24640 Rev. 1.0, page 2), identical for the DFN2x2-10 and the MSOP10: 1 IN+, 2 IN-, 3 LIMIT, 4 ENABLE, 5 ALERT, 6 LATCH, 7 DELAY, 8 GND, 9 VS, 10 HYS.
+  // The thermal pad of the DFN has no number in the pin table ("can be connected to ground or left floating"), so it is the passive pin EP, numbered 11 as on the footprint (ours), on the DFN only. HYS and DELAY are three-level inputs
+  // (tie to GND or VS, or leave open), so they are passive. Silergy lists the part as SY24640 (SQ52110). Same pins as the INA300. Layout and pin types are ours.
+  SY24640: {
+    packages: ['dfn2x2-10', 'msop10-sq52206'],
+    half: 7.62,
+    description: 'Overcurrent-protection current-sense comparator with 0 to 250 mV adjustable limit, 0 to 36 V common mode, 2.7-5.5 V supply, 10/50/100 us delay, 2/4/8 mV hysteresis, latch option, open-drain alert, DFN2x2-10 or MSOP10. Silergy lists it as SY24640 (SQ52110)',
+    keywords: 'current sense comparator overcurrent protection alert latch shunt SY24640TDD SY24640FBP SQ52110 SQ52110TDD SQ52110FBP INA300',
+    datasheet: 'https://www.silergy.com/productsview/SY24640',
+    pins: [
+      { numbers: { 'dfn2x2-10': '1', 'msop10-sq52206': '1' }, name: 'IN+', type: 'input', side: 'left', pos: 5.08 },
+      { numbers: { 'dfn2x2-10': '2', 'msop10-sq52206': '2' }, name: 'IN-', type: 'input', side: 'left', pos: 2.54 },
+      { numbers: { 'dfn2x2-10': '3', 'msop10-sq52206': '3' }, name: 'LIMIT', type: 'passive', side: 'left', pos: 0 },
+      { numbers: { 'dfn2x2-10': '7', 'msop10-sq52206': '7' }, name: 'DELAY', type: 'passive', side: 'left', pos: -2.54 },
+      { numbers: { 'dfn2x2-10': '10', 'msop10-sq52206': '10' }, name: 'HYS', type: 'passive', side: 'left', pos: -5.08 },
+      { numbers: { 'dfn2x2-10': '5', 'msop10-sq52206': '5' }, name: 'ALERT', type: 'open_collector', side: 'right', pos: 5.08 },
+      { numbers: { 'dfn2x2-10': '6', 'msop10-sq52206': '6' }, name: 'LATCH', type: 'input', side: 'right', pos: 2.54 },
+      { numbers: { 'dfn2x2-10': '4', 'msop10-sq52206': '4' }, name: 'ENABLE', type: 'input', side: 'right', pos: 0 },
+      { numbers: { 'dfn2x2-10': '9', 'msop10-sq52206': '9' }, name: 'VS', type: 'power_in', side: 'top', pos: 0 },
+      { numbers: { 'dfn2x2-10': '8', 'msop10-sq52206': '8' }, name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+      { numbers: { 'dfn2x2-10': '11' }, name: 'EP', type: 'passive', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // TMP102 (TI SBOS397I, pin table on page 3, DRL package, top view): 1 SCL, 2 GND, 3 ALERT, 4 ADD0, 5 V+, 6 SDA; the same pins and numbers as the TMP112 above. Layout and pin types are ours. The footprint is the SOT563 (DRL) package page's.
+  TMP102: {
+    package: 'sot563-drl',
+    half: 5.08,
+    description: 'Digital temperature sensor, +/-0.5 C typical (+/-2 C maximum from -25 to 85 C), 12-bit, SMBus and two-wire (I2C) interface with alert, 1.4-3.6 V, SOT563',
+    keywords: 'temperature sensor digital i2c smbus alert TMP102 TMP102AIDRLR SOT563',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tmp102.pdf',
+    pins: [
+      { number: '1', name: 'SCL', type: 'input', side: 'left', pos: 2.54 },
+      { number: '3', name: 'ALERT', type: 'open_collector', side: 'left', pos: 0 },
+      { number: '4', name: 'ADD0', type: 'input', side: 'left', pos: -2.54 },
+      { number: '5', name: 'V+', type: 'power_in', side: 'right', pos: 2.54 },
+      { number: '6', name: 'SDA', type: 'bidirectional', side: 'right', pos: 0 },
+      { number: '2', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
   // Pin numbers and names from the Pin Functions table (TPS6282x, SLVSEF9I, page 3): 1 EN, 2 PG, 3 FB, 4 GND, 5 SW, 6 VIN. The same pins on every version in the datasheet (TPS62824 to TPS62827, A and fixed-output versions).

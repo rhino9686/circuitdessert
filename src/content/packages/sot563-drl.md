@@ -32,6 +32,7 @@ source:
   datasheet: https://www.ti.com/lit/ds/symlink/tmp112.pdf
 checked_against:
 - TMP112
+- TMP102
 opened_in_kicad: false
 draft: true
 ---
