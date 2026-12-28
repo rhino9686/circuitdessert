@@ -32,6 +32,7 @@ import { buckBoost } from './designs-sy2a29311.mjs';
 import { inInHBridge } from './designs-sy67134.mjs';
 import { sy67134TankDrive } from './designs-sy67134-tank-drive.mjs';
 import { esp32s3BoardPower, esp32s3BoardModule } from './designs-esp32s3-test-board.mjs';
+import { wroom1Peripherals } from './designs-esp32s3-wroom1.mjs';
 import { syncBoostDisconnect } from './designs-sy2a29117.mjs';
 import { sy21225Application } from './designs-sy21225.mjs';
 import { adcApplication, esp32s3SpiWiringSa59401 } from './designs-sa59401.mjs';
@@ -818,6 +819,10 @@ const designs = {
   'ina183-schematic.svg': ina183Server({ id: 'ina183' }),
   'sq95101c1aat-schematic.svg': sq95101Sot23({ id: 'sq95101c1aat' }),
   'sy89456-schematic.svg': sy89456Buck({ id: 'sy89456' }),
+  'esp32-s3-wroom-1-n8-schematic.svg': wroom1Peripherals({ id: 'esp32-s3-wroom-1-n8', part: 'ESP32-S3-WROOM-1-N8' }),
+  'esp32-s3-wroom-1-n16-schematic.svg': wroom1Peripherals({ id: 'esp32-s3-wroom-1-n16', part: 'ESP32-S3-WROOM-1-N16' }),
+  'esp32-s3-wroom-1-n16r8-schematic.svg': wroom1Peripherals({ id: 'esp32-s3-wroom-1-n16r8', part: 'ESP32-S3-WROOM-1-N16R8' }),
+  'esp32-s3-wroom-1u-n8r8-schematic.svg': wroom1Peripherals({ id: 'esp32-s3-wroom-1u-n8r8', part: 'ESP32-S3-WROOM-1U-N8R8' }),
 };
 
 for (const [name, sheet] of Object.entries(designs)) {

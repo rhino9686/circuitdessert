@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 383" role="img" aria-label="ESP32-S3-WROOM-1U package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="66" y="69.5" width="198" height="211.2" rx="4"/>
+<circle class="pk-dot" cx="73.7" cy="82.59" r="7"/>
+<text class="pk-n" x="85.7" y="87.59">pin 1</text>
+<text class="pk-n" x="165" y="326.2" text-anchor="middle">body 17.80–18.20 × 19.00–19.40</text>
+<text class="pk-n" x="165" y="344.2" text-anchor="middle">height 3.05–3.35</text>
+<text class="pk-n" x="165" y="362.2" text-anchor="middle">edge pads not drawn: see the page</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="341" y="69.5" width="198" height="211.2" rx="4"/>
+<rect class="pk-pad" x="335.5" y="77.64" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="91.61" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="105.58" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="119.55" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="133.52" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="147.49" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="161.46" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="175.43" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="189.4" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="203.37" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="217.34" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="231.31" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="245.28" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="335.5" y="259.25" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="358.215" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="372.185" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="386.155" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="400.125" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="414.095" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="428.065" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="442.035" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="456.005" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="469.975" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="483.945" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="497.915" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="511.885" y="269.7" width="9.9" height="16.5" rx="1.1"/>
+<rect class="pk-pad" x="528" y="259.25" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="245.28" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="231.31" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="217.34" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="203.37" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="189.4" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="175.43" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="161.46" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="147.49" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="133.52" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="119.55" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="105.58" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="91.61" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="528" y="77.64" width="16.5" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="403.15" y="147.16" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="418.55" y="147.16" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="433.95" y="147.16" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="403.15" y="162.56" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="418.55" y="162.56" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="433.95" y="162.56" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="403.15" y="177.96" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="418.55" y="177.96" width="9.9" height="9.9" rx="1.1"/>
+<rect class="pk-pad" x="433.95" y="177.96" width="9.9" height="9.9" rx="1.1"/>
+<text class="pk-t" x="343.75" y="71.64" text-anchor="middle">1</text>
+<text class="pk-t" x="329.5" y="269.2" text-anchor="end">14</text>
+<text class="pk-t" x="363.165" y="303.2" text-anchor="middle">15</text>
+<text class="pk-t" x="516.835" y="303.2" text-anchor="middle">26</text>
+<text class="pk-t" x="550.5" y="269.2" text-anchor="start">27</text>
+<text class="pk-t" x="550.5" y="87.59" text-anchor="start">40</text>
+<text class="pk-t" x="449.85" y="172.51" text-anchor="start">41</text>
+<circle class="pk-dot" cx="331.65" cy="82.59" r="4"/>
+<text class="pk-n" x="440" y="326.2" text-anchor="middle">40 edge pads 1.5 × 0.9 at 1.27 pitch</text>
+<text class="pk-n" x="440" y="344.2" text-anchor="middle">pin 41: nine 0.9 squares at 1.4 pitch</text>
+<text class="pk-n" x="440" y="362.2" text-anchor="middle">corner pins numbered, the rest in order</text>
+</svg>

@@ -7,7 +7,7 @@ summary: '2.4 GHz Wi-Fi and Bluetooth LE module: dual-core 240 MHz ESP32-S3R8, 8
 abstract: 'A ready-made 2.4 GHz Wi-Fi and Bluetooth LE module built around Espressif''s ESP32-S3R8: a dual-core 240 MHz Xtensa LX7 processor with 8 MB of octal PSRAM in the chip package, 8 MB of quad SPI flash and a 40 MHz crystal on the module, 36 GPIOs and the usual peripherals, including full-speed USB. The U in the name means the module has a connector for an external antenna and no antenna of its own, so it needs a 50 Ω antenna and cable, and in return it has no antenna keep-out zone on the base board. In the part number, N8 is 8 MB of flash and R8 is 8 MB of PSRAM, and the R8 parts are rated to 65 °C ambient instead of the 85 °C of most other variants. One datasheet covers the PCB-antenna WROOM-1 and the connector WROOM-1U in 22 part numbers. This page is written for the ESP32-S3-WROOM-1U-N8R8 and tabulates all of them.'
 status: active
 packages:
-- Module, 41 pins
+- ESP32-S3-WROOM-1U
 specs:
   vin_min_v: 3
   vin_max_v: 3.6
@@ -267,7 +267,7 @@ The digits are megabytes: the datasheet's tables give every size in MB.
 | ESP32-S3-WROOM-1U-N16R8 | 16 MB (Quad) | 8 MB (Octal) | −40 to 65 | 18.0 × 19.2 × 3.2 |
 | ESP32-S3-WROOM-1U-N16R16VA | 16 MB (Quad) | 16 MB (Octal) | −40 to 65 | 18.0 × 19.2 × 3.2 |
 
-The bold row, the WROOM-1U-N8R8, is the part this page is written for. The notes under the datasheet's tables say, in our words:
+The bold row, the WROOM-1U-N8R8, is the part this page is written for. Three PCB-antenna parts have pages of their own: the [WROOM-1-N8](site:parts/espressif/esp32-s3-wroom-1-n8/), the [WROOM-1-N16](site:parts/espressif/esp32-s3-wroom-1-n16/) and the [WROOM-1-N16R8](site:parts/espressif/esp32-s3-wroom-1-n16r8/). The notes under the datasheet's tables say, in our words:
 
 - **PSRAM ECC.** For the R8 and R16 parts with octal PSRAM, turning on the PSRAM's error correction raises the ambient limit to 85 °C, and costs 1/16 of the usable PSRAM.
 - **Customization.** The WROOM-1-H4, the WROOM-1U-H4 and the WROOM-1U-N16R16VA are listed as customizations, and the datasheet says to contact Espressif for them.
@@ -368,23 +368,25 @@ The datasheet's typical circuit is described under Example application below.
 
 ## Example application
 
-The datasheet's typical circuit (Figure 9-1, "Peripheral Schematics") shows the module with a supply capacitor pair, an EN reset network, an optional 32.768 kHz crystal, a USB OTG connector, a JTAG header, a UART header and a boot-option header. It prints values for some parts and "TBD" for others, and gives no bill of materials. We have not redrawn the figure, so the table below lists what it shows, with its own values where it gives them.
+The datasheet's typical circuit (Figure 9-1, "Peripheral Schematics", PDF page 41) is drawn for both the WROOM-1 and the WROOM-1U. It shows the module with a supply capacitor pair, an EN reset network, an optional 32.768 kHz crystal, a USB OTG connector, a JTAG header, a UART header and a boot-option header. It prints values for some parts and "TBD" for others, and gives no bill of materials. The drawing below is our redraw of it, with the datasheet's reference designators and values.
+
+![The datasheet's typical circuit for the ESP32-S3-WROOM-1U-N8R8, redrawn](schematic:esp32-s3-wroom-1u-n8r8-schematic.svg)
 
 | Ref | Part | Description | Maker |
 | --- | --- | --- | --- |
 | U1 | ESP32-S3-WROOM-1U-N8R8 | Wi-Fi and Bluetooth LE module with antenna connector (the figure is drawn for both the WROOM-1 and the WROOM-1U) | Espressif |
 | C1 | 22 µF | Bulk capacitor on the 3.3 V supply (VDD33) |  |
 | C3 | 0.1 µF | Decoupling capacitor on the 3.3 V supply |  |
-| R1, C2 | TBD | RC delay on EN. The text beside the figure says R = 10 kΩ and C = 1 µF is the usual setting, to be adjusted to the power-up timing |  |
-| SW1, C8, R7 | button, 0.1 µF, 0 Ω | Reset button from EN to ground, with a 0.1 µF capacitor on EN and a 0 Ω series resistor |  |
-| X1, C4, C7, R3, R5 | 32.768 kHz, 12 pF, 12 pF, 0 Ω, 0 Ω | Optional 32 kHz crystal on IO15 and IO16. The figure marks the crystal, capacitors and resistors "NC" (not fitted). The crystal's ESR is given as 70 kΩ maximum |  |
+| R1, C2 | TBD | RC delay on EN: R1 from VDD33, C2 to ground. The text beside the figure says R = 10 kΩ and C = 1 µF is the usual setting, to be adjusted to the power-up timing |  |
+| SW1, R7, C8 | button, 0 Ω, 0.1 µF | Reset button to ground, reached from EN through the 0 Ω resistor R7, with C8 across the button |  |
+| X1, C4, C7, R3, R5, R2 | 32.768 kHz, 12 pF, 12 pF, 0 Ω, 0 Ω, no value | Optional 32 kHz crystal on IO15 and IO16 through R3 and R5, with C4 and C7 to ground and R2 across the crystal. The figure marks all of them "NC" (not fitted). The crystal's ESR is given as 70 kΩ maximum |  |
 | R4, R6 | 0 Ω | Series resistors on USB D+ (IO20) and D− (IO19) to the USB OTG header JP3 |  |
 | C5, C6 | TBD | Capacitors from the USB lines to ground, not fitted |  |
-| JP1 | 4-pin header | UART, from TXD0 and RXD0 |  |
+| JP1 | 4-pin header | UART: pin 1 VDD33, pin 2 TXD0, pin 3 RXD0, pin 4 ground |  |
 | JP2 | 4-pin header | JTAG: TMS on IO42, TDI on IO41, TDO on IO40, TCK on IO39 |  |
-| JP4 | 2-pin header | Boot option, on IO0 |  |
+| JP4 | 2-pin header | Boot option: pin 1 on IO0, pin 2 on ground |  |
 
-> **About the source.** Read from Figure 9-1 of the module datasheet v1.8 (page 41), and from the two notes under it. The figure labels pin functions and values in small type, so the part descriptions above are limited to what is printed on it.
+> **About the source.** Read from Figure 9-1 of the module datasheet v1.8 (page 41) and the two notes under it, on the rendered page. The figure also runs every other GPIO to a net label; the redraw leaves those out. The parts the figure greys out and marks "NC" are labelled NC in the redraw.
 
 ### EN delay (R1, C2)
 
@@ -399,7 +401,7 @@ The datasheet asks the external supply to deliver at least 0.5 A. The Wi-Fi tran
 - **No keep-out zone** is needed for the -1U, because it has no PCB antenna. The PCB-antenna WROOM-1 does need one; the datasheet sends the reader to Espressif's hardware design guidelines for it.
 - **Connector.** The module takes a 50 Ω antenna through a connector. The datasheet lists U.FL (Hirose), MHF I (I-PEX) and AMC (Amphenol) connectors as compatible, and recommends a 2.4 GHz, 50 Ω antenna with no more gain than the certified one (2.33 dBi). It shows the connector it expects in one of its figures.
 - **Exposed pad.** Soldering the pad (pin 41) is optional, and it helps the module shed heat. Too much solder paste on it can lift the module and weaken the edge pads.
-- **Land pattern.** From the datasheet's WROOM-1U figure: 40 edge pads of 1.5 × 0.9 mm at a 1.27 mm pitch, on a pattern 18 mm wide and 19.2 mm tall. The ground pad is a 3 × 3 array of 0.9 mm squares with 0.5 mm gaps (3.7 × 3.7 mm overall), with vias for heat. The figure has more dimensions than this, and the datasheet links design files with the full pad geometry.
+- **Footprint.** The site's ESP32-S3-WROOM-1U package page has the footprint, made from the datasheet's WROOM-1U land-pattern figure (Figure 11-2): 40 edge pads of 1.5 × 0.9 mm at a 1.27 mm pitch, reaching 0.5 mm outside the module, and a 3 × 3 array of 0.9 mm squares with 0.5 mm gaps (3.7 × 3.7 mm overall) for the ground pad. The figure's thermal vias between the squares are not in the footprint, so add them yourself. The WROOM-1 land pattern has the same copper, with the body 6.3 mm longer at the top for its antenna.
 - **Soldering.** One reflow only, with SAC305 solder, at a peak of 235 to 250 °C. The moisture level is MSL 3, with 168 hours from opening the bag.
 
 ## Things to watch
@@ -413,7 +415,7 @@ The datasheet asks the external supply to deliver at least 0.5 A. The Wi-Fi tran
 - **Match the firmware to the memory.** This part has quad SPI flash and octal SPI PSRAM. Firmware settings for other memory types, such as quad PSRAM or octal flash, won't match it. The datasheet doesn't cover firmware settings, so check them in your toolchain.
 - **Touch inputs have a limit.** The datasheet says the touch sensor has not passed the conducted-susceptibility test and is for limited uses.
 - **Check which module you are buying.** The N16R16VA parts have a 1.8 V SPI supply, and the WROOM-2 is a different module with octal flash.
-- **The KiCad symbol is ours and not yet opened in KiCad.** It was generated by script and checked against the pin table, but nobody has loaded it in KiCad. The pin types and the symbol layout are our choices.
+- **The KiCad symbol and footprint are ours and not yet opened in KiCad.** Both were generated by script, the symbol checked against the pin table and the footprint against the land-pattern figure, but nobody has loaded them in KiCad. The symbol's Footprint field points at the site's ESP32-S3-WROOM-1U footprint. The pin types and the symbol layout are our choices.
 
 ## Datasheet notes
 

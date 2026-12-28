@@ -7,7 +7,7 @@ summary: '2.4 GHz Wi-Fi and Bluetooth LE module: dual-core 240 MHz ESP32-S3, 8 M
 abstract: 'A ready-made 2.4 GHz Wi-Fi and Bluetooth LE module built around Espressif''s ESP32-S3: a dual-core 240 MHz Xtensa LX7 processor with 512 KB of SRAM, 8 MB of quad SPI flash and a 40 MHz crystal on the module, the RF matching network and a PCB antenna under one shield and one certification. It is the plain member of the WROOM-1 range: N8 is 8 MB of flash and there is no R, so no PSRAM, which leaves all 36 GPIOs free and keeps the 85 °C ambient rating that the octal-PSRAM parts lose. The PCB antenna is the trade: the antenna end of the module needs clear space on the base board, best hanging past the board edge. This is the module the site''s ESP32-S3 starter-board recipe is built on. The same datasheet covers the connector version on the ESP32-S3-WROOM-1U-N8R8 page, and both pages tabulate all 22 part numbers.'
 status: active
 packages:
-- Module, 41 pins
+- ESP32-S3-WROOM-1
 specs:
   vin_min_v: 3
   vin_max_v: 3.6
@@ -179,12 +179,12 @@ spec_groups:
   - label: Pins
     value: 41, including the exposed ground pad (pin 41)
   - label: Antenna the RF certification was made with
-    value: The module's own PCB antenna. Its gain is in the datasheet and was not copied to this page
+    value: The module's own PCB antenna. The datasheet gives no gain for it; its 2.33 dBi figure is for the antenna the WROOM-1U was certified with
 datasheet: https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
 datasheet_revision: v1.8 (2 March 2026)
 kicad_symbol: ESP32-S3-WROOM-1-N8.kicad_sym
 lcsc: C2913198
-verified: false
+verified: true
 draft: true
 tags:
 - esp32-s3
@@ -286,7 +286,7 @@ The digits are megabytes: the datasheet's tables give every size in MB.
 | ESP32-S3-WROOM-1U-N16R8 | 16 MB (Quad) | 8 MB (Octal) | −40 to 65 | 18.0 × 19.2 × 3.2 |
 | ESP32-S3-WROOM-1U-N16R16VA | 16 MB (Quad) | 16 MB (Octal) | −40 to 65 | 18.0 × 19.2 × 3.2 |
 
-The bold row, the WROOM-1-N8, is the part this page is written for. Its connector twin is the WROOM-1U-N8 in the second table. The notes under the datasheet's tables say, in our words:
+The bold row, the WROOM-1-N8, is the part this page is written for. Its connector twin is the WROOM-1U-N8 in the second table. The [WROOM-1-N16](site:parts/espressif/esp32-s3-wroom-1-n16/) and [WROOM-1-N16R8](site:parts/espressif/esp32-s3-wroom-1-n16r8/) have pages of their own. The notes under the datasheet's tables say, in our words:
 
 - **PSRAM ECC.** For the R8 and R16 parts with octal PSRAM, turning on the PSRAM's error correction raises the ambient limit to 85 °C, and costs 1/16 of the usable PSRAM.
 - **Customization.** The WROOM-1-H4, the WROOM-1U-H4 and the WROOM-1U-N16R16VA are listed as customizations, and the datasheet says to contact Espressif for them.
@@ -386,23 +386,25 @@ Joint Download boot accepts a download over USB Serial/JTAG, over USB OTG or ove
 
 ## Example application
 
-The datasheet's typical circuit (Figure 9-1, "Peripheral Schematics") is drawn for both the WROOM-1 and the WROOM-1U. It shows the module with a supply capacitor pair, an EN reset network, an optional 32.768 kHz crystal, a USB OTG connector, a JTAG header, a UART header and a boot-option header. It prints values for some parts and "TBD" for others, and gives no bill of materials. We have not redrawn the figure, so the table below lists what it shows, with its own values where it gives them. For a complete board built on this module (USB-C power, a 3.3 V regulator, buttons, an I2C sensor and a Qwiic port), see the [ESP32-S3 starter board recipe](site:recipes/esp32-s3-test-board/).
+The datasheet's typical circuit (Figure 9-1, "Peripheral Schematics", PDF page 41) is drawn for both the WROOM-1 and the WROOM-1U. It shows the module with a supply capacitor pair, an EN reset network, an optional 32.768 kHz crystal, a USB OTG connector, a JTAG header, a UART header and a boot-option header. It prints values for some parts and "TBD" for others, and gives no bill of materials. The drawing below is our redraw of it, with the datasheet's reference designators and values. For a complete board built on this module (USB-C power, a 3.3 V regulator, buttons, an I2C sensor and a Qwiic port), see the [ESP32-S3 starter board recipe](site:recipes/esp32-s3-test-board/).
+
+![The datasheet's typical circuit for the ESP32-S3-WROOM-1-N8, redrawn](schematic:esp32-s3-wroom-1-n8-schematic.svg)
 
 | Ref | Part | Description | Maker |
 | --- | --- | --- | --- |
 | U1 | ESP32-S3-WROOM-1-N8 | Wi-Fi and Bluetooth LE module with PCB antenna | Espressif |
 | C1 | 22 µF | Bulk capacitor on the 3.3 V supply (VDD33) |  |
 | C3 | 0.1 µF | Decoupling capacitor on the 3.3 V supply |  |
-| R1, C2 | TBD | RC delay on EN. The text beside the figure says R = 10 kΩ and C = 1 µF is the usual setting, to be adjusted to the power-up timing |  |
-| SW1, C8, R7 | button, 0.1 µF, 0 Ω | Reset button from EN to ground, with a 0.1 µF capacitor on EN and a 0 Ω series resistor |  |
-| X1, C4, C7, R3, R5 | 32.768 kHz, 12 pF, 12 pF, 0 Ω, 0 Ω | Optional 32 kHz crystal on IO15 and IO16. The figure marks the crystal, capacitors and resistors "NC" (not fitted). The crystal's ESR is given as 70 kΩ maximum |  |
+| R1, C2 | TBD | RC delay on EN: R1 from VDD33, C2 to ground. The text beside the figure says R = 10 kΩ and C = 1 µF is the usual setting, to be adjusted to the power-up timing |  |
+| SW1, R7, C8 | button, 0 Ω, 0.1 µF | Reset button to ground, reached from EN through the 0 Ω resistor R7, with C8 across the button |  |
+| X1, C4, C7, R3, R5, R2 | 32.768 kHz, 12 pF, 12 pF, 0 Ω, 0 Ω, no value | Optional 32 kHz crystal on IO15 and IO16 through R3 and R5, with C4 and C7 to ground and R2 across the crystal. The figure marks all of them "NC" (not fitted). The crystal's ESR is given as 70 kΩ maximum |  |
 | R4, R6 | 0 Ω | Series resistors on USB D+ (IO20) and D− (IO19) to the USB OTG header JP3 |  |
 | C5, C6 | TBD | Capacitors from the USB lines to ground, not fitted |  |
-| JP1 | 4-pin header | UART, from TXD0 and RXD0 |  |
+| JP1 | 4-pin header | UART: pin 1 VDD33, pin 2 TXD0, pin 3 RXD0, pin 4 ground |  |
 | JP2 | 4-pin header | JTAG: TMS on IO42, TDI on IO41, TDO on IO40, TCK on IO39 |  |
-| JP4 | 2-pin header | Boot option, on IO0 |  |
+| JP4 | 2-pin header | Boot option: pin 1 on IO0, pin 2 on ground |  |
 
-> **About the source.** The figure and its two notes were read from the module datasheet v1.8 (page 41) for the ESP32-S3-WROOM-1U-N8R8 page; the figure is shared by both modules, so this table is the same apart from U1. It was not re-read for this page.
+> **About the source.** Read from Figure 9-1 of the module datasheet v1.8 (page 41) and the two notes under it, on the rendered page. The figure also runs every other GPIO to a net label; the redraw leaves those out. The parts the figure greys out and marks "NC" are labelled NC in the redraw.
 
 ### EN delay (R1, C2)
 
@@ -419,7 +421,7 @@ The datasheet asks the external supply to deliver at least 0.5 A. The Wi-Fi tran
 - **Ground near the antenna.** The guidelines ask for plenty of ground copper and dense ground vias on the base board near the antenna.
 - **Enclosure.** The guidelines recommend at least 15 mm of clearance around the PCB antenna in every direction once the board is in its housing, and testing the finished product for range and throughput.
 - **Exposed pad.** Soldering the pad (pin 41) is optional, and it helps the module shed heat. The guidelines suggest a square grid on the pad with paste on the squares and ground vias in the gaps, and a wide connection to the ground plane. Too much solder paste on it can lift the module and weaken the edge pads.
-- **Land pattern.** The datasheet has a land-pattern figure for each module. The WROOM-1U one (40 edge pads of 1.5 × 0.9 mm at a 1.27 mm pitch, and a 3 × 3 grid of 0.9 mm squares for the ground pad) is on the WROOM-1U-N8R8 page. The WROOM-1 figure adds the antenna area at one end; its numbers have not been read for this page, and this site has no footprint for either module yet.
+- **Footprint.** The site's ESP32-S3-WROOM-1 package page has the footprint, made from the datasheet's land-pattern figure (Figure 11-1): 40 edge pads of 1.5 × 0.9 mm at a 1.27 mm pitch, reaching 0.5 mm outside the module, and a 3 × 3 grid of 0.9 mm squares for the ground pad. The 6 mm antenna area at the top is marked on a drawing layer. The figure's thermal vias between the squares are not in the footprint, so add them yourself.
 - **Soldering.** One reflow only, with SAC305 solder, at a peak of 235 to 250 °C. The moisture level is MSL 3, with 168 hours from opening the bag.
 
 ## Things to watch
@@ -432,13 +434,14 @@ The datasheet asks the external supply to deliver at least 0.5 A. The Wi-Fi tran
 - **Leave IO35 to IO37 free if you might change variant.** The footprint takes the PSRAM parts too, but on the octal-PSRAM ones these pins belong to the PSRAM.
 - **No PSRAM.** Firmware or libraries that expect PSRAM (large camera frame buffers, some display and audio examples) won't run as configured. Leave PSRAM off in the firmware settings.
 - **Touch inputs have a limit.** The datasheet says the touch sensor has not passed the conducted-susceptibility test and is for limited uses.
-- **There is no KiCad footprint on this site.** Espressif publishes KiCad libraries for its modules; check any footprint against the datasheet's land-pattern figure, including the antenna area. The KiCad symbol is ours, built from the pin table, and its Footprint field is empty: no footprint on this site has been compared with this part's package drawing.
-- **The KiCad symbol is ours and not yet opened in KiCad.** It was generated by script and checked against the pin table, but nobody has loaded it in KiCad. The pin types and the symbol layout are our choices.
+- **The footprint marks the antenna area but doesn't keep copper out of it.** The area is on the Dwgs.User drawing layer only, so KiCad's design rule check won't flag a pour or a trace there. Draw your own keep-out zone, or put the antenna past the board edge.
+- **The KiCad symbol and footprint are ours and not yet opened in KiCad.** Both were generated by script, the symbol checked against the pin table and the footprint against the land-pattern figure, but nobody has loaded them in KiCad. The symbol's Footprint field points at the site's ESP32-S3-WROOM-1 footprint. The pin types and the symbol layout are our choices.
 
 ## Datasheet notes
 
-> **About the source.** This page shares its datasheet with the ESP32-S3-WROOM-1U-N8R8 page: the ESP32-S3-WROOM-1 and WROOM-1U datasheet v1.8 (2 March 2026). The tables that the two modules share (pins, current, DC levels, flash, RF, ratings and handling) were checked against the PDF for that page and are copied here unchanged. **The figures that apply only to the WROOM-1 (its dimensions drawing, its land pattern and keep-out area, and the PCB antenna's gain) were not read from the PDF for this page**, which is why it is marked as not verified. The size and ambient range are from the datasheet's part-number table, and the antenna placement advice is from Espressif's ESP32-S3 hardware design guidelines. The LCSC part number is from the LCSC listing for the WROOM-1-N8.
+> **About the source.** This page is built from the ESP32-S3-WROOM-1 and WROOM-1U datasheet v1.8 (2 March 2026), the same PDF as the ESP32-S3-WROOM-1U-N8R8 page. Every page of the PDF was rendered and checked for this page, including the figures that apply only to the WROOM-1: its dimensions drawing (Figure 10-1) and its land pattern with the antenna area (Figure 11-1). The tables the two modules share (pins, current, DC levels, flash, RF, ratings and handling) match the PDF. The datasheet gives no gain for the PCB antenna. The antenna placement advice is from Espressif's ESP32-S3 hardware design guidelines, not this datasheet. The LCSC part number is from the LCSC listing for the WROOM-1-N8.
 
 - **Shared figures.** Several of the datasheet's drawings are titled for one module but cover both; the WROOM-1 and WROOM-1U have one pin table and one typical-circuit figure.
 - **"Ordering Code" became "Part Number" in v1.8.** Older copies of the datasheet and most distributor pages still use the old name.
 - **Chip status.** The ESP32-S3 series datasheet v2.2 marks the ESP32-S3R2 as end of life, so check availability before choosing an R2 module. The N8 has no PSRAM and is not affected.
+- **Lifecycle.** The status is active because this datasheet is an official release (v1.0 or later, which Espressif's versioning table defines as products in mass production) with no NRND or EOL watermark. Espressif adds that watermark only when every variant in the datasheet is affected, so it doesn't prove the status of one part number.

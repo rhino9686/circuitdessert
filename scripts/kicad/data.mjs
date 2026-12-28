@@ -3,6 +3,30 @@
 
 export const LIB = 'circuitdessert'; // KiCad library nickname used in symbol Footprint fields
 
+// ESP32-S3-WROOM-1 and WROOM-1U land patterns (Espressif datasheet v1.8, Figures 11-1 and 11-2, PDF pages 45 and 46). The two figures have the same copper and differ only in the body
+// (25.5 mm long with the antenna area, or 19.2 mm), so one function writes the pads, in mm from the top-left corner of the extent (x right, y down, seen from above, antenna end up):
+// x = 0 is the outer edge of the left pads, 0.5 mm outside the body; y = 0 is the body's top edge (the antenna end). Pins 1-14 down the left side, 15-26 along the bottom left to right,
+// 27-40 up the right side; pin 41 is a 3 x 3 grid of 0.9 mm squares at 1.4 mm pitch, all numbered 41. The vector paths of both figures were measured (about 9.45 and 10.14 pt per mm)
+// and match every printed number: 1.5 x 0.9 pads (40x) at 1.27 pitch, 0.5 mm past the body on three sides, 17.5 between the side-pad centre lines, 2.015 from the body sides to the
+// first and last bottom-pad centres, 7.49 (WROOM-1) or 1.19 (WROOM-1U) from the body's top edge to the pin 1 centre, and the pin 41 grid 3.7 mm across with its centre 7.5 from the
+// body's left edge and 10.29 above its bottom edge. The figures also draw twelve 0.25 mm thermal vias in the gaps of the grid, which are not in the footprint.
+function wroom1Pads(pin1, bodyLength) {
+  const pads = [];
+  const side = (num, x0, yc, lab) => pads.push({ num: String(num), rect: [x0, +(yc - 0.45).toFixed(3), x0 + 1.5, +(yc + 0.45).toFixed(3)], lab });
+  for (let k = 0; k < 14; k++) side(k + 1, 0, pin1 + k * 1.27, k === 0 ? 't' : k === 13 ? 'l' : 'none'); // pin 1's number above its pad, clear of the silkscreen dot
+  for (let i = 0; i < 12; i++) {
+    const xc = 0.5 + 2.015 + i * 1.27;
+    pads.push({ num: String(15 + i), rect: [+(xc - 0.45).toFixed(3), bodyLength - 1, +(xc + 0.45).toFixed(3), bodyLength + 0.5], lab: i === 0 || i === 11 ? 'b' : 'none' });
+  }
+  for (let k = 0; k < 14; k++) side(27 + k, 17.5, pin1 + (13 - k) * 1.27, k === 0 || k === 13 ? 'r' : 'none');
+  const ex = 0.5 + 7.5, ey = bodyLength - 10.29;
+  for (const dy of [-1.4, 0, 1.4]) for (const dx of [-1.4, 0, 1.4]) {
+    const x = ex + dx, y = ey + dy;
+    pads.push({ num: '41', rect: [+(x - 0.45).toFixed(3), +(y - 0.45).toFixed(3), +(x + 0.45).toFixed(3), +(y + 0.45).toFixed(3)], lab: dx > 0 && dy === 0 ? 'r' : 'none' }); // one number, beside the middle row
+  }
+  return pads;
+}
+
 // Two-row gull-wing packages with `pinsPerSide` pins per side (3 by default: the SOT23-6 family) and an optional exposed pad.
 // KiCad orientation: pin 1 top left, pins 1..n down the left side, n+1..2n up the right side. x is across the body, y along it.
 // `illustration` (optional) sets the drawing's scale in px per mm, panel centre y, right panel centre x, width and dimX (fixed x of the rotated length label).
@@ -4446,7 +4470,90 @@ export const PACKAGES = {
     maxPadRadius: 0.05,
     illustration: { scale: 60, captionB: ['pads 0.6 × 0.24 at 0.5 pitch', 'exposed pad 2.05 × 2.55 (pad 17)', 'extent 3.9 × 4.4'] },
   },
+  // ESP32-S3-WROOM-1 module (PCB antenna), Espressif datasheet v1.8: dimensions Figure 10-1 (PDF page 42), land pattern Figure 11-1 (page 45). See wroom1Pads above for the pads.
+  // Body 18 x 25.5 mm (±0.2), 3.1 ± 0.15 mm tall; the antenna area is the top 6 mm of the body. The footprint origin is the body centre (ours), so the courtyard is symmetric and covers the antenna end.
+  'esp32-s3-wroom-1': {
+    layout: 'pads',
+    name: 'ESP32-S3-WROOM-1',
+    file: 'ESP32-S3-WROOM-1',
+    descr: 'ESP32-S3-WROOM-1 module (PCB antenna), 41 pads, 1.27 mm pitch, 18 x 25.5 mm body; land pattern from the ESP32-S3-WROOM-1 and WROOM-1U datasheet v1.8 (Figure 11-1, PDF page 45). Keep the antenna area free of copper',
+    tags: 'ESP32-S3-WROOM-1 ESP32-S3 module espressif wroom',
+    source: { part: 'ESP32-S3-WROOM-1', revision: 'v1.8', page: 45 },
+    extent: { width: 19, height: 26 },
+    origin: { x: 9.5, y: 12.75 },
+    body: { width: { min: 17.8, max: 18.2 }, length: { min: 25.3, max: 25.7 }, height: { min: 2.95, max: 3.25 } },
+    pads: wroom1Pads(7.49, 25.5),
+    areas: [{ rect: [0.5, 0, 18.5, 6], text: 'Antenna area' }],
+    courtyardMargin: 0.5,
+    maxPadRadius: 0.1,
+    silkDot: { x: -9.85, y: -5.26, r: 0.1, width: 0.2 },
+    illustration: { scale: 11, dot: [-8.3, -5.26], noteA: 'edge pads not drawn: see the page', captionB: ['40 edge pads 1.5 × 0.9 at 1.27 pitch', 'pin 41: nine 0.9 squares at 1.4 pitch', 'corner pins numbered, the rest in order'] },
+  },
+  // ESP32-S3-WROOM-1U module (antenna connector), same datasheet: dimensions Figure 10-2 (PDF page 42), land pattern Figure 11-2 (page 46). The same copper as the WROOM-1, with the
+  // body 19.2 mm long (±0.2), 3.2 ± 0.15 mm tall, and pin 1 1.19 mm from its top edge. No antenna area.
+  'esp32-s3-wroom-1u': {
+    layout: 'pads',
+    name: 'ESP32-S3-WROOM-1U',
+    file: 'ESP32-S3-WROOM-1U',
+    descr: 'ESP32-S3-WROOM-1U module (external antenna connector), 41 pads, 1.27 mm pitch, 18 x 19.2 mm body; land pattern from the ESP32-S3-WROOM-1 and WROOM-1U datasheet v1.8 (Figure 11-2, PDF page 46)',
+    tags: 'ESP32-S3-WROOM-1U ESP32-S3 module espressif wroom',
+    source: { part: 'ESP32-S3-WROOM-1U', revision: 'v1.8', page: 46 },
+    extent: { width: 19, height: 19.7 },
+    origin: { x: 9.5, y: 9.6 },
+    body: { width: { min: 17.8, max: 18.2 }, length: { min: 19.0, max: 19.4 }, height: { min: 3.05, max: 3.35 } },
+    pads: wroom1Pads(1.19, 19.2),
+    courtyardMargin: 0.5,
+    maxPadRadius: 0.1,
+    silkDot: { x: -9.85, y: -8.41, r: 0.1, width: 0.2 },
+    illustration: { scale: 11, dot: [-8.3, -8.41], noteA: 'edge pads not drawn: see the page', captionB: ['40 edge pads 1.5 × 0.9 at 1.27 pitch', 'pin 41: nine 0.9 squares at 1.4 pitch', 'corner pins numbered, the rest in order'] },
+  },
 };
+
+// ESP32-S3-WROOM-1 and WROOM-1U pins: the two modules and all their memory options share one pin table (datasheet v1.8, Table 3-1). Pin 41 is the exposed ground pad, numbered in the pin table.
+// All GPIOs are bidirectional here (IO35 to IO37 too, although the octal-PSRAM parts use them), and the strapping pins are not marked. Layout and pin types are ours.
+const ESP32S3_WROOM1_PINS = [
+  { number: "2", name: "3V3", type: "power_in", side: "left", pos: 25.4 },
+  { number: "3", name: "EN", type: "input", side: "left", pos: 22.86 },
+  { number: "4", name: "IO4", type: "bidirectional", side: "left", pos: 20.32 },
+  { number: "5", name: "IO5", type: "bidirectional", side: "left", pos: 17.78 },
+  { number: "6", name: "IO6", type: "bidirectional", side: "left", pos: 15.24 },
+  { number: "7", name: "IO7", type: "bidirectional", side: "left", pos: 12.7 },
+  { number: "8", name: "IO15", type: "bidirectional", side: "left", pos: 10.16 },
+  { number: "9", name: "IO16", type: "bidirectional", side: "left", pos: 7.62 },
+  { number: "10", name: "IO17", type: "bidirectional", side: "left", pos: 5.08 },
+  { number: "11", name: "IO18", type: "bidirectional", side: "left", pos: 2.54 },
+  { number: "12", name: "IO8", type: "bidirectional", side: "left", pos: 0.0 },
+  { number: "13", name: "IO19", type: "bidirectional", side: "left", pos: -2.54 },
+  { number: "14", name: "IO20", type: "bidirectional", side: "left", pos: -5.08 },
+  { number: "15", name: "IO3", type: "bidirectional", side: "left", pos: -7.62 },
+  { number: "16", name: "IO46", type: "bidirectional", side: "left", pos: -10.16 },
+  { number: "17", name: "IO9", type: "bidirectional", side: "left", pos: -12.7 },
+  { number: "18", name: "IO10", type: "bidirectional", side: "left", pos: -15.24 },
+  { number: "19", name: "IO11", type: "bidirectional", side: "left", pos: -17.78 },
+  { number: "20", name: "IO12", type: "bidirectional", side: "left", pos: -20.32 },
+  { number: "21", name: "IO13", type: "bidirectional", side: "left", pos: -22.86 },
+  { number: "22", name: "IO14", type: "bidirectional", side: "right", pos: 22.86 },
+  { number: "23", name: "IO21", type: "bidirectional", side: "right", pos: 20.32 },
+  { number: "24", name: "IO47", type: "bidirectional", side: "right", pos: 17.78 },
+  { number: "25", name: "IO48", type: "bidirectional", side: "right", pos: 15.24 },
+  { number: "26", name: "IO45", type: "bidirectional", side: "right", pos: 12.7 },
+  { number: "27", name: "IO0", type: "bidirectional", side: "right", pos: 10.16 },
+  { number: "28", name: "IO35", type: "bidirectional", side: "right", pos: 7.62 },
+  { number: "29", name: "IO36", type: "bidirectional", side: "right", pos: 5.08 },
+  { number: "30", name: "IO37", type: "bidirectional", side: "right", pos: 2.54 },
+  { number: "31", name: "IO38", type: "bidirectional", side: "right", pos: 0.0 },
+  { number: "32", name: "IO39", type: "bidirectional", side: "right", pos: -2.54 },
+  { number: "33", name: "IO40", type: "bidirectional", side: "right", pos: -5.08 },
+  { number: "34", name: "IO41", type: "bidirectional", side: "right", pos: -7.62 },
+  { number: "35", name: "IO42", type: "bidirectional", side: "right", pos: -10.16 },
+  { number: "36", name: "RXD0", type: "bidirectional", side: "right", pos: -12.7 },
+  { number: "37", name: "TXD0", type: "bidirectional", side: "right", pos: -15.24 },
+  { number: "38", name: "IO2", type: "bidirectional", side: "right", pos: -17.78 },
+  { number: "39", name: "IO1", type: "bidirectional", side: "right", pos: -20.32 },
+  { number: "1", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
+  { number: "40", name: "GND", type: "power_in", side: "bottom", pos: 0 },
+  { number: "41", name: "EPAD", type: "power_in", side: "bottom", pos: 2.54 },
+];
 
 // Symbols: one per part. Pin numbers and names from the datasheet pin table. `type` is our reading.
 export const SYMBOLS = {
@@ -5310,108 +5417,44 @@ export const SYMBOLS = {
       { number: "11", name: "EP", type: "passive", side: "bottom", pos: 2.54 },
     ],
   },
-  // The WROOM-1 and WROOM-1U share one pin table. Pin 41 is the exposed ground pad, numbered in the pin table. All GPIOs are bidirectional here, and the strapping pins are not marked. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // ESP32-S3-WROOM-1-N8: the shared pin table (ESP32S3_WROOM1_PINS), linked to the esp32-s3-wroom-1 footprint, whose land pattern was compared with the datasheet figure.
   "ESP32-S3-WROOM-1-N8": {
-    fpFilter: "ESP32-S3-WROOM-1*",
+    package: "esp32-s3-wroom-1",
     body: { halfW: 10.16, halfH: 27.94 },
     description: "ESP32-S3 Wi-Fi and Bluetooth LE module, 8 MB flash, PCB antenna, 41 pins",
     keywords: "esp32 esp32-s3 wifi bluetooth module wroom",
     datasheet: "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
-    pins: [
-      { number: "2", name: "3V3", type: "power_in", side: "left", pos: 25.4 },
-      { number: "3", name: "EN", type: "input", side: "left", pos: 22.86 },
-      { number: "4", name: "IO4", type: "bidirectional", side: "left", pos: 20.32 },
-      { number: "5", name: "IO5", type: "bidirectional", side: "left", pos: 17.78 },
-      { number: "6", name: "IO6", type: "bidirectional", side: "left", pos: 15.24 },
-      { number: "7", name: "IO7", type: "bidirectional", side: "left", pos: 12.7 },
-      { number: "8", name: "IO15", type: "bidirectional", side: "left", pos: 10.16 },
-      { number: "9", name: "IO16", type: "bidirectional", side: "left", pos: 7.62 },
-      { number: "10", name: "IO17", type: "bidirectional", side: "left", pos: 5.08 },
-      { number: "11", name: "IO18", type: "bidirectional", side: "left", pos: 2.54 },
-      { number: "12", name: "IO8", type: "bidirectional", side: "left", pos: 0.0 },
-      { number: "13", name: "IO19", type: "bidirectional", side: "left", pos: -2.54 },
-      { number: "14", name: "IO20", type: "bidirectional", side: "left", pos: -5.08 },
-      { number: "15", name: "IO3", type: "bidirectional", side: "left", pos: -7.62 },
-      { number: "16", name: "IO46", type: "bidirectional", side: "left", pos: -10.16 },
-      { number: "17", name: "IO9", type: "bidirectional", side: "left", pos: -12.7 },
-      { number: "18", name: "IO10", type: "bidirectional", side: "left", pos: -15.24 },
-      { number: "19", name: "IO11", type: "bidirectional", side: "left", pos: -17.78 },
-      { number: "20", name: "IO12", type: "bidirectional", side: "left", pos: -20.32 },
-      { number: "21", name: "IO13", type: "bidirectional", side: "left", pos: -22.86 },
-      { number: "22", name: "IO14", type: "bidirectional", side: "right", pos: 22.86 },
-      { number: "23", name: "IO21", type: "bidirectional", side: "right", pos: 20.32 },
-      { number: "24", name: "IO47", type: "bidirectional", side: "right", pos: 17.78 },
-      { number: "25", name: "IO48", type: "bidirectional", side: "right", pos: 15.24 },
-      { number: "26", name: "IO45", type: "bidirectional", side: "right", pos: 12.7 },
-      { number: "27", name: "IO0", type: "bidirectional", side: "right", pos: 10.16 },
-      { number: "28", name: "IO35", type: "bidirectional", side: "right", pos: 7.62 },
-      { number: "29", name: "IO36", type: "bidirectional", side: "right", pos: 5.08 },
-      { number: "30", name: "IO37", type: "bidirectional", side: "right", pos: 2.54 },
-      { number: "31", name: "IO38", type: "bidirectional", side: "right", pos: 0.0 },
-      { number: "32", name: "IO39", type: "bidirectional", side: "right", pos: -2.54 },
-      { number: "33", name: "IO40", type: "bidirectional", side: "right", pos: -5.08 },
-      { number: "34", name: "IO41", type: "bidirectional", side: "right", pos: -7.62 },
-      { number: "35", name: "IO42", type: "bidirectional", side: "right", pos: -10.16 },
-      { number: "36", name: "RXD0", type: "bidirectional", side: "right", pos: -12.7 },
-      { number: "37", name: "TXD0", type: "bidirectional", side: "right", pos: -15.24 },
-      { number: "38", name: "IO2", type: "bidirectional", side: "right", pos: -17.78 },
-      { number: "39", name: "IO1", type: "bidirectional", side: "right", pos: -20.32 },
-      { number: "1", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
-      { number: "40", name: "GND", type: "power_in", side: "bottom", pos: 0 },
-      { number: "41", name: "EPAD", type: "power_in", side: "bottom", pos: 2.54 },
-    ],
+    pins: ESP32S3_WROOM1_PINS,
   },
-  // The WROOM-1 and WROOM-1U share one pin table. Pin 41 is the exposed ground pad, numbered in the pin table. All GPIOs are bidirectional here, and the strapping pins are not marked. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
+  // ESP32-S3-WROOM-1-N16: the shared pin table (ESP32S3_WROOM1_PINS), linked to the esp32-s3-wroom-1 footprint, whose land pattern was compared with the datasheet figure.
+  "ESP32-S3-WROOM-1-N16": {
+    package: "esp32-s3-wroom-1",
+    body: { halfW: 10.16, halfH: 27.94 },
+    description: "ESP32-S3 Wi-Fi and Bluetooth LE module, 16 MB flash, PCB antenna, 41 pins",
+    keywords: "esp32 esp32-s3 wifi bluetooth module wroom",
+    datasheet: "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+    pins: ESP32S3_WROOM1_PINS,
+  },
+  // ESP32-S3-WROOM-1-N16R8: the shared pin table (ESP32S3_WROOM1_PINS), linked to the esp32-s3-wroom-1 footprint, whose land pattern was compared with the datasheet figure.
+  "ESP32-S3-WROOM-1-N16R8": {
+    package: "esp32-s3-wroom-1",
+    body: { halfW: 10.16, halfH: 27.94 },
+    description: "ESP32-S3 Wi-Fi and Bluetooth LE module, 16 MB flash, 8 MB octal PSRAM, PCB antenna, 41 pins",
+    keywords: "esp32 esp32-s3 wifi bluetooth module wroom",
+    datasheet: "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+    pins: ESP32S3_WROOM1_PINS,
+  },
+
+  // ESP32-S3-WROOM-1U-N8R8: the shared pin table (ESP32S3_WROOM1_PINS), linked to the esp32-s3-wroom-1u footprint, whose land pattern was compared with the datasheet figure.
   "ESP32-S3-WROOM-1U-N8R8": {
-    fpFilter: "ESP32-S3-WROOM-1*",
+    package: "esp32-s3-wroom-1u",
     body: { halfW: 10.16, halfH: 27.94 },
     description: "ESP32-S3 Wi-Fi and Bluetooth LE module, 8 MB flash, 8 MB octal PSRAM, external antenna connector, 41 pins",
     keywords: "esp32 esp32-s3 wifi bluetooth module wroom",
     datasheet: "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
-    pins: [
-      { number: "2", name: "3V3", type: "power_in", side: "left", pos: 25.4 },
-      { number: "3", name: "EN", type: "input", side: "left", pos: 22.86 },
-      { number: "4", name: "IO4", type: "bidirectional", side: "left", pos: 20.32 },
-      { number: "5", name: "IO5", type: "bidirectional", side: "left", pos: 17.78 },
-      { number: "6", name: "IO6", type: "bidirectional", side: "left", pos: 15.24 },
-      { number: "7", name: "IO7", type: "bidirectional", side: "left", pos: 12.7 },
-      { number: "8", name: "IO15", type: "bidirectional", side: "left", pos: 10.16 },
-      { number: "9", name: "IO16", type: "bidirectional", side: "left", pos: 7.62 },
-      { number: "10", name: "IO17", type: "bidirectional", side: "left", pos: 5.08 },
-      { number: "11", name: "IO18", type: "bidirectional", side: "left", pos: 2.54 },
-      { number: "12", name: "IO8", type: "bidirectional", side: "left", pos: 0.0 },
-      { number: "13", name: "IO19", type: "bidirectional", side: "left", pos: -2.54 },
-      { number: "14", name: "IO20", type: "bidirectional", side: "left", pos: -5.08 },
-      { number: "15", name: "IO3", type: "bidirectional", side: "left", pos: -7.62 },
-      { number: "16", name: "IO46", type: "bidirectional", side: "left", pos: -10.16 },
-      { number: "17", name: "IO9", type: "bidirectional", side: "left", pos: -12.7 },
-      { number: "18", name: "IO10", type: "bidirectional", side: "left", pos: -15.24 },
-      { number: "19", name: "IO11", type: "bidirectional", side: "left", pos: -17.78 },
-      { number: "20", name: "IO12", type: "bidirectional", side: "left", pos: -20.32 },
-      { number: "21", name: "IO13", type: "bidirectional", side: "left", pos: -22.86 },
-      { number: "22", name: "IO14", type: "bidirectional", side: "right", pos: 22.86 },
-      { number: "23", name: "IO21", type: "bidirectional", side: "right", pos: 20.32 },
-      { number: "24", name: "IO47", type: "bidirectional", side: "right", pos: 17.78 },
-      { number: "25", name: "IO48", type: "bidirectional", side: "right", pos: 15.24 },
-      { number: "26", name: "IO45", type: "bidirectional", side: "right", pos: 12.7 },
-      { number: "27", name: "IO0", type: "bidirectional", side: "right", pos: 10.16 },
-      { number: "28", name: "IO35", type: "bidirectional", side: "right", pos: 7.62 },
-      { number: "29", name: "IO36", type: "bidirectional", side: "right", pos: 5.08 },
-      { number: "30", name: "IO37", type: "bidirectional", side: "right", pos: 2.54 },
-      { number: "31", name: "IO38", type: "bidirectional", side: "right", pos: 0.0 },
-      { number: "32", name: "IO39", type: "bidirectional", side: "right", pos: -2.54 },
-      { number: "33", name: "IO40", type: "bidirectional", side: "right", pos: -5.08 },
-      { number: "34", name: "IO41", type: "bidirectional", side: "right", pos: -7.62 },
-      { number: "35", name: "IO42", type: "bidirectional", side: "right", pos: -10.16 },
-      { number: "36", name: "RXD0", type: "bidirectional", side: "right", pos: -12.7 },
-      { number: "37", name: "TXD0", type: "bidirectional", side: "right", pos: -15.24 },
-      { number: "38", name: "IO2", type: "bidirectional", side: "right", pos: -17.78 },
-      { number: "39", name: "IO1", type: "bidirectional", side: "right", pos: -20.32 },
-      { number: "1", name: "GND", type: "power_in", side: "bottom", pos: -2.54 },
-      { number: "40", name: "GND", type: "power_in", side: "bottom", pos: 0 },
-      { number: "41", name: "EPAD", type: "power_in", side: "bottom", pos: 2.54 },
-    ],
+    pins: ESP32S3_WROOM1_PINS,
   },
+
   // The two packages number the pins differently (TDFN 1 to 8, WLP A1 to B4). CELL is passive: it is not connected on the MAX17048 and the voltage sense on the MAX17049. The TDFN exposed pad has no number in the pin table; 9 is ours. Pin numbers and names are from the pin table on the part page; layout and pin types are ours. No footprint is linked: this page has not compared its package drawing with any footprint here.
   "MAX17048-17049": {
     variants: {
