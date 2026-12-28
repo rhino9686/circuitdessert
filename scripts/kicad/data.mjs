@@ -6422,9 +6422,9 @@ export const SYMBOLS = {
   'SY6340': {
     packages: ['sot23-5-sy6340', 'dfn2x2-6-sy6340'],
     half: 5.08,
-    description: 'Adjustable 150 mA LDO, 2.3-30 V input, 0.6 V reference, +/-2% accuracy, enable, reverse-input protection, SOT23-5 or DFN2x2-6',
-    keywords: 'ldo linear regulator adjustable wide input 150mA',
-    datasheet: 'https://www.silergy.com/productsview/SY6340AAC',
+    description: 'Adjustable 150 mA LDO, 2.3-30 V input, 0.6 V reference, +/-2% accuracy, enable, reverse-input protection, SOT23-5 or DFN2x2-6. SY20704 (SY6340)',
+    keywords: 'ldo linear regulator adjustable wide input 150mA SY6340AAC SY6340DEC SY20704 SY20704AAC SY20704DEC',
+    datasheet: 'https://www.silergy.com/productsview/SY20704AAC',
     pins: [
       { numbers: { 'sot23-5-sy6340': '1', 'dfn2x2-6-sy6340': '3' }, name: 'IN', type: 'power_in', side: 'left', pos: 2.54 },
       { numbers: { 'sot23-5-sy6340': '3', 'dfn2x2-6-sy6340': '1' }, name: 'EN', type: 'input', side: 'left', pos: -2.54 },
