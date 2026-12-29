@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" role="img" aria-label="QFN2×2-10 package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="65" y="99" width="200" height="200" rx="4"/>
+<circle class="pk-dot" cx="90" cy="124" r="7"/>
+<text class="pk-n" x="106" y="129">pin 1</text>
+<text class="pk-n" x="165" y="374" text-anchor="middle">body 1.90–2.10 × 1.90–2.10</text>
+<text class="pk-n" x="165" y="392" text-anchor="middle">height 0.75–0.95</text>
+<text class="pk-n" x="165" y="410" text-anchor="middle">contacts not drawn (irregular)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="340" y="99" width="200" height="200" rx="4"/>
+<polygon class="pk-pad" points="355,64 380,64 380,144 305,144 305,114 355,114"/>
+<rect class="pk-pad" x="305" y="164" width="75" height="25" rx="6.25"/>
+<rect class="pk-pad" x="305" y="209" width="75" height="25" rx="6.25"/>
+<polygon class="pk-pad" points="305,254 380,254 380,334 355,334 355,284 305,284"/>
+<rect class="pk-pad" x="400" y="64" width="30" height="270" rx="7.5"/>
+<rect class="pk-pad" x="450" y="64" width="30" height="270" rx="7.5"/>
+<polygon class="pk-pad" points="500,254 575,254 575,284 525,284 525,334 500,334"/>
+<rect class="pk-pad" x="500" y="209" width="75" height="25" rx="6.25"/>
+<rect class="pk-pad" x="500" y="164" width="75" height="25" rx="6.25"/>
+<polygon class="pk-pad" points="500,64 525,64 525,114 575,114 575,144 500,144"/>
+<text class="pk-t" x="299" y="109" text-anchor="end">1</text>
+<text class="pk-t" x="299" y="181.5" text-anchor="end">2</text>
+<text class="pk-t" x="299" y="226.5" text-anchor="end">3</text>
+<text class="pk-t" x="299" y="299" text-anchor="end">4</text>
+<text class="pk-t" x="415" y="58" text-anchor="middle">5</text>
+<text class="pk-t" x="465" y="351" text-anchor="middle">6</text>
+<text class="pk-t" x="581" y="299" text-anchor="start">7</text>
+<text class="pk-t" x="581" y="226.5" text-anchor="start">8</text>
+<text class="pk-t" x="581" y="181.5" text-anchor="start">9</text>
+<text class="pk-t" x="581" y="109" text-anchor="start">10</text>
+<circle class="pk-dot" cx="325" cy="84" r="4"/>
+<text class="pk-n" x="440" y="374" text-anchor="middle">land pattern, reference only</text>
+<text class="pk-n" x="440" y="392" text-anchor="middle">L pads 1, 4, 7, 10; bars 2, 3, 8, 9; centre pads 5, 6</text>
+<text class="pk-n" x="440" y="410" text-anchor="middle">extent 2.70 × 2.70</text>
+</svg>

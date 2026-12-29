@@ -176,6 +176,8 @@ import { tpd1e0b04Usbc, tpd1e0b04Antenna, tpd1e05u06Hdmi, esd752Can } from './de
 import { sy64912Application, esp32s3I2cWiringSy64912 } from './designs-sy64912.mjs';
 import { tmp139Application, esp32s3I2cWiringTmp139 } from './designs-tmp139.mjs';
 import { sy24640Application } from './designs-sy24640.mjs';
+import { sq24810Application, tps259813Reverse } from './designs-sq24810.mjs';
+import { ina301Unidirectional, ina301Bidirectional, sy24631Application } from './designs-ina301.mjs';
 import { esp32s3I2cWiringTmp102 } from './designs-tmp102.mjs';
 import { gaugeApplication, esp32s3I2cWiringGauge } from './designs-sy-gauge-1s.mjs';
 import { sy20744bApplication, esp32s3I2cWiringSy20744b } from './designs-sy20744b.mjs';
@@ -564,6 +566,11 @@ const designs = {
   'sq52133e-schematic.svg': currentSenseAmp({ id: 'sq52133e', part: 'SQ52133E', v: { vcc: '1.8–5.5 V' } }),
   'sq52134c-schematic.svg': currentSenseAmp({ id: 'sq52134c', part: 'SQ52134C', v: { vcc: '1.8–5.5 V' } }),
   'sy24640-schematic.svg': sy24640Application({ id: 'sy24640' }),
+  'sq24810-schematic.svg': sq24810Application({ id: 'sq24810' }),
+  'tps259813l-schematic.svg': tps259813Reverse({ id: 'tps259813l' }),
+  'sy24631-schematic.svg': sy24631Application({ id: 'sy24631' }),
+  'ina301-schematic.svg': ina301Unidirectional({ id: 'ina301' }),
+  'ina301-bidirectional.svg': ina301Bidirectional({ id: 'ina301-bidirectional' }),
   'tmp102-schematic.svg': temperatureSensor({
     id: 'tmp102',
     part: 'TMP102',

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 424" role="img" aria-label="VQFN-HR-10 (RPW) package outline and footprint">
+<style>
+.pk-body{fill:var(--cd-surface-2);stroke:var(--cd-border-strong);stroke-width:2}
+.pk-pad{fill:var(--cd-accent);fill-opacity:.85}
+.pk-out{fill:none;stroke:var(--cd-faint);stroke-width:1.5;stroke-dasharray:6 4}
+.pk-dot{fill:var(--cd-text)}
+.pk-t{fill:var(--cd-text);font:600 13px system-ui,sans-serif}
+.pk-n{fill:var(--cd-muted);font:12.5px system-ui,sans-serif}
+.pk-h{fill:var(--cd-text);font:600 15px system-ui,sans-serif}
+</style>
+<text class="pk-h" x="165" y="24" text-anchor="middle">Package, top view</text>
+<rect class="pk-body" x="55" y="86" width="220" height="220" rx="4"/>
+<circle class="pk-dot" cx="82.5" cy="113.5" r="7"/>
+<text class="pk-n" x="100.1" y="118.5">pin 1</text>
+<text class="pk-n" x="165" y="368" text-anchor="middle">body 1.90–2.10 × 1.90–2.10</text>
+<text class="pk-n" x="165" y="386" text-anchor="middle">height 1.00 max</text>
+<text class="pk-n" x="165" y="404" text-anchor="middle">contacts not drawn (irregular)</text>
+<text class="pk-h" x="440" y="24" text-anchor="middle">Footprint (recommended pads)</text>
+<rect class="pk-out" x="330" y="86" width="220" height="220" rx="4"/>
+<polygon class="pk-pad" points="346.5,64 374,64 374,135.5 308,135.5 308,102.5 346.5,102.5"/>
+<rect class="pk-pad" x="308" y="157.5" width="66" height="27.5" rx="6.875"/>
+<rect class="pk-pad" x="308" y="207" width="66" height="27.5" rx="6.875"/>
+<polygon class="pk-pad" points="308,256.5 374,256.5 374,328 346.5,328 346.5,289.5 308,289.5"/>
+<rect class="pk-pad" x="396" y="64" width="33" height="264" rx="8.25"/>
+<rect class="pk-pad" x="451" y="64" width="33" height="264" rx="8.25"/>
+<polygon class="pk-pad" points="506,256.5 572,256.5 572,289.5 533.5,289.5 533.5,328 506,328"/>
+<rect class="pk-pad" x="506" y="207" width="66" height="27.5" rx="6.875"/>
+<rect class="pk-pad" x="506" y="157.5" width="66" height="27.5" rx="6.875"/>
+<polygon class="pk-pad" points="506,64 533.5,64 533.5,102.5 572,102.5 572,135.5 506,135.5"/>
+<text class="pk-t" x="302" y="104.75" text-anchor="end">1</text>
+<text class="pk-t" x="302" y="176.25" text-anchor="end">2</text>
+<text class="pk-t" x="302" y="225.75" text-anchor="end">3</text>
+<text class="pk-t" x="302" y="297.25" text-anchor="end">4</text>
+<text class="pk-t" x="412.5" y="58" text-anchor="middle">5</text>
+<text class="pk-t" x="467.5" y="345" text-anchor="middle">6</text>
+<text class="pk-t" x="578" y="297.25" text-anchor="start">7</text>
+<text class="pk-t" x="578" y="225.75" text-anchor="start">8</text>
+<text class="pk-t" x="578" y="176.25" text-anchor="start">9</text>
+<text class="pk-t" x="578" y="104.75" text-anchor="start">10</text>
+<circle class="pk-dot" cx="313.5" cy="69.5" r="4"/>
+<text class="pk-n" x="440" y="368" text-anchor="middle">example board layout</text>
+<text class="pk-n" x="440" y="386" text-anchor="middle">L pads 1, 4, 7, 10; bars 2, 3, 8, 9; centre pads 5, 6</text>
+<text class="pk-n" x="440" y="404" text-anchor="middle">extent 2.40 × 2.40</text>
+</svg>

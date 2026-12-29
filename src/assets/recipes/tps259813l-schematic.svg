@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 980 500" role="img" aria-labelledby="tps259813l-t tps259813l-d">
+<title id="tps259813l-t">TPS259813L with an external reverse-blocking FET</title>
+<desc id="tps259813l-d">Reverse current blocking with a TPS259813x eFuse, redrawn from Figure 7-8 of the TPS25981 datasheet. VIN, 2.7 V to 16 V, feeds IN. A three-resistor divider from VIN to ground has taps on EN/UVLO and EN/OVLO. The OUT pin goes to the source of an external N-channel FET whose drain is the output VOUT, with COUT to ground. The DVDT pin goes through a resistor to the gate of the external FET, and a capacitor CDVDT from the gate node to ground sets the ramp. CITIMER from ITIMER to ground sets the overcurrent blanking time and RILM from ILM to ground sets the current limit. GND is grounded. PG and FLT are drawn with nothing connected. The figure prints no component values.</desc>
+<rect class="sch-ic" x="330" y="80" width="220" height="250" rx="3"/>
+<path class="sch-w" d="M318 110 L330 110"/>
+<text class="sch-pin" x="338" y="114" text-anchor="start">IN</text>
+<path class="sch-w" d="M318 190 L330 190"/>
+<text class="sch-pin" x="338" y="194" text-anchor="start">EN/UVLO</text>
+<path class="sch-w" d="M318 250 L330 250"/>
+<text class="sch-pin" x="338" y="254" text-anchor="start">EN/OVLO</text>
+<path class="sch-w" d="M550 110 L562 110"/>
+<text class="sch-pin" x="542" y="114" text-anchor="end">OUT</text>
+<path class="sch-w" d="M550 170 L562 170"/>
+<text class="sch-pin" x="542" y="174" text-anchor="end">PG</text>
+<path class="sch-w" d="M550 210 L562 210"/>
+<text class="sch-pin" x="542" y="214" text-anchor="end">FLT</text>
+<path class="sch-w" d="M550 270 L562 270"/>
+<text class="sch-pin" x="542" y="274" text-anchor="end">DVDT</text>
+<path class="sch-w" d="M380 330 L380 342"/>
+<text class="sch-pin" x="380" y="322" text-anchor="middle">ITIMER</text>
+<path class="sch-w" d="M440 330 L440 342"/>
+<text class="sch-pin" x="440" y="322" text-anchor="middle">GND</text>
+<path class="sch-w" d="M500 330 L500 342"/>
+<text class="sch-pin" x="500" y="322" text-anchor="middle">ILM</text>
+<text class="sch-ictitle" x="440" y="203" text-anchor="middle">TPS259813L</text>
+<text class="sch-val" x="440" y="219" text-anchor="middle">U1</text>
+<path class="sch-flag" d="M100 110 L92 102 L54 102 L54 118 L92 118 Z"/>
+<text class="sch-net" x="73" y="114" text-anchor="middle">VIN</text>
+<text class="sch-net" x="24" y="92" text-anchor="start">2.7 V to 16 V</text>
+<path class="sch-w" d="M100 110 L318 110"/>
+<circle class="sch-dot" cx="240" cy="110" r="3"/>
+<path class="sch-w" d="M240 110 L240 135 L234 137.5 L246 142.5 L234 147.5 L246 152.5 L234 157.5 L246 162.5 L240 165 L240 190"/>
+<text class="sch-ref" x="224" y="148" text-anchor="end">R<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<circle class="sch-dot" cx="240" cy="190" r="3"/>
+<path class="sch-w" d="M240 190 L318 190"/>
+<path class="sch-w" d="M240 190 L240 205 L234 207.5 L246 212.5 L234 217.5 L246 222.5 L234 227.5 L246 232.5 L240 235 L240 250"/>
+<text class="sch-ref" x="224" y="218" text-anchor="end">R<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<circle class="sch-dot" cx="240" cy="250" r="3"/>
+<path class="sch-w" d="M240 250 L318 250"/>
+<path class="sch-w" d="M240 250 L240 275 L234 277.5 L246 282.5 L234 287.5 L246 292.5 L234 297.5 L246 302.5 L240 305 L240 330"/>
+<text class="sch-ref" x="224" y="288" text-anchor="end">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<path class="sch-w" d="M240 330 L240 400"/>
+<path class="sch-w" d="M240 400 L500 400"/>
+<circle class="sch-dot" cx="380" cy="400" r="3"/>
+<circle class="sch-dot" cx="440" cy="400" r="3"/>
+<circle class="sch-dot" cx="500" cy="400" r="3"/>
+<path class="sch-w" d="M440 342 L440 400"/>
+<path class="sch-w" d="M380 342 L380 360"/>
+<path class="sch-w" d="M380 360 L380 376"/>
+<path class="sch-w" d="M380 400 L380 384"/>
+<path class="sch-w" d="M369 376 L391 376"/>
+<path class="sch-w" d="M369 384 L391 384"/>
+<text class="sch-ref" x="364" y="378" text-anchor="end">C<tspan class="sch-sub" dy="2.5">ITIMER</tspan></text>
+<path class="sch-w" d="M500 342 L500 360"/>
+<path class="sch-w" d="M500 360 L500 365 L494 367.5 L506 372.5 L494 377.5 L506 382.5 L494 387.5 L506 392.5 L500 395 L500 400"/>
+<text class="sch-ref" x="516" y="380" text-anchor="start">R<tspan class="sch-sub" dy="2.5">ILM</tspan></text>
+<path class="sch-w" d="M500 400 L760 400"/>
+<circle class="sch-dot" cx="760" cy="400" r="3"/>
+<path class="sch-w" d="M760 400 L760 408"/>
+<path class="sch-w" d="M749 408 L771 408"/>
+<path class="sch-w" d="M753 413 L767 413"/>
+<path class="sch-w" d="M757 418 L763 418"/>
+<path class="sch-w" d="M562 110 L640 110 L640 230 L700 230"/>
+<path class="sch-w" d="M700 130 L700 168 L708 168"/>
+<path class="sch-w" d="M700 230 L700 180"/>
+<path class="sch-w" d="M700 192 L708 192"/>
+<path class="sch-w" d="M700 180 L708 180"/>
+<path class="sch-w" d="M707 180 L702 177 L702 183 Z"/>
+<path class="sch-w" d="M708 166 L708 171"/>
+<path class="sch-w" d="M708 176 L708 184"/>
+<path class="sch-w" d="M708 189 L708 194"/>
+<path class="sch-w" d="M713 166 L713 194"/>
+<path class="sch-w" d="M713 180 L722 180"/>
+<path class="sch-w" d="M700 130 L700 110 L880 110"/>
+<path class="sch-flag" d="M880 110 L888 102 L926 102 L926 118 L888 118 Z"/>
+<text class="sch-net" x="907" y="114" text-anchor="middle">VOUT</text>
+<text class="sch-ref" x="680" y="164" text-anchor="end">Q<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<circle class="sch-dot" cx="820" cy="110" r="3"/>
+<path class="sch-w" d="M820 110 L820 131"/>
+<path class="sch-w" d="M820 160 L820 139"/>
+<path class="sch-w" d="M809 131 L831 131"/>
+<path class="sch-w" d="M809 139 L831 139"/>
+<path class="sch-w" d="M820 160 L820 168"/>
+<path class="sch-w" d="M809 168 L831 168"/>
+<path class="sch-w" d="M813 173 L827 173"/>
+<path class="sch-w" d="M817 178 L823 178"/>
+<text class="sch-ref" x="804" y="132" text-anchor="end">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<path class="sch-w" d="M562 270 L596 270 L598.5 264 L603.5 276 L608.5 264 L613.5 276 L618.5 264 L623.5 276 L626 270 L660 270"/>
+<circle class="sch-dot" cx="760" cy="270" r="3"/>
+<path class="sch-w" d="M660 270 L760 270"/>
+<path class="sch-w" d="M722 180 L760 180 L760 270"/>
+<path class="sch-w" d="M760 270 L760 311"/>
+<path class="sch-w" d="M760 360 L760 319"/>
+<path class="sch-w" d="M749 311 L771 311"/>
+<path class="sch-w" d="M749 319 L771 319"/>
+<path class="sch-w" d="M760 360 L760 400"/>
+<text class="sch-ref" x="776" y="320" text-anchor="start">C<tspan class="sch-sub" dy="2.5">DVDT</tspan></text>
+<text class="sch-net" x="568" y="174" text-anchor="start">open</text>
+<text class="sch-net" x="568" y="214" text-anchor="start">open</text>
+<text class="sch-net" x="24" y="456" text-anchor="start">Redrawn from Figure 7-8 of the datasheet. The figure prints no values, and the resistor on DVDT is unlabelled; PG and FLT are drawn with</text>
+<text class="sch-net" x="24" y="472" text-anchor="start">nothing connected. The figure labels the middle tap and the lower tap EN/UVLO and EN/OVLO (the second with a bar over EN).</text>
+<text class="sch-net" x="24" y="488" text-anchor="start">The external FET is in series with the eFuse with its source at OUT (common-source with the internal FET), as the text describes.</text>
+</svg>

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1000 520" role="img" aria-labelledby="sq24810-t sq24810-d">
+<title id="sq24810-t">SQ24810 typical application</title>
+<desc id="sq24810-d">Typical application of the SQ24810 programmable current limit switch, redrawn from Figure 1 of its datasheet. VIN, 12 volts, feeds the IN pin through a rail with a TVS diode D1 to ground and a 0.1 microfarad capacitor CIN. A divider ROVP_H 100 kilohms and ROVP_L 8.25 kilohms from IN to ground sets the OVP pin. The EN pin is driven by an enable control and pulled down by REN, 1 megohm. OUT is the output VOUT with COUT 100 microfarads and a Schottky diode D2 to ground. FLT_N is pulled up to VOUT through RFLT, 10 kilohms, and PG through RPG, 10 kilohms, and both go out as signals. CSST 1800 picofarads from SST to ground sets the soft-start, CTIMER 2700 picofarads from TIMER to ground sets the overcurrent response time, and RILIM 619 ohms from ILIM to ground sets the current limit. GND is grounded.</desc>
+<rect class="sch-ic" x="380" y="80" width="210" height="270" rx="3"/>
+<path class="sch-w" d="M368 110 L380 110"/>
+<text class="sch-pin" x="388" y="114" text-anchor="start">IN</text>
+<path class="sch-w" d="M368 180 L380 180"/>
+<text class="sch-pin" x="388" y="184" text-anchor="start">OVP</text>
+<path class="sch-w" d="M368 270 L380 270"/>
+<text class="sch-pin" x="388" y="274" text-anchor="start">EN</text>
+<path class="sch-w" d="M590 110 L602 110"/>
+<text class="sch-pin" x="582" y="114" text-anchor="end">OUT</text>
+<path class="sch-w" d="M590 200 L602 200"/>
+<text class="sch-pin" x="582" y="204" text-anchor="end">FLT_N</text>
+<path class="sch-w" d="M590 250 L602 250"/>
+<text class="sch-pin" x="582" y="254" text-anchor="end">PG</text>
+<path class="sch-w" d="M590 300 L602 300"/>
+<text class="sch-pin" x="582" y="304" text-anchor="end">SST</text>
+<path class="sch-w" d="M430 350 L430 362"/>
+<text class="sch-pin" x="430" y="342" text-anchor="middle">TIMER</text>
+<path class="sch-w" d="M485 350 L485 362"/>
+<text class="sch-pin" x="485" y="342" text-anchor="middle">GND</text>
+<path class="sch-w" d="M540 350 L540 362"/>
+<text class="sch-pin" x="540" y="342" text-anchor="middle">ILIM</text>
+<text class="sch-ictitle" x="485" y="213" text-anchor="middle">SQ24810</text>
+<text class="sch-val" x="485" y="229" text-anchor="middle">U1</text>
+<path class="sch-flag" d="M100 110 L92 102 L54 102 L54 118 L92 118 Z"/>
+<text class="sch-net" x="73" y="114" text-anchor="middle">VIN</text>
+<text class="sch-net" x="24" y="92" text-anchor="start">12 V</text>
+<path class="sch-w" d="M100 110 L368 110"/>
+<circle class="sch-dot" cx="130" cy="110" r="3"/>
+<path class="sch-w" d="M130 170 L130 148"/>
+<path class="sch-w" d="M130 132 L130 110"/>
+<path class="sch-w" d="M122 148 L138 148 L130 132 Z"/>
+<path class="sch-w" d="M122 128 L122 132 L138 132 L138 136"/>
+<path class="sch-w" d="M130 170 L130 178"/>
+<path class="sch-w" d="M119 178 L141 178"/>
+<path class="sch-w" d="M123 183 L137 183"/>
+<path class="sch-w" d="M127 188 L133 188"/>
+<text class="sch-ref" x="114" y="138" text-anchor="end">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="114" y="151" text-anchor="end">TVS</text>
+<circle class="sch-dot" cx="200" cy="110" r="3"/>
+<path class="sch-w" d="M200 110 L200 131"/>
+<path class="sch-w" d="M200 160 L200 139"/>
+<path class="sch-w" d="M189 131 L211 131"/>
+<path class="sch-w" d="M189 139 L211 139"/>
+<path class="sch-w" d="M200 160 L200 168"/>
+<path class="sch-w" d="M189 168 L211 168"/>
+<path class="sch-w" d="M193 173 L207 173"/>
+<path class="sch-w" d="M197 178 L203 178"/>
+<text class="sch-ref" x="216" y="132" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="216" y="145" text-anchor="start">0.1 µF</text>
+<circle class="sch-dot" cx="290" cy="110" r="3"/>
+<path class="sch-w" d="M290 110 L290 130 L284 132.5 L296 137.5 L284 142.5 L296 147.5 L284 152.5 L296 157.5 L290 160 L290 180"/>
+<text class="sch-ref" x="306" y="148" text-anchor="start">R<tspan class="sch-sub" dy="2.5">OVP_H</tspan></text>
+<text class="sch-val" x="306" y="161" text-anchor="start">100 kΩ</text>
+<circle class="sch-dot" cx="290" cy="180" r="3"/>
+<path class="sch-w" d="M290 180 L368 180"/>
+<path class="sch-w" d="M290 180 L290 195 L284 197.5 L296 202.5 L284 207.5 L296 212.5 L284 217.5 L296 222.5 L290 225 L290 240"/>
+<path class="sch-w" d="M290 240 L290 248"/>
+<path class="sch-w" d="M279 248 L301 248"/>
+<path class="sch-w" d="M283 253 L297 253"/>
+<path class="sch-w" d="M287 258 L293 258"/>
+<text class="sch-ref" x="306" y="212" text-anchor="start">R<tspan class="sch-sub" dy="2.5">OVP_L</tspan></text>
+<text class="sch-val" x="306" y="225" text-anchor="start">8.25 kΩ</text>
+<path class="sch-flag" d="M110 270 L102 262 L30 262 L30 278 L102 278 Z"/>
+<text class="sch-net" x="66" y="274" text-anchor="middle">EN control</text>
+<path class="sch-w" d="M110 270 L368 270"/>
+<circle class="sch-dot" cx="210" cy="270" r="3"/>
+<path class="sch-w" d="M210 270 L210 290 L204 292.5 L216 297.5 L204 302.5 L216 307.5 L204 312.5 L216 317.5 L210 320 L210 340"/>
+<path class="sch-w" d="M210 340 L210 348"/>
+<path class="sch-w" d="M199 348 L221 348"/>
+<path class="sch-w" d="M203 353 L217 353"/>
+<path class="sch-w" d="M207 358 L213 358"/>
+<text class="sch-ref" x="226" y="306" text-anchor="start">R<tspan class="sch-sub" dy="2.5">EN</tspan></text>
+<text class="sch-val" x="226" y="319" text-anchor="start">1 MΩ</text>
+<path class="sch-w" d="M602 110 L880 110"/>
+<path class="sch-flag" d="M880 110 L888 102 L926 102 L926 118 L888 118 Z"/>
+<text class="sch-net" x="907" y="114" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="800" cy="110" r="3"/>
+<path class="sch-w" d="M800 110 L800 131"/>
+<path class="sch-w" d="M800 160 L800 139"/>
+<path class="sch-w" d="M789 131 L811 131"/>
+<path class="sch-w" d="M789 139 L811 139"/>
+<path class="sch-w" d="M800 160 L800 168"/>
+<path class="sch-w" d="M789 168 L811 168"/>
+<path class="sch-w" d="M793 173 L807 173"/>
+<path class="sch-w" d="M797 178 L803 178"/>
+<text class="sch-ref" x="784" y="132" text-anchor="end">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="784" y="145" text-anchor="end">100 µF</text>
+<circle class="sch-dot" cx="850" cy="110" r="3"/>
+<path class="sch-w" d="M850 170 L850 148"/>
+<path class="sch-w" d="M850 132 L850 110"/>
+<path class="sch-w" d="M842 148 L858 148 L850 132 Z"/>
+<path class="sch-w" d="M842 132 L858 132"/>
+<path class="sch-w" d="M850 170 L850 178"/>
+<path class="sch-w" d="M839 178 L861 178"/>
+<path class="sch-w" d="M843 183 L857 183"/>
+<path class="sch-w" d="M847 188 L853 188"/>
+<text class="sch-ref" x="866" y="138" text-anchor="start">D<tspan class="sch-sub" dy="2.5">2</tspan></text>
+<text class="sch-val" x="866" y="151" text-anchor="start">Schottky</text>
+<circle class="sch-dot" cx="660" cy="110" r="3"/>
+<path class="sch-w" d="M660 110 L660 140 L654 142.5 L666 147.5 L654 152.5 L666 157.5 L654 162.5 L666 167.5 L660 170 L660 200"/>
+<text class="sch-ref" x="644" y="148" text-anchor="end">R<tspan class="sch-sub" dy="2.5">FLT</tspan></text>
+<text class="sch-val" x="644" y="161" text-anchor="end">10 kΩ</text>
+<circle class="sch-dot" cx="660" cy="200" r="3"/>
+<path class="sch-w" d="M602 200 L725 200 A5 5 0 0 1 735 200 L880 200"/>
+<path class="sch-flag" d="M880 200 L888 192 L936 192 L936 208 L888 208 Z"/>
+<text class="sch-net" x="912" y="204" text-anchor="middle">FLT_N</text>
+<circle class="sch-dot" cx="730" cy="110" r="3"/>
+<path class="sch-w" d="M730 110 L730 165 L724 167.5 L736 172.5 L724 177.5 L736 182.5 L724 187.5 L736 192.5 L730 195 L730 250"/>
+<text class="sch-ref" x="746" y="168" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<text class="sch-val" x="746" y="181" text-anchor="start">10 kΩ</text>
+<circle class="sch-dot" cx="730" cy="250" r="3"/>
+<path class="sch-w" d="M602 250 L880 250"/>
+<path class="sch-flag" d="M880 250 L888 242 L926 242 L926 258 L888 258 Z"/>
+<text class="sch-net" x="907" y="254" text-anchor="middle">PG</text>
+<path class="sch-w" d="M602 300 L680 300"/>
+<circle class="sch-dot" cx="680" cy="300" r="3"/>
+<path class="sch-w" d="M680 300 L680 321"/>
+<path class="sch-w" d="M680 350 L680 329"/>
+<path class="sch-w" d="M669 321 L691 321"/>
+<path class="sch-w" d="M669 329 L691 329"/>
+<path class="sch-w" d="M680 350 L680 358"/>
+<path class="sch-w" d="M669 358 L691 358"/>
+<path class="sch-w" d="M673 363 L687 363"/>
+<path class="sch-w" d="M677 368 L683 368"/>
+<text class="sch-ref" x="696" y="320" text-anchor="start">C<tspan class="sch-sub" dy="2.5">SST</tspan></text>
+<text class="sch-val" x="696" y="333" text-anchor="start">1800 pF</text>
+<path class="sch-w" d="M430 362 L430 372"/>
+<path class="sch-w" d="M430 372 L430 393"/>
+<path class="sch-w" d="M430 422 L430 401"/>
+<path class="sch-w" d="M419 393 L441 393"/>
+<path class="sch-w" d="M419 401 L441 401"/>
+<path class="sch-w" d="M430 422 L430 430"/>
+<path class="sch-w" d="M419 430 L441 430"/>
+<path class="sch-w" d="M423 435 L437 435"/>
+<path class="sch-w" d="M427 440 L433 440"/>
+<text class="sch-ref" x="414" y="392" text-anchor="end">C<tspan class="sch-sub" dy="2.5">TIMER</tspan></text>
+<text class="sch-val" x="414" y="405" text-anchor="end">2700 pF</text>
+<path class="sch-w" d="M485 362 L485 420"/>
+<path class="sch-w" d="M485 420 L485 428"/>
+<path class="sch-w" d="M474 428 L496 428"/>
+<path class="sch-w" d="M478 433 L492 433"/>
+<path class="sch-w" d="M482 438 L488 438"/>
+<path class="sch-w" d="M540 362 L540 372"/>
+<path class="sch-w" d="M540 372 L540 391 L534 393.5 L546 398.5 L534 403.5 L546 408.5 L534 413.5 L546 418.5 L540 421 L540 440"/>
+<path class="sch-w" d="M540 440 L540 448"/>
+<path class="sch-w" d="M529 448 L551 448"/>
+<path class="sch-w" d="M533 453 L547 453"/>
+<path class="sch-w" d="M537 458 L543 458"/>
+<text class="sch-ref" x="556" y="408" text-anchor="start">R<tspan class="sch-sub" dy="2.5">ILIM</tspan></text>
+<text class="sch-val" x="556" y="421" text-anchor="start">619 Ω</text>
+<text class="sch-net" x="24" y="490" text-anchor="start">Redrawn from Figure 1 of the datasheet with its values. In the figure D1 is labelled TVS and D2 Schottky, with no part numbers;</text>
+<text class="sch-net" x="24" y="506" text-anchor="start">the datasheet says a TVS is required when VIN is 9 V or more, and a Schottky from OUT to ground is required above 5 V out.</text>
+<text class="sch-net" x="24" y="522" text-anchor="start">The EN control is the datasheet’s own label; its text also allows a divider on EN to set an undervoltage threshold.</text>
+</svg>

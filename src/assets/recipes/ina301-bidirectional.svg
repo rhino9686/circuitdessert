@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1040 810" role="img" aria-labelledby="ina301-bidirectional-t ina301-bidirectional-d">
+<title id="ina301-bidirectional-t">INA301 bidirectional application</title>
+<desc id="ina301-bidirectional-d">Bidirectional overcurrent detection with two INA301 devices, redrawn from Figure 42 of its datasheet. A power supply of 0 V to 36 V feeds a shunt resistor and a load, with current either way. The first device U1 has IN+ on the supply side of the shunt and IN- on the load side and gives OCP+. The second, U2, has its inputs reversed, IN+ on the load side, and gives OCP-. Each has a 0.1 microfarad CBYPASS on a 2.7 V to 5.5 V supply, a 10 kilohm pull-up RPULL-UP on ALERT and a limit resistor RLIMIT from LIMIT to ground. The two ALERT outputs go to an AND gate whose output is high if neither limit is exceeded. OUT is drawn open and RESET is not drawn.</desc>
+<rect class="sch-ic" x="400" y="160" width="190" height="170" rx="3"/>
+<path class="sch-w" d="M388 210 L400 210"/>
+<text class="sch-pin" x="408" y="214" text-anchor="start">IN+</text>
+<path class="sch-w" d="M388 260 L400 260"/>
+<text class="sch-pin" x="408" y="264" text-anchor="start">IN−</text>
+<path class="sch-w" d="M590 190 L602 190"/>
+<text class="sch-pin" x="582" y="194" text-anchor="end">OUT</text>
+<path class="sch-w" d="M590 250 L602 250"/>
+<text class="sch-pin" x="582" y="254" text-anchor="end">ALERT</text>
+<path class="sch-w" d="M590 300 L602 300"/>
+<text class="sch-pin" x="582" y="304" text-anchor="end">LIMIT</text>
+<path class="sch-w" d="M440 148 L440 160"/>
+<text class="sch-pin" x="440" y="176" text-anchor="middle">VS</text>
+<path class="sch-w" d="M510 330 L510 342"/>
+<text class="sch-pin" x="510" y="322" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="495" y="243" text-anchor="middle">INA301</text>
+<text class="sch-val" x="495" y="259" text-anchor="middle">U1</text>
+<path class="sch-w" d="M440 148 L440 100 L330 100"/>
+<path class="sch-flag" d="M330 100 L322 92 L290 92 L290 108 L322 108 Z"/>
+<text class="sch-net" x="306" y="104" text-anchor="middle">VS</text>
+<text class="sch-net" x="290" y="86" text-anchor="middle">2.7 V to 5.5 V</text>
+<circle class="sch-dot" cx="380" cy="100" r="3"/>
+<path class="sch-w" d="M380 100 L380 121"/>
+<path class="sch-w" d="M380 150 L380 129"/>
+<path class="sch-w" d="M369 121 L391 121"/>
+<path class="sch-w" d="M369 129 L391 129"/>
+<path class="sch-w" d="M380 150 L380 158"/>
+<path class="sch-w" d="M369 158 L391 158"/>
+<path class="sch-w" d="M373 163 L387 163"/>
+<path class="sch-w" d="M377 168 L383 168"/>
+<text class="sch-ref" x="364" y="126" text-anchor="end">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="364" y="139" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M440 100 L700 100"/>
+<path class="sch-w" d="M700 100 L700 110"/>
+<path class="sch-w" d="M700 110 L700 135 L694 137.5 L706 142.5 L694 147.5 L706 152.5 L694 157.5 L706 162.5 L700 165 L700 190"/>
+<text class="sch-ref" x="716" y="148" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PULL-UP</tspan></text>
+<text class="sch-val" x="716" y="161" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M700 190 L700 250"/>
+<circle class="sch-dot" cx="700" cy="250" r="3"/>
+<path class="sch-w" d="M602 250 L700 250 L860 250"/>
+<text class="sch-net" x="780" y="242" text-anchor="middle">OCP+</text>
+<path class="sch-w" d="M602 190 L638 190"/>
+<text class="sch-net" x="644" y="194" text-anchor="start">open</text>
+<path class="sch-w" d="M602 300 L640 300"/>
+<circle class="sch-dot" cx="640" cy="300" r="3"/>
+<path class="sch-w" d="M640 300 L640 320 L634 322.5 L646 327.5 L634 332.5 L646 337.5 L634 342.5 L646 347.5 L640 350 L640 370"/>
+<path class="sch-w" d="M640 370 L640 378"/>
+<path class="sch-w" d="M629 378 L651 378"/>
+<path class="sch-w" d="M633 383 L647 383"/>
+<path class="sch-w" d="M637 388 L643 388"/>
+<text class="sch-ref" x="656" y="338" text-anchor="start">R<tspan class="sch-sub" dy="2.5">LIMIT</tspan></text>
+<path class="sch-w" d="M510 342 L510 380"/>
+<path class="sch-w" d="M510 380 L510 388"/>
+<path class="sch-w" d="M499 388 L521 388"/>
+<path class="sch-w" d="M503 393 L517 393"/>
+<path class="sch-w" d="M507 398 L513 398"/>
+<rect class="sch-ic" x="400" y="500" width="190" height="170" rx="3"/>
+<path class="sch-w" d="M388 550 L400 550"/>
+<text class="sch-pin" x="408" y="554" text-anchor="start">IN+</text>
+<path class="sch-w" d="M388 600 L400 600"/>
+<text class="sch-pin" x="408" y="604" text-anchor="start">IN−</text>
+<path class="sch-w" d="M590 530 L602 530"/>
+<text class="sch-pin" x="582" y="534" text-anchor="end">OUT</text>
+<path class="sch-w" d="M590 590 L602 590"/>
+<text class="sch-pin" x="582" y="594" text-anchor="end">ALERT</text>
+<path class="sch-w" d="M590 640 L602 640"/>
+<text class="sch-pin" x="582" y="644" text-anchor="end">LIMIT</text>
+<path class="sch-w" d="M440 488 L440 500"/>
+<text class="sch-pin" x="440" y="516" text-anchor="middle">VS</text>
+<path class="sch-w" d="M510 670 L510 682"/>
+<text class="sch-pin" x="510" y="662" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="495" y="583" text-anchor="middle">INA301</text>
+<text class="sch-val" x="495" y="599" text-anchor="middle">U2</text>
+<path class="sch-w" d="M440 488 L440 440 L330 440"/>
+<path class="sch-flag" d="M330 440 L322 432 L290 432 L290 448 L322 448 Z"/>
+<text class="sch-net" x="306" y="444" text-anchor="middle">VS</text>
+<text class="sch-net" x="290" y="426" text-anchor="middle">2.7 V to 5.5 V</text>
+<circle class="sch-dot" cx="380" cy="440" r="3"/>
+<path class="sch-w" d="M380 440 L380 461"/>
+<path class="sch-w" d="M380 490 L380 469"/>
+<path class="sch-w" d="M369 461 L391 461"/>
+<path class="sch-w" d="M369 469 L391 469"/>
+<path class="sch-w" d="M380 490 L380 498"/>
+<path class="sch-w" d="M369 498 L391 498"/>
+<path class="sch-w" d="M373 503 L387 503"/>
+<path class="sch-w" d="M377 508 L383 508"/>
+<text class="sch-ref" x="364" y="466" text-anchor="end">C<tspan class="sch-sub" dy="2.5">BYPASS</tspan></text>
+<text class="sch-val" x="364" y="479" text-anchor="end">0.1 µF</text>
+<path class="sch-w" d="M440 440 L700 440"/>
+<path class="sch-w" d="M700 440 L700 450"/>
+<path class="sch-w" d="M700 450 L700 475 L694 477.5 L706 482.5 L694 487.5 L706 492.5 L694 497.5 L706 502.5 L700 505 L700 530"/>
+<text class="sch-ref" x="716" y="488" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PULL-UP</tspan></text>
+<text class="sch-val" x="716" y="501" text-anchor="start">10 kΩ</text>
+<path class="sch-w" d="M700 530 L700 590"/>
+<circle class="sch-dot" cx="700" cy="590" r="3"/>
+<path class="sch-w" d="M602 590 L700 590 L860 590"/>
+<text class="sch-net" x="780" y="582" text-anchor="middle">OCP−</text>
+<path class="sch-w" d="M602 530 L638 530"/>
+<text class="sch-net" x="644" y="534" text-anchor="start">open</text>
+<path class="sch-w" d="M602 640 L640 640"/>
+<circle class="sch-dot" cx="640" cy="640" r="3"/>
+<path class="sch-w" d="M640 640 L640 660 L634 662.5 L646 667.5 L634 672.5 L646 677.5 L634 682.5 L646 687.5 L640 690 L640 710"/>
+<path class="sch-w" d="M640 710 L640 718"/>
+<path class="sch-w" d="M629 718 L651 718"/>
+<path class="sch-w" d="M633 723 L647 723"/>
+<path class="sch-w" d="M637 728 L643 728"/>
+<text class="sch-ref" x="656" y="678" text-anchor="start">R<tspan class="sch-sub" dy="2.5">LIMIT</tspan></text>
+<path class="sch-w" d="M510 682 L510 720"/>
+<path class="sch-w" d="M510 720 L510 728"/>
+<path class="sch-w" d="M499 728 L521 728"/>
+<path class="sch-w" d="M503 733 L517 733"/>
+<path class="sch-w" d="M507 738 L513 738"/>
+<circle class="sch-w" cx="90" cy="150" r="3"/>
+<text class="sch-net" x="90" y="108" text-anchor="middle">Power supply</text>
+<text class="sch-net" x="90" y="124" text-anchor="middle">0 V to 36 V</text>
+<path class="sch-w" d="M90 153 L90 200"/>
+<circle class="sch-dot" cx="90" cy="200" r="3"/>
+<path class="sch-w" d="M90 200 L90 245 L84 247.5 L96 252.5 L84 257.5 L96 262.5 L84 267.5 L96 272.5 L90 275 L90 320"/>
+<text class="sch-ref" x="106" y="260" text-anchor="start">R<tspan class="sch-sub" dy="2.5">SHUNT</tspan></text>
+<circle class="sch-dot" cx="90" cy="320" r="3"/>
+<path class="sch-w" d="M90 320 L90 370"/>
+<rect class="sch-w" x="55" y="370" width="70" height="44" rx="3" fill="none"/>
+<text class="sch-ictitle" x="90" y="397" text-anchor="middle">Load</text>
+<path class="sch-w" d="M90 414 L90 440"/>
+<path class="sch-w" d="M90 440 L90 448"/>
+<path class="sch-w" d="M79 448 L101 448"/>
+<path class="sch-w" d="M83 453 L97 453"/>
+<path class="sch-w" d="M87 458 L93 458"/>
+<path class="sch-w" d="M90 200 L190 200"/>
+<circle class="sch-dot" cx="190" cy="200" r="3"/>
+<path class="sch-w" d="M190 200 L190 210"/>
+<path class="sch-w" d="M190 210 L388 210"/>
+<path class="sch-w" d="M190 200 L190 600"/>
+<path class="sch-w" d="M190 600 L388 600"/>
+<path class="sch-w" d="M90 320 L185 320 A5 5 0 0 1 195 320 L250 320"/>
+<circle class="sch-dot" cx="250" cy="320" r="3"/>
+<path class="sch-w" d="M250 320 L250 260"/>
+<path class="sch-w" d="M250 260 L388 260"/>
+<path class="sch-w" d="M250 320 L250 550"/>
+<path class="sch-w" d="M250 550 L388 550"/>
+<path class="sch-w" d="M860 250 L860 365 L890 365"/>
+<path class="sch-w" d="M860 590 L860 415 L890 415"/>
+<circle class="sch-dot" cx="860" cy="250" r="3"/>
+<circle class="sch-dot" cx="860" cy="590" r="3"/>
+<path class="sch-ic" d="M890 350 L915 350 A25 40 0 0 1 915 430 L890 430 Z"/>
+<path class="sch-w" d="M940 390 L1030 390"/>
+<text class="sch-net" x="950" y="382" text-anchor="start">Output</text>
+<text class="sch-pin" x="900" y="394" text-anchor="middle">AND</text>
+<text class="sch-net" x="24" y="780" text-anchor="start">Redrawn from Figure 42 of the datasheet. The figure labels the shunt only by a current arrow (RSHUNT is our name) and the two RLIMIT resistors have no values,</text>
+<text class="sch-net" x="24" y="796" text-anchor="start">and draws OUT open on both devices. It does not draw the RESET pins, which the datasheet says set transparent mode (low) or latch mode (high);</text>
+<text class="sch-net" x="24" y="812" text-anchor="start">a real design has to tie or drive them. The AND output is high when neither alert is active.</text>
+</svg>
