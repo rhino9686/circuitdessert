@@ -28,6 +28,7 @@ import { lmz21701Application } from './designs-lmz21701.mjs';
 import { tpa313xd2Application } from './designs-tpa313xd2.mjs';
 import { tas5805mApplication } from './designs-tas5805m.mjs';
 import { boostConverter } from './designs-sy26533.mjs';
+import { sy21314Application } from './designs-sy21314.mjs';
 import { buckBoost } from './designs-sy2a29311.mjs';
 import { inInHBridge } from './designs-sy67134.mjs';
 import { sy67134TankDrive } from './designs-sy67134-tank-drive.mjs';
@@ -226,6 +227,7 @@ const designs = {
   'sy20757-schematic.svg': usbPowerBank({ id: 'sy20757', part: 'SY20757' }),
   'sy2a58215-schematic.svg': hBridge({ id: 'sy2a58215', part: 'SY2A58215' }),
   'sy26533-schematic.svg': boostConverter({ id: 'sy26533', part: 'SY26533' }),
+  'sy21314-sy7304-schematic.svg': sy21314Application({ id: 'sy21314-sy7304', part: 'SY21314' }),
   'sy2a29311-schematic.svg': buckBoost({ id: 'sy2a29311', part: 'SY2A29311' }),
   'sy67134-schematic.svg': inInHBridge({ id: 'sy67134', part: 'SY67134', v: { vm: '24 V', cbulk: '100 µF 50 V', cvm: '100 nF 50 V', cref: '1 µF', vref: '2 V', rsense: '0.1 Ω' } }), // SY21634 datasheet Table 2
   'sy67134-tank-drive-schematic.svg': sy67134TankDrive({ id: 'sy67134-tank-drive', part: 'SY67134' }),

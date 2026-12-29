@@ -4657,6 +4657,27 @@ export const SYMBOLS = {
       { number: '6', name: 'LX', type: 'passive', side: 'right', pos: 0 },
     ],
   },
+  // Pin numbers and names from the pin table (DS_SY21314 Rev. 1.0, page 2); the exposed pad is pin 11 (GND). The five NC pins are drawn as passive. Layout and pin types are ours.
+  // Silergy's product page heads the part SY21314DBC (SY7304DBC).
+  SY21314: {
+    package: 'dfn3x3-10-sy20834',
+    description: '33 V, 1 MHz boost converter with a 4 A current limit, 120 mOhm switch and external Schottky diode, 3-33 V input, DFN3x3-10. Silergy lists it as SY21314DBC (SY7304DBC)',
+    keywords: 'boost converter step-up dc-dc 1MHz 4A SY21314DBC SY7304 SY7304DBC',
+    datasheet: 'https://www.silergy.com/productsview/SY21314DBC',
+    pins: [
+      { number: '7', name: 'IN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '9', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '1', name: 'NC', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '3', name: 'NC', type: 'passive', side: 'left', pos: -5.08 },
+      { number: '10', name: 'NC', type: 'passive', side: 'left', pos: -7.62 },
+      { number: '4', name: 'LX', type: 'passive', side: 'right', pos: 5.08 },
+      { number: '5', name: 'LX', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '2', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '6', name: 'NC', type: 'passive', side: 'right', pos: -2.54 },
+      { number: '8', name: 'NC', type: 'passive', side: 'right', pos: -5.08 },
+      { number: '11', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
   // Pin numbers and names are from the pin table (Rev 0.9), and match the DRV8870's. The exposed pad is listed there as "Thermal Pad"
   // with no number; 9 is ours (the same number as the footprint's exposed pad). Pin types and layout are ours.
   // half 7.62 (body 15.24 mm square; the default is 10.16): at 10.16 the left and right pin names on the same rows (IN1/OUT1, IN2/OUT2, VREF/ISEN) ran into each other (a user's test board, Dec 2026).
