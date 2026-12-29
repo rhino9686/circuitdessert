@@ -11380,4 +11380,36 @@ export const SYMBOLS = {
       { number: '18', name: 'GND', type: 'power_in', side: 'bottom', pos: 10.16 },
     ],
   },
+  // SY2A58720 (Silergy DS_SY2A58720 Rev. 1.0A, pin configuration and pin description, SOT23-5 top view): 1 D1, 2 VCC, 3 D2, 4 and 5 GND. D1 and D2 are open-drain outputs. Silergy lists the part as SY2A58720 (SA52731).
+  // GND is on two pins (4 and 5), drawn as two bottom pins. Layout and pin types are ours. The footprint is the site's SOT-23-5 (SA21340IAAT) page: the SY2A58720 drawing (page 11) has the same recommended pads.
+  SY2A58720: {
+    package: 'sot23-5-sa21340iaat',
+    half: 5.08,
+    description: 'Push-pull transformer driver for isolated supplies, 500 mA, 3.3 V or 5 V supply, spread-spectrum clocking, soft start, thermal shutdown, AEC-Q100, SOT23-5. Silergy lists it as SY2A58720 (SA52731)',
+    keywords: 'transformer driver push-pull isolated power supply SY2A58720 SY2A58720AAT SA52731 SA52731AAT SN6501 SOT23-5',
+    datasheet: 'https://www.silergy.com/productsview/SY2A58720AAT',
+    pins: [
+      { number: '2', name: 'VCC', type: 'power_in', side: 'left', pos: 0 },
+      { number: '3', name: 'D2', type: 'open_collector', side: 'right', pos: 2.54 },
+      { number: '1', name: 'D1', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // SN6501 (TI SLLSEA0I, Table 4-1 and Figure 4-1, 5-pin SOT-23 DBV top view): 1 D1, 2 VCC, 3 D2, 4 and 5 GND. D1 and D2 are open-drain outputs. The same pins and numbers as the SY2A58720 above.
+  // Layout and pin types are ours. The footprint is the site's SOT-23-5 (DBV) page.
+  SN6501: {
+    package: 'sot23-5-dbv',
+    half: 5.08,
+    description: 'Push-pull transformer driver for isolated supplies, 350 mA at 5 V and 150 mA at 3.3 V primary-side drive, single 3.3 V or 5 V supply, SOT-23-5 (DBV)',
+    keywords: 'transformer driver push-pull isolated power supply SN6501 SN6501DBVR SY2A58720 SA52731 SOT-23-5 DBV',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/sn6501.pdf',
+    pins: [
+      { number: '2', name: 'VCC', type: 'power_in', side: 'left', pos: 0 },
+      { number: '3', name: 'D2', type: 'open_collector', side: 'right', pos: 2.54 },
+      { number: '1', name: 'D1', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
+      { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
 };

@@ -74,6 +74,7 @@ import { loadSwitchApplication } from './designs-sy6813c.mjs';
 import { flybackSsr } from './designs-sy23565.mjs';
 import { powerMux } from './designs-sy6862f.mjs';
 import { gaNFlyback } from './designs-sy22837.mjs';
+import { pushPullDriver } from './designs-pushpull.mjs';
 import { ssrFlybackDip7 } from './designs-sq38576.mjs';
 import { ssrFlyback24w } from './designs-sy50328.mjs';
 import { srLowSide } from './designs-sy52542.mjs';
@@ -486,6 +487,37 @@ const designs = {
     cin1: '47 µF', cin2: '10 µF', couts: ['10 µF'], cbs: '0.1 µF', cff: '47 pF', l: '2.2 µH', rh: '100 kΩ', rl: '22.1 kΩ', renh: '10 kΩ', renl: '1 MΩ',
   }),
   'sy6862f-schematic.svg': powerMux({ id: 'sy6862f', part: 'SY6862F' }),
+  // Push-pull transformer drivers: the SY2A58720 (SA52731) datasheet's typical application, and the SN6501 datasheet's Figure 8-3 with its TPS76350 LDO.
+  'sy2a58720-sa52731-schematic.svg': pushPullDriver({
+    id: 'sy2a58720-sa52731',
+    part: 'SY2A58720',
+    title: 'SY2A58720 push-pull transformer driver with a rectified output',
+    desc:
+      'The SY2A58720 drives the primary of a centre-tapped transformer T1. The supply VIN goes to the primary centre tap and to the VCC pin, which is buffered by the capacitor C1 to ground. ' +
+      'D2 (pin 3) and D1 (pin 1) go to the two ends of the primary, and the two GND pins (4 and 5) are grounded. The secondary ends feed the rectifier diodes CR1 and CR2, whose cathodes join at the output VOUT. ' +
+      'The secondary centre tap is the isolated ground. The output capacitor CL and the load RL connect from VOUT to that ground.',
+    vinLabel: 'VIN',
+    c1: '1–10 µF',
+    outCaps: [{ ref: 'CL', val: '' }],
+    rl: true,
+  }),
+  'sn6501-schematic.svg': pushPullDriver({
+    id: 'sn6501',
+    part: 'SN6501',
+    title: 'SN6501 push-pull transformer driver with a TPS76350 LDO on the output',
+    desc:
+      'The SN6501 drives the primary of a centre-tapped 1:2.2 transformer T1 from a 3.3 V supply. VIN goes to the primary centre tap and to the VCC pin, with a 10 µF capacitor C1 to ground. ' +
+      'D2 (pin 3) and D1 (pin 1) go to the two ends of the primary, and the GND pins (4 and 5) are grounded. The secondary ends feed two MBR0520L Schottky diodes CR1 and CR2 whose cathodes join at VOUT, ' +
+      'with a 4.7 µF capacitor C2 and a 0.1 µF capacitor C3 to the isolated ground at the secondary centre tap. VOUT feeds the IN pin of a TPS76350 LDO, whose EN pin is tied to IN, whose GND pin is on the isolated ground ' +
+      'and whose OUT pin gives a regulated 5 V with a 10 µF capacitor C4.',
+    vinLabel: 'VIN = 3.3 V',
+    c1: '10 µF',
+    ratio: '1:2.2',
+    diode: 'MBR0520L',
+    outCaps: [{ ref: 'C2', val: '4.7 µF' }, { ref: 'C3', val: '0.1 µF' }],
+    ldo: { name: 'TPS76350', cout: '10 µF', outLabel: 'VOUT-REG = 5 V' },
+    width: 1250,
+  }),
   'sy22837-schematic.svg': gaNFlyback({ id: 'sy22837', part: 'SY22837' }),
   'sq38576a-schematic.svg': ssrFlybackDip7({ id: 'sq38576a', part: 'SQ38576A' }),
   'sq38576b-schematic.svg': ssrFlybackDip7({ id: 'sq38576b', part: 'SQ38576B' }),

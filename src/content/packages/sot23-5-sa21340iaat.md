@@ -33,7 +33,7 @@ source:
   revision: "Rev. 1.0"
   page: 9
   datasheet: https://www.silergy.com/download/downloadFile?id=6281&type=product&ftype=note
-checked_against: [SA21340IAAT, SQ52132, SQ95101C1AAT]
+checked_against: [SA21340IAAT, SQ52132, SQ95101C1AAT, SY2A58720 (SA52731)]
 opened_in_kicad: true
 draft: true
 ---
@@ -69,6 +69,7 @@ The footprint uses KiCad's usual orientation: pin 1 at top left, pins 1 to 3 dow
 ## Things to watch
 
 - **Three datasheets compared.** The footprint follows the SA21340IAAT drawing; the SQ52132 and SQ95101x datasheets' drawings have the same pads. The SQ95101x drawing (Rev. 1.0, PDF page 18) gives five 1.00 × 0.60 mm pads, rows 2.40 mm apart, 0.95 mm pitch, and an outline 2.80–3.10 × 1.50–1.70 mm, 2.60–3.00 mm lead tip to lead tip, 1.25 mm maximum, standoff 0.01–0.15 mm, read on the rendered page. Other parts that name SOT-23-5 are not "compared" by this page: see the AP2202 and SY6340 pages for those drawings, and the SOT-23-5 (DBV) page for TI's.
+- **SY2A58720 compared.** The SY2A58720 datasheet (Rev. 1.0A, PDF page 11, "SOT23-5 Package Outline & PCB Layout") draws the same package and the same recommended pads: five 1.00 × 0.60 mm pads on a 0.95 mm pitch, 1.90 mm between the two pads of the short row and rows 2.40 mm apart. Its outline reads 2.75–3.05 mm long, 1.45–1.75 mm wide, 2.60–3.00 mm lead tip to lead tip, leads 0.30–0.50 mm wide, feet 0.30–0.60 mm, standoff 0–0.15 mm, angle 0–8° and 1.25 mm maximum height, all read on the rendered page and the same as this page's numbers.
 - **Pins 3 and 4 are no-connects on the SA21340IAAT,** but the package has pads for them, so the footprint does too. The SQ52132 uses them for IN+ and IN−.
 - **The pad layout carries no tolerance.** The datasheet gives ranges for the body and leads but single values for the pads.
 - **Pin numbers differ between parts.** The package fixes the positions, not the functions: use the symbol made for the part.
