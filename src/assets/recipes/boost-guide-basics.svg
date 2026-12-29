@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 720 270" role="img" aria-labelledby="boost-guide-basics-t boost-guide-basics-d">
+<title id="boost-guide-basics-t">Boost converter power stage</title>
+<desc id="boost-guide-basics-d">The basic boost converter. The input VIN has an input capacitor CIN to ground and feeds the inductor L, whose other end is the switch node SW. An N-channel switch Q from SW to ground is turned on and off by the controller (gate drive). A diode D runs from SW (anode) to the output VOUT (cathode). VOUT has the output capacitor COUT and the load RLOAD to ground. In a synchronous converter a second switch replaces the diode.</desc>
+<path class="sch-flag" d="M60 90 L52 82 L14 82 L14 98 L52 98 Z"/>
+<text class="sch-net" x="33" y="94" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M60 90 L200 90"/>
+<circle class="sch-dot" cx="120" cy="90" r="3"/>
+<path class="sch-w" d="M120 90 L120 126"/>
+<path class="sch-w" d="M120 170 L120 134"/>
+<path class="sch-w" d="M109 126 L131 126"/>
+<path class="sch-w" d="M109 134 L131 134"/>
+<path class="sch-w" d="M120 170 L120 178"/>
+<path class="sch-w" d="M109 178 L131 178"/>
+<path class="sch-w" d="M113 183 L127 183"/>
+<path class="sch-w" d="M117 188 L123 188"/>
+<text class="sch-ref" x="104" y="138" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<path class="sch-w" d="M200 90 L226 90 A6 6 0 0 1 238 90 A6 6 0 0 1 250 90 A6 6 0 0 1 262 90 A6 6 0 0 1 274 90 L300 90"/>
+<text class="sch-ref" x="250" y="59" text-anchor="middle">L</text>
+<text class="sch-val" x="250" y="72" text-anchor="middle">stores energy</text>
+<path class="sch-w" d="M300 90 L380 90"/>
+<circle class="sch-dot" cx="340" cy="90" r="3"/>
+<text class="sch-net" x="340" y="78" text-anchor="middle">SW</text>
+<path class="sch-w" d="M340 90 L340 140"/>
+<path class="sch-w" d="M340 140 L340 158 L332 158"/>
+<path class="sch-w" d="M340 200 L340 170"/>
+<path class="sch-w" d="M340 182 L332 182"/>
+<path class="sch-w" d="M340 170 L332 170"/>
+<path class="sch-w" d="M333 170 L338 167 L338 173 Z"/>
+<path class="sch-w" d="M332 156 L332 161"/>
+<path class="sch-w" d="M332 166 L332 174"/>
+<path class="sch-w" d="M332 179 L332 184"/>
+<path class="sch-w" d="M327 156 L327 184"/>
+<path class="sch-w" d="M327 170 L318 170"/>
+<path class="sch-w" d="M340 200 L340 230"/>
+<path class="sch-w" d="M340 230 L340 238"/>
+<path class="sch-w" d="M329 238 L351 238"/>
+<path class="sch-w" d="M333 243 L347 243"/>
+<path class="sch-w" d="M337 248 L343 248"/>
+<path class="sch-w" d="M318 170 L270 170"/>
+<circle class="sch-w" cx="266" cy="170" r="3.5"/>
+<text class="sch-val" x="258" y="174" text-anchor="end">gate drive</text>
+<text class="sch-ref" x="360" y="175" text-anchor="start">Q</text>
+<path class="sch-w" d="M380 90 L412 90"/>
+<path class="sch-w" d="M428 90 L460 90"/>
+<path class="sch-w" d="M412 82 L412 98 L428 90 Z"/>
+<path class="sch-w" d="M428 82 L428 98"/>
+<text class="sch-ref" x="420" y="59" text-anchor="middle">D</text>
+<path class="sch-w" d="M460 90 L660 90"/>
+<path class="sch-flag" d="M660 90 L668 82 L706 82 L706 98 L668 98 Z"/>
+<text class="sch-net" x="687" y="94" text-anchor="middle">VOUT</text>
+<circle class="sch-dot" cx="520" cy="90" r="3"/>
+<path class="sch-w" d="M520 90 L520 126"/>
+<path class="sch-w" d="M520 170 L520 134"/>
+<path class="sch-w" d="M509 126 L531 126"/>
+<path class="sch-w" d="M509 134 L531 134"/>
+<path class="sch-w" d="M520 170 L520 178"/>
+<path class="sch-w" d="M509 178 L531 178"/>
+<path class="sch-w" d="M513 183 L527 183"/>
+<path class="sch-w" d="M517 188 L523 188"/>
+<text class="sch-ref" x="536" y="138" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<circle class="sch-dot" cx="610" cy="90" r="3"/>
+<path class="sch-w" d="M610 90 L610 115 L604 117.5 L616 122.5 L604 127.5 L616 132.5 L604 137.5 L616 142.5 L610 145 L610 170"/>
+<path class="sch-w" d="M610 170 L610 178"/>
+<path class="sch-w" d="M599 178 L621 178"/>
+<path class="sch-w" d="M603 183 L617 183"/>
+<path class="sch-w" d="M607 188 L613 188"/>
+<text class="sch-ref" x="626" y="138" text-anchor="start">R<tspan class="sch-sub" dy="2.5">LOAD</tspan></text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 700 290" role="img" aria-labelledby="boost-guide-board-b-t boost-guide-board-b-d">
+<title id="boost-guide-board-b-t">Board B: one AA NiMH cell to 2.8 V with an SY7070B</title>
+<desc id="boost-guide-board-b-d">One AA NiMH cell in holder BT1 feeds the VIN node, which has a 10 µF capacitor CIN to ground and goes to the IN pin of the SY7070B U3. A 4.7 µH inductor L runs from VIN to the LX pin. The EN pin is tied to VIN, so the converter is always on. The VOUT pin is the 2.8 V output, with COUT (22 µF, 6.3 V) to ground, and the GND pin goes to ground.</desc>
+<rect class="sch-ic" x="330" y="100" width="150" height="160" rx="3"/>
+<path class="sch-w" d="M318 130 L330 130"/>
+<text class="sch-pin" x="338" y="134" text-anchor="start">IN</text>
+<path class="sch-w" d="M318 180 L330 180"/>
+<text class="sch-pin" x="338" y="184" text-anchor="start">EN</text>
+<path class="sch-w" d="M318 230 L330 230"/>
+<text class="sch-pin" x="338" y="234" text-anchor="start">GND</text>
+<path class="sch-w" d="M480 130 L492 130"/>
+<text class="sch-pin" x="472" y="134" text-anchor="end">LX</text>
+<path class="sch-w" d="M480 180 L492 180"/>
+<text class="sch-pin" x="472" y="184" text-anchor="end">VOUT</text>
+<text class="sch-ictitle" x="405" y="214" text-anchor="middle">SY7070B</text>
+<text class="sch-val" x="405" y="230" text-anchor="middle">U1</text>
+<path class="sch-w" d="M50 130 L50 165"/>
+<path class="sch-w" d="M50 165 L50 175"/>
+<path class="sch-w" d="M50 185 L50 195"/>
+<path class="sch-w" d="M34 175 L66 175"/>
+<path class="sch-w" d="M42 185 L58 185"/>
+<text class="sch-ref" x="30" y="172" text-anchor="end">+</text>
+<path class="sch-w" d="M50 195 L50 230"/>
+<text class="sch-ref" x="72" y="176" text-anchor="start">BT1</text>
+<text class="sch-val" x="72" y="190" text-anchor="start">AA NiMH</text>
+<text class="sch-val" x="72" y="203" text-anchor="start">1.0–1.4 V</text>
+<path class="sch-w" d="M50 130 L318 130"/>
+<text class="sch-net" x="140" y="122" text-anchor="middle">VIN</text>
+<circle class="sch-dot" cx="170" cy="130" r="3"/>
+<path class="sch-w" d="M170 130 L170 176"/>
+<path class="sch-w" d="M170 230 L170 184"/>
+<path class="sch-w" d="M159 176 L181 176"/>
+<path class="sch-w" d="M159 184 L181 184"/>
+<text class="sch-ref" x="186" y="178" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="186" y="191" text-anchor="start">10 µF</text>
+<path class="sch-w" d="M50 230 L318 230"/>
+<circle class="sch-dot" cx="170" cy="230" r="3"/>
+<path class="sch-w" d="M110 230 L110 238"/>
+<path class="sch-w" d="M99 238 L121 238"/>
+<path class="sch-w" d="M103 243 L117 243"/>
+<path class="sch-w" d="M107 248 L113 248"/>
+<circle class="sch-dot" cx="110" cy="230" r="3"/>
+<circle class="sch-dot" cx="270" cy="130" r="3"/>
+<path class="sch-w" d="M270 130 L270 180 L318 180"/>
+<circle class="sch-dot" cx="240" cy="130" r="3"/>
+<path class="sch-w" d="M240 130 L240 60 L320 60"/>
+<path class="sch-w" d="M320 60 L336 60 A6 6 0 0 1 348 60 A6 6 0 0 1 360 60 A6 6 0 0 1 372 60 A6 6 0 0 1 384 60 L400 60"/>
+<text class="sch-ref" x="360" y="29" text-anchor="middle">L</text>
+<text class="sch-val" x="360" y="42" text-anchor="middle">4.7 µH</text>
+<path class="sch-w" d="M400 60 L520 60 L520 130 L492 130"/>
+<path class="sch-w" d="M492 180 L620 180"/>
+<path class="sch-flag" d="M620 180 L628 172 L666 172 L666 188 L628 188 Z"/>
+<text class="sch-net" x="647" y="184" text-anchor="middle">2.8 V</text>
+<circle class="sch-dot" cx="570" cy="180" r="3"/>
+<path class="sch-w" d="M570 180 L570 206"/>
+<path class="sch-w" d="M570 240 L570 214"/>
+<path class="sch-w" d="M559 206 L581 206"/>
+<path class="sch-w" d="M559 214 L581 214"/>
+<path class="sch-w" d="M570 240 L570 248"/>
+<path class="sch-w" d="M559 248 L581 248"/>
+<path class="sch-w" d="M563 253 L577 253"/>
+<path class="sch-w" d="M567 258 L573 258"/>
+<text class="sch-ref" x="586" y="212" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="586" y="225" text-anchor="start">22 µF, 6.3 V</text>
+</svg>
