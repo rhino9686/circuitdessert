@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 980 364" role="img" aria-labelledby="lmz20502-full-t lmz20502-full-d">
+<title id="lmz20502-full-t">LMZ20502 full featured application, 1.8 V at 2 A</title>
+<desc id="lmz20502-full-d">Full featured application circuit of the LMZ20502 step-down module, redrawn from Figure 17 of the datasheet. VIN, 2.7 to 5.5 V, feeds VIN with two 10 microfarad capacitors CIN. A microcontroller drives EN and MODE from two I/O pins and reads PG on its reset input, with a 100 kilohm pull-up from VIN. VOUT is 1.8 V at 2 A: RFBT 80.6 kilohms from the output to FB, with CFF 16 picofarads across it, RFBB 40.2 kilohms from FB to ground, and COUT 10 microfarads.</desc>
+<rect class="sch-ic" x="380" y="90" width="170" height="230" rx="3"/>
+<path class="sch-w" d="M368 120 L380 120"/>
+<text class="sch-pin" x="388" y="124" text-anchor="start">VIN</text>
+<path class="sch-w" d="M368 210 L380 210"/>
+<text class="sch-pin" x="388" y="214" text-anchor="start">PG</text>
+<path class="sch-w" d="M368 245 L380 245"/>
+<text class="sch-pin" x="388" y="249" text-anchor="start">MODE</text>
+<path class="sch-w" d="M368 280 L380 280"/>
+<text class="sch-pin" x="388" y="284" text-anchor="start">EN</text>
+<path class="sch-w" d="M550 120 L562 120"/>
+<text class="sch-pin" x="542" y="124" text-anchor="end">VOUT</text>
+<path class="sch-w" d="M550 280 L562 280"/>
+<text class="sch-pin" x="542" y="284" text-anchor="end">FB</text>
+<path class="sch-w" d="M465 320 L465 332"/>
+<text class="sch-pin" x="465" y="312" text-anchor="middle">GND</text>
+<text class="sch-ictitle" x="465" y="203" text-anchor="middle">LMZ20502</text>
+<text class="sch-val" x="465" y="219" text-anchor="middle">inductor inside</text>
+<path class="sch-w" d="M465 332 L465 340"/>
+<path class="sch-w" d="M454 340 L476 340"/>
+<path class="sch-w" d="M458 345 L472 345"/>
+<path class="sch-w" d="M462 350 L468 350"/>
+<path class="sch-flag" d="M40 120 L32 112 L-6 112 L-6 128 L32 128 Z"/>
+<text class="sch-net" x="13" y="124" text-anchor="middle">VIN</text>
+<text class="sch-net" x="14" y="146" text-anchor="start">2.7 V to 5.5 V</text>
+<path class="sch-w" d="M40 120 L368 120"/>
+<circle class="sch-dot" cx="300" cy="120" r="3"/>
+<path class="sch-w" d="M300 120 L300 143.5"/>
+<path class="sch-w" d="M300 175 L300 151.5"/>
+<path class="sch-w" d="M289 143.5 L311 143.5"/>
+<path class="sch-w" d="M289 151.5 L311 151.5"/>
+<path class="sch-w" d="M300 175 L300 183"/>
+<path class="sch-w" d="M289 183 L311 183"/>
+<path class="sch-w" d="M293 188 L307 188"/>
+<path class="sch-w" d="M297 193 L303 193"/>
+<text class="sch-ref" x="316" y="148" text-anchor="start">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="316" y="161" text-anchor="start">2 × 10 µF</text>
+<circle class="sch-dot" cx="220" cy="120" r="3"/>
+<path class="sch-w" d="M220 120 L220 150 L214 152.5 L226 157.5 L214 162.5 L226 167.5 L214 172.5 L226 177.5 L220 180 L220 210"/>
+<circle class="sch-dot" cx="220" cy="210" r="3"/>
+<text class="sch-ref" x="236" y="143" text-anchor="start">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<text class="sch-val" x="236" y="156" text-anchor="start">100 kΩ</text>
+<path class="sch-w" d="M368 210 L220 210"/>
+<path class="sch-w" d="M220 210 L190 210"/>
+<path class="sch-w" d="M368 245 L190 245"/>
+<path class="sch-w" d="M368 280 L190 280"/>
+<rect class="sch-ic" x="60" y="185" width="130" height="115" rx="3" stroke-dasharray="4 3"/>
+<text class="sch-ictitle" x="100" y="207" text-anchor="middle">µC</text>
+<text class="sch-pin" x="182" y="214" text-anchor="end">RESET</text>
+<text class="sch-pin" x="182" y="249" text-anchor="end">I/O</text>
+<text class="sch-pin" x="182" y="284" text-anchor="end">I/O</text>
+<path class="sch-w" d="M562 120 L900 120"/>
+<circle class="sch-dot" cx="650" cy="120" r="3"/>
+<path class="sch-w" d="M650 120 L650 185 L644 187.5 L656 192.5 L644 197.5 L656 202.5 L644 207.5 L656 212.5 L650 215 L650 280"/>
+<text class="sch-ref" x="634" y="203" text-anchor="end">R<tspan class="sch-sub" dy="2.5">FBT</tspan></text>
+<text class="sch-val" x="634" y="216" text-anchor="end">80.6 kΩ</text>
+<circle class="sch-dot" cx="725" cy="120" r="3"/>
+<path class="sch-w" d="M725 120 L725 196"/>
+<path class="sch-w" d="M725 280 L725 204"/>
+<path class="sch-w" d="M714 196 L736 196"/>
+<path class="sch-w" d="M714 204 L736 204"/>
+<text class="sch-ref" x="741" y="203" text-anchor="start">C<tspan class="sch-sub" dy="2.5">FF</tspan></text>
+<text class="sch-val" x="741" y="216" text-anchor="start">16 pF</text>
+<path class="sch-w" d="M562 280 L725 280"/>
+<circle class="sch-dot" cx="650" cy="280" r="3"/>
+<path class="sch-w" d="M650 280 L650 300 L644 302.5 L656 307.5 L644 312.5 L656 317.5 L644 322.5 L656 327.5 L650 330 L650 350"/>
+<path class="sch-w" d="M650 350 L650 358"/>
+<path class="sch-w" d="M639 358 L661 358"/>
+<path class="sch-w" d="M643 363 L657 363"/>
+<path class="sch-w" d="M647 368 L653 368"/>
+<text class="sch-ref" x="666" y="310" text-anchor="start">R<tspan class="sch-sub" dy="2.5">FBB</tspan></text>
+<text class="sch-val" x="666" y="323" text-anchor="start">40.2 kΩ</text>
+<circle class="sch-dot" cx="830" cy="120" r="3"/>
+<path class="sch-w" d="M830 120 L830 221"/>
+<path class="sch-w" d="M830 330 L830 229"/>
+<path class="sch-w" d="M819 221 L841 221"/>
+<path class="sch-w" d="M819 229 L841 229"/>
+<path class="sch-w" d="M830 330 L830 338"/>
+<path class="sch-w" d="M819 338 L841 338"/>
+<path class="sch-w" d="M823 343 L837 343"/>
+<path class="sch-w" d="M827 348 L833 348"/>
+<text class="sch-ref" x="846" y="213" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="846" y="226" text-anchor="start">10 µF</text>
+<path class="sch-flag" d="M900 120 L908 112 L946 112 L946 128 L908 128 Z"/>
+<text class="sch-net" x="927" y="124" text-anchor="middle">VOUT</text>
+<text class="sch-net" x="902" y="146" text-anchor="start">1.8 V</text>
+</svg>

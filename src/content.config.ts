@@ -109,7 +109,7 @@ const packages = defineCollection({
     aliases: z.array(z.string()).default([]),
     summary: z.string().max(200),
     pins: z.number().int().positive(),
-    pitch_mm: z.number(),
+    pitch_mm: z.number().optional(),
     // Outline dimensions as printed in the datasheet, as text (ranges and notes included).
     dimensions: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     footprint: z.string().regex(/^[\w.-]+\.kicad_mod$/).optional(),
