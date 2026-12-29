@@ -3,14 +3,13 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
 import { CATEGORY_LABELS, partUrl } from '../lib/parts';
-import { count } from '../lib/plural';
 
 const recipes = await getCollection('recipes');
 const parts = await getCollection('parts');
 
 // Recipe ids and part numbers to feature on the home page, in order.
-const FEATURED_RECIPES: string[] = [];
-const FEATURED_PARTS = ['SY21219'];
+const FEATURED_RECIPES = ['silergy-boost-design-guide', 'esp32-s3-test-board', 'sy67134-tank-drive'];
+const FEATURED_PARTS: string[] = [];
 const featured = FEATURED_RECIPES.map((id) => recipes.find((r) => r.id === id)).filter((r) => r !== undefined);
 const featuredParts = FEATURED_PARTS.map((n) => parts.find((p) => p.data.part === n)).filter((p) => p !== undefined);
 
@@ -61,7 +60,7 @@ const brands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loc
       {featured.map((r) => (
         <div class="cd-card">
           <span class="tag">{r.data.category}</span>
-          <h3><a href={url(`recipes/${r.id}/`)}>{r.data.design_id ? `${r.data.design_id}: ` : ''}{r.data.title}</a></h3>
+          <h3><a href={url(`recipes/${r.id}/`)}>{r.data.title}</a></h3>
           <p class="spec">{r.data.summary}</p>
         </div>
       ))}
@@ -72,16 +71,6 @@ const brands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].loc
           <p class="spec">{p.data.summary}</p>
         </div>
       ))}
-      <div class="cd-card">
-        <span class="tag">About</span>
-        <h3><a href={url('about/')}>Why Circuit Dessert exists</a></h3>
-        <p class="spec">What this site is for, who it is for, and how it is licensed.</p>
-      </div>
-      <div class="cd-card">
-        <span class="tag">Parts</span>
-        <h3><a href={url('parts/')}>{count(parts.length, 'part')}, checked against datasheets</a></h3>
-        <p class="spec">Specs verified against the manufacturer's datasheet, with our own notes on using them.</p>
-      </div>
     </div>
   </section>
 
