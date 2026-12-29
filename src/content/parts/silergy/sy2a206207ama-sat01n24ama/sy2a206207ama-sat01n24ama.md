@@ -2,7 +2,7 @@
 manufacturer: Silergy
 family: SY2A206207AMA (SAT01N24AMA)
 part: SY2A206207AMA (SAT01N24AMA)
-category: other
+category: tvs-diode
 summary: 'Bi-directional 24 V TVS for one automotive LIN-bus line: ±30 kV ESD, 4 A surge (8/20 µs), 12 pF typ, AEC-Q101, SOD-323. Also SAT01N24AMA.'
 abstract: A low-capacitance transient voltage suppressor for one automotive LIN-bus line. It blocks up to 24 V in either polarity, starts to break down at 26.7 V or more at 1 mA, clamps to 45 V at 4 A (8/20 µs surge) and is rated ±30 kV air and contact discharge to IEC 61000-4-2. It adds 12 pF typical to the line and comes in a SOD-323 package. The datasheet is SY2A206207AMA Rev.0.9. Silergy's product page heads the part "SY2A206207AMA (SAT01N24AMA)", so this page covers both names; the parts list also spells the second name SAT01N24AMO, which we could not find on Silergy's site, and AMA is used here.
 status: active

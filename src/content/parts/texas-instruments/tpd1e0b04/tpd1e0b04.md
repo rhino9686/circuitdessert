@@ -2,7 +2,7 @@
 manufacturer: Texas Instruments
 family: TPD1E0B04
 part: TPD1E0B04
-category: other
+category: tvs-diode
 summary: 'Bidirectional ESD diode for one fast line or antenna: ±3.6 V, 0.13 pF (0201) or 0.15 pF (0402), ±8 kV contact, 1.7 A surge.'
 abstract: 'A single-channel, bidirectional ESD protection diode for USB Type-C SuperSpeed pairs and antenna feeds. It works to ±3.6 V, adds 0.13 pF in the 0201-sized DPL package or 0.15 pF in the 0402-sized DPY, clamps to 19 V at 16 A on a transmission-line pulse, and is rated ±8 kV contact and ±9 kV air discharge.'
 status: active

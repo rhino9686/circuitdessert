@@ -2,7 +2,7 @@
 manufacturer: Silergy
 family: SYT22U05DXD
 part: SYT22U05DXD
-category: other
+category: tvs-diode
 summary: 'Uni-directional TVS for one data line: 5 V working voltage, 0.5 pF typ, IEC 61000-4-2 ±15 kV air and contact, 6 A surge (8/20 µs), DFN0.6×0.3-2.'
 abstract: 'A single-line transient voltage suppressor for data ports such as USB, HDMI, DisplayPort, SATA and PCI Express. It blocks up to 5 V, adds 0.5 pF typical to the line, is rated ±15 kV air and contact discharge and 6 A surge, and clamps to 8.5 V at 16 A on a 100 ns pulse. It comes in a 0.6 × 0.3 mm package no more than 0.35 mm tall.'
 status: unknown

@@ -61,6 +61,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
   'voltage-reference': { label: 'Voltage reference', plural: 'Voltage references', group: 'Signal Chain' },
   sensor: { label: 'Sensor', plural: 'Sensors', group: 'Signal Chain' },
   processor: { label: 'Processor', plural: 'Processors', group: 'Digital' },
+  'tvs-diode': { label: 'TVS diode', plural: 'TVS diodes', group: 'Protection' },
   other: { label: 'Other', plural: 'Other parts', group: 'Other' },
 };
 export const CATEGORY_LABELS: Record<string, string> = Object.fromEntries(

@@ -2,7 +2,7 @@
 manufacturer: Silergy
 family: SY205221DWC (SYT02U05DWC)
 part: SY205221DWC (SYT02U05DWC)
-category: other
+category: tvs-diode
 summary: 'Uni-directional TVS for one data line: 5.5 V working voltage, 0.5 pF typ, IEC 61000-4-2 ±20 kV air and contact, 4 A surge (8/20 µs), DFN1.0×0.6-2. Also SYT02U05DWC.'
 abstract: A single-line transient voltage suppressor for data ports such as HDMI, DisplayPort, USB 2.0, SATA and PCI Express. It blocks up to 5.5 V, adds 0.5 pF typical to the line, is rated ±20 kV air and contact discharge, 4 A and 50 W surge, and clamps to 12.5 V at 4 A. It comes in a 1.0 × 0.6 mm package no more than 0.55 mm tall. The datasheet is DS_SY205221DWC Rev.1.0. Silergy's product page heads the part "SY205221DWC (SYT02U05DWC)", so this page covers both names.
 status: active

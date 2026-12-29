@@ -2,7 +2,7 @@
 manufacturer: Silergy
 family: SY205237DVD (SYT36A03DVD)
 part: SY205237DVD (SYT36A03DVD)
-category: other
+category: tvs-diode
 summary: 'Uni-directional TVS array for four high-speed lines: 3.3 V working voltage, 0.35 pF typ, IEC 61000-4-2 ±15 kV, 7 A surge (8/20 µs), DFN2.5×1.0-10. Also SYT36A03DVD.'
 abstract: A four-line transient voltage suppressor for fast interfaces such as USB 2.0 and 3.x, USB Type-C, HDMI, DisplayPort, 10G Ethernet, PCI Express and SATA. It blocks up to 3.3 V, adds 0.35 pF typical to each line, is rated ±15 kV air and contact discharge and 7 A surge, and clamps to 9.5 V at 16 A on a 100 ns pulse. The datasheet is DS_SY205237DVD Rev.1.0 (September 13, 2024). Silergy's product page heads the part "SY205237DVD (SYT36A03DVD)", so this page covers both names.
 status: active

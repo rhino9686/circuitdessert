@@ -2,7 +2,7 @@
 manufacturer: Silergy
 family: SY205213DXD (SYT31A01DXD)
 part: SY205213DXD (SYT31A01DXD)
-category: other
+category: tvs-diode
 summary: 'Bi-directional TVS for one high-speed line: 0.17 pF typ, 1.5 V working voltage, 4.8 V clamp at 16 A (pulse), IEC 61000-4-2 ±15 kV, 6 A surge.'
 abstract: 'A single-line, bi-directional transient voltage suppressor for fast data ports such as USB 3.x, DisplayPort and Thunderbolt. It adds 0.17 pF typical to the line, clamps to 4.8 V at 16 A on a 100 ns pulse and is rated ±15 kV air and contact discharge and 6 A surge. The working voltage is 1.5 V, so it is for low-swing high-speed pairs and not for supply rails or 3.3 V signals. One part goes from each line to ground in a 0.6 × 0.3 mm package no more than 0.34 mm tall. Silergy''s product page titles it "SY205213DXD (SYT31A01DXD)", so both names share this page.'
 status: active
