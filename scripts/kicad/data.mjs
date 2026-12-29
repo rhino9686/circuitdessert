@@ -638,6 +638,36 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 70, captionB: ['pads 0.30 wide at 0.50 pitch; lengths 0.8, 1.0 and 1.4', 'corner chamfers 0.125 × 45° as drawn', 'extent 2.7 × 3.7'] },
   },
+  // QFN2x3-9 as drawn in the SY2A23006 datasheet (Silergy DS_SY2A23006 Rev.1.0A, outline and recommended PCB layout on PDF page 14, "Reference only"). `layout: 'pads'`, in mm from the top-left corner of the 2.7 x 3.7 extent,
+  // x right and y down, as seen from above with pin 1 top left (the dot in the Top View of the outline; the pinout figure on page 2 is the same view turned 90 degrees). The layout figure prints no pin numbers, so the numbering is
+  // ours, from that dot and the pinout: pin 1 the L-shaped pad at the top left, 2 to 4 the three bars, 5 the L-shaped pad at the bottom left, 6 the narrow pad at the bottom centre, 7 the L-shaped pad at the bottom right,
+  // 8 the L-shaped pad at the top right and 9 the narrow pad at the top centre. The figure is a raster image: positions were measured on the page rendered at 260 dpi (about 180 px/mm in the crop) and checked against the printed
+  // dimensions: 2.70 and 3.70 extent, 0.50 (8x) pitch, 0.30 (12x) bar and L-leg height and narrow-pad width, 0.40 (4x) L-leg width, 0.55 (4x) between the centre of an L-shaped pad's vertical leg and the centre of the narrow pad, 0.90 (2x)
+  // narrow-pad length and 1.00 (8x) L-shaped pad length.
+  'qfn2x3-9-sy2a23006': {
+    layout: 'pads',
+    name: 'QFN2×3-9 (SY2A23006)',
+    file: 'QFN-9_2x3mm_P0.5mm_SY2A23006',
+    descr: 'QFN2x3-9 (Silergy), 0.5 mm pitch, 2 x 3 mm body, no exposed pad, irregular pads (L-shaped pads 1, 5, 7 and 8, three bars for pins 2 to 4); land pattern from the SY2A23006 datasheet (Rev.1.0A, PDF page 14, reference only)',
+    tags: 'QFN2x3-9 QFN-9 SY2A23006 SA23006',
+    source: { part: 'SY2A23006', revision: 'Rev.1.0A', page: 14 },
+    extent: { width: 2.7, height: 3.7 },
+    // Package outline, page 14 (top and front views). Ranges as printed; the body is drawn at the midpoints and centred on the land pattern (ours).
+    body: { width: { min: 1.9, max: 2.1 }, length: { min: 2.9, max: 3.1 }, height: { min: 0.7, max: 0.8 } },
+    pads: [
+      { num: '1', poly: [[0.6, 0], [1.0, 0], [1.0, 1.0], [0, 1.0], [0, 0.7], [0.6, 0.7]], anchor: [0.8, 0.45], lab: 't' },
+      { num: '2', rect: [0, 1.2, 2.7, 1.5], lab: 'l' },
+      { num: '3', rect: [0, 1.7, 2.7, 2.0], lab: 'l' },
+      { num: '4', rect: [0, 2.2, 2.7, 2.5], lab: 'l' },
+      { num: '5', poly: [[0, 2.7], [1.0, 2.7], [1.0, 3.7], [0.6, 3.7], [0.6, 3.0], [0, 3.0]], anchor: [0.8, 3.25], lab: 'b' },
+      { num: '6', rect: [1.2, 2.8, 1.5, 3.7], lab: 'b' },
+      { num: '7', poly: [[1.7, 2.7], [2.7, 2.7], [2.7, 3.0], [2.1, 3.0], [2.1, 3.7], [1.7, 3.7]], anchor: [1.9, 3.25], lab: 'b' },
+      { num: '8', poly: [[1.7, 0], [2.1, 0], [2.1, 0.7], [2.7, 0.7], [2.7, 1.0], [1.7, 1.0]], anchor: [1.9, 0.45], lab: 't' },
+      { num: '9', rect: [1.2, 0, 1.5, 0.9], lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 100, width: 640, captionB: ['recommended layout (reference only)', 'L-shaped pads 1, 5, 7, 8; bars 2 to 4', 'extent 2.70 × 3.70'] },
+  },
   // QFN2x3-14 as drawn in the SY89456 datasheet (Silergy DS_SY89456 Rev.1.0, outline and recommended PCB layout on PDF page 23, "Reference only"). `layout: 'pads'`, in mm from the top-left corner of the 2.7 x 3.7
   // extent, x right and y down, as seen from above with pin 1 top left (the drawing's orientation, matching the pinout): pins 1-4 down the left side, 5-7 along the bottom, 8-10 up the right side, 11 the bar on the right of the
   // GND shape and 12-14 its three fingers along the top, right to left. The same arrangement as the SY21219's QFN2x3-14, but at 0.45 pitch with 0.25 wide pads (the SY21219's are 0.4 and 0.20), and pad 10 has a 0.45 tall
@@ -2227,6 +2257,35 @@ export const PACKAGES = {
     ],
     courtyardMargin: 0.25,
     illustration: { scale: 60, width: 640, captionB: ['example board layout from the datasheet', 'pins 1, 5, 9 and 11 are L-shaped pads', 'extent 4.40 × 3.90'] },
+  },
+  // TI RWY0009A / RWY0009C (VQFN-HR, 9 pins, 2 x 3 mm, 0.5 mm pitch, wettable flanks) from the TPS62816-Q1 datasheet (SLUSDM1A, outline PDF pages 37 and 40, example board layout page 38, stencil page 39).
+  // The example board layout (page 38) is a PCB top view with pin 1 on the L-shaped pad at the top left; pins 2 to 4 are the three bars across the middle, 5 is the L-shaped pad at the bottom left, 6 the narrow pad at the bottom centre,
+  // 7 the L-shaped pad at the bottom right, 8 the L-shaped pad at the top right and 9 the narrow pad at the top centre. This is the datasheet's top-view pinout (Figure 6-1) turned 90 degrees clockwise.
+  // Coordinates are mm from the top-left of the land pattern (2.3 x 3.3), x right and y down, read from the vector drawing on page 38 and checked against every number it prints: 3X (2.3) bar length, 0.5 pitch, 3X (0.25) bar height,
+  // (0.775) and (0.775) L-shaped leg lengths, (0.35) and (0.25) L-shaped leg widths, (0.65) for pads 6 and 9, 0.25 for pads 6 and 9 width, (2.65) between the centre lines of the L-shaped pad rows.
+  'vqfn-hr9-rwy': {
+    layout: 'pads',
+    name: 'VQFN-HR-9 (RWY)',
+    file: 'VQFN-HR-9_2x3mm_P0.5mm_RWY0009',
+    descr: 'VQFN-HR-9 (TI RWY0009A, wettable flanks), 2 x 3 mm body, 0.5 mm pitch, no exposed pad, irregular pads (L-shaped pads 1, 5, 7 and 8, three bars for pins 2 to 4); land pattern from the TPS62816-Q1 datasheet (SLUSDM1A, PDF page 38, example board layout)',
+    tags: 'VQFN-HR-9 VQFN-HR RWY0009A RWY0009C RWY TPS62816-Q1 TPS62816',
+    source: { part: 'TPS62816-Q1', revision: 'SLUSDM1A', page: 38 },
+    extent: { width: 2.3, height: 3.3 },
+    // Package outline, PDF page 37 (RWY0009A) and 40 (RWY0009C): body 1.9-2.1 x 2.9-3.1, 1.0 max high (RWY0009C prints 0.8-1.0), stand-off 0.00-0.05. The body is drawn at the midpoints, centred on the land pattern (ours). The board layout on page 41 (RWY0009C) has the same numbers.
+    body: { width: { min: 1.9, max: 2.1 }, length: { min: 2.9, max: 3.1 }, height: { min: 0.8, max: 1.0 } },
+    pads: [
+      { num: '1', poly: [[0.425, 0], [0.775, 0], [0.775, 0.775], [0, 0.775], [0, 0.525], [0.425, 0.525]], anchor: [0.6, 0.4], lab: 't' },
+      { num: '2', rect: [0, 1.025, 2.3, 1.275], lab: 'l' },
+      { num: '3', rect: [0, 1.525, 2.3, 1.775], lab: 'l' },
+      { num: '4', rect: [0, 2.025, 2.3, 2.275], lab: 'l' },
+      { num: '5', poly: [[0, 2.525], [0.775, 2.525], [0.775, 3.3], [0.425, 3.3], [0.425, 2.775], [0, 2.775]], anchor: [0.6, 2.9], lab: 'b' },
+      { num: '6', rect: [1.025, 2.65, 1.275, 3.3], lab: 'b' },
+      { num: '7', poly: [[1.525, 2.525], [2.3, 2.525], [2.3, 2.775], [1.875, 2.775], [1.875, 3.3], [1.525, 3.3]], anchor: [1.7, 2.9], lab: 'b' },
+      { num: '8', poly: [[1.525, 0], [1.875, 0], [1.875, 0.525], [2.3, 0.525], [2.3, 0.775], [1.525, 0.775]], anchor: [1.7, 0.4], lab: 't' },
+      { num: '9', rect: [1.025, 0, 1.275, 0.65], lab: 't' },
+    ],
+    courtyardMargin: 0.25,
+    illustration: { scale: 110, width: 640, captionB: ['example board layout', 'L-shaped pads 1, 5, 7, 8; bars 2 to 4', 'extent 2.30 × 3.30'] },
   },
   // TI RQQ0011A (VQFN-HR, 11 pins, no exposed pad, 'HotRod') from the TPS61288 datasheet (SLVSFP3C, outline PDF page 27, example board layout page 28, stencil page 29).
   // Pin 1 is the L-shaped pad at the top left; pins 1-3 run down the left side, 4 is a pad in the middle, 5-7 run up the right side and 8-11 back along the top (right to left), as in Figure 6-1.
@@ -11410,6 +11469,45 @@ export const SYMBOLS = {
       { number: '1', name: 'D1', type: 'open_collector', side: 'right', pos: -2.54 },
       { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: -2.54 },
       { number: '5', name: 'GND', type: 'power_in', side: 'bottom', pos: 2.54 },
+    ],
+  },
+  // TPS62816-Q1 (TI SLUSDM1A, Figure 6-1 and Table 6-1, 9-pin VQFN RWY): 1 MODE/SYNC, 2 VIN, 3 SW, 4 GND, 5 FB, 6 SS/TR, 7 COMP/FSET, 8 EN, 9 PG. Layout and pin types are ours. The footprint is the VQFN-HR-9 (RWY) page, from the datasheet's example board layout.
+  'TPS62816-Q1': {
+    package: 'vqfn-hr9-rwy',
+    half: 7.62,
+    description: '6 A automotive synchronous buck converter, 2.7-6 V input, 0.6-5.5 V output, 1.8-4 MHz, power good, AEC-Q100, VQFN-HR-9 (RWY, wettable flanks)',
+    keywords: 'buck converter dc-dc automotive TPS62816-Q1 TPS62816QWRWYRQ1 SY2A23006 SA23006 6A',
+    datasheet: 'https://www.ti.com/lit/ds/symlink/tps62816-q1.pdf',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '8', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '1', name: 'MODE/SYNC', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'SS/TR', type: 'passive', side: 'left', pos: 0 },
+      { number: '7', name: 'COMP/FSET', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '3', name: 'SW', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '9', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
+    ],
+  },
+  // SY2A23006 (Silergy DS_SY2A23006 Rev.1.0A, Pinout figure and Pin Description on PDF page 2, QFN2x3-9 top view): 1 MODE_SYNC, 2 VIN, 3 SW, 4 GND, 5 FB, 6 SS/TR, 7 FSET, 8 EN, 9 PG. Layout and pin types are ours.
+  // The footprint is the QFN2x3-9 (SY2A23006) page, from the datasheet's recommended PCB layout. Silergy lists the part as SY2A23006 (SA23006).
+  SY2A23006: {
+    package: 'qfn2x3-9-sy2a23006',
+    half: 7.62,
+    description: '6 A synchronous buck converter, 2.8-5.5 V input, 0.6 V to VIN output, 1.8-3 MHz, power good, AEC-Q100 Grade 1, QFN2x3-9. Silergy lists it as SY2A23006 (SA23006)',
+    keywords: 'buck converter dc-dc automotive SY2A23006 SY2A23006XHQ SA23006 SA23006XHQ TPS62816-Q1 6A',
+    datasheet: 'https://www.silergy.com/productsview/SY2A23006XHQ',
+    pins: [
+      { number: '2', name: 'VIN', type: 'power_in', side: 'top', pos: 0 },
+      { number: '8', name: 'EN', type: 'input', side: 'left', pos: 5.08 },
+      { number: '1', name: 'MODE_SYNC', type: 'input', side: 'left', pos: 2.54 },
+      { number: '6', name: 'SS/TR', type: 'passive', side: 'left', pos: 0 },
+      { number: '7', name: 'FSET', type: 'passive', side: 'left', pos: -2.54 },
+      { number: '3', name: 'SW', type: 'passive', side: 'right', pos: 2.54 },
+      { number: '5', name: 'FB', type: 'input', side: 'right', pos: 0 },
+      { number: '9', name: 'PG', type: 'open_collector', side: 'right', pos: -2.54 },
+      { number: '4', name: 'GND', type: 'power_in', side: 'bottom', pos: 0 },
     ],
   },
 };

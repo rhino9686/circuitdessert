@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 940 420" role="img" aria-labelledby="sy2a23006-sa23006-t sy2a23006-sa23006-d">
+<title id="sy2a23006-sa23006-t">SY2A23006 typical application circuit</title>
+<desc id="sy2a23006-sa23006-d">Typical application circuit of the SY2A23006 6 A step-down converter, redrawn from Figure 1 of the datasheet, with a 3.3 V output. VIN is 2.8 V to 5.5 V with three 10 microfarad input capacitors CIN to ground. EN is tied to VIN, so the converter is always enabled, and MODE_SYNC is tied to ground, so it runs in PFM at light load. A 100 kilohm resistor RPG pulls the open-drain PG pin up to VIN. A capacitor CSS of 15 nanofarads from SS/TR to ground sets the soft-start time, and a resistor RFS of 7.5 kilohms from FSET to ground sets the switching frequency and the compensation. The SW pin drives a 0.22 microhenry inductor L to the output VOUT. A divider RTOP of 100 kilohms from VOUT to FB and RBOT of 22.1 kilohms from FB to ground sets 3.3 volts, with a 47 picofarad feed-forward capacitor CFF across RTOP. The output capacitor COUT is three 22 microfarad capacitors. GND goes to ground.</desc>
+<rect class="sch-ic" x="330" y="110" width="200" height="250" rx="3"/>
+<path class="sch-w" d="M318 130 L330 130"/>
+<text class="sch-pin" x="338" y="134" text-anchor="start">VIN</text>
+<path class="sch-w" d="M318 170 L330 170"/>
+<text class="sch-pin" x="338" y="174" text-anchor="start">EN</text>
+<path class="sch-w" d="M318 210 L330 210"/>
+<text class="sch-pin" x="338" y="214" text-anchor="start">PG</text>
+<path class="sch-w" d="M318 250 L330 250"/>
+<text class="sch-pin" x="338" y="254" text-anchor="start">SS/TR</text>
+<path class="sch-w" d="M318 290 L330 290"/>
+<text class="sch-pin" x="338" y="294" text-anchor="start">FSET</text>
+<path class="sch-w" d="M530 130 L542 130"/>
+<text class="sch-pin" x="522" y="134" text-anchor="end">SW</text>
+<path class="sch-w" d="M530 210 L542 210"/>
+<text class="sch-pin" x="522" y="214" text-anchor="end">FB</text>
+<path class="sch-w" d="M530 250 L542 250"/>
+<text class="sch-pin" x="522" y="254" text-anchor="end">MODE_SYNC</text>
+<path class="sch-w" d="M530 290 L542 290"/>
+<text class="sch-pin" x="522" y="294" text-anchor="end">GND</text>
+<text class="sch-ictitle" x="430" y="330" text-anchor="middle">SY2A23006</text>
+<text class="sch-val" x="430" y="346" text-anchor="middle">U1</text>
+<path class="sch-flag" d="M110 130 L102 122 L64 122 L64 138 L102 138 Z"/>
+<text class="sch-net" x="83" y="134" text-anchor="middle">VIN</text>
+<text class="sch-net" x="60" y="110" text-anchor="start">2.8 V to 5.5 V</text>
+<path class="sch-w" d="M110 130 L318 130"/>
+<circle class="sch-dot" cx="160" cy="130" r="3"/>
+<path class="sch-w" d="M160 130 L160 153.5"/>
+<path class="sch-w" d="M160 185 L160 161.5"/>
+<path class="sch-w" d="M149 153.5 L171 153.5"/>
+<path class="sch-w" d="M149 161.5 L171 161.5"/>
+<path class="sch-w" d="M160 185 L160 193"/>
+<path class="sch-w" d="M149 193 L171 193"/>
+<path class="sch-w" d="M153 198 L167 198"/>
+<path class="sch-w" d="M157 203 L163 203"/>
+<text class="sch-ref" x="144" y="156" text-anchor="end">C<tspan class="sch-sub" dy="2.5">IN</tspan></text>
+<text class="sch-val" x="144" y="169" text-anchor="end">3 × 10 µF</text>
+<circle class="sch-dot" cx="285" cy="130" r="3"/>
+<path class="sch-w" d="M285 130 L285 170"/>
+<path class="sch-w" d="M285 170 L318 170"/>
+<circle class="sch-dot" cx="240" cy="130" r="3"/>
+<path class="sch-w" d="M240 130 L240 155 L234 157.5 L246 162.5 L234 167.5 L246 172.5 L234 177.5 L246 182.5 L240 185 L240 210"/>
+<text class="sch-ref" x="224" y="168" text-anchor="end">R<tspan class="sch-sub" dy="2.5">PG</tspan></text>
+<text class="sch-val" x="224" y="181" text-anchor="end">100 kΩ</text>
+<path class="sch-w" d="M240 210 L318 210"/>
+<circle class="sch-dot" cx="240" cy="210" r="3"/>
+<path class="sch-w" d="M318 250 L190 250"/>
+<path class="sch-w" d="M190 250 L190 296"/>
+<path class="sch-w" d="M190 350 L190 304"/>
+<path class="sch-w" d="M179 296 L201 296"/>
+<path class="sch-w" d="M179 304 L201 304"/>
+<path class="sch-w" d="M190 350 L190 358"/>
+<path class="sch-w" d="M179 358 L201 358"/>
+<path class="sch-w" d="M183 363 L197 363"/>
+<path class="sch-w" d="M187 368 L193 368"/>
+<text class="sch-ref" x="174" y="320" text-anchor="end">C<tspan class="sch-sub" dy="2.5">SS</tspan></text>
+<text class="sch-val" x="174" y="333" text-anchor="end">15 nF</text>
+<path class="sch-w" d="M318 290 L270 290"/>
+<path class="sch-w" d="M270 290 L270 320 L264 322.5 L276 327.5 L264 332.5 L276 337.5 L264 342.5 L276 347.5 L270 350 L270 380"/>
+<path class="sch-w" d="M270 380 L270 388"/>
+<path class="sch-w" d="M259 388 L281 388"/>
+<path class="sch-w" d="M263 393 L277 393"/>
+<path class="sch-w" d="M267 398 L273 398"/>
+<text class="sch-ref" x="254" y="333" text-anchor="end">R<tspan class="sch-sub" dy="2.5">FS</tspan></text>
+<text class="sch-val" x="254" y="346" text-anchor="end">7.5 kΩ</text>
+<path class="sch-w" d="M542 130 L560 130"/>
+<path class="sch-w" d="M560 130 L576 130 A6 6 0 0 1 588 130 A6 6 0 0 1 600 130 A6 6 0 0 1 612 130 A6 6 0 0 1 624 130 L640 130"/>
+<text class="sch-ref" x="600" y="99" text-anchor="middle">L</text>
+<text class="sch-val" x="600" y="112" text-anchor="middle">0.22 µH</text>
+<path class="sch-w" d="M640 130 L790 130 L860 130"/>
+<path class="sch-flag" d="M860 130 L868 122 L906 122 L906 138 L868 138 Z"/>
+<text class="sch-net" x="887" y="134" text-anchor="middle">VOUT</text>
+<text class="sch-net" x="838" y="110" text-anchor="start">3.3 V</text>
+<circle class="sch-dot" cx="670" cy="130" r="3"/>
+<circle class="sch-dot" cx="725" cy="130" r="3"/>
+<circle class="sch-dot" cx="790" cy="130" r="3"/>
+<path class="sch-w" d="M542 210 L670 210"/>
+<circle class="sch-dot" cx="670" cy="210" r="3"/>
+<path class="sch-w" d="M670 130 L670 155 L664 157.5 L676 162.5 L664 167.5 L676 172.5 L664 177.5 L676 182.5 L670 185 L670 210"/>
+<text class="sch-ref" x="654" y="168" text-anchor="end">R<tspan class="sch-sub" dy="2.5">TOP</tspan></text>
+<text class="sch-val" x="654" y="181" text-anchor="end">100 kΩ</text>
+<path class="sch-w" d="M725 130 L725 166"/>
+<path class="sch-w" d="M725 210 L725 174"/>
+<path class="sch-w" d="M714 166 L736 166"/>
+<path class="sch-w" d="M714 174 L736 174"/>
+<path class="sch-w" d="M725 210 L670 210"/>
+<text class="sch-ref" x="741" y="168" text-anchor="start">C<tspan class="sch-sub" dy="2.5">FF</tspan></text>
+<text class="sch-val" x="741" y="181" text-anchor="start">47 pF</text>
+<path class="sch-w" d="M670 210 L670 250 L664 252.5 L676 257.5 L664 262.5 L676 267.5 L664 272.5 L676 277.5 L670 280 L670 320"/>
+<path class="sch-w" d="M670 320 L670 328"/>
+<path class="sch-w" d="M659 328 L681 328"/>
+<path class="sch-w" d="M663 333 L677 333"/>
+<path class="sch-w" d="M667 338 L673 338"/>
+<text class="sch-ref" x="686" y="263" text-anchor="start">R<tspan class="sch-sub" dy="2.5">BOT</tspan></text>
+<text class="sch-val" x="686" y="276" text-anchor="start">22.1 kΩ</text>
+<path class="sch-w" d="M790 130 L790 166"/>
+<path class="sch-w" d="M790 210 L790 174"/>
+<path class="sch-w" d="M779 166 L801 166"/>
+<path class="sch-w" d="M779 174 L801 174"/>
+<path class="sch-w" d="M790 210 L790 218"/>
+<path class="sch-w" d="M779 218 L801 218"/>
+<path class="sch-w" d="M783 223 L797 223"/>
+<path class="sch-w" d="M787 228 L793 228"/>
+<text class="sch-ref" x="806" y="163" text-anchor="start">C<tspan class="sch-sub" dy="2.5">OUT</tspan></text>
+<text class="sch-val" x="806" y="176" text-anchor="start">3 × 22 µF</text>
+<path class="sch-w" d="M542 250 L600 250 L600 290"/>
+<path class="sch-w" d="M542 290 L600 290"/>
+<circle class="sch-dot" cx="600" cy="290" r="3"/>
+<path class="sch-w" d="M600 290 L600 340"/>
+<path class="sch-w" d="M600 340 L600 348"/>
+<path class="sch-w" d="M589 348 L611 348"/>
+<path class="sch-w" d="M593 353 L607 353"/>
+<path class="sch-w" d="M597 358 L603 358"/>
+<text class="sch-net" x="60" y="435" text-anchor="start">Figure 1 of the datasheet (VOUT = 3.3 V): EN on the VIN rail, MODE_SYNC on ground (PFM at light load), PG pulled up to VIN through RPG.</text>
+<text class="sch-net" x="60" y="451" text-anchor="start">The values are as printed in the figure. Its inductor is the 0.22 µH of the efficiency curve (VCHA042A-R22MS6) and its COUT are 22 µF capacitors;</text>
+<text class="sch-net" x="60" y="467" text-anchor="start">the figure gives no voltage rating for any capacitor. The page-12 schematic (VOUT = 1.1 V) has a BOM with parts.</text>
+</svg>

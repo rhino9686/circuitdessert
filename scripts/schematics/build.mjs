@@ -131,6 +131,7 @@ import { sy20834Application } from './designs-sy20834.mjs';
 import { tps27s100bApplication } from './designs-tps27s100.mjs';
 import { syncBuckSy26169 } from './designs-sy26169.mjs';
 import { typicalApplication as tps62810Application } from './designs-tps6281x.mjs';
+import { tps62816Application, sy2a23006Application } from './designs-tps62816.mjs';
 import { temperatureSensor } from './designs-i2c-temperature.mjs';
 import { testCircuit as ade9078TestCircuit } from './designs-ade9078.mjs';
 import { meterBasics as meter71m6511Basics } from './designs-71m6511.mjs';
@@ -577,6 +578,8 @@ const designs = {
   }),
   'tmp102-esp32s3-i2c-wiring.svg': esp32s3I2cWiringTmp102({ id: 'tmp102-esp32s3-i2c' }),
   'tps62810-q1-schematic.svg': tps62810Application({ id: 'tps62810-q1' }),
+  'tps62816-q1-schematic.svg': tps62816Application({ id: 'tps62816-q1' }),
+  'sy2a23006-sa23006-schematic.svg': sy2a23006Application({ id: 'sy2a23006-sa23006' }),
   'tmp112-schematic.svg': temperatureSensor({
     id: 'tmp112',
     part: 'TMP112',
