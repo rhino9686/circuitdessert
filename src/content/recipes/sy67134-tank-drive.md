@@ -110,7 +110,7 @@ tags: [motor-driver, h-bridge, brushed-dc, tracked-robot, differential-drive, cu
 | Control logic | 3.3 V controller with its own supply: four PWM outputs and the boost's enable |
 | Heat | At most 0.55 W per driver at the limit, and about 1.3 W of switch loss in the boost with both motors stalled on a 3.0 V cell |
 
-> **About this guide.** This is a hypothetical design of our own. It is not a Silergy reference design, nothing in it was built or measured, and the motor is assumed. The power tree is modelled loosely on the [Moduleo](https://rhino9686.github.io/Moduleo/) tank robot, which boosts its battery to 12 V for two brushed motors (with a TPS61288; we use the SY2A29117). The figures come from the [SY67134](site:parts/silergy/sy67134-sy21634/), [SY2A29117](site:parts/silergy/sy2a29117/) and [SA21340IAAT](site:parts/silergy/sa21340iaat/) part pages. The SY67134 page is built from Silergy's datasheet for its current name, DS_SY21634 Rev 1.0 (2020), whose numbers match the Rev 0.9 note (2019) this guide was first written from. Everything else we calculated or chose is marked "ours".
+> **About this guide.** This is a hypothetical design of our own. It is not a Silergy reference design, nothing in it was built or measured, and the motor is assumed. The power tree is modelled loosely on the [Moduleo](https://rhino9686.github.io/Moduleo/) tank robot, which boosts its battery to 12 V for two brushed motors (with a TPS61288; we use the SY2A29117). The figures come from the [SY67134](site:parts/silergy/sy67134-sy21634/), [SY2A29117](site:parts/silergy/sy2a29117-sa22115/) and [SA21340IAAT](site:parts/silergy/sa21340iaat/) part pages. The SY67134 page is built from Silergy's datasheet for its current name, DS_SY21634 Rev 1.0 (2020), whose numbers match the Rev 0.9 note (2019) this guide was first written from. Everything else we calculated or chose is marked "ours".
 
 ## How it works
 
@@ -328,7 +328,7 @@ Everything below is a plan, not a record: this design has not been built. The ex
 ## Documents and related parts
 
 - [SY67134 part page](site:parts/silergy/sy67134-sy21634/): specifications, truth table, chopping-current and heat tables, and the datasheet's own typical application
-- [SY2A29117 part page](site:parts/silergy/sy2a29117/): the boost, with its current limits, inductor and compensation equations, and worked examples at 8 V out
+- [SY2A29117 part page](site:parts/silergy/sy2a29117-sa22115/): the boost, with its current limits, inductor and compensation equations, and worked examples at 8 V out
 - [SA21340IAAT part page](site:parts/silergy/sa21340iaat/): the 3.3 V LDO behind the reference
 - [SY67134 / SY21634FCC product page](https://www.silergy.com/productsview/SY21634FCC): Silergy's page for the part. Downloading the datasheet needs a MySilergy sign-in
 - [TPS61288 part page](site:parts/texas-instruments/tps61288-tps61288l/): the boost the Moduleo robot uses for the same job
