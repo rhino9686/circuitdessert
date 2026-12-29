@@ -1,19 +1,21 @@
 // Schematic for the "two-motor tank drive with two SY67134 H-bridges" recipe: a hypothetical design of our own, not a datasheet figure.
 // Each channel is the SY67134 typical application (see designs-sy67134.mjs) with values chosen in the recipe. The motor supply VM and the
-// reference voltage VREF are drawn as net flags; sy67134TankDrivePower below draws what makes them.
+// reference voltage VREF are drawn as net flags; drawPower draws what makes them, below the channels on the same sheet.
 import { Sheet, refMarkup } from './lib.mjs';
 
 export function sy67134TankDrive({ id, part, v = {} }) {
   const val = { vm: 'VM', cbulk: '100 µF', cvm: '10 µF', cref: '0.1 µF', rsense: '50 mΩ', ...v };
   const CH = 340; // vertical distance between the two channels
-  const s = new Sheet(760, 90 + CH + 330, {
+  const PY = 770; // the power section starts here, below the two channels
+  const pv = { ...PVAL, ...(v.power || {}) };
+  const s = new Sheet(1060, PY + 760, {
     top: 60,
     id,
-    title: `${part} two-motor drive`,
+    title: `${part} two-motor drive with its battery, boost and reference`,
     desc:
       `Two ${part} H-bridge motor drivers, one for each motor of a tracked robot. Each driver has its VM pin on the shared motor supply net VM, with a ${val.cbulk} electrolytic capacitor CBULK and a ${val.cvm} ceramic capacitor CVM from VM to ground. ` +
       `The VREF pins of both drivers go to one shared reference voltage net VREF, and each has its own ${val.cref} capacitor CREF to ground. IN1 and IN2 of each driver come from a controller (nets IN1L and IN2L for the left driver U1, IN1R and IN2R for the right driver U2). ` +
-      `A brushed DC motor connects between OUT1 and OUT2 of each driver (M1 on the left, M2 on the right). ISEN of each driver goes to ground through a ${val.rsense} current-sense resistor (RSENSE1 and RSENSE2). The motor supply comes from a 12 V boost and the reference voltage from a 3.3 V regulator and a divider, both drawn on a separate sheet.`,
+      `A brushed DC motor connects between OUT1 and OUT2 of each driver (M1 on the left, M2 on the right). ISEN of each driver goes to ground through a ${val.rsense} current-sense resistor (RSENSE1 and RSENSE2). Below the two channels is the power section. ` + powerDesc(pv),
   });
 
   const ic = { x: 300, w: 170, h: 250 };
@@ -57,14 +59,36 @@ export function sy67134TankDrive({ id, part, v = {} }) {
     s.wire([rx, yOUT2], [mx, yOUT2], [mx, my + mr]);
     s.add(`<circle class="sch-w" cx="${mx}" cy="${my}" r="${mr}"/>`);
     s.text(mx, my + 5, `M${n}`, { cls: 'sch-ictitle', anchor: 'middle' });
-    s.text(mx, my + mr + 18, who, { cls: 'sch-val', anchor: 'middle' });
+    s.text(mx + mr + 10, my + 5, who, { cls: 'sch-val', anchor: 'start' });
 
     // ---- current sense: ISEN through RSENSE to ground
     const rsX = 540;
     s.wire([rx, yISEN], [rsX, yISEN]).resistor(rsX, yISEN, rsX, Y(370)).ground(rsX, Y(370));
     s.text(rsX + 16, Y(336), refMarkup(`RSENSE${n}`), { cls: 'sch-ref', anchor: 'start', raw: true }).text(rsX + 16, Y(349), val.rsense, { cls: 'sch-val', anchor: 'start' });
   }
+  s.add(`<g transform="translate(0 ${PY})">`);
+  s.text(40, 60, 'Power: battery, 12 V boost and reference', { cls: 'sch-net', anchor: 'start' });
+  drawPower(s, pv);
+  s.add('</g>');
   return s;
+}
+
+const PVAL = {
+  f1: '15 A', cin: '2 × 22 µF', csvin: '2.2 µF', l: '2.2 µH', cbs: '100 nF', cvcc: '1 µF', cbd: '22 µF', cout: '2 × 22 µF',
+  r1: '200 kΩ', r2: '18.2 kΩ', css: '22 nF', rilim: '80.6 kΩ', rz: '47 kΩ', cz: '22 nF', ren: '1 MΩ', tvs: 'SMBJ13A',
+  cl1: '1 µF', cl2: '4.7 µF', rref1: '5.62 kΩ', rref2: '1 kΩ',
+};
+
+function powerDesc(val) {
+  return (
+    `A one-cell lithium-ion battery on connector J1 feeds, through a ${val.f1} fuse F1, the VBAT node, which has input capacitors CIN (${val.cin}) to ground. ` +
+    `VBAT goes to the SVIN pin of the SY2A29117 boost U3, with CSVIN (${val.csvin}) to ground, and through the ${val.l} inductor L1 to its LX pin. A ${val.cbs} bootstrap capacitor CBS connects BS to LX. ` +
+    `BD has CBD (${val.cbd}) to ground. OUT is the 12 V motor rail VM, with COUT (${val.cout}) to ground, a ${val.tvs} TVS diode D1 from VM to ground, and the feedback divider RFB1 (${val.r1}) from OUT to FB and RFB2 (${val.r2}) from FB to FGND. ` +
+    `COMP has RZ (${val.rz}) in series with CZ (${val.cz}) to ground, VCC has CVCC (${val.cvcc}), SS has CSS (${val.css}) and ILIM has RILIM (${val.rilim}) to ground. ` +
+    `EN comes from the controller and has REN (${val.ren}) to ground. BAT, PGND and SGND go to ground. ` +
+    `Below, the SA21340I LDO U4 takes VM on its IN pin, with CLDO1 (${val.cl1}) to ground, and makes 3.3 V on OUT, with CLDO2 (${val.cl2}) to ground. ` +
+    `A divider of RREF1 (${val.rref1}) from 3.3 V to the VREF net and RREF2 (${val.rref2}) from VREF to ground makes the drivers' reference voltage VREF, about 0.5 V.`
+  );
 }
 
 /** Fuse: a small box with a line through it, horizontal between x1 and x2. */
@@ -78,26 +102,7 @@ function fuse(s, x1, x2, y) {
 // Power section of the same recipe: a 1S Li-ion cell, an SY2A29117 boost to the 12 V motor rail VM, and an SA21340I
 // 3.3 V LDO with a divider that makes VREF. Our own design; the boost follows the SY2A29117 typical application
 // (see designs-sy2a29117.mjs) and the LDO the SA21340I one, with values chosen in the recipe.
-export function sy67134TankDrivePower({ id, v = {} }) {
-  const val = {
-    f1: '15 A', cin: '2 × 22 µF', csvin: '2.2 µF', l: '2.2 µH', cbs: '100 nF', cvcc: '1 µF', cbd: '22 µF', cout: '2 × 22 µF',
-    r1: '200 kΩ', r2: '18.2 kΩ', css: '22 nF', rilim: '80.6 kΩ', rz: '47 kΩ', cz: '22 nF', ren: '1 MΩ', tvs: 'SMBJ13A',
-    cl1: '1 µF', cl2: '4.7 µF', rref1: '5.62 kΩ', rref2: '1 kΩ', ...v,
-  };
-  const s = new Sheet(1060, 720, {
-    top: 20,
-    id,
-    title: 'SY67134 two-motor drive: battery, 12 V boost and reference',
-    desc:
-      `Power section of the two-motor drive. A one-cell lithium-ion battery on connector J1 feeds, through a ${val.f1} fuse F1, the VBAT node, which has input capacitors CIN (${val.cin}) to ground. ` +
-      `VBAT goes to the SVIN pin of the SY2A29117 boost U3, with CSVIN (${val.csvin}) to ground, and through the ${val.l} inductor L1 to its LX pin. A ${val.cbs} bootstrap capacitor CBS connects BS to LX. ` +
-      `BD has CBD (${val.cbd}) to ground. OUT is the 12 V motor rail VM, with COUT (${val.cout}) to ground, a ${val.tvs} TVS diode D1 from VM to ground, and the feedback divider RFB1 (${val.r1}) from OUT to FB and RFB2 (${val.r2}) from FB to FGND. ` +
-      `COMP has RZ (${val.rz}) in series with CZ (${val.cz}) to ground, VCC has CVCC (${val.cvcc}), SS has CSS (${val.css}) and ILIM has RILIM (${val.rilim}) to ground. ` +
-      `EN comes from the controller and has REN (${val.ren}) to ground. BAT, PGND and SGND go to ground. ` +
-      `Below, the SA21340I LDO U4 takes VM on its IN pin, with CLDO1 (${val.cl1}) to ground, and makes 3.3 V on OUT, with CLDO2 (${val.cl2}) to ground. ` +
-      `A divider of RREF1 (${val.rref1}) from 3.3 V to the VREF net and RREF2 (${val.rref2}) from VREF to ground makes the drivers' reference voltage VREF, about 0.5 V.`,
-  });
-
+function drawPower(s, val) {
   // ---------------------------------------------------------------- boost U3
   const ic = { x: 480, y: 110, w: 200, h: 290 };
   const lx = ic.x - 12, rx = ic.x + ic.w + 12, ty = ic.y - 12, by = ic.y + ic.h + 12;

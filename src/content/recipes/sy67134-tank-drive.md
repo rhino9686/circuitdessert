@@ -12,7 +12,7 @@ stats:
   - { value: "2 × 1.0 A", label: "stall limit, one per motor" }
   - { value: "9.6 A", label: "most the cell supplies: both motors stalled, 3.0 V cell" }
 schematic: sy67134-tank-drive-schematic.svg
-schematic_caption: "Two SY67134 drivers, one per motor, redrawn from the datasheet's typical application with the values chosen in this guide. VM (the 12 V motor rail) and VREF (the reference voltage) are net flags: every flag with the same name is one net, and the power section below draws what drives them. IN1L and IN2L (left driver) and IN1R and IN2R (right driver) come from the controller. Values are ours: the datasheet's figure has none, apart from the limits on RSENSE (under 100 mΩ) and on CVM (10 µF ceramic) and CREF (at least 0.1 µF) from its pin table."
+schematic_caption: "Top: two SY67134 drivers, one per motor, redrawn from the datasheet's typical application with the values chosen in this guide. Bottom: the power section, with the 1S cell and fuse feeding the SY2A29117 boost that makes the 12 V motor rail VM, and the SA21340I LDO and divider that make VREF. VM and VREF are net flags: every flag with the same name is one net. IN1L and IN2L (left driver), IN1R and IN2R (right driver) and the boost's EN come from the controller. Values are ours: the datasheet's figure has none, apart from the limits on RSENSE (under 100 mΩ) and on CVM (10 µF ceramic) and CREF (at least 0.1 µF) from its pin table."
 components:
   - ref: "U1, U2"
     part: "SY67134 (SY21634)"
@@ -117,8 +117,6 @@ tags: [motor-driver, h-bridge, brushed-dc, tracked-robot, differential-drive, cu
 A two-motor robot turns by driving its sides at different speeds, or by running one forward and the other in reverse. That takes two independent H-bridges, so the motor circuit is two copies of the same channel. Each SY67134 holds the four N-channel switches of one H-bridge, a charge pump for the high-side gate drive, logic and protection. The motor sits between OUT1 and OUT2. The two channels share the motor rail and the reference voltage, and nothing else.
 
 The power comes from one Li-ion cell. The SY2A29117 boosts it to 12 V for the motors, and a small 3.3 V regulator on that 12 V rail feeds a divider that sets the reference for both current limits. The controller has its own supply and only shares ground, the four logic lines and the boost's enable with this board.
-
-![Power section: the 1S cell through a fuse into the SY2A29117 boost, which makes the 12 V motor rail VM, and the SA21340I LDO and divider that make VREF from VM. VM and VREF continue on the motor sheet above. Values and reference designators are ours.](schematic:sy67134-tank-drive-power-schematic.svg)
 
 **Driving a channel** takes two logic inputs. The datasheet's truth table:
 
