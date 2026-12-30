@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 560 280" role="img" aria-labelledby="usb-input-cc-sink-t usb-input-cc-sink-d">
+<title id="usb-input-cc-sink-t">USB-C receptacle as a 5 V sink: one 5.1 kΩ pull-down per CC pin</title>
+<desc id="usb-input-cc-sink-d">A USB-C receptacle J1. CC1 goes to ground through a 5.1 kΩ resistor R1 and CC2 goes to ground through its own 5.1 kΩ resistor R2. VBUS leaves on the net VBUS. Ground and shield go to ground. D+ and D− are not used by this snippet.</desc>
+<rect class="sch-ic" x="60" y="60" width="110" height="190" rx="3"/>
+<path class="sch-w" d="M170 90 L182 90"/>
+<text class="sch-pin" x="162" y="94" text-anchor="end">VBUS</text>
+<path class="sch-w" d="M170 150 L182 150"/>
+<text class="sch-pin" x="162" y="154" text-anchor="end">CC1</text>
+<path class="sch-w" d="M170 200 L182 200"/>
+<text class="sch-pin" x="162" y="204" text-anchor="end">CC2</text>
+<path class="sch-w" d="M115 250 L115 262"/>
+<text class="sch-pin" x="115" y="242" text-anchor="middle">GND</text>
+<text class="sch-ref" x="60" y="52" text-anchor="start">J1  USB-C receptacle</text>
+<path class="sch-w" d="M115 262 L115 270"/>
+<path class="sch-w" d="M104 270 L126 270"/>
+<path class="sch-w" d="M108 275 L122 275"/>
+<path class="sch-w" d="M112 280 L118 280"/>
+<text class="sch-val" x="140" y="282" text-anchor="start">GND and shield</text>
+<path class="sch-w" d="M182 90 L420 90"/>
+<path class="sch-flag" d="M420 90 L428 82 L476 82 L476 98 L428 98 Z"/>
+<text class="sch-net" x="452" y="94" text-anchor="middle">VBUS</text>
+<path class="sch-w" d="M182 150 L212 150 L214.5 144 L219.5 156 L224.5 144 L229.5 156 L234.5 144 L239.5 156 L242 150 L272 150"/>
+<path class="sch-w" d="M272 150 L272 158"/>
+<path class="sch-w" d="M261 158 L283 158"/>
+<path class="sch-w" d="M265 163 L279 163"/>
+<path class="sch-w" d="M269 168 L275 168"/>
+<text class="sch-ref" x="227" y="139" text-anchor="middle">R1</text>
+<path class="sch-w" d="M182 200 L212 200 L214.5 194 L219.5 206 L224.5 194 L229.5 206 L234.5 194 L239.5 206 L242 200 L272 200"/>
+<path class="sch-w" d="M272 200 L272 208"/>
+<path class="sch-w" d="M261 208 L283 208"/>
+<path class="sch-w" d="M265 213 L279 213"/>
+<path class="sch-w" d="M269 218 L275 218"/>
+<text class="sch-ref" x="227" y="189" text-anchor="middle">R2</text>
+<text class="sch-val" x="300" y="180" text-anchor="start">5.1 kΩ each, one per pin</text>
+<text class="sch-val" x="300" y="196" text-anchor="start">never one resistor for both</text>
+</svg>

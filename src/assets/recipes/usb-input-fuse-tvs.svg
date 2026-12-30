@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 560 190" role="img" aria-labelledby="usb-input-fuse-tvs-t usb-input-fuse-tvs-d">
+<title id="usb-input-fuse-tvs-t">Resettable fuse and TVS on VBUS</title>
+<desc id="usb-input-fuse-tvs-d">The net VBUS from the connector runs through a resettable fuse F1 to the net VBUS_P. A unidirectional TVS diode D1 sits from VBUS_P to ground, cathode on VBUS_P. A 4.7 µF ceramic capacitor C1 sits from VBUS_P to ground.</desc>
+<path class="sch-flag" d="M90 90 L82 82 L34 82 L34 98 L82 98 Z"/>
+<text class="sch-net" x="58" y="94" text-anchor="middle">VBUS</text>
+<path class="sch-w" d="M90 90 L125 90"/>
+<path class="sch-w" d="M155 90 L190 90"/>
+<rect class="sch-w" x="125" y="84" width="30" height="12" fill="none"/>
+<path class="sch-w" d="M125 90 L155 90"/>
+<path class="sch-w" d="M127 100 L151 80 L156 80"/>
+<text class="sch-ref" x="140" y="59" text-anchor="middle">F<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="140" y="72" text-anchor="middle">PTC</text>
+<path class="sch-w" d="M190 90 L440 90"/>
+<circle class="sch-dot" cx="250" cy="90" r="3"/>
+<path class="sch-w" d="M250 160 L250 133"/>
+<path class="sch-w" d="M250 117 L250 90"/>
+<path class="sch-w" d="M242 133 L258 133 L250 117 Z"/>
+<path class="sch-w" d="M242 113 L242 117 L258 117 L258 121"/>
+<path class="sch-w" d="M250 160 L250 168"/>
+<path class="sch-w" d="M239 168 L261 168"/>
+<path class="sch-w" d="M243 173 L257 173"/>
+<path class="sch-w" d="M247 178 L253 178"/>
+<text class="sch-ref" x="266" y="126" text-anchor="start">D<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="266" y="139" text-anchor="start">TVS, 5 V</text>
+<circle class="sch-dot" cx="360" cy="90" r="3"/>
+<path class="sch-w" d="M360 90 L360 121"/>
+<path class="sch-w" d="M360 160 L360 129"/>
+<path class="sch-w" d="M349 121 L371 121"/>
+<path class="sch-w" d="M349 129 L371 129"/>
+<path class="sch-w" d="M360 160 L360 168"/>
+<path class="sch-w" d="M349 168 L371 168"/>
+<path class="sch-w" d="M353 173 L367 173"/>
+<path class="sch-w" d="M357 178 L363 178"/>
+<text class="sch-ref" x="376" y="130" text-anchor="start">C<tspan class="sch-sub" dy="2.5">1</tspan></text>
+<text class="sch-val" x="376" y="143" text-anchor="start">4.7 µF</text>
+<path class="sch-flag" d="M440 90 L448 82 L506 82 L506 98 L448 98 Z"/>
+<text class="sch-net" x="477" y="94" text-anchor="middle">VBUS_P</text>
+</svg>

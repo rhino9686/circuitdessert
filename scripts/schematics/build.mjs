@@ -33,6 +33,7 @@ import { buckBoost } from './designs-sy2a29311.mjs';
 import { inInHBridge } from './designs-sy67134.mjs';
 import { sy67134TankDrive } from './designs-sy67134-tank-drive.mjs';
 import { boostBasics, boostGuideBoardA, boostGuideBoardB } from './designs-boost-guide.mjs';
+import { usbcSinkCc, inputFuseTvs, reversePolarity, usbBatteryMux } from './designs-usb-input-mux.mjs';
 import { esp32s3BoardPower, esp32s3BoardModule } from './designs-esp32s3-test-board.mjs';
 import { wroom1Peripherals } from './designs-esp32s3-wroom1.mjs';
 import { syncBoostDisconnect } from './designs-sy2a29117.mjs';
@@ -242,6 +243,10 @@ const designs = {
   'boost-guide-basics.svg': boostBasics({ id: 'boost-guide-basics' }),
   'boost-guide-board-a.svg': boostGuideBoardA({ id: 'boost-guide-board-a' }),
   'boost-guide-board-b.svg': boostGuideBoardB({ id: 'boost-guide-board-b' }),
+  'usb-input-cc-sink.svg': usbcSinkCc({ id: 'usb-input-cc-sink' }),
+  'usb-input-fuse-tvs.svg': inputFuseTvs({ id: 'usb-input-fuse-tvs' }),
+  'usb-input-reverse-polarity.svg': reversePolarity({ id: 'usb-input-reverse-polarity' }),
+  'usb-input-battery-mux.svg': usbBatteryMux({ id: 'usb-input-battery-mux' }),
   'esp32-s3-test-board-schematic.svg': esp32s3BoardModule({ id: 'esp32-s3-test-board' }),
   'esp32-s3-test-board-power-schematic.svg': esp32s3BoardPower({ id: 'esp32-s3-test-board-power' }),
   'sy2a29117-schematic.svg': syncBoostDisconnect({ id: 'sy2a29117', part: 'SY2A29117' }),

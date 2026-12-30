@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" role="img" aria-labelledby="usb-input-reverse-polarity-t usb-input-reverse-polarity-d">
+<title id="usb-input-reverse-polarity-t">Reverse-polarity protection: a series Schottky (a) or a high-side P-MOSFET (b)</title>
+<desc id="usb-input-reverse-polarity-d">(a) The input VIN from a DC connector or battery holder runs through a Schottky diode D3, anode on VIN, to the protected net VIN_P. (b) The input VIN goes to the drain of a P-channel MOSFET Q3 whose source is the protected net VIN_P. The gate goes to ground through a 100 kΩ resistor RG, and an optional Zener diode DZ runs from the gate (anode) to the source (cathode) to keep the gate-source voltage within its rating. The ground return is a plain wire in both versions.</desc>
+<text class="sch-ref" x="20" y="36" text-anchor="start">(a) Series Schottky</text>
+<path class="sch-flag" d="M80 90 L72 82 L34 82 L34 98 L72 98 Z"/>
+<text class="sch-net" x="53" y="94" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M80 90 L110 90"/>
+<path class="sch-w" d="M110 90 L142 90"/>
+<path class="sch-w" d="M158 90 L190 90"/>
+<path class="sch-w" d="M142 82 L142 98 L158 90 Z"/>
+<path class="sch-w" d="M158 82 L158 98"/>
+<path class="sch-w" d="M158 82 L162 82 L162 78"/>
+<path class="sch-w" d="M158 98 L154 98 L154 102"/>
+<text class="sch-ref" x="150" y="59" text-anchor="middle">D<tspan class="sch-sub" dy="2.5">3</tspan></text>
+<text class="sch-val" x="150" y="72" text-anchor="middle">Schottky</text>
+<path class="sch-w" d="M190 90 L230 90"/>
+<path class="sch-flag" d="M230 90 L238 82 L288 82 L288 98 L238 98 Z"/>
+<text class="sch-net" x="263" y="94" text-anchor="middle">VIN_P</text>
+<text class="sch-val" x="20" y="160" text-anchor="start">One part, but it drops its forward</text>
+<text class="sch-val" x="20" y="176" text-anchor="start">voltage at full load, all the time.</text>
+<text class="sch-ref" x="370" y="36" text-anchor="start">(b) High-side P-MOSFET</text>
+<path class="sch-flag" d="M430 90 L422 82 L384 82 L384 98 L422 98 Z"/>
+<text class="sch-net" x="403" y="94" text-anchor="middle">VIN</text>
+<path class="sch-w" d="M430 90 L470 90"/>
+<path class="sch-w" d="M470 90 L482 90 L482 102"/>
+<path class="sch-w" d="M530 90 L518 90 L518 102"/>
+<path class="sch-w" d="M518 90 L500 90 L500 102"/>
+<path class="sch-w" d="M500 93 L495.5 100.5 L504.5 100.5 Z"/>
+<path class="sch-w" d="M479 102 L486.5 102"/>
+<path class="sch-w" d="M494 102 L506 102"/>
+<path class="sch-w" d="M513.5 102 L521 102"/>
+<path class="sch-w" d="M479 109.5 L521 109.5"/>
+<path class="sch-w" d="M500 109.5 L500 123"/>
+<text class="sch-ref" x="500" y="66" text-anchor="middle">Q3  P-MOSFET</text>
+<text class="sch-pin" x="462" y="82" text-anchor="end">D</text>
+<text class="sch-pin" x="538" y="82" text-anchor="start">S</text>
+<path class="sch-w" d="M500 123 L500 160"/>
+<circle class="sch-dot" cx="500" cy="160" r="3"/>
+<path class="sch-w" d="M500 160 L500 172.5 L494 175 L506 180 L494 185 L506 190 L494 195 L506 200 L500 202.5 L500 215"/>
+<path class="sch-w" d="M500 215 L500 223"/>
+<path class="sch-w" d="M489 223 L511 223"/>
+<path class="sch-w" d="M493 228 L507 228"/>
+<path class="sch-w" d="M497 233 L503 233"/>
+<text class="sch-ref" x="484" y="190" text-anchor="end">R<tspan class="sch-sub" dy="2.5">G</tspan></text>
+<text class="sch-val" x="484" y="203" text-anchor="end">100 kΩ</text>
+<path class="sch-w" d="M530 90 L680 90"/>
+<circle class="sch-dot" cx="590" cy="90" r="3"/>
+<path class="sch-w" d="M500 160 L590 160"/>
+<path class="sch-w" d="M590 160 L590 133"/>
+<path class="sch-w" d="M590 117 L590 90"/>
+<path class="sch-w" d="M582 133 L598 133 L590 117 Z"/>
+<path class="sch-w" d="M582 113 L582 117 L598 117 L598 121"/>
+<text class="sch-ref" x="606" y="126" text-anchor="start">D<tspan class="sch-sub" dy="2.5">Z</tspan></text>
+<text class="sch-val" x="606" y="139" text-anchor="start">optional</text>
+<path class="sch-flag" d="M680 90 L688 82 L738 82 L738 98 L688 98 Z"/>
+<text class="sch-net" x="713" y="94" text-anchor="middle">VIN_P</text>
+</svg>
