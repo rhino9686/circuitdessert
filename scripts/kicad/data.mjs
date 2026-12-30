@@ -1962,6 +1962,32 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 60 },
   },
+  // TI RGE0024H (VQFN-24, 4 x 4 mm), drawing 4219016/A (08/2017): outline page 1, example board layout page 2, stencil page 3; a standalone TI package-drawing PDF, not a part's datasheet
+  // (TI hosts a copy on e2e.ti.com). `layout: 'quad'`, exposed pad 25 as the drawing numbers it. TI uses the RGE name for several 4 x 4 mm drawings whose exposed pads differ (RGE0024B 2.45 mm,
+  // RGE0024F 2.8 mm, RGE0024R 2.1 mm), so this entry is the H drawing only; the DRV8701, whose datasheet names only "RGE", is listed on the package page as assumed, not compared.
+  'vqfn24-rge0024h': {
+    layout: 'quad',
+    name: 'VQFN-24 (RGE0024H)',
+    file: 'VQFN-24_4x4mm_P0.5mm_EP2.7x2.7mm_RGE0024H',
+    descr: 'VQFN-24 (TI RGE0024H), 0.5 mm pitch, 4 x 4 mm body, 2.7 x 2.7 mm exposed pad (pad 25); land pattern from TI drawing 4219016/A, page 2; optional vias omitted',
+    tags: 'VQFN-24 QFN-24 RGE0024H RGE DRV8701',
+    source: { part: 'TI package drawing RGE0024H', revision: '4219016/A (08/2017)', page: 2 },
+    pitch: 0.5,
+    padsPerSide: 6,
+    // Package outline, page 1: body 3.9-4.1 square, 1 max high (0.00-0.05 standoff), leads 0.18-0.30 wide and 0.28-0.48 long, exposed pad 2.7 +/- 0.1 square.
+    body: { length: { min: 3.9, max: 4.1 }, width: { min: 3.9, max: 4.1 }, height: { min: 0, max: 1.0 } },
+    leadWidth: { min: 0.18, max: 0.3 },
+    leadLength: { min: 0.28, max: 0.48 },
+    epSquare: { min: 2.6, max: 2.8 },
+    // Example board layout, page 2, checked on the rendered page: (3.825) runs between the centre lines of opposite pads, so the pads are centred 1.9125 from the middle;
+    // 24 pads 0.58 long by 0.24 wide on a 0.5 pitch, exposed pad 2.7 square, R0.05 corners. The five optional 0.2 mm vias (1.1 apart) are not placed.
+    pad: { long: 0.58, wide: 0.24, centre: 1.9125 },
+    ep: { size: 2.7 },
+    padNote: 'pad corners R0.06, exposed pad R0.14 (TI R0.05)',
+    padsFromDatasheet: true,
+    courtyardMargin: 0.25,
+    illustration: { scale: 50 },
+  },
   // TI DRB0008J (VSON-8, 3 x 3 mm, wettable flanks) from the TPS7B84-Q1 datasheet (SBVS361C, outline PDF page 33, land pattern page 34). Unlike the 'son-8' entry (DRB0008A,
   // comb-shaped pad) the exposed pad is a plain 1.65 x 2.4 rectangle. Pins 1-4 down the left side, 5-8 up the right side; the drawing numbers the exposed pad 9.
   'vson8-drb': {
@@ -10962,11 +10988,12 @@ export const SYMBOLS = {
   },
   // Pin numbers and names from the pin table and the two top views (SLVSCX5B, pages 3 and 4; RGE package, 24-pin VQFN). One file for the DRV8701E and the DRV8701P, which differ only in pins 14 and 15:
   // EN and PH on the E, IN2 and IN1 on the P. The pins carry the datasheet's own combined names (EN/IN2 and PH/IN1, as in Figures 13 and 20); set the Value to the device name. The thermal pad is
-  // listed in the pin table as a GND pin ("PPAD") with no number; 25 is ours (24 pins plus one), a passive EP pin. No footprint is linked: the site has no page for the RGE package, and the datasheet
-  // PDF holds only TI's generic package view (4204104/H), not the outline or land-pattern drawings. Pin types and layout are ours: the phase nodes SH1 and SH2, the shunt inputs SP and SN, the charge
+  // listed in the pin table as a GND pin ("PPAD") with no number; 25 is ours (24 pins plus one), a passive EP pin, and the RGE0024H drawing numbers the pad 25 too. The footprint is the
+  // 'vqfn24-rge0024h' package, assumed: the datasheet PDF holds only TI's generic package view (4204104/H) and names no RGE variant, so the RGE0024H drawing was not compared with a DRV8701
+  // drawing (see the package page). Pin types and layout are ours: the phase nodes SH1 and SH2, the shunt inputs SP and SN, the charge
   // pump pins and IDRIVE (a programming pin) are passive, the two open-drain outputs are open collector, AVDD and DVDD are power outputs.
   DRV8701: {
-    fpFilter: 'VQFN*RGE*',
+    package: 'vqfn24-rge0024h',
     half: 12.7,
     description: 'Brushed DC motor full-bridge gate driver, 5.9-45 V, four external N-channel FETs, 6-150 mA adjustable gate drive, 20 V/V shunt amplifier with current chopping, VQFN-24 (RGE): PH/EN on the DRV8701E, PWM (IN1/IN2) on the DRV8701P. Set the Value to the device name',
     keywords: 'motor driver gate driver h-bridge brushed dc DRV8701 DRV8701E DRV8701P PH EN PWM current chopping shunt amplifier IDRIVE',
