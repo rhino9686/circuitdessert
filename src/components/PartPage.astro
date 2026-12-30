@@ -23,7 +23,7 @@ const iq = s.iq_ua != null ? `${s.iq_ua} µA typical` : undefined;
 const packages = d.packages.map(formatPackage).join(', ');
 // Package pages: each package name links to its page when one exists; the footprint is offered here only
 // when the package page says this part's own datasheet drawing was compared with it, or lists it as `assumed_for`
-// (compatible with the part the drawing came from, own drawing not compared; marked as such next to the download).
+// (same package as the part the drawing came from, own drawing not compared; marked as such next to the download).
 const allPackages = await getPackages();
 const pkgLinks = d.packages.map((name) => {
   const page = findPackage(allPackages, name);

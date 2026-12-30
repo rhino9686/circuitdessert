@@ -80,7 +80,7 @@ const headings = buildToc(pre, bodyHeadings.filter((h: { depth: number }) => h.d
                   <tr>
                     <td><a href={partUrl(p.data)}>{p.data.part}</a></td>
                     <td>{p.data.manufacturer}</td>
-                    <td>{checked.has(p.data.part.toLowerCase()) ? 'Yes' : assumed.has(p.data.part.toLowerCase()) ? `Assumed: compatible with ${d.source.part}` : 'Not yet'}</td>
+                    <td>{checked.has(p.data.part.toLowerCase()) ? 'Yes' : assumed.has(p.data.part.toLowerCase()) ? 'Assumed: not compared' : 'Not yet'}</td>
                   </tr>
                 ))}
               </tbody>
