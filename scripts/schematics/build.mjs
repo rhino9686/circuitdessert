@@ -85,7 +85,7 @@ import { supplyPoweredSenseAmp } from './designs-sq52104.mjs';
 import { ldoAdjustablePg } from './designs-tps746.mjs';
 import { buckTps62850 } from './designs-tps62850.mjs';
 import { thermocoupleTwoChannel } from './designs-ads1118.mjs';
-import { brushedDcTypical, brushedDcMirror, adcUnbufferedMux, seriesRefBasic, shuntRegulator, loadSwitchBasic } from './designs-ti-batch3.mjs';
+import { brushedDcTypical, adcUnbufferedMux, seriesRefBasic, shuntRegulator, loadSwitchBasic } from './designs-ti-batch3.mjs';
 import { ldoResetTimeout } from './designs-sa21340pfcp.mjs';
 import { dualMonitorYbj, tripleMonitorRgv } from './designs-ti-batch5.mjs';
 import { sq52210Application } from './designs-sq52210.mjs';
@@ -675,7 +675,6 @@ const designs = {
   }),
   'ina230-schematic.svg': powerMonitor1Ch({ id: 'ina230', part: 'INA230', figs: 'Figure 8-1', cbypass: '0.1 µF' }),
   'drv8870-schematic.svg': brushedDcTypical({ id: 'drv8870', part: 'DRV8870' }),
-  'drv8231a-schematic.svg': brushedDcMirror({ id: 'drv8231a', part: 'DRV8231A' }),
   'drv8231a-schematic.svg': brushedDcTypical({ id: 'drv8231a', part: 'DRV8231A', ipropi: true, vm: '4.5–33 V', fig: 'Figure 8-1' }),
   'ads7953-schematic.svg': adcUnbufferedMux({ id: 'ads7953', part: 'ADS7953' }),
   'ref5025-schematic.svg': seriesRefBasic({ id: 'ref5025', part: 'REF5025' }),
