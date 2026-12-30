@@ -52,6 +52,7 @@ The footprint uses KiCad's usual SOT-23 arrangement: pin 1 at top left, pin 2 at
 - **The pads are ours,** not the datasheet's (see above).
 - **Pin functions depend on the part.** This page only fixes where pins 1, 2 and 3 sit. Other SOT-23 parts number their functions differently, so the symbol is what ties a function to a pad. The SQ82550 and SA89550 symbols both use CATHODE 1, ANODE 2, NC 3.
 - **The DMP2045U has its own page,** SOT-23 (DMP2045U): the same package drawn in Diodes' datasheet, with Diodes' suggested pads (0.90 × 0.80 mm, rows 2.00 mm apart) instead of ours.
+- **The Si2301CDS has its own page,** SOT-23 (Si2301CDS): the same package drawn by Vishay, with Vishay's recommended minimum pads (0.724 × 0.559 mm, rows 1.969 mm apart).
 - **The AP431S is not linked.** It has SOT-23 pinouts of its own and its drawing has not been compared with this one.
 - **Only the SQ82550 and SA89550 have been compared with this outline.** Both are Silergy datasheets; other SOT-23 parts are not covered.
 - **The AO3401A and AO3400A use this footprint as assumed.** Their datasheets (Alpha and Omega) draw the package only as a 3D view and give no dimensions or land pattern, so their outline has not been compared with this one. Both are listed by Alpha and Omega as SOT23 parts, with G as pin 1, S as pin 2 and D as pin 3 by the usual numbering; check Alpha and Omega's own SOT23 package document before relying on the pads.

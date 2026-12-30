@@ -1049,6 +1049,29 @@ export const PACKAGES = {
     footLength: { min: 0.25, max: 0.55 },
     courtyardMargin: 0.25,
   },
+  // SOT-23 as drawn in the Si2301CDS datasheet (Vishay Siliconix 68741 Rev. C): package outline from Vishay's SOT-23 (TO-236) drawing 71196 (page 6) and the land pattern from Application Note 826,
+  // "Recommended minimum pads for SOT-23" (72609, page 7). Same package as the 'sot23' entry with Vishay's own pads, so it has its own entry. Same orientation and numbering as 'sot23':
+  // pin 1 top left, pin 2 bottom left, pin 3 at the middle of the right side. The datasheet numbers the pins itself (top view: G 1, S 2, D 3), as does the outline drawing (1 and 2 on one side, 3 opposite).
+  'sot23-si2301cds': {
+    name: 'SOT-23',
+    file: 'SOT-23-3_Si2301CDS',
+    descr: 'SOT-23 (TO-236, 3 leads), 0.95 mm pitch, 1.12 mm maximum height; outline from Vishay drawing 71196 and pads from Vishay AN826 (72609), as printed in the Si2301CDS datasheet (68741 Rev. C, pages 6 and 7)',
+    tags: 'SOT-23 SOT23 SOT-23-3 TO-236 Si2301CDS Vishay',
+    source: { part: 'Si2301CDS', revision: '68741 Rev. C', page: 7 },
+    pitch: 0.95,
+    missing: ['2', '4', '6'],
+    padNumbers: { '3': '2', '5': '3' },
+    // AN826, page 7, checked on the rendered page (mm values as printed): pads 0.559 wide (along the rows) by 0.724 long (across), 1.245 between the rows, 2.692 overall (= 2 x 0.724 + 1.245),
+    // 1.341 between the two pads on one side and 2.459 across them (so 1.900 centre to centre), 0.950 from that row's pad to the opposite pad. Rows are 1.245 + 0.724 = 1.969 apart centre to centre.
+    rowCentres: 1.969,
+    pad: { long: 0.724, wide: 0.559 },
+    // Package outline, drawing 71196 (page 6). Ranges as printed; the midpoint is used for drawing only (ours). D runs along the pad rows; E is the lead tip to lead tip span, E1 the body width.
+    body: { length: { min: 2.8, max: 3.04 }, width: { min: 1.2, max: 1.4 }, height: { max: 1.12 } },
+    leadSpan: { min: 2.1, max: 2.64 },
+    leadWidth: { min: 0.35, max: 0.5 },
+    footLength: { min: 0.4, max: 0.6 },
+    courtyardMargin: 0.25,
+  },
   // QFN3x3-16 from the SQ52201QDQ datasheet (Silergy Rev 1.0, page 19). Four pads per side at 0.50 pitch; pin 1 top left, then counter-clockwise (assumed: the datasheet text does not give the numbering direction),
   // exposed pad numbered 17 (ours, as on the symbol).
   'qfn3x3-16': {
@@ -6451,6 +6474,18 @@ export const SYMBOLS = {
       { number: "1", name: "G", type: "input", side: "left", pos: 0 },
       { number: "2", name: "S", type: "passive", side: "bottom", pos: 0 },
       { number: "3", name: "D", type: "passive", side: "top", pos: 0 },
+    ],
+  },
+  // Pin numbers and names from the Si2301CDS datasheet's top view (68741 Rev. C, page 1): G 1, S 2, D 3. Layout and pin types are ours.
+  "Si2301CDS": {
+    package: "sot23-si2301cds",
+    description: "P-channel MOSFET, -20 V, 112 mOhm at VGS -4.5 V, 142 mOhm at -2.5 V, SOT-23",
+    keywords: "p-channel mosfet pmos load switch Si2301CDS SOT-23 Vishay",
+    datasheet: "https://www.vishay.com/en/product/68741",
+    pins: [
+      { number: "1", name: "G", type: "input", side: "left", pos: 0 },
+      { number: "2", name: "S", type: "passive", side: "top", pos: 0 },
+      { number: "3", name: "D", type: "passive", side: "bottom", pos: 0 },
     ],
   },
   "DMP2045U": {
