@@ -2,8 +2,21 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getByCategory, familySizes, familyKey, familyUrl, partUrl, range, formatFreq, formatPackage } from '../../lib/parts';
 import { url } from '../../lib/url';
+import { getPackages, findPackage, normalizePackage } from '../../lib/packages';
 
 const categories = await getByCategory();
+// Search text for a row. A package written one way (SO8) also finds the spellings its package page lists as
+// aliases (SOP8, SOIC-8, …), and every package name is added in normalised form too (sop8, soic8), so the
+// filter below can match a query typed with or without punctuation.
+const allPackages = await getPackages();
+const searchText = (d: (typeof categories)[number]['parts'][number]['data']) => {
+  const pkgNames = d.packages.flatMap((n) => {
+    const page = findPackage(allPackages, n);
+    return page ? [n, page.data.name, ...page.data.aliases] : [n];
+  });
+  const words = [d.part, d.family, d.manufacturer, d.summary, ...pkgNames, ...new Set(pkgNames.map(normalizePackage)), ...d.tags];
+  return words.join(' ').toLowerCase();
+};
 const total = categories.reduce((n, c) => n + c.parts.length, 0);
 
 // Group headings only appear once the catalogue spans more than one group (Power Tree, Battery, Signal Chain, ...).
@@ -107,7 +120,7 @@ function headline(parts: P[]) {
                 </thead>
                 <tbody>
                   {c.parts.map((p) => (
-                    <tr data-row data-s={[p.data.part, p.data.family, p.data.manufacturer, p.data.summary, ...p.data.packages, ...p.data.tags].join(' ').toLowerCase()}>
+                    <tr data-row data-s={searchText(p.data)}>
                       <th scope="row" class="cd-part-cell">
                         <a href={partUrl(p.data)}>{p.data.part}</a>
                         <span class="cd-part-sum">{p.data.summary}</span>
@@ -158,7 +171,7 @@ function headline(parts: P[]) {
       cats.forEach((c) => {
         const rows = [...c.querySelectorAll<HTMLElement>('[data-row]')];
         let n = 0;
-        rows.forEach((r) => { const hit = !q || q.split(/\s+/).every((w) => r.dataset.s!.includes(w)); r.hidden = !hit; if (hit) n++; });
+        rows.forEach((r) => { const s = r.dataset.s!; const hit = !q || q.split(/\s+/).every((w) => { const k = w.replace(/×/g, 'x').replace(/[^a-z0-9]+/g, ''); return s.includes(w) || (k !== '' && s.includes(k)); }); r.hidden = !hit; if (hit) n++; });
         shown += n;
         c.querySelector<HTMLElement>('[data-count]')!.textContent = q ? `${n} of ${rows.length}` : String(rows.length);
         c.classList.toggle('is-shown', q ? n > 0 : c === pick);

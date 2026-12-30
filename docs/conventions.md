@@ -102,7 +102,7 @@ How it works (lookups such as pins, versions, register maps and power modes are 
 - A page for one maker's outline says it is that outline, not every package of that name (matching is by name only).
 - When there is an outline but no land pattern, the first paragraph says the pads are ours and the illustration labels them "(our pads)". When the datasheet gives positions but no hole or pad size, the page says in bold that those sizes are ours and gives the rule. When pads were read from a rendered page and not measured in the PDF's vector paths, the page says so.
 - `pins` counts real pins (11 in 12 positions counts as 11).
-- **Matching:** a part's `packages:` strings are matched to package pages by `normalizePackage` (lowercase, `×` → `x`, non-alphanumerics removed) against `name` and `aliases`. Part pages link the package and offer the footprint only when the part is in `checked_against` or `assumed_for` (with a note); the package page lists each part naming it as "Yes", "Assumed" or "Not yet". Add an alias only when the pad layout is the same package.
+- **Matching:** a part's `packages:` strings are matched to package pages by `normalizePackage` (lowercase, `×` → `x`, non-alphanumerics removed) against `name` and `aliases`. Part pages link the package and offer the footprint only when the part is in `checked_against` or `assumed_for` (with a note); the package page lists each part naming it as "Yes", "Assumed" or "Not yet". Add an alias only when the pad layout is the same package. Different makers' spellings of one package (SO8, SOP8, SOIC-8) are aliases on its package page, not renames on the parts: the Parts page search finds a part by any alias of its package page, and ignores punctuation in package names.
 
 ### Generated files
 
