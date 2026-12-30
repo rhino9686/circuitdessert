@@ -158,6 +158,7 @@ import { dualPhaseCt } from './designs-sy7m212h.mjs';
 import { essentialConnections as sy7m7xxjConnections } from './designs-sy7m7xxj.mjs';
 import { ap2202Fixed, ap2202Adjustable } from './designs-ap2202.mjs';
 import { sy6340Typical } from './designs-sy6340.mjs';
+import { sy20704Application } from './designs-sy20704.mjs';
 import { sq52912Application } from './designs-sq52912.mjs';
 import { sy21664bTypical } from './designs-sy21664b.mjs';
 import { sy28892zTypical } from './designs-sy28892z.mjs';
@@ -417,6 +418,7 @@ const designs = {
   'ap2202-schematic.svg': ap2202Fixed({ id: 'ap2202' }),
   'ap2202-adj-schematic.svg': ap2202Adjustable({ id: 'ap2202-adj' }),
   'sy6340-schematic.svg': sy6340Typical({ id: 'sy6340' }),
+  'sy20704-schematic.svg': sy20704Application({ id: 'sy20704' }),
   'sa21308a-schematic.svg': ldoAdjustable({
     id: 'sa21308a', part: 'SA21308A',
     pins: { in: 'IN', out: 'OUT', adj: 'FB', en: 'EN', gnd: 'GND' }, ports: { in: 'VIN', out: 'VOUT' }, en: 'tied',
