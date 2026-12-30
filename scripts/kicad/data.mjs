@@ -6427,6 +6427,32 @@ export const SYMBOLS = {
   },
   // One symbol serves all four output-voltage versions, which share a pinout. Pin 3 must be left floating or connected to pin 2. Layout and pin types are ours. The footprint is the SOT-23 package page's, built from this datasheet's outline (page 15); its pads are ours.
   // Pins from the DMP2045U datasheet's top view and equivalent circuit (DS40478 Rev. 4-2, page 1): G, S and D by position; numbers by the usual SOT-23 convention (our reading, see the package entry). Layout and pin types are ours.
+  // Pins from the AO3401A datasheet's SOT23 views (AOS, page 1): G carries the pin 1 dot, S is on the same side, D is alone on the other; numbers by the usual SOT-23 convention (our reading).
+  // The datasheet has no package drawing or land pattern: the footprint is the site's 'sot23' page, offered as assumed (see that page's assumed_for). Layout and pin types are ours.
+  "AO3401A": {
+    package: "sot23",
+    description: "P-channel MOSFET, -30 V, 50 mOhm at VGS -10 V, 85 mOhm at -2.5 V, SOT-23",
+    keywords: "p-channel mosfet pmos load switch reverse polarity AO3401A SOT-23",
+    datasheet: "https://www.aosmd.com/res/datasheets/AO3401A.pdf",
+    pins: [
+      { number: "1", name: "G", type: "input", side: "left", pos: 0 },
+      { number: "2", name: "S", type: "passive", side: "top", pos: 0 },
+      { number: "3", name: "D", type: "passive", side: "bottom", pos: 0 },
+    ],
+  },
+  // Pins from the AO3400A datasheet's SOT23 views (AOS, page 1): G carries the pin 1 dot, S is on the same side, D is alone on the other; numbers by the usual SOT-23 convention (our reading).
+  // The datasheet has no package drawing or land pattern: the footprint is the site's 'sot23' page, offered as assumed (see that page's assumed_for). Layout and pin types are ours.
+  "AO3400A": {
+    package: "sot23",
+    description: "N-channel MOSFET, 30 V, 26.5 mOhm at VGS 10 V, 48 mOhm at 2.5 V, SOT-23",
+    keywords: "n-channel mosfet nmos low-side switch AO3400A SOT-23",
+    datasheet: "https://www.aosmd.com/res/datasheets/AO3400A.pdf",
+    pins: [
+      { number: "1", name: "G", type: "input", side: "left", pos: 0 },
+      { number: "2", name: "S", type: "passive", side: "bottom", pos: 0 },
+      { number: "3", name: "D", type: "passive", side: "top", pos: 0 },
+    ],
+  },
   "DMP2045U": {
     package: "sot23-dmp2045u",
     description: "P-channel enhancement-mode MOSFET, -20 V, 45 mOhm at VGS -4.5 V, ESD-protected gate, SOT-23",

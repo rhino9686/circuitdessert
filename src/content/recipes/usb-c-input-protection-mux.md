@@ -50,7 +50,7 @@ components:
     description: "Reverse-polarity option (a). Rated for the full load current and the largest reverse voltage the input can see"
   - ref: "Q3"
     part: "DMP2045U (Diodes) or another P-channel MOSFET"
-    description: "Reverse-polarity option (b). VDS rating above the largest reverse voltage; RDS(on) specified at the lowest input voltage. The DMP2045U covers inputs up to its −20 V rating (with DZ above 8 V)"
+    description: "Reverse-polarity option (b). VDS rating above the largest reverse voltage; RDS(on) specified at the lowest input voltage. The DMP2045U covers inputs up to its −20 V rating (with DZ above 8 V); the AO3401A (−30 V, ±12 V gate, specified down to −2.5 V) suits 12 V inputs without DZ"
   - ref: "RG"
     part: "100 kΩ"
     description: "Gate resistor for Q3. Use a few tens of kilohms instead when Q3 has an ESD-protected gate and the input sits near the bottom of its RDS(on) table; see Reverse polarity"
@@ -118,7 +118,7 @@ Three ratings decide the part:
 
 - **VDS** must be above the largest reverse voltage the input can see, plus margin.
 - **RDS(on) at the lowest input voltage.** The FET only gets VGS = −VIN, so for two AA cells near the end of their life, RDS(on) must be specified at −1.8 V or lower. The [DMP2045U](site:parts/diodes-incorporated/dmp2045u/), for example, is rated 90 mΩ maximum at VGS = −1.8 V, 58 mΩ at −2.5 V and 45 mΩ at −4.5 V.
-- **VGS.** That part is rated ±8 V gate-source. Above that input, add DZ (5.6 V here) so that the gate never goes more than 5.6 V below the source. RG then limits the Zener current: (12 V − 5.6 V) ÷ 100 kΩ = 64 µA from a 12 V input, which is also what this protection costs in standby.
+- **VGS.** That part is rated ±8 V gate-source; the [AO3401A](site:parts/alpha-omega-semiconductor/ao3401a/) is rated ±12 V and −30 V, at the cost of no rating below −2.5 V of gate drive. Above that input, add DZ (5.6 V here) so that the gate never goes more than 5.6 V below the source. RG then limits the Zener current: (12 V − 5.6 V) ÷ 100 kΩ = 64 µA from a 12 V input, which is also what this protection costs in standby.
 - **Gate leakage.** Parts with an ESD-protected gate, the DMP2045U among them, leak through the protection diode: up to ±10 µA at ±8 V on its datasheet. That current flows through RG and takes I × RG off the gate drive, up to 1 V with 100 kΩ at the rated worst case. The datasheet gives no figure at lower gate voltages, where it is likely much smaller (our expectation). If the input sits near −1.8 V, use 10–47 kΩ for RG; the Zener current at 12 V then rises to 0.14–0.64 mA.
 
 A third option, not drawn: an N-MOSFET in the ground return, drain toward the connector's ground pin, source to the board's ground, gate to the positive input through a resistor. N-channel parts have lower RDS(on) for the money, but the board's ground is then separated from the connector's ground by the FET, which matters if anything else (a shield, a second connector) is grounded through the connector.
