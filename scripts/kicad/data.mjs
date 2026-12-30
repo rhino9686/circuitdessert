@@ -4369,6 +4369,30 @@ export const PACKAGES = {
     courtyardMargin: 0.25,
     illustration: { scale: 34, cy: 190, bx: 450, width: 640 },
   },
+  // TI PWP0024P (HTSSOP-24 PowerPAD, 4.4 x 7.8 mm), drawing 4224478/A (10/2018): outline page 1, example board layout page 2, stencil page 3; a standalone TI package-drawing PDF (literature pptd064),
+  // not a part's datasheet. Same signal pads as the PWP0024W ('htssop-24'); the exposed pad is smaller (package pad 1.5-2.4 x 2.08-2.98 against 2.24-2.94 x 3.36-4.06). The DRV10983, whose
+  // datasheet names only "PWP", is listed on the package page as assumed, not compared.
+  'htssop-24-pwp0024p': {
+    name: 'HTSSOP-24 (PWP0024P)',
+    file: 'HTSSOP-24_4.4x7.8mm_P0.65mm_EP2.4x2.98mm_PWP0024P',
+    descr: 'HTSSOP-24 PowerPAD (TI PWP0024P, JEDEC MO-153), 0.65 mm pitch, 4.4 x 7.8 mm body, 2.4 x 2.98 mm exposed pad (pad 25, the drawing\'s number); land pattern from TI drawing 4224478/A, page 2, vias omitted',
+    tags: 'HTSSOP-24 TSSOP-24 PowerPAD PWP0024P PWP DRV10983',
+    source: { part: 'TI package drawing PWP0024P', revision: '4224478/A (10/2018)', page: 2 },
+    pinsPerSide: 12,
+    pitch: 0.65,
+    // Example board layout, page 2: 24X 1.5 x 0.45 pads, 22X 0.65 pitch, (5.8) between the row centres (the same as the PWP0024W).
+    rowCentres: 5.8,
+    pad: { long: 1.5, wide: 0.45 },
+    // Exposed pad: the solder-mask-defined opening, (2.4) across by (2.98) along, centred. The metal under the mask is (3.4) by (7.8), a creepage-dependent size (note 9); we use the opening, as for the PWP0024W.
+    thermalPad: { num: '25', across: 2.4, along: 2.98 },
+    // Package outline, page 1. Ranges as printed; the midpoint is used for drawing only (ours). Length runs along the pad rows.
+    body: { length: { min: 7.7, max: 7.9 }, width: { min: 4.3, max: 4.5 }, height: { max: 1.2 } },
+    leadSpan: { min: 6.2, max: 6.6 },
+    leadWidth: { min: 0.19, max: 0.3 },
+    footLength: { min: 0.5, max: 0.75 },
+    courtyardMargin: 0.25,
+    illustration: { scale: 34, cy: 190, bx: 450, width: 640 },
+  },
   // TI RHB0032T (VQFN-32, 5 x 5 mm, wettable flanks, drawing 4224744/A 01/2019) from the DRV8706-Q1 datasheet (SLLSFA7A, outline PDF page 68, example board layout page 69, stencil page 70). Exposed pad 33, TI's number.
   // A third RHB drawing: the same 3.45 mm exposed pad as the RHB0032E ('vqfn32-rhb0032e') but pads 0.62 x 0.25 with (4.78) between opposite pad centres, against 0.6 x 0.25 on (4.8) there.
   'vqfn32-rhb0032t': {
@@ -11400,10 +11424,10 @@ export const SYMBOLS = {
     ],
   },
   // Pin numbers and names are from the DRV10983 pin table and pinout (SLVSCP6H, PWP package, top view, PDF pages 5 and 6): 1 VCP, 2 CPP, 3 CPN, 4 SW, 5 SWGND, 6 VREG, 7 V1P8, 8 GND, 9 V3P3, 10 SCL, 11 SDA, 12 FG down the left side and 13 SPEED, 14 DIR, 15 and 16 PGND, 17 and 18 U, 19 and 20 V, 21 and 22 W, 23 and 24 VCC up the right side.
-  // The pin table lists the exposed pad as "thermal pad (GND)" with no number, so the passive EP pin 25 is ours, the same as the footprint's. The datasheet supplied has no land-pattern drawing for its PWP0024A package (the pages after Section 13 hold only the generic package view), so this symbol uses the 'htssop-24' footprint (PWP0024W, from the DRV89xx-Q1 datasheet) as a placeholder; the footprint field is not a checked match.
+  // The pin table lists the exposed pad as "thermal pad (GND)" with no number, so the passive EP pin 25 is ours, the same as the footprint's. The datasheet has no land-pattern drawing (the pages after Section 13 hold only TI's generic PWP view, 4224742/B) and names no PWP variant, so this symbol uses the 'htssop-24-pwp0024p' footprint from TI's separate PWP0024P drawing, assumed, not compared (see the package page).
   // Duplicated pins (PGND, U, V, W, VCC) are repeated pins on one net each. Layout and pin types are ours: SDA is bidirectional and FG open drain (the electrical table lists both as open-drain outputs), the phase outputs are passive, V3P3 and V1P8 are outputs, VREG is the regulator output and feedback point.
   'DRV10983': {
-    package: 'htssop-24',
+    package: 'htssop-24-pwp0024p',
     body: { halfW: 7.62, halfH: 17.78 },
     description: '8-28 V three-phase sensorless sine-wave BLDC motor driver, 250 mOhm H+L, 2 A continuous, 3 A peak, I2C, EEPROM, integrated 3.3/5 V buck regulator, HTSSOP-24 (PWP); DRV10983Z is the sleep-mode version',
     keywords: 'bldc motor driver three phase sensorless sine wave fan hvac appliance i2c eeprom buck DRV10983 DRV10983Z DRV10983PWP DRV10983PWPR HTSSOP-24',

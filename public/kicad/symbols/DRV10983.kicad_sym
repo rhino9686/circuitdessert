@@ -2,11 +2,11 @@
   (symbol "DRV10983" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (id 0) (at -5.08 26.67 0) (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "DRV10983" (id 1) (at -7.62 -26.67 0) (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "circuitdessert:HTSSOP-24_4.4x7.8mm_P0.65mm_EP2.94x4.06mm_PWP0024W" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "circuitdessert:HTSSOP-24_4.4x7.8mm_P0.65mm_EP2.4x2.98mm_PWP0024P" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.ti.com/lit/pdf/slvscp6" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Description" "8-28 V three-phase sensorless sine-wave BLDC motor driver, 250 mOhm H+L, 2 A continuous, 3 A peak, I2C, EEPROM, integrated 3.3/5 V buck regulator, HTSSOP-24 (PWP); DRV10983Z is the sleep-mode version" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_keywords" "bldc motor driver three phase sensorless sine wave fan hvac appliance i2c eeprom buck DRV10983 DRV10983Z DRV10983PWP DRV10983PWPR HTSSOP-24" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "ki_fp_filters" "HTSSOP-24_4.4x7.8mm_P0.65mm_EP2.94x4.06mm_PWP0024W*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "HTSSOP-24_4.4x7.8mm_P0.65mm_EP2.4x2.98mm_PWP0024P*" (id 6) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "DRV10983_0_1"
       (rectangle (start -7.62 25.4) (end 7.62 -25.4) (stroke (width 0.254) (type default)) (fill (type background)))
     )
