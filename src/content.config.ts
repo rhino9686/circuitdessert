@@ -46,6 +46,7 @@ const parts = defineCollection({
       'sensor',
       'processor',
       'tvs-diode',
+      'fet',
       'other',
     ]),
     summary: z.string().max(200),

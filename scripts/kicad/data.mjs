@@ -1027,6 +1027,28 @@ export const PACKAGES = {
     footLength: { min: 0.25, max: 0.6 },
     courtyardMargin: 0.25,
   },
+  // SOT-23 as drawn in the DMP2045U datasheet (Diodes DS40478 Rev. 4-2, page 6): the same three-lead package as the 'sot23' entry (SQ82550), but with Diodes' own suggested pad layout and slightly different outline ranges, so it has its own entry.
+  // Same orientation and numbering as 'sot23': pin 1 top left, pin 2 bottom left, pin 3 at the middle of the right side. The datasheet's top view labels the positions G (bottom left), S (bottom right) and D (top middle) without numbers;
+  // the usual SOT-23 numbering (1 bottom left, 2 bottom right, 3 top middle, as on the 'sot23' page) makes G 1, S 2, D 3 (our reading).
+  'sot23-dmp2045u': {
+    name: 'SOT-23',
+    file: 'SOT-23-3_DMP2045U',
+    descr: 'SOT-23 (3 leads), 0.95 mm pitch, 1.15 mm maximum height; outline and suggested pad layout from the DMP2045U datasheet (Diodes DS40478 Rev. 4-2, page 6)',
+    tags: 'SOT-23 SOT23 SOT-23-3 TO-236 DMP2045U',
+    source: { part: 'DMP2045U', revision: 'DS40478 Rev. 4-2', page: 6 },
+    pitch: 0.95,
+    missing: ['2', '4', '6'],
+    padNumbers: { '3': '2', '5': '3' },
+    // Suggested pad layout, page 6, checked on the rendered page: C 2.0 between the row centres, X 0.8 pad width (along the rows), Y 0.9 pad length (across), Y1 2.9 overall (= C + Y), X1 1.35 from the centre line to the outer edge of an end pad (= 0.95 + X/2).
+    rowCentres: 2.0,
+    pad: { long: 0.9, wide: 0.8 },
+    // Package outline, page 6. Ranges as printed; the midpoint is used for drawing only (ours). Length (D) runs along the pad rows; E is the lead tip to lead tip span across them, E1 the body width.
+    body: { length: { min: 2.8, max: 3.0 }, width: { min: 1.2, max: 1.4 }, height: { max: 1.15 } },
+    leadSpan: { min: 2.25, max: 2.55 },
+    leadWidth: { min: 0.3, max: 0.51 },
+    footLength: { min: 0.25, max: 0.55 },
+    courtyardMargin: 0.25,
+  },
   // QFN3x3-16 from the SQ52201QDQ datasheet (Silergy Rev 1.0, page 19). Four pads per side at 0.50 pitch; pin 1 top left, then counter-clockwise (assumed: the datasheet text does not give the numbering direction),
   // exposed pad numbered 17 (ours, as on the symbol).
   'qfn3x3-16': {
@@ -6404,6 +6426,18 @@ export const SYMBOLS = {
     ],
   },
   // One symbol serves all four output-voltage versions, which share a pinout. Pin 3 must be left floating or connected to pin 2. Layout and pin types are ours. The footprint is the SOT-23 package page's, built from this datasheet's outline (page 15); its pads are ours.
+  // Pins from the DMP2045U datasheet's top view and equivalent circuit (DS40478 Rev. 4-2, page 1): G, S and D by position; numbers by the usual SOT-23 convention (our reading, see the package entry). Layout and pin types are ours.
+  "DMP2045U": {
+    package: "sot23-dmp2045u",
+    description: "P-channel enhancement-mode MOSFET, -20 V, 45 mOhm at VGS -4.5 V, ESD-protected gate, SOT-23",
+    keywords: "p-channel mosfet pmos load switch reverse polarity DMP2045U SOT-23",
+    datasheet: "https://www.diodes.com/assets/Datasheets/DMP2045U.pdf",
+    pins: [
+      { number: "1", name: "G", type: "input", side: "left", pos: 0 },
+      { number: "2", name: "S", type: "passive", side: "top", pos: 0 },
+      { number: "3", name: "D", type: "passive", side: "bottom", pos: 0 },
+    ],
+  },
   "SQ82550": {
     package: "sot23",
     half: 5.08,

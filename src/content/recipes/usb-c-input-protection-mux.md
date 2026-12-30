@@ -34,8 +34,8 @@ components:
     part: "1-cell Li-ion or Li-polymer cell, with a polarised connector"
     description: "A keyed connector is the reverse-polarity protection for the cell; see Reverse polarity"
   - ref: "Q2"
-    part: "P-channel MOSFET, −20 V, SOT-23"
-    description: "Battery side of the mux. RDS(on) specified at VGS = −2.5 V or lower, |VGS(th)| at most 1 V, VGS rating ±8 V or more. The DMG3415U is the source diagram's example; Diodes lists it as not recommended for new designs"
+    part: "DMP2045U (Diodes), P-channel MOSFET, −20 V, SOT-23"
+    description: "Battery side of the mux. What matters: RDS(on) specified at VGS = −2.5 V or lower, |VGS(th)| at most 1 V, VGS rating ±8 V or more. The source diagram's DMG3415U is not recommended for new designs; its datasheet names the DMP2045U as the replacement"
   - ref: "D2"
     part: "Schottky diode, 1–2 A, 20 V or more"
     description: "USB side of the mux. Pick it for low reverse leakage at your highest temperature as well as low forward voltage, and don't oversize it; see The power mux"
@@ -49,11 +49,11 @@ components:
     part: "Schottky diode"
     description: "Reverse-polarity option (a). Rated for the full load current and the largest reverse voltage the input can see"
   - ref: "Q3"
-    part: "P-channel MOSFET"
-    description: "Reverse-polarity option (b). VDS rating above the largest reverse voltage; RDS(on) specified at the lowest input voltage"
+    part: "DMP2045U (Diodes) or another P-channel MOSFET"
+    description: "Reverse-polarity option (b). VDS rating above the largest reverse voltage; RDS(on) specified at the lowest input voltage. The DMP2045U covers inputs up to its −20 V rating (with DZ above 8 V)"
   - ref: "RG"
     part: "100 kΩ"
-    description: "Gate resistor for Q3"
+    description: "Gate resistor for Q3. Use a few tens of kilohms instead when Q3 has an ESD-protected gate and the input sits near the bottom of its RDS(on) table; see Reverse polarity"
   - ref: "DZ"
     part: "Zener diode, below Q3's VGS rating (5.6 V for a ±8 V part)"
     description: "Only when the input can exceed Q3's gate-source rating"
@@ -117,8 +117,9 @@ These go on any input that can be connected backwards: a barrel jack, screw term
 Three ratings decide the part:
 
 - **VDS** must be above the largest reverse voltage the input can see, plus margin.
-- **RDS(on) at the lowest input voltage.** The FET only gets VGS = −VIN, so for two AA cells near the end of their life, RDS(on) must be specified at −1.8 V or lower. The DMG3415U, for example, is rated 71 mΩ maximum at VGS = 1.8 V, 53 mΩ at 2.5 V and 42.5 mΩ at 4.5 V (Diodes' figures, magnitudes only).
+- **RDS(on) at the lowest input voltage.** The FET only gets VGS = −VIN, so for two AA cells near the end of their life, RDS(on) must be specified at −1.8 V or lower. The [DMP2045U](site:parts/diodes-incorporated/dmp2045u/), for example, is rated 90 mΩ maximum at VGS = −1.8 V, 58 mΩ at −2.5 V and 45 mΩ at −4.5 V.
 - **VGS.** That part is rated ±8 V gate-source. Above that input, add DZ (5.6 V here) so that the gate never goes more than 5.6 V below the source. RG then limits the Zener current: (12 V − 5.6 V) ÷ 100 kΩ = 64 µA from a 12 V input, which is also what this protection costs in standby.
+- **Gate leakage.** Parts with an ESD-protected gate, the DMP2045U among them, leak through the protection diode: up to ±10 µA at ±8 V on its datasheet. That current flows through RG and takes I × RG off the gate drive, up to 1 V with 100 kΩ at the rated worst case. The datasheet gives no figure at lower gate voltages, where it is likely much smaller (our expectation). If the input sits near −1.8 V, use 10–47 kΩ for RG; the Zener current at 12 V then rises to 0.14–0.64 mA.
 
 A third option, not drawn: an N-MOSFET in the ground return, drain toward the connector's ground pin, source to the board's ground, gate to the positive input through a resistor. N-channel parts have lower RDS(on) for the money, but the board's ground is then separated from the connector's ground by the FET, which matters if anything else (a shield, a second connector) is grounded through the connector.
 
@@ -132,11 +133,11 @@ A third option, not drawn: an N-MOSFET in the ground return, drain toward the co
 
 **USB present.** VBUS_P is about 5 V. D2 conducts, so VSYS = VBUS_P − VF(D2). Q2's gate is at VBUS_P and its source at VSYS, so VGS = +VF(D2): positive, and a P-channel FET with a positive VGS is off. Q2's body diode is reverse-biased as long as VSYS is above VBAT, which it is with a healthy USB supply (4.26 V against a full 4.2 V cell in the worked example). With a weak supply VSYS can fall slightly below a full cell, but not by enough to turn on the body diode, so the battery stays out of it.
 
-**USB absent.** R3 pulls VBUS_P, and with it Q2's gate, to ground. VGS = −VBAT, between −3.0 V and −4.2 V, so Q2 is fully on, and the battery feeds VSYS through RDS(on) alone: 0.2 A × 53 mΩ = 11 mV. D2 is reverse-biased by VSYS and blocks current from flowing back into the USB connector.
+**USB absent.** R3 pulls VBUS_P, and with it Q2's gate, to ground. VGS = −VBAT, between −3.0 V and −4.2 V, so Q2 is fully on, and the battery feeds VSYS through RDS(on) alone: 0.2 A × 58 mΩ = 12 mV with the DMP2045U. D2 is reverse-biased by VSYS and blocks current from flowing back into the USB connector.
 
 **Why 10 kΩ rather than 47 kΩ for R3.** R3 sets the gate voltage when USB is absent, and D2's reverse leakage flows into it. Leakage from VSYS through D2 into R3 lifts the gate by I_R × R3. Schottky leakage rises steeply with temperature and with die size. As an illustration, with 50 µA of leakage (a hot, generously sized Schottky; check your part's curve), 47 kΩ puts 2.35 V on the gate: from an empty 3.0 V cell that leaves VGS = −0.65 V, below the 1 V maximum threshold, so Q2 may be off and the load runs through its body diode. With 10 kΩ the same leakage gives 0.5 V and VGS = −2.5 V, where RDS(on) is specified. The cost is 0.5 mA from USB while it is plugged in. This is also why the Schottky should be sized for the current it carries (1–2 A here), not oversized: the source diagram's MBR540 is a 5 A part.
 
-> **The switchover is not seamless; when USB is pulled, VSYS drops by a diode drop for tens of milliseconds.** This is our analysis, not a measurement. When the cable comes out, the load drains the capacitance on VSYS and VBUS_P within microseconds until Q2's body diode starts conducting, which holds VSYS at about VBAT − 0.7 V. VBUS_P stops at about VSYS plus D2's small-current drop, which keeps Q2's gate near its source, so Q2 stays off. Only R3 (plus the charger's own input current) discharges VBUS_P, with a time constant R3 × C_VBUS. Q2 turns on once the gate is about 1 V below VSYS. With 9.4 µF on VBUS_P (C1 plus an assumed 4.7 µF at the charger input) and a 3.7 V cell, the gate has to fall from about 3.0 V to 2.0 V, which takes about 0.4 × R3 × C: roughly 40 ms with 10 kΩ and 180 ms with 47 kΩ. During that time the system runs about 0.7 V below the battery voltage, 3.0 V from a 3.7 V cell, and the body diode dissipates about 0.7 V × the load current.
+> **The switchover is not seamless; when USB is pulled, VSYS drops by a diode drop for tens of milliseconds.** This is our analysis, not a measurement. When the cable comes out, the load drains the capacitance on VSYS and VBUS_P within microseconds until Q2's body diode starts conducting, which holds VSYS at about VBAT − 0.7 V. (The DMP2045U's body diode is specified at 0.7 V typical and 1.2 V maximum at 1 A; at 200 mA it drops less, but a worst-case part can drop more than our 0.7 V.) VBUS_P stops at about VSYS plus D2's small-current drop, which keeps Q2's gate near its source, so Q2 stays off. Only R3 (plus the charger's own input current) discharges VBUS_P, with a time constant R3 × C_VBUS. Q2 turns on once the gate is about 1 V below VSYS. With 9.4 µF on VBUS_P (C1 plus an assumed 4.7 µF at the charger input) and a 3.7 V cell, the gate has to fall from about 3.0 V to 2.0 V, which takes about 0.4 × R3 × C: roughly 40 ms with 10 kΩ and 180 ms with 47 kΩ. During that time the system runs about 0.7 V below the battery voltage, 3.0 V from a 3.7 V cell, and the body diode dissipates about 0.7 V × the load current.
 
 What that means for the design:
 
@@ -149,7 +150,7 @@ When USB is plugged in, the handover runs the other way and is quick: as VBUS_P 
 
 ## Worked example: 1-cell board, 200 mA system, 250 mA charge
 
-Every number here is our arithmetic. We assumed 0.2 Ω for the PTC, 0.4 V for D2 at 200 mA, 0.7 V for Q2's body diode, and Q2's 53 mΩ maximum RDS(on) at VGS = −2.5 V. Replace them with your parts' datasheet values.
+Every number here is our arithmetic. We assumed 0.2 Ω for the PTC, 0.4 V for D2 at 200 mA, 0.7 V for Q2's body diode, and the DMP2045U's 58 mΩ maximum RDS(on) at VGS = −2.5 V for Q2. Replace them with your parts' datasheet values.
 
 | Quantity | Value |
 | --- | --- |
@@ -158,9 +159,9 @@ Every number here is our arithmetic. We assumed 0.2 Ω for the PTC, 0.4 V for D2
 | VSYS on USB, 4.75 V source | 4.75 − 0.09 − 0.4 = 4.26 V |
 | VSYS on USB, weak source (4.4 V at the board) | 3.91 V |
 | VSYS on USB, 5.5 V source | about 5.0–5.1 V (D2 drops less at light load; take 5.2 V as the top) |
-| VSYS on battery | 3.0–4.2 V, less 11 mV across Q2 at 200 mA |
+| VSYS on battery | 3.0–4.2 V, less 12 mV across Q2 at 200 mA |
 | Q2 VGS on USB / on battery | +0.4 V (off) / −3.0 to −4.2 V (on) |
-| Q2 dissipation on battery | 0.2² × 0.053 = 2 mW |
+| Q2 dissipation on battery | 0.2² × 0.058 = 2.3 mW |
 | D2 dissipation on USB | 0.4 V × 0.2 A = 80 mW |
 | R3 current from USB | 0.5 mA |
 | Gate lift from D2 leakage, 50 µA (illustration) | 0.5 V with 10 kΩ, 2.35 V with 47 kΩ |
