@@ -305,6 +305,10 @@ body:has(.cd-doc) h1#_top::after {
 .cd-cat-meta { color: var(--cd-muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .cd-cat > .cd-table-wrap { margin: 0; }
 .cd-parts-table { font-size: 0.9rem; }
+.cd-cat-note { margin: -0.25rem 0 0.75rem; color: var(--cd-muted); font-size: 0.9rem; }
+.cd-parts-table .cd-subhead th { padding-top: 1.4rem; font-family: var(--cd-font-display, inherit); font-size: 1.05rem; font-weight: 600; color: var(--cd-text); text-align: left; border-bottom: 1px solid var(--cd-border-strong); }
+.cd-parts-table .cd-subhead:first-child th { padding-top: 0.5rem; }
+.cd-subhead-count { margin-left: 0.4rem; color: var(--cd-muted); font-size: 0.85rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 .cd-parts-table td, .cd-parts-table th[scope='row'] { vertical-align: top; }
 .cd-parts-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cd-parts-table .cd-part-cell { font-weight: 400; min-width: 15rem; }

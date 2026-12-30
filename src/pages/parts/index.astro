@@ -39,6 +39,37 @@ const COLUMNS: { label: string; opt?: boolean; get: (p: P) => string | undefined
 ];
 function hasAny(...v: (number | undefined)[]) { return v.some((x) => x != null); }
 
+/**
+ * Categories whose table is split into sub-sections, in order. A part goes in the first band whose limit its maximum
+ * input voltage does not exceed (6.0 V is "Up to 6 V", 18 V is "Over 6 to 18 V"). It is worked out from `vin_max_v`,
+ * so a new part files itself; a part without `vin_max_v` goes in a last "Input not listed" band that only exists
+ * when needed. Bands with no parts are left out.
+ */
+const SUBGROUPS: Record<string, { note: string; bands: { label: string; upTo: number }[] }> = {
+  'buck-converter': {
+    note: 'Grouped by maximum input voltage.',
+    bands: [
+      { label: 'Up to 6 V', upTo: 6 },
+      { label: 'Over 6 to 18 V', upTo: 18 },
+      { label: 'Over 18 to 40 V', upTo: 40 },
+      { label: 'Over 40 V', upTo: Infinity },
+    ],
+  },
+};
+function subsections(key: string, parts: P[]) {
+  const sub = SUBGROUPS[key];
+  if (!sub) return null;
+  const out = sub.bands.map((b) => ({ label: b.label, parts: [] as P[] }));
+  const unlisted: P[] = [];
+  for (const p of parts) {
+    const v = p.data.specs.vin_max_v;
+    if (v == null) { unlisted.push(p); continue; }
+    out[sub.bands.findIndex((b) => v <= b.upTo)].parts.push(p);
+  }
+  if (unlisted.length) out.push({ label: 'Input not listed', parts: unlisted });
+  return { note: sub.note, sections: out.filter((x) => x.parts.length) };
+}
+
 /** "4.5–30 V in · up to 6 A", the headline range of a category, shown on its collapsed row. */
 function headline(parts: P[]) {
   const vin = parts.flatMap((p) => [p.data.specs.vin_min_v, p.data.specs.vin_max_v]).filter((x): x is number => x != null);
@@ -102,6 +133,8 @@ function headline(parts: P[]) {
         const cols = COLUMNS.filter((col) => c.parts.some((p) => col.get(p)));
         const sizes = familySizes(c.parts);
         const meta = headline(c.parts);
+        const sub = subsections(c.key, c.parts);
+        const sections = sub ? sub.sections : [{ label: '', parts: c.parts }];
         return (
           <section class="cd-cat" id={c.key} data-cat>
             <header class="cd-cat-head">
@@ -109,6 +142,7 @@ function headline(parts: P[]) {
               <span class="cd-cat-count" data-count>{c.parts.length}</span>
               {meta && <span class="cd-cat-meta">{meta}</span>}
             </header>
+            {sub && <p class="cd-cat-note">{sub.note}</p>}
             <div class="cd-table-wrap">
               <table class="cd-table cd-parts-table">
                 <thead>
@@ -119,18 +153,27 @@ function headline(parts: P[]) {
                   </tr>
                 </thead>
                 <tbody>
-                  {c.parts.map((p) => (
-                    <tr data-row data-s={searchText(p.data)}>
-                      <th scope="row" class="cd-part-cell">
-                        <a href={partUrl(p.data)}>{p.data.part}</a>
-                        <span class="cd-part-sum">{p.data.summary}</span>
-                        {sizes.get(familyKey(p.data))! > 1 && (
-                          <span class="cd-part-fam">Family: <a href={familyUrl(familyKey(p.data))}>{p.data.family}</a></span>
-                        )}
-                      </th>
-                      <td>{p.data.manufacturer}</td>
-                      {cols.map((col) => <td class={col.opt ? 'is-opt' : undefined}>{col.get(p) ?? '–'}</td>)}
-                    </tr>
+                  {sections.map((sec) => (
+                    <>
+                      {sub && (
+                        <tr class="cd-subhead" data-subhead>
+                          <th scope="colgroup" colspan={2 + cols.length}>{sec.label} <span class="cd-subhead-count" data-subcount>{sec.parts.length}</span></th>
+                        </tr>
+                      )}
+                      {sec.parts.map((p) => (
+                        <tr data-row data-s={searchText(p.data)}>
+                          <th scope="row" class="cd-part-cell">
+                            <a href={partUrl(p.data)}>{p.data.part}</a>
+                            <span class="cd-part-sum">{p.data.summary}</span>
+                            {sizes.get(familyKey(p.data))! > 1 && (
+                              <span class="cd-part-fam">Family: <a href={familyUrl(familyKey(p.data))}>{p.data.family}</a></span>
+                            )}
+                          </th>
+                          <td>{p.data.manufacturer}</td>
+                          {cols.map((col) => <td class={col.opt ? 'is-opt' : undefined}>{col.get(p) ?? '–'}</td>)}
+                        </tr>
+                      ))}
+                    </>
                   ))}
                 </tbody>
               </table>
@@ -173,6 +216,14 @@ function headline(parts: P[]) {
         let n = 0;
         rows.forEach((r) => { const s = r.dataset.s!; const hit = !q || q.split(/\s+/).every((w) => { const k = w.replace(/×/g, 'x').replace(/[^a-z0-9]+/g, ''); return s.includes(w) || (k !== '' && s.includes(k)); }); r.hidden = !hit; if (hit) n++; });
         shown += n;
+        // Sub-section headings (a row before each band) follow their rows: hidden when no row in the band matches.
+        let head: HTMLElement | null = null, inBand = 0, inBandAll = 0;
+        const closeBand = () => { if (head) { head.hidden = inBand === 0; head.querySelector<HTMLElement>('[data-subcount]')!.textContent = q ? `${inBand} of ${inBandAll}` : String(inBandAll); } };
+        c.querySelectorAll<HTMLElement>('[data-subhead], [data-row]').forEach((r) => {
+          if (r.hasAttribute('data-subhead')) { closeBand(); head = r; inBand = 0; inBandAll = 0; }
+          else { inBandAll++; if (!r.hidden) inBand++; }
+        });
+        closeBand();
         c.querySelector<HTMLElement>('[data-count]')!.textContent = q ? `${n} of ${rows.length}` : String(rows.length);
         c.classList.toggle('is-shown', q ? n > 0 : c === pick);
       });
