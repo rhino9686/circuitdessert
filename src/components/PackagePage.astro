@@ -59,7 +59,7 @@ const headings = buildToc(pre, bodyHeadings.filter((h: { depth: number }) => h.d
           <table class="cd-table cd-kv"><tbody>
             <tr><th scope="row">File</th><td><a class="cd-link" href={footprintUrl(d.footprint)} download>{d.footprint}</a> · library <code>circuitdessert.pretty</code>, footprint name <code>{d.name}</code></td></tr>
             <tr><th scope="row">Made from</th><td><a class="cd-link" href={d.source.datasheet} target="_blank" rel="noopener noreferrer">{d.source.part} datasheet ↗</a> · {d.source.revision}, page {d.source.page}</td></tr>
-            <tr><th scope="row">File format</th><td>KiCad 7 format (opens in KiCad 7, 8 and 9)</td></tr>
+            <tr><th scope="row">File format</th><td>KiCad 7 format (opens in KiCad 7 and later; KiCad 10 has loaded the files)</td></tr>
           </tbody></table>
         </div>
         {!d.opened_in_kicad && (

@@ -37,6 +37,7 @@ const parts = defineCollection({
       'power-mux',
       'pd-controller',
       'pmic',
+      'supervisor',
       'current-sense-amplifier',
       'power-monitor',
       'audio-amplifier',

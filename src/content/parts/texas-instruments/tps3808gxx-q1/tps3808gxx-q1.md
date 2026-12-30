@@ -2,7 +2,7 @@
 manufacturer: Texas Instruments
 family: TPS3808Gxx-Q1
 part: TPS3808Gxx-Q1
-category: other
+category: supervisor
 summary: "Automotive voltage supervisor: 0.5% typical threshold, 2.4 µA, reset delay 1.25 ms to 10 s, manual reset, open-drain RESET. Adjustable from 0.405 V (G01) or fixed at 1.12 to 4.65 V."
 abstract: "A family of eight AEC-Q100 qualified supervisory circuits that watch one voltage and hold an open-drain, active-low RESET output low until it has stayed above a threshold for a programmable time. The G01 is adjustable: a divider on SENSE sets the threshold from a 0.405 V reference, so it can watch any rail down to about 0.4 V. The G12, G125, G15, G18, G30, G33 and G50 have the divider inside and trip at 1.12, 1.16, 1.4, 1.67, 2.79, 3.07 and 4.65 V, for rails of 1.2, 1.25, 1.5, 1.8, 3, 3.3 and 5 V. The reset delay is 20 ms with CT open, 300 ms with CT tied to VDD through a resistor, or from 1.25 ms to 10 s with a capacitor on CT. A manual reset input MR, active low with an internal 90 kΩ pull-up, forces RESET low and can chain several supervisors. The threshold is accurate to 0.5% typical (±1.5% or ±2% over temperature depending on version), the supply current is 2.4 µA typical, and the supply range is 1.8 to 6.5 V. SOT-23-6 for every version, WSON-6 for the G01 only; −40 to 125 °C."
 status: active
@@ -483,7 +483,7 @@ Section 9.2 gives two typical circuits, both on a 3.3 V rail with a 50 kΩ pull-
 
 ### Fixed version on its own rail
 
-![TPS3808G33-Q1 typical application redrawn from Figure 14 of the datasheet: a 3.3 V rail feeds VDD and, directly, SENSE; a capacitor CT from CT to ground sets the reset delay; MR is drawn open; a 50 kΩ pull-up joins the open-drain RESET to the rail and RESET drives the processor's reset input. MR and RESET are active low (the datasheet draws a bar over each name). The figure gives no value for CT.](schematic:tps3808g33-schematic.svg)
+![TPS3808G33-Q1 typical application redrawn from Figure 14 of the datasheet: a 3.3 V rail feeds VDD and, directly, SENSE; a capacitor CT from CT to ground sets the reset delay; MR is drawn open; a 50 kΩ pull-up joins the open-drain RESET to the rail and RESET drives the processor's reset input. MR and RESET are active low and are drawn with a bar over each name, as in the datasheet. The figure gives no value for CT.](schematic:tps3808g33-schematic.svg)
 
 ### Adjustable version (TPS3808G01-Q1)
 

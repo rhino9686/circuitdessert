@@ -2,7 +2,7 @@
 //   Figure 14 (`fixed`): a fixed-threshold version (TPS3808G33-Q1) monitoring its own 3.3 V supply. VDD and SENSE both go to the rail, a 50 kΩ pull-up joins RESET to the rail,
 //     CT goes to ground through a capacitor, MR is drawn with a short open stub, and the processor's RESET input is the load.
 //   Figure 15 (`adjustable`): the TPS3808G01-Q1 monitoring the same 3.3 V rail through a divider R1 / R2 with the 1 nF capacitor from SENSE to ground; same pull-up, CT capacitor and processor.
-// The figures give no value for CT, R1 or R2. MR and RESET are active low (the datasheet draws a bar over each name; this drawing kit has no overbar, so the names are plain).
+// The figures give no value for CT, R1 or R2. MR and RESET are active low and are drawn with a bar over each name, as the datasheet draws them.
 import { Sheet } from './lib.mjs';
 
 export function tps3808Application({ id, part, adjustable = false }) {
@@ -26,7 +26,7 @@ export function tps3808Application({ id, part, adjustable = false }) {
   s.ic(ic.x, ic.y, ic.w, ic.h, {
     top: [{ name: 'VDD', x: xVdd }],
     left: [{ name: 'SENSE', y: pSENSE }, { name: 'CT', y: pCT }],
-    right: [{ name: 'MR', y: pMR }, { name: 'RESET', y: pRESET }],
+    right: [{ name: '~{MR}', y: pMR }, { name: '~{RESET}', y: pRESET }],
     bottom: [{ name: 'GND', x: xVdd }],
   }, { title: part, subtitle: 'U1' });
   s.wire([xVdd, ic.y + ic.h + 12], [xVdd, GY]).ground(xVdd, GY);

@@ -148,48 +148,6 @@ export function shuntRegulator({ id, part = 'LM4040', fig = 'Figure 8-2', cout =
   return s;
 }
 
-// DRV8231A, Figure 8-1 ("Typical Connections", SLVSFZ8A): a 3.3 V controller drives IN1 and IN2 and reads IPROPI, RIPROPI goes from IPROPI to ground,
-// VREF is tied to 3.3 V, the motor sits between OUT1 and OUT2, VM (4.5-33 V) has 0.1 µF and 47 µF to ground. GND and PPAD go to ground.
-export function brushedDcMirror({ id, part = 'DRV8231A' }) {
-  const s = new Sheet(880, 410, {
-    top: 40,
-    id,
-    title: `${part} typical connections`,
-    desc:
-      `Typical connections of the ${part} brushed DC motor driver with current sense, redrawn from Figure 8-1 of the datasheet. A controller powered from 3.3 V drives the IN1 and IN2 inputs and reads the IPROPI pin. ` +
-      `A sense resistor RIPROPI goes from IPROPI to ground. VREF is tied to 3.3 V. The GND pin and the thermal pad PPAD go to ground. ` +
-      `The motor is connected between OUT1 and OUT2. VM is fed from a 4.5 to 33 V supply with a 0.1 microfarad and a 47 microfarad capacitor to ground. The figure gives no value for RIPROPI; its design example uses 1.5 kilohms.`,
-  });
-  const ic = { x: 340, y: 70, w: 200, h: 240 };
-  const lx = ic.x - 12, rx = ic.x + ic.w + 12;
-  s.ic(ic.x, ic.y, ic.w, ic.h, {
-    left: [{ name: 'IPROPI', y: 90 }, { name: 'IN2', y: 175 }, { name: 'IN1', y: 225 }, { name: 'VREF', y: 275 }],
-    right: [{ name: 'OUT2', y: 100 }, { name: 'GND', y: 150 }, { name: 'OUT1', y: 200 }, { name: 'VM', y: 260 }],
-    bottom: [{ name: 'PPAD', x: 440 }],
-  }, { title: part });
-  s.add(`<rect class="sch-ic" x="50" y="75" width="120" height="180" rx="4"/>`);
-  s.text(110, 170, 'Controller', { cls: 'sch-ictitle', anchor: 'middle' });
-  s.text(110, 62, '3.3 V', { cls: 'sch-net', anchor: 'middle' });
-  s.wire([110, 68], [110, 75]);
-  s.wire([170, 175], [lx, 175]).wire([170, 225], [lx, 225]);
-  // IPROPI back to the controller, with RIPROPI to ground
-  s.wire([lx, 90], [170, 90]);
-  s.dot(250, 90).resistor(250, 90, 250, 140).label(250, 115, 'RIPROPI', '', 'right').ground(250, 140);
-  s.wire([lx, 275], [270, 275], [270, 295]);
-  s.text(270, 313, '3.3 V', { cls: 'sch-net', anchor: 'middle' });
-  s.wire([440, ic.y + ic.h + 12], [440, 360]).ground(440, 360);
-  s.wire([rx, 150], [600, 150]).ground(600, 150);
-  s.wire([rx, 100], [740, 100], [740, 130]);
-  s.add(`<circle class="sch-w" cx="740" cy="150" r="20"/>`);
-  s.text(740, 154, 'M', { cls: 'sch-ref', anchor: 'middle' });
-  s.wire([740, 170], [740, 200], [rx, 200]);
-  s.wire([rx, 260], [820, 260]).port(820, 260, 'VM', 'out');
-  s.text(820, 285, '4.5–33 V', { cls: 'sch-net', anchor: 'start' });
-  s.dot(620, 260).capacitor(620, 260, 620, 330).ground(620, 330).label(620, 300, '', '0.1 µF', 'left');
-  s.dot(700, 260).capacitor(700, 260, 700, 330).ground(700, 330).label(700, 300, '', '47 µF', 'right');
-  return s;
-}
-
 // TPS22914/15, Figure 9-1 ("Typical Application Schematic", SLVSCO0F): VIN with CIN to ground on the VIN pin, VOUT with CL to ground, ON driven by a control signal, GND grounded.
 export function loadSwitchBasic({ id, part = 'TPS22915C' }) {
   const s = new Sheet(780, 380, {

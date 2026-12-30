@@ -1,7 +1,7 @@
 // TPS3106K33 (TI, SLVS363H, January 2026): the "Typical Application Schematic" on page 1 of the datasheet. The TPS3106K33DBV watches its own 3.3 V supply on VDD
 // and a 1.6 V rail through the divider R1 / R2 on SENSE. The two open-drain outputs RSTVDD and RSTSENSE are tied together and share one pull-up R3 to 3.3 V, and the
 // pair drives the RESET input of a DSP whose VIO runs from 3.3 V and VCORE from 1.6 V. MR is drawn with a short open stub. The figure gives no resistor values.
-// The datasheet draws a bar over each active-low name; this drawing kit has no overbar, so the names are plain.
+// The active-low names (MR, RSTVDD, RSTSENSE and the DSP's RESET) are drawn with a bar, as the datasheet draws them.
 import { Sheet } from './lib.mjs';
 
 export function tps3106Application({ id, part = 'TPS3106K33' }) {
@@ -22,8 +22,8 @@ export function tps3106Application({ id, part = 'TPS3106K33' }) {
   const xVdd = ic.x + ic.w / 2;
   s.ic(ic.x, ic.y, ic.w, ic.h, {
     top: [{ name: 'VDD', x: xVdd }],
-    left: [{ name: 'MR', y: pMR }, { name: 'SENSE', y: pSENSE }],
-    right: [{ name: 'RSTVDD', y: pRSTVDD }, { name: 'RSTSENSE', y: pRSTSENSE }],
+    left: [{ name: '~{MR}', y: pMR }, { name: 'SENSE', y: pSENSE }],
+    right: [{ name: '~{RSTVDD}', y: pRSTVDD }, { name: '~{RSTSENSE}', y: pRSTSENSE }],
     bottom: [{ name: 'GND', x: xVdd }],
   }, { title: part + 'DBV', subtitle: 'U1' });
   s.wire([xVdd, ic.y + ic.h + 12], [xVdd, GY]).ground(xVdd, GY);
@@ -52,7 +52,7 @@ export function tps3106Application({ id, part = 'TPS3106K33' }) {
   s.dot(xPu, R33).resistor(xPu, R33, xPu, pRSTVDD).dot(xPu, pRSTVDD).label(xPu, 100, 'R3', '', 'right');
   s.ic(xDsp, 100, 100, 120, {
     top: [{ name: 'VIO', x: xDsp + 80 }, { name: 'VCORE', x: xDsp + 28 }],
-    left: [{ name: 'RESET', y: pRSTVDD }],
+    left: [{ name: '~{RESET}', y: pRSTVDD }],
     bottom: [{ name: 'GND', x: xDsp + 50 }],
   }, { title: 'DSP' });
   s.wire([xDsp + 80, R33], [xDsp + 80, 88]).dot(xDsp + 80, R33);

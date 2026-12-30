@@ -52,6 +52,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
   'power-mux': { label: 'Power mux', plural: 'Power muxes', group: 'Power Tree' },
   'pd-controller': { label: 'PD controller', plural: 'PD controllers', group: 'Power Tree' },
   pmic: { label: 'PMIC', plural: 'PMICs', group: 'Power Tree' },
+  supervisor: { label: 'Supervisor', plural: 'Supervisors and voltage monitors', group: 'Power Tree' },
   'battery-charger': { label: 'Battery charger', plural: 'Battery chargers', group: 'Battery' },
   'battery-gauge': { label: 'Battery gauge', plural: 'Battery gauges', group: 'Battery' },
   'current-sense-amplifier': { label: 'Current-sense amplifier', plural: 'Current-sense amplifiers', group: 'Signal Chain' },

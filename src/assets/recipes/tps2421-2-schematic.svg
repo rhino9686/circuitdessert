@@ -5,13 +5,13 @@
 <path class="sch-w" d="M258 108 L270 108"/>
 <text class="sch-pin" x="278" y="112" text-anchor="start">VIN</text>
 <path class="sch-w" d="M258 160 L270 160"/>
-<text class="sch-pin" x="278" y="164" text-anchor="start">EN</text>
+<text class="sch-pin" x="278" y="164" text-anchor="start" text-decoration="overline">EN</text>
 <path class="sch-w" d="M500 108 L512 108"/>
 <text class="sch-pin" x="492" y="112" text-anchor="end">VOUT</text>
 <path class="sch-w" d="M500 148 L512 148"/>
-<text class="sch-pin" x="492" y="152" text-anchor="end">FLT</text>
+<text class="sch-pin" x="492" y="152" text-anchor="end" text-decoration="overline">FLT</text>
 <path class="sch-w" d="M500 188 L512 188"/>
-<text class="sch-pin" x="492" y="192" text-anchor="end">PG</text>
+<text class="sch-pin" x="492" y="192" text-anchor="end" text-decoration="overline">PG</text>
 <path class="sch-w" d="M330 200 L330 212"/>
 <text class="sch-pin" x="330" y="192" text-anchor="middle">GND</text>
 <path class="sch-w" d="M385 200 L385 212"/>
@@ -68,9 +68,9 @@
 <text class="sch-ref" x="824" y="203" text-anchor="end">C<tspan class="sch-sub" dy="2.5">LOAD</tspan></text>
 <path class="sch-w" d="M512 148 L582 148"/>
 <path class="sch-flag" d="M582 148 L590 140 L628 140 L628 156 L590 156 Z"/>
-<text class="sch-net" x="609" y="152" text-anchor="middle">FLT</text>
+<text class="sch-net" x="609" y="152" text-anchor="middle" text-decoration="overline">FLT</text>
 <path class="sch-w" d="M512 188 L582 188"/>
 <path class="sch-flag" d="M582 188 L590 180 L628 180 L628 196 L590 196 Z"/>
-<text class="sch-net" x="609" y="192" text-anchor="middle">PG</text>
+<text class="sch-net" x="609" y="192" text-anchor="middle" text-decoration="overline">PG</text>
 <text class="sch-net" x="582" y="222" text-anchor="start">Optional: to system monitor</text>
 </svg>

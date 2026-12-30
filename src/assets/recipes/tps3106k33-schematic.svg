@@ -3,13 +3,13 @@
 <desc id="tps3106k33-d">Typical application of the TPS3106K33 supervisory circuit, redrawn from the figure on the first page of the datasheet. A 3.3 V rail feeds the VDD pin and the DSP's VIO pin, and a 1.6 V rail feeds the DSP's VCORE pin. A divider, R1 from the 1.6 V rail to the SENSE pin and R2 from SENSE to ground, sets the voltage at which RSTSENSE asserts; the figure gives no values. The open-drain outputs RSTVDD and RSTSENSE are joined, and a pull-up resistor R3 from 3.3 V to that node feeds the DSP's active-low RESET input. The MR pin is drawn with a short open stub, left unconnected. GND is grounded.</desc>
 <rect class="sch-ic" x="240" y="100" width="180" height="120" rx="3"/>
 <path class="sch-w" d="M228 130 L240 130"/>
-<text class="sch-pin" x="248" y="134" text-anchor="start">MR</text>
+<text class="sch-pin" x="248" y="134" text-anchor="start" text-decoration="overline">MR</text>
 <path class="sch-w" d="M228 170 L240 170"/>
 <text class="sch-pin" x="248" y="174" text-anchor="start">SENSE</text>
 <path class="sch-w" d="M420 130 L432 130"/>
-<text class="sch-pin" x="412" y="134" text-anchor="end">RSTVDD</text>
+<text class="sch-pin" x="412" y="134" text-anchor="end" text-decoration="overline">RSTVDD</text>
 <path class="sch-w" d="M420 170 L432 170"/>
-<text class="sch-pin" x="412" y="174" text-anchor="end">RSTSENSE</text>
+<text class="sch-pin" x="412" y="174" text-anchor="end" text-decoration="overline">RSTSENSE</text>
 <path class="sch-w" d="M330 88 L330 100"/>
 <text class="sch-pin" x="330" y="116" text-anchor="middle">VDD</text>
 <path class="sch-w" d="M330 220 L330 232"/>
@@ -53,7 +53,7 @@
 <text class="sch-ref" x="576" y="98" text-anchor="start">R<tspan class="sch-sub" dy="2.5">3</tspan></text>
 <rect class="sch-ic" x="640" y="100" width="100" height="120" rx="3"/>
 <path class="sch-w" d="M628 130 L640 130"/>
-<text class="sch-pin" x="648" y="134" text-anchor="start">RESET</text>
+<text class="sch-pin" x="648" y="134" text-anchor="start" text-decoration="overline">RESET</text>
 <path class="sch-w" d="M720 88 L720 100"/>
 <text class="sch-pin" x="720" y="116" text-anchor="middle">VIO</text>
 <path class="sch-w" d="M668 88 L668 100"/>

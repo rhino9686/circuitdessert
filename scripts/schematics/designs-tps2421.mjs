@@ -1,6 +1,6 @@
 // TPS2421-1 / TPS2421-2 (TI, SLUS907K, June 2019): Figure 14, "Design Example Schematic", section 9.2. A 12 V bus feeds VIN; VOUT drives the load capacitance CLOAD;
 // EN is tied to ground (enabled); ISET goes to ground through 80.6 kΩ (RRSET) and CT through 0.56 µF (CCT). FLT and PG are drawn as outputs to an optional system monitor.
-// The datasheet draws bars over the active-low names EN, FLT and PG; this drawing kit has no overbar, so the names are plain.
+// The active-low names EN, FLT and PG are drawn with a bar, as the datasheet draws them.
 import { Sheet } from './lib.mjs';
 
 export function tps2421Application({ id, part = 'TPS2421-2' }) {
@@ -18,8 +18,8 @@ export function tps2421Application({ id, part = 'TPS2421-2' }) {
   const pVin = 108, pEn = 160, pVout = 108, pFlt = 148, pPg = 188;
   const xGnd = 330, xIset = 385, xCt = 440;
   s.ic(ic.x, ic.y, ic.w, ic.h, {
-    left: [{ name: 'VIN', y: pVin }, { name: 'EN', y: pEn }],
-    right: [{ name: 'VOUT', y: pVout }, { name: 'FLT', y: pFlt }, { name: 'PG', y: pPg }],
+    left: [{ name: 'VIN', y: pVin }, { name: '~{EN}', y: pEn }],
+    right: [{ name: 'VOUT', y: pVout }, { name: '~{FLT}', y: pFlt }, { name: '~{PG}', y: pPg }],
     bottom: [{ name: 'GND', x: xGnd }, { name: 'ISET', x: xIset }, { name: 'CT', x: xCt }],
   }, { title: part, subtitle: 'U1' });
   const L = ic.x - 12, R = ic.x + ic.w + 12, B = ic.y + ic.h + 12;
@@ -43,8 +43,8 @@ export function tps2421Application({ id, part = 'TPS2421-2' }) {
   s.capacitor(xo, pVout, xo, GY).ground(xo, GY).label(xo, 205, 'CLOAD', '', 'left');
 
   // FLT and PG: optional connections to a system monitor
-  s.wire([R, pFlt], [R + 70, pFlt]).port(R + 70, pFlt, 'FLT', 'out');
-  s.wire([R, pPg], [R + 70, pPg]).port(R + 70, pPg, 'PG', 'out');
+  s.wire([R, pFlt], [R + 70, pFlt]).port(R + 70, pFlt, '~{FLT}', 'out');
+  s.wire([R, pPg], [R + 70, pPg]).port(R + 70, pPg, '~{PG}', 'out');
   s.text(R + 70, pPg + 34, 'Optional: to system monitor', { cls: 'sch-net', anchor: 'start' });
   return s;
 }

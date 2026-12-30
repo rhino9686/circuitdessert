@@ -7,9 +7,9 @@
 <path class="sch-w" d="M238 180 L250 180"/>
 <text class="sch-pin" x="258" y="184" text-anchor="start">CT</text>
 <path class="sch-w" d="M380 120 L392 120"/>
-<text class="sch-pin" x="372" y="124" text-anchor="end">MR</text>
+<text class="sch-pin" x="372" y="124" text-anchor="end" text-decoration="overline">MR</text>
 <path class="sch-w" d="M380 180 L392 180"/>
-<text class="sch-pin" x="372" y="184" text-anchor="end">RESET</text>
+<text class="sch-pin" x="372" y="184" text-anchor="end" text-decoration="overline">RESET</text>
 <path class="sch-w" d="M315 78 L315 90"/>
 <text class="sch-pin" x="315" y="106" text-anchor="middle">VDD</text>
 <path class="sch-w" d="M315 210 L315 222"/>
